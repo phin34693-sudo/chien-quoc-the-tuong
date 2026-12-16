@@ -135,6 +135,7 @@ button.small{padding:6px 12px;font-size:13px}
 .pick-row .card{cursor:pointer}
 .pick-row .card.dim{filter:none;opacity:1}
 .menu-title{text-align:center;color:#e0b35a;font-weight:800;letter-spacing:2px;font-size:18px;margin-bottom:10px}
+.gh-link{font-size:13px;margin:6px 0 0;opacity:.85}.gh-link a{color:#e0b35a}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;border-bottom:1px solid #4a3a1c;padding-bottom:10px;margin-bottom:12px}
 .tab{background:rgba(0,0,0,.35);color:#f1e9d2;border:1px solid #5a4422;padding:8px 14px;border-radius:8px;font-weight:700}
 .tab.on{background:#e0b35a;color:#2b1d08;border-color:#e0b35a}
@@ -419,6 +420,7 @@ button.small{padding:6px 12px;font-size:13px}
     <div class="lb-hero">
       <h1>CHIẾN QUỐC THẺ TƯỚNG</h1>
       <p>Thời loạn Sengoku: triệu hồi danh tướng, chinh phục thiên hạ.</p>
+      <p class="gh-link"><a href="https://github.com/phin34693-sudo/chien-quoc-the-tuong" target="_blank" rel="noopener noreferrer">Mã nguồn trên GitHub ↗</a></p>
     </div>
     <div class="lb-next" id="lbNext"></div>
     <div class="lb-bottom" id="lbBottom"></div>
@@ -512,11 +514,11 @@ const CARD_POOL = [
   { name:'Lính Kyūshū', cost:1, atk:1, hp:2, skill:'regionGuard', skillName:'Trấn thủ', kw:[],
     desc:'Khi vào sân: nếu có tướng cùng vùng trên sân thì có Chắn.',
     lore:'Lính của các lãnh địa phía nam, cứng cáp.', img:'img/260287eea69f905df67a9cea6d39ecee.png' },
-  { name:'Oda Nobunaga', cost:3, atk:3, hp:4, skill:'fire', skillName:'Hỏa mai', kw:[],
+  { name:'Oda Nobunaga', cost:3, atk:3, hp:4, skill:'fire', skillName:'Hỏa mai', pair:['Katō Kiyomasa'], kw:[],
     desc:'Khi vào sân: gây 1 sát thương cho mọi tướng đối phương. Nhiệm vụ: hạ 3 tướng địch trong trận để mở Súng Nagashino.',
     lore:'Daimyo thống nhất phần lớn vùng trung tâm Nhật Bản vào cuối thế kỷ 16.',
     img:'img/5e091b4376db5a5003ac1d6ec09f5607.png' },
-  { name:'Takeda Shingen', cost:3, atk:2, hp:5, skill:'buff', skillName:'Cổ vũ', kw:['Bền'],
+  { name:'Takeda Shingen', cost:3, atk:2, hp:5, skill:'buff', skillName:'Cổ vũ', pair:['Yamamoto Kansuke'], kw:['Bền'],
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
     lore:'Daimyo xứ Kai, nổi tiếng với đội kỵ binh.',
     img:'img/912ba1818ddc9ddad4362c9476d6ff67.png' },
@@ -524,7 +526,7 @@ const CARD_POOL = [
     desc:'Khi vào sân: lãnh chúa bạn hồi 2 HP. Hút máu: gây bao nhiêu sát thương thì hồi bấy nhiêu HP cho lãnh chúa bạn.',
     lore:'Đối thủ lâu năm của Takeda Shingen trong các trận Kawanakajima.',
     img:'img/400dc91a99fbf5ddd4d828a424e9d25c.png' },
-  { name:'Tokugawa Ieyasu', cost:2, atk:1, hp:6, skill:'heal', skillName:'Kiên cường', kw:['Chắn'],
+  { name:'Tokugawa Ieyasu', cost:2, atk:1, hp:6, skill:'heal', skillName:'Kiên cường', pair:['Honda Tadakatsu'], kw:['Chắn'],
     desc:'Khi vào sân: tăng 2 HP tối đa và hồi thêm 2 HP.',
     lore:'Người lập ra mạc phủ Tokugawa năm 1603.',
     img:'img/0c0cd7f2c8c5903e0eef9ceffef49038.png' },
@@ -545,7 +547,7 @@ const CARD_POOL = [
   { name:'Đội tường thành', cost:2, atk:1, hp:4, skill:'wall', skillName:'Tường thành', kw:['Chắn'],
     desc:'Khi vào sân: lãnh chúa bạn hồi 1 HP.',
     lore:'Lớp lính giữ thành, đứng sát nhau như bức tường đá.' },
-  { name:'Thống lĩnh Edo', cost:4, atk:3, hp:6, skill:'fortress', skillName:'Thành kiên cố', kw:['Chắn'],
+  { name:'Thống lĩnh Edo', cost:4, atk:3, hp:6, skill:'fortress', skillName:'Thành kiên cố', pair:['Ii Naomasa'], kw:['Chắn'],
     desc:'Khi vào sân: lãnh chúa bạn hồi 2 HP; các tướng cùng phe khác +1 HP tối đa và +1 HP.',
     lore:'Canh giữ thành Edo, vùng đất sau này đặt chính quyền Mạc phủ.' },
   { name:'Kỵ binh xung phong', cost:3, atk:4, hp:2, skill:'stab', skillName:'Xung kỵ', kw:['Xung trận'],
@@ -554,22 +556,22 @@ const CARD_POOL = [
   { name:'Trống trận', cost:3, atk:2, hp:3, skill:'drum', skillName:'Trống trận', kw:[],
     desc:'Khi vào sân: các tướng đồng minh khác +1 HP tối đa và +1 HP.',
     lore:'Tiếng trống dồn dập giữ nhịp cho cả đội hình.' },
-  { name:'Yamamoto Kansuke', cost:2, atk:1, hp:3, skill:'scout', skillName:'Mưu sĩ', kw:[],
+  { name:'Yamamoto Kansuke', cost:2, atk:1, hp:3, skill:'scout', skillName:'Mưu sĩ', pair:['Takeda Shingen'], kw:[],
     desc:'Khi vào sân: rút 1 thẻ.',
     lore:'Mưu sĩ đứng sau Takeda Shingen, nổi tiếng về trận pháp.' },
   { name:'Trinh sát Kinai', cost:2, atk:2, hp:2, skill:'scoutRegion', skillName:'Dò đường', kw:[],
     desc:'Khi vào sân: nếu có tướng cùng vùng trên sân thì rút 1 thẻ.',
     lore:'Lính do thám đi trước đội quân, quen đường vùng Kinai.' },
-  { name:'Chōsokabe Motochika', cost:4, atk:4, hp:4, skill:'regionAid', skillName:'Cận vệ', kw:['Chắn'],
+  { name:'Chōsokabe Motochika', cost:4, atk:4, hp:4, skill:'regionAid', skillName:'Cận vệ', pair:['Asai Nagamasa'], kw:['Chắn'],
     desc:'Khi vào sân: các tướng đồng minh cùng vùng +1 công.',
     lore:'Chúa xứ Tosa, gần như thống nhất Shikoku.' },
-  { name:'Asai Nagamasa', cost:3, atk:3, hp:3, skill:'breach', skillName:'Phá vây', kw:[],
+  { name:'Asai Nagamasa', cost:3, atk:3, hp:3, skill:'breach', skillName:'Phá vây', pair:['Chōsokabe Motochika'], kw:[],
     desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch.',
     lore:'Chúa vùng Ōmi, giữ liên minh với nhà Asakura đến cùng.' },
   { name:'Sōhei tu sĩ', cost:2, atk:1, hp:3, skill:'chant', skillName:'Tụng kinh', kw:[],
     desc:'Đầu mỗi lượt của bạn: hồi 1 HP cho lãnh chúa bạn.',
     lore:'Nhà sư giữ chùa, vừa tụng kinh vừa băng bó cho quân.' },
-  { name:'Hattori Hanzo', cost:2, atk:2, hp:2, skill:'strike', skillName:'Đột kích', up:{cond:'survive', dAtk:1, dHp:2, kw:['Chắn'], text:'+1 công, +2 HP và Chắn'}, kw:['Xung trận'],
+  { name:'Hattori Hanzo', cost:2, atk:2, hp:2, skill:'strike', skillName:'Đột kích', pair:['Fūma Kotarō'], up:{cond:'survive', dAtk:1, dHp:2, kw:['Chắn'], text:'+1 công, +2 HP và Chắn'}, kw:['Xung trận'],
     desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương. Thăng quan: sau khi sống sót qua một đòn, +1 công, +2 HP và Chắn.',
     lore:'Chỉ huy đội hộ vệ Iga phục vụ Tokugawa Ieyasu.',
     img:'img/69be31a2958052160cd23016bed65d4d.png' },
@@ -577,7 +579,7 @@ const CARD_POOL = [
     desc:'Khi vào sân: gây 3 sát thương cho tướng đối diện. Công cao nhưng máu thấp.',
     lore:'Kiếm sĩ thời Edo, tác giả cuốn Ngũ Luân Thư.',
     img:'img/5fa03a3d2a2acc48b34f1e00c43c823f.png' },
-  { name:'Toyotomi Hideyoshi', cost:4, atk:3, hp:5, skill:'buff', skillName:'Thống nhất', kw:[],
+  { name:'Toyotomi Hideyoshi', cost:4, atk:3, hp:5, skill:'buff', skillName:'Thống nhất', pair:['Saigō Takamori'], kw:[],
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
     lore:'Người thống nhất Nhật Bản cuối thế kỷ 16, sau nhiều năm nội chiến.', img:'img/dc41c72d8750a31e90a3cb4162e145c5.png' },
   { name:'Mōri Motonari', cost:3, atk:3, hp:4, skill:'scout', skillName:'Mưu lược', kw:['Chắn'],
@@ -592,16 +594,16 @@ const CARD_POOL = [
   { name:'Sakamoto Ryōma', cost:2, atk:2, hp:3, skill:'intel', skillName:'Tự do', kw:[],
     desc:'Khi vào sân: lãnh chúa địch -1 HP.',
     lore:'Nhà hoạt động cuối thời Edo, tham gia thúc đẩy Minh Trị Duy Tân.', img:'img/d29d3c9985f878c8343dfe533a4bd14e.png' },
-  { name:'Saigō Takamori', cost:5, atk:5, hp:6, skill:'buff', skillName:'Chỉ huy', kw:['Bền'],
+  { name:'Saigō Takamori', cost:5, atk:5, hp:6, skill:'buff', skillName:'Chỉ huy', pair:['Toyotomi Hideyoshi'], kw:['Bền'],
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
     lore:'Lãnh đạo cuộc nổi dậy ở Satsuma năm 1877.', img:'img/da8c84eb826c8d9d7fa72cdec9d504ee.png' },
   { name:'Tsukahara Bokuden', cost:3, atk:3, hp:3, skill:'pack', skillName:'Kiếm đạo', kw:[],
     desc:'Khi tấn công: +1 công cho mỗi Võ sĩ khác trên sân.',
     lore:'Kiếm sĩ nổi tiếng vùng Kashima cuối thời Sengoku.', img:'img/2901c8d0b65cc55281452abef4796717.png' },
-  { name:'Honda Tadakatsu', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', up:{cond:'survive', dAtk:0, dHp:3, kw:[], text:'+3 HP'}, kw:[],
+  { name:'Honda Tadakatsu', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', pair:['Tokugawa Ieyasu'], up:{cond:'survive', dAtk:0, dHp:3, kw:[], text:'+3 HP'}, kw:[],
     desc:'Mỗi Quân lãnh khác vào sân sau đó: hồi 1 HP cho lãnh chúa bạn. Thăng quan: sau khi sống sót qua một đòn, +3 HP.',
     lore:'Cận vệ thân tín của Tokugawa Ieyasu, nổi tiếng với bộ giáp đỏ.', img:'img/67d5635a00e9aae8a5c9c41ee7cdf567.png' },
-  { name:'Fūma Kotarō', cost:2, atk:2, hp:2, skill:'assassin', skillName:'Lén lút', kw:[],
+  { name:'Fūma Kotarō', cost:2, atk:2, hp:2, skill:'assassin', skillName:'Lén lút', pair:['Hattori Hanzo'], kw:[],
     desc:'Khi tấn công thẳng lãnh chúa: gây thêm 1 sát thương và hồi 1 HP cho lãnh chúa bạn.',
     lore:'Thủ lĩnh ninja của gia tộc Fūma, hoạt động thời Sengoku.', img:'img/26bb7f224071890f8ce6fbcf884f2dc4.png' },
   { type:'spell', name:'Hiệu lệnh', cost:2, spell:'boost', kw:[],
@@ -616,13 +618,13 @@ const CARD_POOL = [
   { name:'Maeda Toshiie', cost:4, atk:4, hp:5, skill:'fortify', skillName:'Trấn giữ', kw:['Chắn'],
     desc:'Khi vào sân: tướng cùng phe ở ô cạnh nhận Chắn. Chắn.',
     lore:'Daimyo trung thành của Oda Nobunaga, từng giữ vững vùng Kanazawa.', img:'img/8386b76b339fe0b930a60a5c7ce93fd2.png' },
-  { name:'Ii Naomasa', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', kw:[],
+  { name:'Ii Naomasa', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', pair:['Thống lĩnh Edo'], kw:[],
     desc:'Mỗi Quân lãnh khác vào sân sau đó: hồi 1 HP cho lãnh chúa bạn.',
     lore:'Tướng dưới trướng Tokugawa Ieyasu, nổi tiếng với đội quân Ii.', img:'img/cb364bf8ca877a941aea7bdf8be6c745.png' },
   { name:'Kuroda Kanbei', cost:3, atk:3, hp:3, skill:'strike', skillName:'Mưu kế', kw:[],
     desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương.',
     lore:'Quân sư tài ba của Toyotomi Hideyoshi.', img:'img/3f2fbc86d0a1964c8cc60c4ee7aee651.png' },
-  { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'breach', skillName:'Mãnh tướng', up:{cond:'face', dAtk:1, dHp:1, kw:[], text:'+1 công và +1 HP'}, kw:['Xung trận','Xuyên'],
+  { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'breach', skillName:'Mãnh tướng', pair:['Oda Nobunaga'], up:{cond:'face', dAtk:1, dHp:1, kw:[], text:'+1 công và +1 HP'}, kw:['Xung trận','Xuyên'],
     desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch. Xung trận, Xuyên. Thăng quan: sau khi gây sát thương lên lãnh chúa địch, +1 công và +1 HP.',
     lore:'Tướng mạnh mẽ dưới trướng Toyotomi Hideyoshi.', img:'img/feec397c92553bcf830c2c3e265d8034.png' },
   { name:'Akechi Mitsuhide', cost:4, atk:3, hp:4, skill:'stab', skillName:'Đánh bất ngờ', kw:[],
@@ -1716,6 +1718,13 @@ function onEnter(side, slot) {
   const opp = state[side === 'p' ? 'e' : 'p'];
   const u = me.field[slot];
   if (!u) return;
+  if (u.pair) {
+    const mate = me.field.find(x => x && x !== u && u.pair.includes(x.name));
+    if (mate) {
+      [u, mate].forEach(x => { x.atk += 1; x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: me.field.indexOf(x), kind: 'pow' }); });
+      log(`${u.name} và ${mate.name} hợp lực: +1 công và +1 HP.`);
+    }
+  }
   switch (u.skill) {
     case 'fire':
       opp.field.forEach(x => { if (x) dmgUnit(x, 1); });
