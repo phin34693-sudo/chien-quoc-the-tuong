@@ -322,7 +322,14 @@ button.small{padding:6px 12px;font-size:13px}
   <div id="log"></div>
 
   <div class="help">
-    Chọn một tướng trên tay, rồi chọn ô trống trên sân của bạn để đặt xuống (hoặc kéo thẻ thả vào ô đó). Thẻ lệnh (viền xanh dương) dùng ngay khi bấm. Trang bị (viền xanh lá) bấm rồi chọn tướng của bạn để gắn.
+    <b>Cơ bản:</b> Mỗi lượt bạn có năng lượng, tăng dần đến tối đa 8. Chọn một tướng trên tay rồi chọn ô trống trên sân để đặt xuống, hoặc kéo thẻ thả vào ô đó. Thẻ lệnh (viền xanh dương) dùng ngay khi bấm. Trang bị (viền xanh lá) bấm rồi chọn tướng cần gắn.
+    <br><b>Mục tiêu:</b> đưa máu lãnh chúa địch về 0 trước khi họ làm điều đó với bạn. Mỗi ải còn có mục tiêu sao riêng.
+    <br><b>Tấn công:</b> tướng trên sân tự động tấn công vào cuối lượt. Tướng vừa vào sân phải chờ một lượt mới đánh, trừ khi có Xung trận.
+    <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
+    <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
+    <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
+    <br><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.
+    <br><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.
   </div>
 </div>
 
@@ -1552,6 +1559,7 @@ function enemyDiscard() {
 }
 function startTurn(side) {
   const s = state[side];
+  s.playedRegions = [];
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
   s.energy = s.maxEnergy;
   if (side === 'p') state.swapMode = false;
@@ -1726,6 +1734,15 @@ function onEnter(side, slot) {
   const opp = state[side === 'p' ? 'e' : 'p'];
   const u = me.field[slot];
   if (!u) return;
+  // liên đòn vùng: đánh thêm tướng cùng vùng với một tướng đã đánh trước đó trong lượt thì +1 công
+  const chainReg = REGION_OF[u.name];
+  if (chainReg) {
+    if ((me.playedRegions || []).includes(chainReg)) {
+      u.atk += 1;
+      log(`${u.name} liên đòn vùng ${chainReg}: +1 công.`);
+    }
+    me.playedRegions = [...(me.playedRegions || []), chainReg];
+  }
   if (u.pair) {
     const mate = me.field.find(x => x && x !== u && u.pair.includes(x.name));
     if (mate) {
