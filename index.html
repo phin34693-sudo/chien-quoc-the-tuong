@@ -2098,7 +2098,7 @@ function equipOn(slot) {
   render();
 }
 function canEquip(u, c) {
-  return !!u && !!c && !(u.gear && u.gear[c.slot]);
+  return !!u && !!c;
 }
 function applyEquip(u, c) {
   SFX.equip();
@@ -2108,7 +2108,7 @@ function applyEquip(u, c) {
   if (c.grant === 'Chắn') u.barrier = true;
   if (c.grant === 'Xung trận') u.sick = false;
   u.gear = u.gear || {};
-  u.gear[c.slot] = { name: c.name };
+  u.gear[c.slot + '_' + Object.keys(u.gear).length] = { name: c.name };
 }
 function enemyEquip(idx) {
   const e = state.e;
