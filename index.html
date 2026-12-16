@@ -167,14 +167,14 @@ button.small{padding:6px 12px;font-size:13px}
 @media (max-width:600px){.lobby{flex-direction:column}.lb-side{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center}.lb-logo{display:none}.lb-main{padding:18px}}
 .dk-tile{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:linear-gradient(180deg,#2a2440,#120f1e);border:1px solid #5a4422;cursor:pointer;transition:border-color .15s}
 .dk-tile:hover{border-color:#e0b35a}
-.deck-tile{position:relative;width:118px;height:160px;padding:0;overflow:hidden;border-radius:10px;border:2px solid #5a4422;background:#120f1e;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;color:#f3e6c4}
+.deck-tile{position:relative;width:140px;height:170px;padding:0;overflow:hidden;border-radius:10px;border:2px solid #5a4422;background:#120f1e;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;color:#f3e6c4}
 .deck-tile:hover{border-color:#e0b35a}
 .deck-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .deck-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%);pointer-events:none}
 .dt-init{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#e0b35a}
 .deck-tile .dt-deck,.deck-tile .dt-lead{position:relative;z-index:1;text-align:center;padding:0 6px}
-.dt-deck{font-weight:800;font-size:13px;letter-spacing:1px;margin-top:4px}
-.dt-lead{font-size:11px;opacity:.85;padding-bottom:6px}
+.dt-deck{font-weight:800;font-size:12px;letter-spacing:.5px;margin-top:4px}
+.dt-lead{font-size:10px;opacity:.85;padding-bottom:6px}
 .dk-tile.max{opacity:.45;cursor:not-allowed}
 .dk-cost{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd0ff,#1f5fb8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;border:2px solid #f5e7c0}
 .dk-name{flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -195,7 +195,7 @@ button.small{padding:6px 12px;font-size:13px}
 .intro .story p{margin:0 0 8px}
 @keyframes introIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #introBtn{display:none}
-.banner{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:15;pointer-events:none;font-size:clamp(20px,5vw,36px);font-weight:900;letter-spacing:4px;color:#f5e7c0;text-shadow:0 0 16px #000;opacity:0;white-space:nowrap}
+.banner{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;font-size:clamp(20px,5vw,36px);font-weight:900;letter-spacing:4px;color:#f5e7c0;text-shadow:0 0 16px #000;opacity:0;white-space:nowrap}
 .banner.show{animation:bannerAnim 2.6s ease-out forwards}
 @keyframes bannerAnim{0%{opacity:0;letter-spacing:12px}20%{opacity:1;letter-spacing:4px}80%{opacity:1}100%{opacity:0}}
 .panel.wide{max-width:960px}
