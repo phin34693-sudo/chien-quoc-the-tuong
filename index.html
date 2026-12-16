@@ -1532,7 +1532,7 @@ function startTurn(side) {
   const s = state[side];
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
   s.energy = s.maxEnergy;
-  if (side === 'p') { s.swapUsed = false; state.swapMode = false; }
+  if (side === 'p') state.swapMode = false;
   if (side === 'p') {
     const chanters = s.field.filter(u => u && u.skill === 'chant').length;
     if (chanters) {
@@ -2096,7 +2096,7 @@ function swapCard(i) {
   const s = state.p;
   const old = s.hand[i];
   state.swapMode = false;
-  if (!old || s.swapUsed || s.energy < 1 || !s.deck.length) { render(); return; }
+  if (!old || s.swapUsed || state.turn !== 1 || s.energy < 1 || !s.deck.length) { render(); return; }
   s.hand.splice(i, 1);
   s.energy -= 1;
   s.grave.push({ ...(CARD_POOL.find(c => c.name === old.name) || old) });
@@ -2108,7 +2108,7 @@ function swapCard(i) {
 }
 function toggleSwap() {
   const s = state.p;
-  if (state.active !== 'p' || state.over || s.swapUsed || s.energy < 1 || !s.deck.length || !s.hand.length || state.pendingDiscard > 0) return;
+  if (state.active !== 'p' || state.over || s.swapUsed || state.turn !== 1 || s.energy < 1 || !s.deck.length || !s.hand.length || state.pendingDiscard > 0) return;
   state.swapMode = !state.swapMode;
   state.selected = null;
   render();
@@ -2304,9 +2304,9 @@ function render() {
   document.getElementById('endBtn').disabled = state.active !== 'p' || state.over;
   const sb = document.getElementById('swapBtn');
   const sp = state.p;
-  sb.disabled = state.active !== 'p' || state.over || !!sp.swapUsed || sp.energy < 1 || !sp.deck.length || !sp.hand.length || state.pendingDiscard > 0;
+  sb.disabled = state.active !== 'p' || state.over || !!sp.swapUsed || state.turn !== 1 || sp.energy < 1 || !sp.deck.length || !sp.hand.length || state.pendingDiscard > 0;
   sb.classList.toggle('on', !!state.swapMode);
-  sb.textContent = state.swapMode ? 'Chọn lá để bỏ (bấm lại để hủy)' : sp.swapUsed ? 'Đã đổi bài lượt này' : 'Đổi 1 lá (1 năng lượng, 1 lần/lượt)';
+  sb.textContent = state.swapMode ? 'Chọn lá để bỏ (bấm lại để hủy)' : sp.swapUsed ? 'Đã đổi bài' : state.turn !== 1 ? 'Đổi lá chỉ có ở lượt đầu' : 'Đổi 1 lá (lượt đầu, 1 lần cả trận)';
   document.getElementById('log').innerHTML = state.logs.map(l => `<div class="l ${l.c}">${l.m}</div>`).join('');
 
   const won = state.over && state.e.hp <= 0 && state.p.hp > 0;
