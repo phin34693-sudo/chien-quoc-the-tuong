@@ -85,6 +85,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
 button.ghost{background:transparent;color:#e0b35a;border:1px solid #e0b35a}
 button.small{padding:6px 12px;font-size:13px}
 #endBtn{width:100%}
+#swapBtn{width:100%;margin-top:6px}
+#swapBtn.on{outline:2px solid #e0b35a}
 .energy{color:#7fb8ff;font-weight:700;letter-spacing:2px;text-align:center}
 .panel-info{display:flex;flex-direction:column;gap:8px;justify-content:center;height:100%}
 .info-line{font-size:12px;opacity:.85;text-align:center;line-height:1.3}
@@ -297,6 +299,7 @@ button.small{padding:6px 12px;font-size:13px}
         </div>
         <div class="info-line" id="cmdInfo"></div>
         <button id="endBtn">Kết thúc lượt</button>
+        <button id="swapBtn">Đổi 1 lá</button>
       </div>
     </div>
   </div>
@@ -539,6 +542,9 @@ const CARD_POOL = [
   { name:'Võ sĩ tuẫn tiết', cost:3, atk:3, hp:2, skill:'none', skillName:'Trung nghĩa', kw:['Tuẫn tiết'],
     desc:'Tuẫn tiết: khi bị hạ, gây 2 sát thương cho mọi tướng đối phương.',
     lore:'Thà ngã xuống cùng kẻ thù, không chịu hàng.' },
+  { name:'Sōhei tu sĩ', cost:2, atk:1, hp:3, skill:'chant', skillName:'Tụng kinh', kw:[],
+    desc:'Đầu mỗi lượt của bạn: hồi 1 HP cho lãnh chúa bạn.',
+    lore:'Nhà sư giữ chùa, vừa tụng kinh vừa băng bó cho quân.' },
   { name:'Hattori Hanzo', cost:2, atk:2, hp:2, skill:'strike', skillName:'Đột kích', kw:['Xung trận'],
     desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương.',
     lore:'Chỉ huy đội hộ vệ Iga phục vụ Tokugawa Ieyasu.',
@@ -1503,6 +1509,15 @@ function startTurn(side) {
   const s = state[side];
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
   s.energy = s.maxEnergy;
+  if (side === 'p') { s.swapUsed = false; state.swapMode = false; }
+  if (side === 'p') {
+    const chanters = s.field.filter(u => u && u.skill === 'chant').length;
+    if (chanters) {
+      s.hp = Math.min(START_HP, s.hp + chanters);
+      state.fx.push({ side, i: -1, kind: 'heal' });
+      log(`Sōhei tụng kinh: lãnh chúa hồi ${chanters} HP.`);
+    }
+  }
   if (state.rule === 'supply') { s.hp = Math.min(side === 'p' ? START_HP : s.maxHp, s.hp + 1); }
   s.field.forEach(u => { if (u && u.poison) { u.hp -= 1; u.poison = false; pushFx(u, '-1', 'dmg'); log(`${u.name} trúng độc, mất 1 HP.`); } });
   cleanup();
@@ -1902,6 +1917,7 @@ async function endTurn() {
   if (state.pendingDiscard > 0) return;
   if (state.active !== 'p' || state.over) return;
   state.selected = null;
+  state.swapMode = false;
   attackPhase('p');
   render();
   if (state.over) return;
@@ -1952,6 +1968,27 @@ function enemyEquip(idx) {
   log(`Địch gắn ${c.name} cho ${target.name}.`);
 }
 
+function swapCard(i) {
+  const s = state.p;
+  const old = s.hand[i];
+  state.swapMode = false;
+  if (!old || s.swapUsed || s.energy < 1 || !s.deck.length) { render(); return; }
+  s.hand.splice(i, 1);
+  s.energy -= 1;
+  s.grave.push({ ...(CARD_POOL.find(c => c.name === old.name) || old) });
+  state.gravePulse = 1;
+  s.swapUsed = true;
+  draw('p');
+  log(`Bạn bỏ ${old.name} và rút một lá mới (tốn 1 năng lượng).`);
+  render();
+}
+function toggleSwap() {
+  const s = state.p;
+  if (state.active !== 'p' || state.over || s.swapUsed || s.energy < 1 || !s.deck.length || !s.hand.length || state.pendingDiscard > 0) return;
+  state.swapMode = !state.swapMode;
+  state.selected = null;
+  render();
+}
 function handClick(i) {
   if (state.pendingDiscard > 0 && !state.over) {
     const dc = state.p.hand.splice(i, 1)[0];
@@ -1966,6 +2003,7 @@ function handClick(i) {
     return;
   }
   if (state.active !== 'p' || state.over) return;
+  if (state.swapMode) { swapCard(i); return; }
   const c = state.p.hand[i];
   if (c && c.type !== 'equip') state.equipPick = null;
   if (c && c.type === 'equip') { equipHandClick(i, c); return; }
@@ -2108,6 +2146,7 @@ function render() {
     : `Lượt ${state.turn}: địch đang hành động...`;
 
   if (state.pendingDiscard > 0) document.getElementById('turnInfo').textContent = 'Tay bài quá 8 lá: chọn 1 lá để bỏ vào mộ';
+  else if (state.swapMode) document.getElementById('turnInfo').textContent = 'Chọn 1 lá trên tay để đổi lấy lá mới';
   const hint = document.getElementById('hint');
   if (state.stage !== null) {
     hint.style.display = 'block';
@@ -2139,6 +2178,11 @@ function render() {
   cb.title = cm ? cm.desc : '';
   cb.disabled = !cm || !p.cmdReady || p.cmdUsed || state.active !== 'p' || state.over || p.energy < cm.cost;
   document.getElementById('endBtn').disabled = state.active !== 'p' || state.over;
+  const sb = document.getElementById('swapBtn');
+  const sp = state.p;
+  sb.disabled = state.active !== 'p' || state.over || !!sp.swapUsed || sp.energy < 1 || !sp.deck.length || !sp.hand.length || state.pendingDiscard > 0;
+  sb.classList.toggle('on', !!state.swapMode);
+  sb.textContent = state.swapMode ? 'Chọn lá để bỏ (bấm lại để hủy)' : sp.swapUsed ? 'Đã đổi bài lượt này' : 'Đổi 1 lá (1 năng lượng, 1 lần/lượt)';
   document.getElementById('log').innerHTML = state.logs.map(l => `<div class="l ${l.c}">${l.m}</div>`).join('');
 
   const won = state.over && state.e.hp <= 0 && state.p.hp > 0;
@@ -2223,6 +2267,7 @@ document.addEventListener('dragend', () => { dragIdx = null; });
 document.querySelector('.arena').addEventListener('dragover', ev => { if (dragIdx !== null && state.active === 'p' && !state.over) ev.preventDefault(); });
 document.querySelector('.arena').addEventListener('drop', onDropCard);
 document.getElementById('endBtn').addEventListener('click', endTurn);
+document.getElementById('swapBtn').addEventListener('click', toggleSwap);
 document.getElementById('restartBtn').addEventListener('click', showStart);
 document.getElementById('overlayBtn').addEventListener('click', showStart);
 document.getElementById('helpBtn').addEventListener('click', showStart);
