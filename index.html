@@ -473,6 +473,7 @@ button.small{padding:6px 12px;font-size:13px}
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.</li>
+        <li><b>Đòn kết:</b> đánh ba tướng trong cùng một lượt thì tướng thứ ba +1 công và +1 HP.</li>
         <li><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</li>
       </ol>
     </div>
@@ -1564,6 +1565,7 @@ function enemyDiscard() {
 function startTurn(side) {
   const s = state[side];
   s.playedRegions = [];
+  s.unitsThisTurn = 0;
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
   s.energy = s.maxEnergy;
   if (side === 'p') state.swapMode = false;
@@ -1746,6 +1748,12 @@ function onEnter(side, slot) {
       log(`${u.name} liên đòn vùng ${chainReg}: +1 công.`);
     }
     me.playedRegions = [...(me.playedRegions || []), chainReg];
+  }
+  // đòn kết: tướng thứ ba đánh trong cùng một lượt được +1 công và +1 HP
+  me.unitsThisTurn = (me.unitsThisTurn || 0) + 1;
+  if (me.unitsThisTurn === 3) {
+    u.atk += 1; u.hp += 1; u.maxHp += 1;
+    log(`${u.name} đòn kết: +1 công và +1 HP.`);
   }
   if (u.pair) {
     const mate = me.field.find(x => x && x !== u && u.pair.includes(x.name));
