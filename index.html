@@ -532,8 +532,8 @@ const CARD_POOL = [
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
     lore:'Có biệt danh Độc Nhãn Long, cai quản xứ Sendai.',
     img:'img/cbc43789345ae202c9ccbf7bb2600f3c.png' },
-  { name:'Sanada Yukimura', cost:5, atk:6, hp:4, skill:'finish', skillName:'Liều mình', kw:['Xung trận'],
-    desc:'Khi vào sân: nếu lãnh chúa địch dưới 10 HP thì gây 3 sát thương cho lãnh chúa địch. Xung trận.',
+  { name:'Sanada Yukimura', cost:5, atk:6, hp:4, skill:'finish', skillName:'Liều mình', up:{cond:'face', dAtk:2, dHp:2, kw:[], text:'+2 công và +2 HP'}, kw:['Xung trận'],
+    desc:'Khi vào sân: nếu lãnh chúa địch dưới 10 HP thì gây 3 sát thương cho lãnh chúa địch. Xung trận. Thăng quan: sau khi gây sát thương lên lãnh chúa địch, +2 công và +2 HP.',
     lore:'Chiến đấu trong trận vây thành Osaka năm 1614–1615.',
     img:'img/ea9b9a4b8ce7681fe80362bb621e7f40.png' },
   { name:'Thị vệ trung thành', cost:2, atk:2, hp:3, skill:'guard', skillName:'Hộ tống', kw:[],
@@ -569,8 +569,8 @@ const CARD_POOL = [
   { name:'Sōhei tu sĩ', cost:2, atk:1, hp:3, skill:'chant', skillName:'Tụng kinh', kw:[],
     desc:'Đầu mỗi lượt của bạn: hồi 1 HP cho lãnh chúa bạn.',
     lore:'Nhà sư giữ chùa, vừa tụng kinh vừa băng bó cho quân.' },
-  { name:'Hattori Hanzo', cost:2, atk:2, hp:2, skill:'strike', skillName:'Đột kích', kw:['Xung trận'],
-    desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương.',
+  { name:'Hattori Hanzo', cost:2, atk:2, hp:2, skill:'strike', skillName:'Đột kích', up:{cond:'survive', dAtk:1, dHp:2, kw:['Chắn'], text:'+1 công, +2 HP và Chắn'}, kw:['Xung trận'],
+    desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương. Thăng quan: sau khi sống sót qua một đòn, +1 công, +2 HP và Chắn.',
     lore:'Chỉ huy đội hộ vệ Iga phục vụ Tokugawa Ieyasu.',
     img:'img/69be31a2958052160cd23016bed65d4d.png' },
   { name:'Miyamoto Musashi', cost:3, atk:5, hp:2, skill:'duel', skillName:'Nhất kiếm', kw:[],
@@ -598,8 +598,8 @@ const CARD_POOL = [
   { name:'Tsukahara Bokuden', cost:3, atk:3, hp:3, skill:'pack', skillName:'Kiếm đạo', kw:[],
     desc:'Khi tấn công: +1 công cho mỗi Võ sĩ khác trên sân.',
     lore:'Kiếm sĩ nổi tiếng vùng Kashima cuối thời Sengoku.', img:'img/2901c8d0b65cc55281452abef4796717.png' },
-  { name:'Honda Tadakatsu', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', kw:[],
-    desc:'Mỗi Quân lãnh khác vào sân sau đó: hồi 1 HP cho lãnh chúa bạn.',
+  { name:'Honda Tadakatsu', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', up:{cond:'survive', dAtk:0, dHp:3, kw:[], text:'+3 HP'}, kw:[],
+    desc:'Mỗi Quân lãnh khác vào sân sau đó: hồi 1 HP cho lãnh chúa bạn. Thăng quan: sau khi sống sót qua một đòn, +3 HP.',
     lore:'Cận vệ thân tín của Tokugawa Ieyasu, nổi tiếng với bộ giáp đỏ.', img:'img/67d5635a00e9aae8a5c9c41ee7cdf567.png' },
   { name:'Fūma Kotarō', cost:2, atk:2, hp:2, skill:'assassin', skillName:'Lén lút', kw:[],
     desc:'Khi tấn công thẳng lãnh chúa: gây thêm 1 sát thương và hồi 1 HP cho lãnh chúa bạn.',
@@ -622,8 +622,8 @@ const CARD_POOL = [
   { name:'Kuroda Kanbei', cost:3, atk:3, hp:3, skill:'strike', skillName:'Mưu kế', kw:[],
     desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương.',
     lore:'Quân sư tài ba của Toyotomi Hideyoshi.', img:'img/3f2fbc86d0a1964c8cc60c4ee7aee651.png' },
-  { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'breach', skillName:'Mãnh tướng', kw:['Xung trận','Xuyên'],
-    desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch. Xung trận, Xuyên.',
+  { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'breach', skillName:'Mãnh tướng', up:{cond:'face', dAtk:1, dHp:1, kw:[], text:'+1 công và +1 HP'}, kw:['Xung trận','Xuyên'],
+    desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch. Xung trận, Xuyên. Thăng quan: sau khi gây sát thương lên lãnh chúa địch, +1 công và +1 HP.',
     lore:'Tướng mạnh mẽ dưới trướng Toyotomi Hideyoshi.', img:'img/feec397c92553bcf830c2c3e265d8034.png' },
   { name:'Akechi Mitsuhide', cost:4, atk:3, hp:4, skill:'stab', skillName:'Đánh bất ngờ', kw:[],
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
@@ -1548,6 +1548,20 @@ function startTurn(side) {
   draw(side);
 }
 
+function promote(u) {
+  const up = u.up;
+  if (!up || u.upDone) return;
+  u.upDone = true;
+  u.atk += up.dAtk;
+  u.hp += up.dHp;
+  u.maxHp += up.dHp;
+  if (up.kw && up.kw.length) { u.kw = [...(u.kw || []), ...up.kw]; if (up.kw.includes('Chắn')) u.barrier = true; }
+  const side = state.p.field.includes(u) ? 'p' : 'e';
+  const i = state[side].field.indexOf(u);
+  state.fx.push({ side, i, kind: 'pow' });
+  SFX.play();
+  log(`${u.name} thăng quan: ${up.text}.`);
+}
 function dmgUnit(u, amt) {
   if (u.barrier) {
     u.barrier = false;
@@ -1559,6 +1573,7 @@ function dmgUnit(u, amt) {
   u.hp -= amt;
   SFX.hit();
   pushFx(u, '-' + amt, 'dmg');
+  if (u.hp > 0 && u.up && u.up.cond === 'survive') promote(u);
 }
 
 function sacrifice(side, slot) {
@@ -1845,6 +1860,7 @@ function attackPhase(side) {
       const dmgC = effAtk(u, side);
       opp.hp -= dmgC;
       if (side === 'p') me.faceHits = (me.faceHits || 0) + 1;
+      if (u.up && u.up.cond === 'face') promote(u);
       if (u.skill === 'assassin') { opp.hp -= 1; me.hp = Math.min(side === 'p' ? START_HP : me.maxHp, me.hp + 1); }
       if (hasKw(u, 'Hút máu')) healCmd(side, dmgC);
       state.fx.push({ side: side === 'p' ? 'e' : 'p', i: -1, text: '-' + dmgC, kind: 'dmg' });
