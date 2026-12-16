@@ -520,8 +520,8 @@ const CARD_POOL = [
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
     lore:'Daimyo xứ Kai, nổi tiếng với đội kỵ binh.',
     img:'img/912ba1818ddc9ddad4362c9476d6ff67.png' },
-  { name:'Uesugi Kenshin', cost:4, atk:4, hp:4, skill:'none', skillName:'Chiến thần', kw:['Hút máu'],
-    desc:'Hút máu: gây bao nhiêu sát thương thì hồi bấy nhiêu HP cho lãnh chúa bạn.',
+  { name:'Uesugi Kenshin', cost:4, atk:4, hp:4, skill:'vow', skillName:'Chiến thần', kw:['Hút máu'],
+    desc:'Khi vào sân: lãnh chúa bạn hồi 2 HP. Hút máu: gây bao nhiêu sát thương thì hồi bấy nhiêu HP cho lãnh chúa bạn.',
     lore:'Đối thủ lâu năm của Takeda Shingen trong các trận Kawanakajima.',
     img:'img/400dc91a99fbf5ddd4d828a424e9d25c.png' },
   { name:'Tokugawa Ieyasu', cost:2, atk:1, hp:6, skill:'heal', skillName:'Kiên cường', kw:['Chắn'],
@@ -532,16 +532,40 @@ const CARD_POOL = [
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
     lore:'Có biệt danh Độc Nhãn Long, cai quản xứ Sendai.',
     img:'img/cbc43789345ae202c9ccbf7bb2600f3c.png' },
-  { name:'Sanada Yukimura', cost:5, atk:6, hp:4, skill:'none', skillName:'Liều mình', kw:['Xung trận'],
-    desc:'Đòn công mạnh nhất trong bộ bài.',
+  { name:'Sanada Yukimura', cost:5, atk:6, hp:4, skill:'finish', skillName:'Liều mình', kw:['Xung trận'],
+    desc:'Khi vào sân: nếu lãnh chúa địch dưới 10 HP thì gây 3 sát thương cho lãnh chúa địch. Xung trận.',
     lore:'Chiến đấu trong trận vây thành Osaka năm 1614–1615.',
     img:'img/ea9b9a4b8ce7681fe80362bb621e7f40.png' },
   { name:'Thị vệ trung thành', cost:2, atk:2, hp:3, skill:'guard', skillName:'Hộ tống', kw:[],
     desc:'Khi vào sân: các tướng cùng phe ở ô cạnh được +1 HP.',
     lore:'Theo chủ tướng qua mọi trận, không rời nửa bước.' },
-  { name:'Võ sĩ tuẫn tiết', cost:3, atk:3, hp:2, skill:'none', skillName:'Trung nghĩa', kw:['Tuẫn tiết'],
-    desc:'Tuẫn tiết: khi bị hạ, gây 2 sát thương cho mọi tướng đối phương.',
+  { name:'Võ sĩ tuẫn tiết', cost:3, atk:3, hp:2, skill:'oath', skillName:'Trung nghĩa', kw:['Tuẫn tiết'],
+    desc:'Khi vào sân: tướng cùng phe ở ô cạnh +1 công. Tuẫn tiết: khi bị hạ, gây 2 sát thương cho mọi tướng đối phương.',
     lore:'Thà ngã xuống cùng kẻ thù, không chịu hàng.' },
+  { name:'Đội tường thành', cost:2, atk:1, hp:4, skill:'wall', skillName:'Tường thành', kw:['Chắn'],
+    desc:'Khi vào sân: lãnh chúa bạn hồi 1 HP.',
+    lore:'Lớp lính giữ thành, đứng sát nhau như bức tường đá.' },
+  { name:'Thống lĩnh Edo', cost:4, atk:3, hp:6, skill:'fortress', skillName:'Thành kiên cố', kw:['Chắn'],
+    desc:'Khi vào sân: lãnh chúa bạn hồi 2 HP; các tướng cùng phe khác +1 HP tối đa và +1 HP.',
+    lore:'Canh giữ thành Edo, vùng đất sau này đặt chính quyền Mạc phủ.' },
+  { name:'Kỵ binh xung phong', cost:3, atk:4, hp:2, skill:'stab', skillName:'Xung kỵ', kw:['Xung trận'],
+    desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
+    lore:'Kỵ binh phi nước đại, đối phương khó kịp trở tay.' },
+  { name:'Trống trận', cost:3, atk:2, hp:3, skill:'drum', skillName:'Trống trận', kw:[],
+    desc:'Khi vào sân: các tướng đồng minh khác +1 HP tối đa và +1 HP.',
+    lore:'Tiếng trống dồn dập giữ nhịp cho cả đội hình.' },
+  { name:'Yamamoto Kansuke', cost:2, atk:1, hp:3, skill:'scout', skillName:'Mưu sĩ', kw:[],
+    desc:'Khi vào sân: rút 1 thẻ.',
+    lore:'Mưu sĩ đứng sau Takeda Shingen, nổi tiếng về trận pháp.' },
+  { name:'Trinh sát Kinai', cost:2, atk:2, hp:2, skill:'scoutRegion', skillName:'Dò đường', kw:[],
+    desc:'Khi vào sân: nếu có tướng cùng vùng trên sân thì rút 1 thẻ.',
+    lore:'Lính do thám đi trước đội quân, quen đường vùng Kinai.' },
+  { name:'Chōsokabe Motochika', cost:4, atk:4, hp:4, skill:'regionAid', skillName:'Cận vệ', kw:['Chắn'],
+    desc:'Khi vào sân: các tướng đồng minh cùng vùng +1 công.',
+    lore:'Chúa xứ Tosa, gần như thống nhất Shikoku.' },
+  { name:'Asai Nagamasa', cost:3, atk:3, hp:3, skill:'breach', skillName:'Phá vây', kw:[],
+    desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch.',
+    lore:'Chúa vùng Ōmi, giữ liên minh với nhà Asakura đến cùng.' },
   { name:'Sōhei tu sĩ', cost:2, atk:1, hp:3, skill:'chant', skillName:'Tụng kinh', kw:[],
     desc:'Đầu mỗi lượt của bạn: hồi 1 HP cho lãnh chúa bạn.',
     lore:'Nhà sư giữ chùa, vừa tụng kinh vừa băng bó cho quân.' },
@@ -549,15 +573,15 @@ const CARD_POOL = [
     desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương.',
     lore:'Chỉ huy đội hộ vệ Iga phục vụ Tokugawa Ieyasu.',
     img:'img/69be31a2958052160cd23016bed65d4d.png' },
-  { name:'Miyamoto Musashi', cost:3, atk:5, hp:2, skill:'none', skillName:'Nhất kiếm', kw:[],
-    desc:'Công cao nhưng máu thấp.',
+  { name:'Miyamoto Musashi', cost:3, atk:5, hp:2, skill:'duel', skillName:'Nhất kiếm', kw:[],
+    desc:'Khi vào sân: gây 3 sát thương cho tướng đối diện. Công cao nhưng máu thấp.',
     lore:'Kiếm sĩ thời Edo, tác giả cuốn Ngũ Luân Thư.',
     img:'img/5fa03a3d2a2acc48b34f1e00c43c823f.png' },
   { name:'Toyotomi Hideyoshi', cost:4, atk:3, hp:5, skill:'buff', skillName:'Thống nhất', kw:[],
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
     lore:'Người thống nhất Nhật Bản cuối thế kỷ 16, sau nhiều năm nội chiến.', img:'img/dc41c72d8750a31e90a3cb4162e145c5.png' },
-  { name:'Mōri Motonari', cost:3, atk:3, hp:4, skill:'none', skillName:'Mưu lược', kw:['Chắn'],
-    desc:'Không có kỹ năng, nhưng máu khá dày.',
+  { name:'Mōri Motonari', cost:3, atk:3, hp:4, skill:'scout', skillName:'Mưu lược', kw:['Chắn'],
+    desc:'Khi vào sân: rút 1 thẻ. Chắn.',
     lore:'Daimyo cai quản vùng Chūgoku trong thời Sengoku.', img:'img/e7cf6b578f826a88cb45b87ccd808db8.png' },
   { name:'Yagyū Munenori', cost:3, atk:3, hp:3, skill:'stab', skillName:'Kiếm pháp', kw:[],
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
@@ -565,8 +589,8 @@ const CARD_POOL = [
   { name:'Minamoto no Yoshitsune', cost:3, atk:4, hp:3, skill:'stab', skillName:'Đánh bất ngờ', kw:['Xung trận'],
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
     lore:'Tướng nổi tiếng cuối thời Heian, góp công lớn trong trận Dan-no-ura.', img:'img/c7c76fc1bf3f5fcf4602d770e560e893.png' },
-  { name:'Sakamoto Ryōma', cost:2, atk:2, hp:3, skill:'none', skillName:'Tự do', kw:[],
-    desc:'Không có kỹ năng, giá rẻ để đưa vào sân sớm.',
+  { name:'Sakamoto Ryōma', cost:2, atk:2, hp:3, skill:'intel', skillName:'Tự do', kw:[],
+    desc:'Khi vào sân: lãnh chúa địch -1 HP.',
     lore:'Nhà hoạt động cuối thời Edo, tham gia thúc đẩy Minh Trị Duy Tân.', img:'img/d29d3c9985f878c8343dfe533a4bd14e.png' },
   { name:'Saigō Takamori', cost:5, atk:5, hp:6, skill:'buff', skillName:'Chỉ huy', kw:['Bền'],
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
@@ -589,8 +613,8 @@ const CARD_POOL = [
   { type:'spell', name:'Ám sát', cost:2, spell:'snipe', kw:[],
     desc:'Gây 3 sát thương cho tướng địch có máu thấp nhất.',
     lore:'Một nhát dao từ bóng tối.' },
-  { name:'Maeda Toshiie', cost:4, atk:4, hp:5, skill:'none', skillName:'Trấn giữ', kw:['Chắn'],
-    desc:'Không có kỹ năng, nhưng chắn được một đòn đầu tiên.',
+  { name:'Maeda Toshiie', cost:4, atk:4, hp:5, skill:'fortify', skillName:'Trấn giữ', kw:['Chắn'],
+    desc:'Khi vào sân: tướng cùng phe ở ô cạnh nhận Chắn. Chắn.',
     lore:'Daimyo trung thành của Oda Nobunaga, từng giữ vững vùng Kanazawa.', img:'img/8386b76b339fe0b930a60a5c7ce93fd2.png' },
   { name:'Ii Naomasa', cost:3, atk:2, hp:4, skill:'rally', skillName:'Cận vệ', kw:[],
     desc:'Mỗi Quân lãnh khác vào sân sau đó: hồi 1 HP cho lãnh chúa bạn.',
@@ -598,14 +622,14 @@ const CARD_POOL = [
   { name:'Kuroda Kanbei', cost:3, atk:3, hp:3, skill:'strike', skillName:'Mưu kế', kw:[],
     desc:'Khi vào sân: gây 2 sát thương cho lãnh chúa đối phương.',
     lore:'Quân sư tài ba của Toyotomi Hideyoshi.', img:'img/3f2fbc86d0a1964c8cc60c4ee7aee651.png' },
-  { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'none', skillName:'Mãnh tướng', kw:['Xung trận','Xuyên'],
-    desc:'Đánh được ngay khi vào sân. Xuyên: công dư khi hạ tướng địch được gây thẳng cho lãnh chúa.',
+  { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'breach', skillName:'Mãnh tướng', kw:['Xung trận','Xuyên'],
+    desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch. Xung trận, Xuyên.',
     lore:'Tướng mạnh mẽ dưới trướng Toyotomi Hideyoshi.', img:'img/feec397c92553bcf830c2c3e265d8034.png' },
   { name:'Akechi Mitsuhide', cost:4, atk:3, hp:4, skill:'stab', skillName:'Đánh bất ngờ', kw:[],
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện.',
     lore:'Daimyo từng phục vụ Oda Nobunaga rồi quay lại đánh ông.', img:'img/8ae9b3f64e55dbf5c56fd622badfb547.png' },
-  { name:'Shimazu Yoshihiro', cost:2, atk:2, hp:2, skill:'none', skillName:'Tốc chiến', kw:['Xung trận'],
-    desc:'Đánh được ngay khi vào sân.',
+  { name:'Shimazu Yoshihiro', cost:2, atk:2, hp:2, skill:'intel', skillName:'Tốc chiến', kw:['Xung trận'],
+    desc:'Khi vào sân: lãnh chúa địch -1 HP. Xung trận.',
     lore:'Tướng xứ Satsuma nổi tiếng với chiến thuật tấn công nhanh.', img:'img/e09404b2d761cea0573c5b1c144040ec.png' },
   { name:'Mochizuki Chiyome', cost:3, atk:2, hp:3, skill:'buff', skillName:'Điệp viên', kw:[],
     desc:'Khi vào sân: các tướng đồng minh khác +1 công.',
@@ -616,14 +640,14 @@ const CARD_POOL = [
   { name:'Nanbu Toshinao', cost:2, atk:2, hp:3, skill:'scout', skillName:'Trinh sát', kw:[],
     desc:'Khi vào sân: rút 1 thẻ.',
     lore:'Lãnh chúa vùng Nanbu, giữ đất phương bắc.', img:'img/e2978c3a3f379a992626b1a181f1ad0d.png' },
-  { name:'Takenaka Hanbei', cost:3, atk:2, hp:4, skill:'none', skillName:'Mưu kế', kw:['Quét'],
-    desc:'Quét: khi hạ tướng địch, gây 1 sát thương cho tướng địch ở ô cạnh.',
+  { name:'Takenaka Hanbei', cost:3, atk:2, hp:4, skill:'plot', skillName:'Mưu kế', kw:['Quét'],
+    desc:'Khi vào sân: rút 1 thẻ và gây 1 sát thương cho tướng đối diện. Quét.',
     lore:'Quân sư tài giỏi phục vụ Toyotomi Hideyoshi.', img:'img/c3ce5e270ab093ac8f1b0b565a2fbf36.png' },
-  { name:'Kobayakawa Takakage', cost:2, atk:2, hp:2, skill:'none', skillName:'Cung thủ', kw:['Xạ'],
-    desc:'Xạ: khi tấn công, bắn 1 sát thương vào tướng địch yếu nhất khác ô.',
+  { name:'Kobayakawa Takakage', cost:2, atk:2, hp:2, skill:'arrow', skillName:'Cung thủ', kw:['Xạ'],
+    desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.',
     lore:'Tướng xứ Chūgoku, nổi tiếng với cung tên.', img:'img/9039689f9be3c63926e83103727d979d.png' },
-  { name:'Hōjō Sōun', cost:3, atk:3, hp:3, skill:'none', skillName:'Đầu độc', kw:['Độc'],
-    desc:'Độc: tướng bị gây sát thương sẽ mất thêm 1 HP vào đầu lượt chủ của nó.',
+  { name:'Hōjō Sōun', cost:3, atk:3, hp:3, skill:'poison', skillName:'Đầu độc', kw:['Độc'],
+    desc:'Khi vào sân: tướng đối diện nhiễm độc, mất 1 HP vào đầu lượt của nó. Độc.',
     lore:'Người mở đầu thời Sengoku ở vùng Kantō.', img:'img/1cdaa4937a396d35b4e122f5cf4719eb.png' },
   { name:'Imagawa Yoshimoto', cost:4, atk:3, hp:5, skill:'avenge', skillName:'Báo thù', kw:[],
     desc:'Mỗi đồng minh khác trên sân gục: tướng này +1 công.',
@@ -715,12 +739,13 @@ const TRIBE = {
 CARD_POOL.forEach(c => { if (TRIBE[c.name]) c.tribe = TRIBE[c.name]; });
 const REGIONS = ['Kinai', 'Kantō', 'Tōhoku', 'Chūbu', 'Chūgoku-Shikoku', 'Kyūshū'];
 const REGION_OF = {
+  'Chōsokabe Motochika': 'Chūgoku-Shikoku', 'Asai Nagamasa': 'Chūbu', 'Yamamoto Kansuke': 'Chūbu', 'Trinh sát Kinai': 'Kinai',
   'Oda Nobunaga': 'Chūbu', 'Takeda Shingen': 'Chūbu', 'Uesugi Kenshin': 'Chūbu', 'Sanada Yukimura': 'Chūbu', 'Maeda Toshiie': 'Chūbu', 'Katō Kiyomasa': 'Chūbu', 'Akechi Mitsuhide': 'Chūbu', 'Mochizuki Chiyome': 'Chūbu',
   'Tokugawa Ieyasu': 'Kantō', 'Honda Tadakatsu': 'Kantō', 'Tsukahara Bokuden': 'Kantō',
   'Date Masamune': 'Tōhoku',
-  'Hattori Hanzo': 'Kinai', 'Toyotomi Hideyoshi': 'Kinai', 'Yagū Munenori': 'Kinai', 'Minamoto no Yoshitsune': 'Kinai', 'Fūma Kotārō': 'Kinai', 'Ii Naomasa': 'Kinai',
+  'Hattori Hanzo': 'Kinai', 'Toyotomi Hideyoshi': 'Kinai', 'Yagyū Munenori': 'Kinai', 'Minamoto no Yoshitsune': 'Kinai', 'Fūma Kotarō': 'Kinai', 'Ii Naomasa': 'Kinai',
   'Mōri Motonari': 'Chūgoku-Shikoku', 'Sakamoto Ryōma': 'Chūgoku-Shikoku', 'Kuroda Kanbei': 'Chūgoku-Shikoku', 'Miyamoto Musashi': 'Chūgoku-Shikoku',
-  'Saigō Takamori': 'Kyūshū', 'Shimazu Yoshihiro': 'Kyūshū', 'Ōtomo Sōrin': 'Kyūshū', 'Nanbu Toshinao': 'Tōhoku', 'Takenaka Hanbei': 'Chugōku-Shikoku', 'Kobayakawa Takakage': 'Chugōku-Shikoku', 'Hōjō Sōun': 'Kantō', 'Imagawa Yoshimoto': 'Chbū',
+  'Saigō Takamori': 'Kyūshū', 'Shimazu Yoshihiro': 'Kyūshū', 'Ōtomo Sōrin': 'Kyūshū', 'Nanbu Toshinao': 'Tōhoku', 'Takenaka Hanbei': 'Chūgoku-Shikoku', 'Kobayakawa Takakage': 'Chūgoku-Shikoku', 'Hōjō Sōun': 'Kantō', 'Imagawa Yoshimoto': 'Chūbu',
   'Lính Kinai': 'Kinai', 'Lính Kantō': 'Kantō', 'Lính Tōhoku': 'Tōhoku', 'Lính Chūbu': 'Chūbu', 'Lính Chūgoku-Shikoku': 'Chūgoku-Shikoku', 'Lính Kyūshū': 'Kyūshū'
 };
 CARD_POOL.forEach(c => { if (REGION_OF[c.name]) c.region = REGION_OF[c.name]; });
@@ -853,16 +878,14 @@ function loadDeckMap() { try { return JSON.parse(localStorage.getItem('cq_deck')
 function saveDeckMap(m) { try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
 const STARTER_DECKS = [
-  { name: 'Tiên phong Oda', cmd: 'strike2', desc: 'Nhiều tướng giá rẻ, đánh nhanh và đánh thẳng lãnh chúa.',
-    cards: { 'Oda Nobunaga': 3, 'Hattori Hanzo': 3, 'Shimazu Yoshihiro': 3, 'Sakamoto Ryōma': 3, 'Katō Kiyomasa': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Nanbu Toshinao': 2, 'Hiệu lệnh': 2, 'Xung phong': 2, 'Võ sĩ tuẫn tiết': 1, 'Lính Chūbu': 2 } },
-  { name: 'Thành Tokugawa', cmd: 'heal6', desc: 'Phòng thủ chắc, nhiều Chắn và hồi máu cho lãnh chúa.',
-    cards: { 'Tokugawa Ieyasu': 3, 'Mōri Motonari': 3, 'Maeda Toshiie': 3, 'Takeda Shingen': 3, 'Imagawa Yoshimoto': 2, 'Honda Tadakatsu': 3, 'Ii Naomasa': 3, 'Giáp sắt': 2, 'Thị vệ trung thành': 2, 'Cố thủ': 3, 'Mai phục': 1, 'Lính Kantō': 2 } },
-  { name: 'Mưu lược Kenshin', cmd: 'rally', desc: 'Cân bằng: có trang bị, hút máu và hồi sinh tướng từ mộ.',
-    cards: { 'Uesugi Kenshin': 3, 'Miyamoto Musashi': 3, 'Tsukahara Bokuden': 3, 'Yagū Munenori': 3, 'Takenaka Hanbei': 1, 'Toyotomi Hideyoshi': 3, 'Ōtomo Sōrin': 2, 'Kiếm báu': 1, 'Thương dài': 2, 'Hỏa công': 2, 'Cầu hồn': 3, 'Chiến mã': 2, 'Lính Chūbu': 2 } },
-  { name: 'Cao tốc', cmd: 'charge', desc: 'Tướng giá rẻ, nhiều Xung trận và thẻ lệnh đánh thẳng. Muốn kết thúc trận sớm thì chọn bộ này.',
-    cards: { 'Hattori Hanzo': 3, 'Shimazu Yoshihiro': 3, 'Sakamoto Ryōma': 3, 'Fūma Kotarō': 3, 'Minamoto no Yoshitsune': 3, 'Lính Kinai': 2, 'Kobayakawa Takakage': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Hiệu lệnh': 2, 'Xung phong': 2, 'Hỏa thương': 2 } },
-  { name: 'Kiểm soát lệnh', cmd: 'draw2', desc: 'Nhiều thẻ lệnh, ít tướng. Dọn tướng địch, hồi máu rồi đánh thẳng lãnh chúa. Coi chừng Mai phục làm cạn bài.',
-    cards: { 'Tokugawa Ieyasu': 3, 'Mōri Motonari': 3, 'Ōtomo Sōrin': 3, 'Maeda Toshiie': 2, 'Hōjō Sōun': 1, 'Hỏa công': 3, 'Hỏa thương': 2, 'Cố thủ': 3, 'Cầu hồn': 3, 'Ám sát': 2, 'Mai phục': 1, 'Hiệu lệnh': 2, 'Lính Chūgoku-Shikoku': 2 } }
+  { name: 'Thành Tokugawa', cmd: 'heal6', desc: 'Phòng thủ: nhiều Chắn, hồi máu cho lãnh chúa và Hộ tống.',
+    cards: { 'Tokugawa Ieyasu': 3, 'Mōri Motonari': 3, 'Maeda Toshiie': 3, 'Đội tường thành': 3, 'Thống lĩnh Edo': 2, 'Honda Tadakatsu': 3, 'Ii Naomasa': 2, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Giáp sắt': 2, 'Sōhei tu sĩ': 2, 'Lính Kantō': 2 } },
+  { name: 'Xung phong', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
+    cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 3, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Hiệu lệnh': 2, 'Xung phong': 2, 'Hỏa thương': 2, 'Võ sĩ tuẫn tiết': 1, 'Miyamoto Musashi': 2 } },
+  { name: 'Hiệu lệnh Takeda', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
+    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 3, 'Saigō Takamori': 2, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 2, 'Hiệu lệnh': 3, 'Cầu hồn': 2, 'Chiến mã': 2, 'Kiếm báu': 2, 'Thương dài': 1 } },
+  { name: 'Hợp quân vùng', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
+    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Lính Kyūshū': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Takenaka Hanbei': 2 } }
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -1636,6 +1659,31 @@ function recallRandom(side) {
   log(`${side === 'p' ? 'Bạn' : 'Địch'} đưa ${c.name} từ mộ về tay.`);
   return true;
 }
+function hitOpp(side, slot, amt) {
+  const opp = state[side === 'p' ? 'e' : 'p'];
+  const t = opp.field[slot];
+  if (!t) return false;
+  dmgUnit(t, amt);
+  state.fx.push({ side: side === 'p' ? 'e' : 'p', i: slot, kind: 'pow' });
+  return true;
+}
+function faceHit(side, amt) {
+  const opp = state[side === 'p' ? 'e' : 'p'];
+  opp.hp -= amt;
+  state.fx.push({ side: side === 'p' ? 'e' : 'p', i: -1, text: '-' + amt, kind: 'dmg' });
+}
+function healLeader(side, amt) {
+  const L = state[side];
+  const cap = side === 'p' ? START_HP : L.maxHp;
+  L.hp = Math.min(cap, L.hp + amt);
+  state.fx.push({ side, i: -1, kind: 'heal' });
+}
+function buffAllies(side, u, hp) {
+  state[side].field.forEach(x => { if (x && x !== u) { if (hp) { x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: state[side].field.indexOf(x), kind: 'heal' }); } } });
+}
+function neighbours(side, slot) {
+  return [slot - 1, slot + 1].map(j => state[side].field[j]).filter(Boolean);
+}
 function onEnter(side, slot) {
   const me = state[side];
   const opp = state[side === 'p' ? 'e' : 'p'];
@@ -1686,6 +1734,66 @@ function onEnter(side, slot) {
       log(`${u.name}: ${u.skillName}, tướng cùng phe ở ô cạnh +1 HP.`);
       break;
     }
+    case 'vow':
+      healLeader(side, 2);
+      log(`${u.name}: ${u.skillName}, lãnh chúa hồi 2 HP.`);
+      break;
+    case 'finish':
+      if (opp.hp < 10) { faceHit(side, 3); log(`${u.name}: ${u.skillName}, gây 3 sát thương cho lãnh chúa địch.`); }
+      else log(`${u.name}: lãnh chúa địch còn trên 10 HP nên không kích hoạt.`);
+      break;
+    case 'oath':
+      neighbours(side, slot).forEach(x => { x.atk += 1; });
+      log(`${u.name}: ${u.skillName}, tướng cùng phe ở ô cạnh +1 công.`);
+      break;
+    case 'duel':
+      hitOpp(side, slot, 3);
+      log(`${u.name}: ${u.skillName}, gây 3 sát thương cho tướng đối diện.`);
+      break;
+    case 'intel':
+      faceHit(side, 1);
+      log(`${u.name}: ${u.skillName}, lãnh chúa địch -1 HP.`);
+      break;
+    case 'fortify':
+      neighbours(side, slot).forEach(x => { x.barrier = true; });
+      log(`${u.name}: ${u.skillName}, tướng cùng phe ở ô cạnh có Chắn.`);
+      break;
+    case 'breach':
+      hitOpp(side, slot, 1);
+      faceHit(side, 1);
+      log(`${u.name}: ${u.skillName}, gây 1 sát thương cho tướng đối diện và lãnh chúa địch.`);
+      break;
+    case 'plot':
+      draw(side);
+      hitOpp(side, slot, 1);
+      log(`${u.name}: ${u.skillName}, rút 1 thẻ và gây 1 sát thương cho tướng đối diện.`);
+      break;
+    case 'arrow':
+      hitOpp(side, slot, 1);
+      log(`${u.name}: ${u.skillName}, gây 1 sát thương cho tướng đối diện.`);
+      break;
+    case 'poison': {
+      const t = opp.field[slot];
+      if (t) { t.poison = true; log(`${u.name}: ${u.skillName}, ${t.name} bị nhiễm độc.`); }
+      break;
+    }
+    case 'wall':
+      healLeader(side, 1);
+      log(`${u.name}: ${u.skillName}, lãnh chúa hồi 1 HP.`);
+      break;
+    case 'fortress':
+      healLeader(side, 2);
+      buffAllies(side, u, true);
+      log(`${u.name}: ${u.skillName}, lãnh chúa hồi 2 HP và các tướng cùng phe +1 HP.`);
+      break;
+    case 'drum':
+      buffAllies(side, u, true);
+      log(`${u.name}: ${u.skillName}, các tướng đồng minh khác +1 HP.`);
+      break;
+    case 'scoutRegion':
+      if (me.field.some(x => x && x !== u && x.region === u.region)) { draw(side); log(`${u.name}: ${u.skillName}, rút 1 thẻ.`); }
+      else log(`${u.name}: không có tướng cùng vùng nên không rút thẻ.`);
+      break;
     case 'recall':
       recallRandom(side);
       break;
