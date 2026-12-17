@@ -17,7 +17,7 @@ h1{font-size:20px;margin:0;color:#e0b35a;letter-spacing:1px}
 .label{font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
 
 /* khung chiến trường */
-.arena{display:grid;grid-template-columns:104px 1fr 130px;gap:12px;position:relative;overflow:hidden;background:#140f0b;border:2px solid #b08a3e;border-radius:14px;padding:12px;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.5)}
+.arena{display:grid;grid-template-columns:104px 1fr 130px;gap:12px;position:relative;overflow:hidden;background:rgba(20,15,11,.4);border:2px solid #b08a3e;border-radius:14px;padding:12px;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.5)}
 .board-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .arena>.side,.arena>.lanes{position:relative;z-index:1}
 .lane-label{text-shadow:0 1px 3px #000}
@@ -56,7 +56,7 @@ h1{font-size:20px;margin:0;color:#e0b35a;letter-spacing:1px}
 .orb .num{font-size:12px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
 
 /* tay bài và thẻ */
-.hand{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;min-height:200px;padding-top:14px;position:sticky;bottom:0;z-index:4;background:linear-gradient(to top,#12101f 80%,rgba(18,16,31,0));padding-bottom:6px}
+.hand{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;min-height:200px;padding-top:14px;position:sticky;bottom:0;z-index:4;background:linear-gradient(to top,rgba(18,16,31,.75) 80%,rgba(18,16,31,0));padding-bottom:6px}
 .card{width:118px;padding:6px 6px 22px;border-radius:14px;background:linear-gradient(180deg,#2a2440,#120f1e);color:#f1e9d2;cursor:pointer;position:relative;border:3px solid #c9a24a;box-shadow:0 0 0 1px #5a4422,0 6px 14px rgba(0,0,0,.5);transition:transform .15s;display:flex;flex-direction:column;gap:6px}
 .card:hover{transform:translateY(-4px)}
 .card.sel{box-shadow:0 0 0 2px #ffd54a,0 0 18px #ffd54a;transform:translateY(-8px)}
@@ -330,6 +330,7 @@ button.small{padding:6px 12px;font-size:13px}
     <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
     <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
     <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
+    <br><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.
     <br><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.
     <br><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.
   </div>
@@ -476,6 +477,7 @@ button.small{padding:6px 12px;font-size:13px}
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.</li>
         <li><b>Đòn kết:</b> đánh ba tướng trong cùng một lượt thì tướng thứ ba +1 công và +1 HP.</li>
+        <li><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</li>
         <li><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</li>
       </ol>
     </div>
@@ -1651,6 +1653,17 @@ function playCard(side, hi, slot) {
 }
 
 function castSpell(side, hi) {
+  // chuỗi lệnh: lệnh đánh sau khi đã đánh một tướng trong lượt thì rút thêm 1 thẻ
+  const s = state[side];
+  const chain = (s.unitsThisTurn || 0) > 0;
+  const ok = castSpellBase(side, hi);
+  if (ok && chain && s.deck.length && s.hand.length < MAX_HAND) {
+    draw(side);
+    log('Chuỗi lệnh: rút thêm 1 thẻ.');
+  }
+  return ok;
+}
+function castSpellBase(side, hi) {
   const s = state[side];
   const opp = state[side === 'p' ? 'e' : 'p'];
   const c = s.hand[hi];
