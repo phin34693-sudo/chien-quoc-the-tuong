@@ -178,6 +178,10 @@ button.small{padding:6px 12px;font-size:13px}
 .dt-deck{font-weight:800;font-size:12px;letter-spacing:.5px;margin-top:4px}
 .dt-lead{font-size:10px;opacity:.85;padding-bottom:6px}
 .dt-plan{position:relative;z-index:1;font-size:10px;color:#e0b35a;text-align:center;padding:0 6px}
+.combo-guide{margin-top:14px;font-size:13px;line-height:1.55}
+.combo-guide h3{margin:0 0 6px}
+.combo-guide ul{padding-left:18px;margin:0}
+.combo-guide li{margin:4px 0}
 .dk-tile.max{opacity:.45;cursor:not-allowed}
 .dk-cost{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd0ff,#1f5fb8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;border:2px solid #f5e7c0}
 .dk-name{flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -333,6 +337,7 @@ button.small{padding:6px 12px;font-size:13px}
     <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
     <br><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.
     <br><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.
+    <br><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.
     <br><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.
   </div>
 </div>
@@ -480,7 +485,17 @@ button.small{padding:6px 12px;font-size:13px}
         <li><b>Đòn kết:</b> đánh ba tướng trong cùng một lượt thì tướng thứ ba +1 công và +1 HP.</li>
         <li><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</li>
         <li><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</li>
+        <li><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.</li>
       </ol>
+      <div class="combo-guide">
+        <h3>Combo của từng bộ</h3>
+        <ul>
+          <li><b>Thành Tokugawa:</b> đặt Tokugawa Ieyasu với Honda Tadakatsu, hoặc Ii Naomasa với Thống lĩnh Edo, để nhận Hợp lực. Đánh đủ ba tướng trong một lượt để tướng thứ ba mạnh thêm.</li>
+          <li><b>Xung phong:</b> Hattori Hanzo đi cùng Fūma Kotarō để nhận Hợp lực. Tướng có Xung trận đánh được ngay khi vào sân, nên dùng chúng để đánh thẳng lãnh chúa địch.</li>
+          <li><b>Hiệu lệnh Takeda:</b> Takeda Shingen đi cùng Yamamoto Kansuke để nhận Hợp lực. Đặt hai tướng này trước, rồi đặt lính Chūbu sau để chúng nhận chuỗi cổ vũ.</li>
+          <li><b>Hợp quân vùng:</b> ba cặp Oda Nobunaga với Katō Kiyomasa, Takeda với Kansuke, Chōsokabe với Asai đều nhận Hợp lực. Đánh các tướng Chūbu hoặc Kinai trong cùng một lượt để nhận Liên đòn vùng.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -1518,9 +1533,9 @@ function placeBoss(n) {
   const name = BOSS_STAGE[n];
   const c = name && CARD_POOL.find(x => x.name === name);
   if (!c) return;
-  const kw = (c.kw || []).includes('Bền') ? [...c.kw] : [...(c.kw || []), 'Bền'];
-  state.e.field[2] = { ...c, hp: c.hp + (n === 9 ? 0 : 2), maxHp: c.hp + (n === 9 ? 0 : 2), atk: c.atk - (n === 9 ? 1 : 0), kw, sick: false, gear: {}, barrier: false, boss: true };
-  log(`Trùm chương: ${c.name} đứng giữa hàng địch, có Bền và nhiều máu hơn.`, 'sys');
+  const kw = n === 19 ? (c.kw || []).filter(k => k !== 'Bền') : ((c.kw || []).includes('Bền') ? [...c.kw] : [...(c.kw || []), 'Bền']);
+  state.e.field[2] = { ...c, hp: c.hp + (n === 9 || n === 19 ? 0 : 2), maxHp: c.hp + (n === 9 || n === 19 ? 0 : 2), atk: c.atk - (n === 9 || n === 19 ? 1 : 0), kw, sick: false, gear: {}, barrier: false, boss: true };
+  log(`Trùm chương: ${c.name} đứng giữa hàng địch${kw.includes('Bền') ? ', có Bền' : ''}.`, 'sys');
   render();
 }
 function startStage(n, route = 'easy') {
@@ -1764,6 +1779,12 @@ function onEnter(side, slot) {
       log(`${u.name} liên đòn vùng ${chainReg}: +1 công.`);
     }
     me.playedRegions = [...(me.playedRegions || []), chainReg];
+  }
+  // chuỗi cổ vũ: Takeda Shingen hoặc Yamamoto Kansuke vào sân thì tướng cùng vùng trên sân +1 công
+  if (u.name === 'Takeda Shingen' || u.name === 'Yamamoto Kansuke') {
+    let cv = 0;
+    me.field.forEach(x => { if (x && x !== u && REGION_OF[x.name] === chainReg) { x.atk += 1; cv++; } });
+    if (cv) log(`${u.name} chuỗi cổ vũ: ${cv} tướng cùng vùng +1 công.`);
   }
   // đòn kết: tướng thứ ba đánh trong cùng một lượt được +1 công và +1 HP
   me.unitsThisTurn = (me.unitsThisTurn || 0) + 1;
