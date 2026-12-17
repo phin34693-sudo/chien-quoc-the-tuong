@@ -177,6 +177,7 @@ button.small{padding:6px 12px;font-size:13px}
 .deck-tile .dt-deck,.deck-tile .dt-lead{position:relative;z-index:1;text-align:center;padding:0 6px}
 .dt-deck{font-weight:800;font-size:12px;letter-spacing:.5px;margin-top:4px}
 .dt-lead{font-size:10px;opacity:.85;padding-bottom:6px}
+.dt-plan{position:relative;z-index:1;font-size:10px;color:#e0b35a;text-align:center;padding:0 6px}
 .dk-tile.max{opacity:.45;cursor:not-allowed}
 .dk-cost{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd0ff,#1f5fb8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;border:2px solid #f5e7c0}
 .dk-name{flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -916,14 +917,14 @@ function loadDeckMap() { try { return JSON.parse(localStorage.getItem('cq_deck')
 function saveDeckMap(m) { try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
 const STARTER_DECKS = [
-  { name: 'Thành Tokugawa', lead: 'Tokugawa Ieyasu', cmd: 'heal6', desc: 'Phòng thủ: nhiều Chắn, hồi máu cho lãnh chúa và Hộ tống.',
+  { name: 'Thành Tokugawa', lead: 'Tokugawa Ieyasu', plan: 'Phòng thủ · hồi máu', cmd: 'heal6', desc: 'Phòng thủ: nhiều Chắn, hồi máu cho lãnh chúa và Hộ tống.',
     cards: { 'Tokugawa Ieyasu': 3, 'Mōri Motonari': 3, 'Maeda Toshiie': 3, 'Đội tường thành': 3, 'Thống lĩnh Edo': 2, 'Honda Tadakatsu': 3, 'Ii Naomasa': 2, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Giáp sắt': 2, 'Sōhei tu sĩ': 2, 'Lính Kantō': 2 } },
-  { name: 'Xung phong', lead: 'Hattori Hanzo', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
+  { name: 'Xung phong', lead: 'Hattori Hanzo', plan: 'Đánh nhanh · đánh thẳng', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
     cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Hiệu lệnh': 1, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Sōhei tu sĩ': 1, 'Võ sĩ tuẫn tiết': 1, 'Nodachi': 1, 'Cung dài': 1 } },
-  { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
+  { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
     cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 3, 'Saigō Takamori': 1, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 2, 'Hiệu lệnh': 3, 'Cầu hồn': 2, 'Lính Chūbu': 3, 'Ngựa thuần chủng': 1, 'Sōhei tu sĩ': 1, 'Ō-yoroi': 1 } },
-  { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
-    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Lính Kyūshū': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Takenaka Hanbei': 2 } }
+  { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
+    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2 } }
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -948,7 +949,7 @@ function renderDeck() {
   }).join('');
   const rows = CARD_POOL.slice().sort((a, b) => a.cost - b.cost).filter(c => deckDraft[c.name] > 0).map(c => `<div class="dk-tile" data-rem="${c.name}"><span class="dk-cost">${c.cost}</span><span class="dk-name">${c.name}</span><span class="dk-type">${c.type === 'equip' ? 'Trang bị' : c.type === 'spell' ? 'Thẻ lệnh' : `⚔${c.atk} ♥${c.hp}`}</span><span class="dk-cnt full">x${deckDraft[c.name]}</span></div>`).join('');
   document.getElementById('deckList').innerHTML = rows || '<div class="note">Chưa có lá nào. Bấm lá bên trái để thêm.</div>';
-  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}">${art}<span class="dt-deck">${d.name}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span></button>`; }).join('');
+  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span></button>`; }).join('');
   document.getElementById('regionBtns').innerHTML = ['Tất cả', ...REGIONS].map(r => `<button class="small ${r === regionFilter ? '' : 'ghost'}" data-region="${r}">${r}</button>`).join('');
   document.getElementById('deckSave').disabled = total < DECK_MIN;
 }
@@ -1518,7 +1519,7 @@ function placeBoss(n) {
   const c = name && CARD_POOL.find(x => x.name === name);
   if (!c) return;
   const kw = (c.kw || []).includes('Bền') ? [...c.kw] : [...(c.kw || []), 'Bền'];
-  state.e.field[2] = { ...c, hp: c.hp + 2, maxHp: c.hp + 2, atk: c.atk, kw, sick: false, gear: {}, barrier: false, boss: true };
+  state.e.field[2] = { ...c, hp: c.hp + (n === 9 ? 0 : 2), maxHp: c.hp + (n === 9 ? 0 : 2), atk: c.atk - (n === 9 ? 1 : 0), kw, sick: false, gear: {}, barrier: false, boss: true };
   log(`Trùm chương: ${c.name} đứng giữa hàng địch, có Bền và nhiều máu hơn.`, 'sys');
   render();
 }
