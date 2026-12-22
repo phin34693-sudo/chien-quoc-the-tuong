@@ -1618,7 +1618,7 @@ function promote(u) {
   const side = state.p.field.includes(u) ? 'p' : 'e';
   const i = state[side].field.indexOf(u);
   state.fx.push({ side, i, kind: 'pow' });
-  SFX.play();
+  showBanner(`${u.name} thăng quan!`);
   log(`${u.name} thăng quan: ${up.text}.`);
 }
 function dmgUnit(u, amt) {
