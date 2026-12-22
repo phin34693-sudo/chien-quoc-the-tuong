@@ -2820,8 +2820,8 @@ function renderAch() {
     return `<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 10px;margin:3px 0;border:1px solid ${done ? '#e0b35a' : '#5a4422'};border-radius:8px;opacity:${done ? 1 : .6}"><span>${done ? '✔ ' : ''}${a.name}</span><b style="color:#8fd0ff">${a.reward} 💎</b></div>`;
   }).join('');
 }
-function openAch() { renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
-document.getElementById('closeAchBtn').addEventListener('click', () => { document.getElementById('achOverlay').style.display = 'none'; });
+function openAch() { hideAll(); renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
+document.getElementById('closeAchBtn').addEventListener('click', () => { document.getElementById('achOverlay').style.display = 'none'; showLobby(); });
 buildAch();
 
 </script>
