@@ -509,7 +509,7 @@ button.small{padding:6px 12px;font-size:13px}
     <button class="ghost small closeX" id="closeAchBtn" aria-label="Đóng">✕</button>
     <h2>THÀNH TỰU</h2>
     <div id="walletLine" class="note" style="text-align:center;margin-bottom:12px"></div>
-    <div id="achList"></div>
+    <div id="questList"></div><h3 style="margin:10px 0 2px">Thành tựu</h3><div id="achList" style="max-height:34vh;overflow:auto;padding-right:4px"></div>
   </div>
 </div>
 <div id="deckOverlay" class="ov">
@@ -1660,6 +1660,7 @@ function promote(u) {
   const side = state.p.field.includes(u) ? 'p' : 'e';
   const i = state[side].field.indexOf(u);
   state.fx.push({ side, i, kind: 'pow' });
+  if (side === 'p') trackEvent('promos', 1);
   showBanner(`${u.name} thăng quan!`);
   log(`${u.name} thăng quan: ${up.text}.`);
 }
@@ -1709,6 +1710,7 @@ function playCard(side, hi, slot) {
   state.enter = { side, slot };
   log(`${side === 'p' ? 'Bạn' : 'Địch'} đưa ${c.name} vào sân.`);
   onEnter(side, slot);
+  if (side === 'p') trackPlay(c.name);
   rallyCheck(side, slot);
   return true;
 }
@@ -1717,10 +1719,13 @@ function castSpell(side, hi) {
   // chuỗi lệnh: lệnh đánh sau khi đã đánh một tướng trong lượt thì rút thêm 1 thẻ
   const s = state[side];
   const chain = (s.unitsThisTurn || 0) > 0;
+  const cname = s.hand[hi] && s.hand[hi].name;
   const ok = castSpellBase(side, hi);
+  if (ok && side === 'p') trackSpell(cname);
   if (ok && chain && s.deck.length && s.hand.length < MAX_HAND) {
     draw(side);
     log('Chuỗi lệnh: rút thêm 1 thẻ.');
+    if (side === 'p') trackEvent('cc', 1);
   }
   // Trống trận: lệnh đầu tiên mỗi lượt khi có Trống trận trên sân thì các tướng đồng minh khác +1 công
   const drum = s.field.find(x => x && x.skill === 'drum');
@@ -1844,6 +1849,7 @@ function onEnter(side, slot) {
     if ((me.playedRegions || []).includes(chainReg)) {
       u.atk += 1;
       log(`${u.name} liên đòn vùng ${chainReg}: +1 công.`);
+      if (side === 'p') trackEvent('lk', 1);
     }
     me.playedRegions = [...(me.playedRegions || []), chainReg];
   }
@@ -1858,12 +1864,14 @@ function onEnter(side, slot) {
   if (me.unitsThisTurn === 3) {
     u.atk += 1; u.hp += 1; u.maxHp += 1;
     log(`${u.name} đòn kết: +1 công và +1 HP.`);
+    if (side === 'p') trackEvent('dk', 1);
   }
   if (u.pair) {
     const mate = me.field.find(x => x && x !== u && u.pair.includes(x.name));
     if (mate) {
       [u, mate].forEach(x => { x.atk += 1; x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: me.field.indexOf(x), kind: 'pow' }); });
       log(`${u.name} và ${mate.name} hợp lực: +1 công và +1 HP.`);
+      if (side === 'p') trackEvent('pairs', 1);
     }
   }
   switch (u.skill) {
@@ -2666,29 +2674,88 @@ loadStars();
 startFree('easy');
 showIntro();
 
-// ví: vàng và kim cương, lưu trong trình duyệt. Kim cương chỉ nhận từ thành tựu, không bán bằng tiền thật.
+// ví, thành tựu và nhiệm vụ: lưu trong trình duyệt. Kim cương chỉ nhận từ thành tựu và nhiệm vụ, không bán bằng tiền thật.
 const WALLET_KEY = 'cq_wallet';
-const ACHIEVEMENTS = [
-  { id: 'first', name: 'Trận thắng đầu tiên', reward: 10, ok: w => w.wins >= 1 },
-  { id: 'wins10', name: 'Thắng 10 trận', reward: 30, ok: w => w.wins >= 10 },
-  { id: 'stage10', name: 'Qua ải 10', reward: 20, ok: w => (w.bestStage || 0) >= 10 },
-  { id: 'stage30', name: 'Thống nhất thiên hạ (qua ải 30)', reward: 100, ok: w => (w.bestStage || 0) >= 30 },
+const LEADS = ['Tokugawa Ieyasu', 'Hattori Hanzo', 'Takeda Shingen', 'Oda Nobunaga', 'Sanada Yukimura', 'Mochizuki Chiyome', 'Uesugi Kenshin'];
+const DAILY_POOL = [
+  { k: 'wins', need: 2, name: 'Thắng 2 trận', gold: 30, dia: 0 },
+  { k: 'plays', need: 10, name: 'Đưa 10 thẻ ra sân', gold: 20, dia: 0 },
+  { k: 'spells', need: 3, name: 'Dùng 3 lệnh', gold: 20, dia: 0 },
+  { k: 'kills', need: 5, name: 'Hạ 5 tướng địch', gold: 25, dia: 0 },
+  { k: 'battles', need: 3, name: 'Chơi 3 trận', gold: 20, dia: 2 },
+];
+const WEEKLY_POOL = [
+  { k: 'wins', need: 10, name: 'Thắng 10 trận trong tuần', gold: 0, dia: 15 },
+  { k: 'stages', need: 3, name: 'Qua 3 ải trong tuần', gold: 0, dia: 20 },
+  { k: 'pairs', need: 10, name: 'Hợp lực 10 lần trong tuần', gold: 0, dia: 10 },
 ];
 let wallet = null;
+let ACHIEVEMENTS = [];
+function dayKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function weekKey() { return 'w' + Math.floor((Date.now() / 86400000 + 3) / 7); }
+function pickQuests(pool, key, count) {
+  // chọn cố định theo khóa ngày hoặc tuần, nên cả ngày không đổi nhiệm vụ
+  let h = 0; for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const out = [];
+  for (let i = 0; out.length < count && i < pool.length * 3; i++) {
+    const q = pool[(h + i * 7) % pool.length];
+    if (!out.includes(q)) out.push(q);
+  }
+  return out;
+}
+function freshPeriod(key) { return { key, p: {}, done: {} }; }
+function rollPeriods() {
+  const dk = dayKey(), wk = weekKey();
+  if (!wallet.daily || wallet.daily.key !== dk) wallet.daily = freshPeriod(dk);
+  if (!wallet.weekly || wallet.weekly.key !== wk) wallet.weekly = freshPeriod(wk);
+}
 function loadWallet() {
   try { wallet = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null'); } catch (e) { wallet = null; }
   if (!wallet || typeof wallet !== 'object') wallet = {};
-  wallet.gold = wallet.gold || 0; wallet.diamonds = wallet.diamonds || 0;
-  wallet.wins = wallet.wins || 0; wallet.bestStage = wallet.bestStage || 0; wallet.done = wallet.done || {};
+  const defaults = { bestSpells: 0, wqdone: 0, goldEarned: 0, qdone: 0, gold: 0, diamonds: 0, wins: 0, bestStage: 0, battles: 0, kills: 0, bestKills: 0, plays: 0, spells: 0, face: 0, pairs: 0, dk: 0, lk: 0, cc: 0, promos: 0, stages: 0, bestHp: 0, cards: {}, cleared: {}, flawless: {}, stageWins: {}, leadWins: {}, done: {} };
+  Object.keys(defaults).forEach(k => { if (wallet[k] === undefined) wallet[k] = defaults[k]; });
+  rollPeriods();
 }
+function addGold(n) { wallet.gold += n; wallet.goldEarned = (wallet.goldEarned || 0) + n; }
 function saveWallet() { try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch (e) {} }
-function recordResult(won, stageIdx) {
-  if (!wallet) loadWallet();
-  if (won) {
-    wallet.wins += 1;
-    wallet.gold += stageIdx != null ? 20 : 15;
-    if (stageIdx != null) wallet.bestStage = Math.max(wallet.bestStage, stageIdx + 1);
-  }
+function buildAch() {
+  const A = [];
+  const add = (id, name, reward, ok) => A.push({ id, name, reward, ok });
+  [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300].forEach(n => add('w' + n, `Thắng ${n} trận`, 5 + Math.round(n / 10), w => w.wins >= n));
+  for (let i = 1; i <= 30; i++) add('s' + i, `Qua ải ${i}`, i % 10 === 0 ? 30 : (i % 5 === 0 ? 15 : 5), w => !!w.cleared[i - 1]);
+  for (let i = 1; i <= 30; i++) add('f' + i, `Thắng ải ${i} không mất máu`, i >= 20 ? 6 : 3, w => !!w.flawless[i - 1]);
+  for (let i = 1; i <= 30; i++) add('r' + i, `Thắng ải ${i} ba lần`, 4, w => (w.stageWins[i - 1] || 0) >= 3);
+  [10, 25, 50, 100, 200, 400, 800, 1000].forEach(n => add('k' + n, `Hạ ${n} tướng địch`, 5 + Math.round(n / 50), w => w.kills >= n));
+  [3, 5, 8].forEach(n => add('kb' + n, `Hạ ${n} tướng địch trong một trận`, 4, w => w.bestKills >= n));
+  [5, 10, 25, 50, 100, 200, 300, 500].forEach(n => add('b' + n, `Chơi ${n} trận`, 5 + Math.round(n / 50), w => w.battles >= n));
+  [10, 25, 50, 100, 200, 400].forEach(n => add('sp' + n, `Dùng ${n} lệnh`, 5 + Math.round(n / 50), w => w.spells >= n));
+  [10, 50, 100, 200, 500].forEach(n => add('p' + n, `Đưa ${n} thẻ ra sân`, 5, w => w.plays >= n));
+  [10, 25, 50, 100, 200].forEach(n => add('fa' + n, `Gây ${n} sát thương cho lãnh chúa`, 5, w => w.face >= n));
+  [1, 5, 10, 25, 50].forEach(n => add('pr' + n, `Thăng quan ${n} lần`, 5, w => w.promos >= n));
+  [1, 5, 10, 25, 50].forEach(n => add('hl' + n, `Hợp lực ${n} lần`, 4, w => w.pairs >= n));
+  [1, 5, 10, 25].forEach(n => add('dk' + n, `Đòn kết ${n} lần`, 4, w => w.dk >= n));
+  [1, 5, 10, 25].forEach(n => add('lv' + n, `Liên đòn vùng ${n} lần`, 4, w => w.lk >= n));
+  [1, 5, 10, 25].forEach(n => add('cc' + n, `Chuỗi lệnh ${n} lần`, 4, w => w.cc >= n));
+  [10, 25, 50, 75, 100].forEach(n => add('cv' + n, `Dùng ${n} thẻ khác nhau`, 6, w => Object.keys(w.cards).length >= n));
+  [5, 10, 15, 20].forEach(n => add('hp' + n, `Thắng trận khi còn ít nhất ${n} máu`, 4, w => w.bestHp >= n));
+  [100, 500, 1000, 3000, 10000].forEach(n => add('g' + n, `Kiếm được ${n} vàng`, 4, w => (w.goldEarned || 0) >= n));
+  [2, 3, 4, 5].forEach(n => add('bs' + n, `Dùng ${n} lệnh trong một trận`, 4, w => w.bestSpells >= n));
+  [1, 4, 12].forEach(n => add('wq' + n, `Hoàn thành ${n} nhiệm vụ tuần`, 5, w => (w.wqdone || 0) >= n));
+  [5, 10, 20].forEach(n => add('fl' + n, `Thắng ${n} ải không mất máu`, 5, w => Object.keys(w.flawless).length >= n));
+  [1, 10, 30, 100, 300].forEach(n => add('q' + n, `Hoàn thành ${n} nhiệm vụ`, 5, w => (w.qdone || 0) >= n));
+  LEADS.forEach(nm => [1, 5, 10].forEach(n => add('ld' + n + nm, `Thắng ${n} trận có ${nm} trên sân`, 5, w => (w.leadWins[nm] || 0) >= n)));
+  CARD_POOL.forEach((c, i) => add('c' + i, `Lần đầu dùng ${c.name}`, 2, w => !!w.cards[c.name]));
+  ACHIEVEMENTS = A;
+}
+function completeQuest(period, q, label) {
+  const id = q.k + q.need;
+  if (period.done[id] || (period.p[q.k] || 0) < q.need) return;
+  period.done[id] = true;
+  addGold(q.gold); wallet.diamonds += q.dia; wallet.qdone = (wallet.qdone || 0) + 1; if (period === wallet.weekly) wallet.wqdone = (wallet.wqdone || 0) + 1;
+  log(`${label} xong: ${q.name}.`, 'sys');
+  setTimeout(() => showBanner(`${label}: ${q.name}`), 1200);
+}
+function checkRewards() {
   ACHIEVEMENTS.forEach(a => {
     if (!wallet.done[a.id] && a.ok(wallet)) {
       wallet.done[a.id] = true; wallet.diamonds += a.reward;
@@ -2696,19 +2763,67 @@ function recordResult(won, stageIdx) {
       setTimeout(() => showBanner('Thành tựu: ' + a.name), 600);
     }
   });
+  pickQuests(DAILY_POOL, wallet.daily.key, 3).forEach(q => completeQuest(wallet.daily, q, 'Nhiệm vụ ngày'));
+  pickQuests(WEEKLY_POOL, wallet.weekly.key, 2).forEach(q => completeQuest(wallet.weekly, q, 'Nhiệm vụ tuần'));
+}
+function trackEvent(k, n) {
+  if (!wallet) loadWallet();
+  rollPeriods();
+  n = n || 1;
+  wallet[k] = (wallet[k] || 0) + n;
+  wallet.daily.p[k] = (wallet.daily.p[k] || 0) + n;
+  wallet.weekly.p[k] = (wallet.weekly.p[k] || 0) + n;
+  checkRewards();
+  saveWallet();
+}
+function trackPlay(name) { if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('plays', 1); }
+function trackSpell(name) { if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('spells', 1); }
+function recordResult(won, stageIdx) {
+  if (!wallet) loadWallet();
+  rollPeriods();
+  trackEvent('battles', 1);
+  const kills = state.kills || 0;
+  wallet.bestKills = Math.max(wallet.bestKills, kills);
+  wallet.bestSpells = Math.max(wallet.bestSpells || 0, state.p.spellsUsed || 0);
+  if (kills) trackEvent('kills', kills);
+  const face = (state.p && state.p.faceHits) || 0;
+  if (face) trackEvent('face', face);
+  if (won) {
+    addGold(stageIdx != null ? 20 : 15);
+    if (stageIdx != null) {
+      wallet.bestStage = Math.max(wallet.bestStage, stageIdx + 1);
+      const first = !wallet.cleared[stageIdx];
+      wallet.cleared[stageIdx] = true;
+      wallet.stageWins[stageIdx] = (wallet.stageWins[stageIdx] || 0) + 1;
+      if (state.p.hp >= START_HP) wallet.flawless[stageIdx] = true;
+      if (first) trackEvent('stages', 1);
+    }
+    wallet.bestHp = Math.max(wallet.bestHp, state.p.hp);
+    state.p.field.forEach(u => { if (u && LEADS.includes(u.name)) wallet.leadWins[u.name] = (wallet.leadWins[u.name] || 0) + 1; });
+    trackEvent('wins', 1);
+  }
+  checkRewards();
   saveWallet();
 }
 function renderAch() {
   if (!wallet) loadWallet();
-  document.getElementById('walletLine').innerHTML = `Vàng: <b style="color:#e0b35a">${wallet.gold}</b> · Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Thắng: ${wallet.wins} · Ải cao nhất: ${wallet.bestStage}`;
+  rollPeriods();
+  const doneCount = ACHIEVEMENTS.filter(a => wallet.done[a.id]).length;
+  document.getElementById('walletLine').innerHTML = `Vàng: <b style="color:#e0b35a">${wallet.gold}</b> · Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Thắng: ${wallet.wins} · Thành tựu: ${doneCount}/${ACHIEVEMENTS.length}`;
+  const row = (period, q) => {
+    const pr = Math.min(period.p[q.k] || 0, q.need), ok = !!period.done[q.k + q.need];
+    return `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 8px;margin:4px 0;border:1px solid ${ok ? '#e0b35a' : '#5a4422'};border-radius:8px"><span>${ok ? '✔ ' : ''}${q.name}</span><span>${pr}/${q.need}</span></div>`;
+  };
+  document.getElementById('questList').innerHTML = `<h3 style="margin:8px 0 2px">Nhiệm vụ ngày</h3>${pickQuests(DAILY_POOL, wallet.daily.key, 3).map(q => row(wallet.daily, q)).join('')}<h3 style="margin:8px 0 2px">Nhiệm vụ tuần</h3>${pickQuests(WEEKLY_POOL, wallet.weekly.key, 2).map(q => row(wallet.weekly, q)).join('')}`;
   document.getElementById('achList').innerHTML = ACHIEVEMENTS.map(a => {
     const done = !!wallet.done[a.id];
-    return `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 10px;margin:6px 0;border:1px solid ${done ? '#e0b35a' : '#5a4422'};border-radius:8px;opacity:${done ? 1 : .6}">
-      <span>${done ? '✔ ' : ''}${a.name}</span><b style="color:#8fd0ff">${a.reward} 💎</b></div>`;
+    return `<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 10px;margin:3px 0;border:1px solid ${done ? '#e0b35a' : '#5a4422'};border-radius:8px;opacity:${done ? 1 : .6}"><span>${done ? '✔ ' : ''}${a.name}</span><b style="color:#8fd0ff">${a.reward} 💎</b></div>`;
   }).join('');
 }
 function openAch() { renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
 document.getElementById('closeAchBtn').addEventListener('click', () => { document.getElementById('achOverlay').style.display = 'none'; });
+buildAch();
+
 </script>
 <div style="position:fixed;bottom:2px;left:0;right:0;text-align:center;font-size:11px;opacity:.55;color:#d8cfb8;pointer-events:none;z-index:99">Hiệu ứng pixel: pixelfx (MIT), dựa trên Sprite Fusion VFX của Hugo Duprez (MIT).</div>
 </body>
