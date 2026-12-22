@@ -740,7 +740,20 @@ const CARD_POOL = [
     lore:'Một loạt hỏa tiễn bay vượt qua hàng quân.' },
   { type:'spell', name:'Tập kích', cost:4, spell:'face', dmg:4, kw:[],
     desc:'Gây 4 sát thương thẳng cho lãnh chúa địch.',
-    lore:'Cả đội đánh thẳng vào thành chính.' }
+    lore:'Cả đội đánh thẳng vào thành chính.' },
+  { name:'Sen no Rikyū', cost:2, atk:1, hp:3, skill:'tea', skillName:'Trà đạo', kw:[], desc:'Khi vào sân, hồi 2 HP cho đồng minh bị thương yếu nhất.' },
+  { name:'Sasaki Kojirō', cost:2, atk:2, hp:2, skill:'ronin', skillName:'Lãng nhân', pair:['Miyamoto Musashi'], kw:['Xung trận'], desc:'Khi vào sân mà không có đồng minh nào khác trên sân thì rút 1 thẻ.' },
+  { name:'Hōjō Ujimasa', cost:3, atk:3, hp:4, skill:'breach', skillName:'Phá vây', kw:['Bền'], desc:'Tướng bền bỉ, có Bền.' },
+  { name:'Mori Ranmaru', cost:2, atk:2, hp:2, skill:'arrow', skillName:'Cung thủ', pair:['Oda Nobunaga'], kw:['Xạ'], desc:'Khi vào sân, gây 1 sát thương cho tướng đối diện.' },
+  { name:'Nabeshima Naoshige', cost:3, atk:3, hp:3, skill:'scoutRegion', skillName:'Dò đường', kw:[], desc:'Khi vào sân, rút 1 thẻ nếu có tướng cùng vùng trên sân.' },
+  { name:'Ukita Hideie', cost:4, atk:4, hp:5, skill:'fortify', skillName:'Trấn giữ', kw:['Chắn'], desc:'Trấn giữ, có Chắn.' },
+  { name:'Sakakibara Yasumasa', cost:2, atk:1, hp:4, skill:'regionGuard', skillName:'Trấn thủ', kw:[], desc:'Trấn thủ cho hàng phòng ngự cùng vùng.' },
+  { type:'spell', name:'Hiến tế', cost:1, spell:'sacrifice', kw:[], desc:'Tướng yếu nhất của bạn hy sinh, rút thêm 2 thẻ.' },
+  { type:'spell', name:'Dạ tập', cost:3, spell:'snipe', kw:[], desc:'Gây 3 sát thương cho tướng địch yếu nhất.' },
+  { type:'equip', name:'Đoản đao', slot:'Vũ khí', cost:1, bonusAtk:1, bonusHp:0, kw:[], desc:'Trang bị: +1 công.' },
+  { type:'equip', name:'Tấm chắn gỗ', slot:'Giáp', cost:1, bonusAtk:0, bonusHp:1, kw:[], desc:'Trang bị: +1 HP.' },
+  { type:'equip', name:'Súng hỏa mai', slot:'Vũ khí', cost:3, bonusAtk:1, bonusHp:0, grant:'Xạ', kw:['Xạ'], desc:'Trang bị: +1 công và có Xạ.' },
+  { type:'equip', name:'Lá cờ dòng họ', slot:'Ngựa', cost:2, bonusAtk:0, bonusHp:2, kw:[], desc:'Trang bị: +2 HP.' }
 ];
 
 const QUESTS = [
@@ -795,6 +808,7 @@ const TRIBE = {
 CARD_POOL.forEach(c => { if (TRIBE[c.name]) c.tribe = TRIBE[c.name]; });
 const REGIONS = ['Kinai', 'Kantō', 'Tōhoku', 'Chūbu', 'Chūgoku-Shikoku', 'Kyūshū'];
 const REGION_OF = {
+  'Sen no Rikyū': 'Kinai', 'Sasaki Kojirō': 'Kinai', 'Hōjō Ujimasa': 'Kantō', 'Mori Ranmaru': 'Kinai', 'Nabeshima Naoshige': 'Kyūshū', 'Ukita Hideie': 'Chūgoku-Shikoku', 'Sakakibara Yasumasa': 'Kantō',
   'Chōsokabe Motochika': 'Chūgoku-Shikoku', 'Asai Nagamasa': 'Chūbu', 'Yamamoto Kansuke': 'Chūbu', 'Trinh sát Kinai': 'Kinai',
   'Oda Nobunaga': 'Chūbu', 'Takeda Shingen': 'Chūbu', 'Uesugi Kenshin': 'Chūbu', 'Sanada Yukimura': 'Chūbu', 'Maeda Toshiie': 'Chūbu', 'Katō Kiyomasa': 'Chūbu', 'Akechi Mitsuhide': 'Chūbu', 'Mochizuki Chiyome': 'Chūbu',
   'Tokugawa Ieyasu': 'Kantō', 'Honda Tadakatsu': 'Kantō', 'Tsukahara Bokuden': 'Kantō',
@@ -1694,6 +1708,7 @@ function castSpellBase(side, hi) {
   const opp = state[side === 'p' ? 'e' : 'p'];
   const c = s.hand[hi];
   if (!c || c.type !== 'spell' || c.cost > s.energy) return false;
+  if (c.spell === 'sacrifice' && !s.field.some(Boolean)) { log('Không có tướng để hiến tế.'); return false; }
   if (c.spell === 'recall' && !recallable(side).length) { log('Không có tướng hoặc thẻ lệnh nào trong mộ.'); return false; }
   if (c.requires && !s.field.some(x => x && x.name === c.requires)) { log(`${c.name} cần ${c.requires} còn trên sân.`); return false; }
   s.hand.splice(hi, 1);
@@ -1730,6 +1745,11 @@ function castSpellBase(side, hi) {
     if (side === 'p') s.faceHits = (s.faceHits || 0) + 1;
     state.fx.push({ side: side === 'p' ? 'e' : 'p', i: -1, text: '-' + c.dmg, kind: 'dmg' });
     log(`${c.name}: gây ${c.dmg} sát thương cho lãnh chúa đối phương.`);
+  } else if (c.spell === 'sacrifice') {
+    const weakest = s.field.filter(Boolean).sort((a, b) => a.hp - b.hp)[0];
+    dmgUnit(weakest, weakest.hp);
+    draw(side); draw(side);
+    log(`${c.name}: ${weakest.name} hy sinh, rút thêm 2 thẻ.`);
   } else if (c.spell === 'draw') {
     draw(side); draw(side);
     log(`${c.name}: rút thêm 2 thẻ.`);
@@ -1905,6 +1925,16 @@ function onEnter(side, slot) {
       healLeader(side, 2);
       buffAllies(side, u, true);
       log(`${u.name}: ${u.skillName}, lãnh chúa hồi 2 HP và các tướng cùng phe +1 HP.`);
+      break;
+    case 'tea': {
+      const weak = me.field.filter(x => x && x !== u && x.hp < x.maxHp).sort((a, b) => a.hp - b.hp)[0];
+      if (weak) { weak.hp = Math.min(weak.maxHp, weak.hp + 2); state.fx.push({ side, i: me.field.indexOf(weak), kind: 'heal' }); log(`${u.name}: ${u.skillName}, ${weak.name} hồi 2 HP.`); }
+      else log(`${u.name}: ${u.skillName}, không có đồng minh bị thương.`);
+      break;
+    }
+    case 'ronin':
+      if (!me.field.some(x => x && x !== u)) { draw(side); log(`${u.name}: ${u.skillName}, đứng một mình nên rút 1 thẻ.`); }
+      else log(`${u.name}: ${u.skillName}, có đồng minh nên không rút thẻ.`);
       break;
     case 'drum':
       buffAllies(side, u, true);
