@@ -202,30 +202,32 @@ button.small{padding:6px 12px;font-size:13px}
 .intro .sub{font-size:14px;letter-spacing:3px;opacity:.7;animation:introIn 1.2s .4s ease-out both}
 .intro .story{max-width:560px;min-height:120px;text-align:left;font-size:16px;line-height:1.6;color:#f1e9d2}
 .intro .story p{margin:0 0 8px}
-#introOverlay.title{padding:0;gap:0;justify-content:center;background:#07060d;overflow:hidden}
-#ttSlides{position:absolute;inset:0}
-.tt-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .9s ease;image-rendering:pixelated}
-.tt-slide.on{opacity:1}
+#introOverlay.title{padding:0;gap:0;justify-content:center;overflow:hidden}
 .tt-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,13,.7) 0%,rgba(7,6,13,0) 28%,rgba(7,6,13,0) 55%,rgba(7,6,13,.9) 100%)}
 .tt-top{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:3}
 .tt-btn{background:rgba(10,8,18,.6);color:#f1e9d2;border:1px solid #e0b35a;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
 .tt-btn:hover{background:rgba(224,179,90,.2)}
 .tt-logo{position:absolute;top:18px;left:0;right:0;text-align:center;z-index:2;pointer-events:none}
 .tt-logo h1.big{font-size:clamp(22px,4.6vw,40px)}
-.tt-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(10,8,18,.55);border:1px solid #e0b35a;color:#e0b35a;font-size:26px;line-height:1;cursor:pointer}
-#ttPrev{left:14px}
-#ttNext{right:14px}
-.tt-foot{position:absolute;left:0;right:0;bottom:60px;text-align:center;z-index:2;pointer-events:none}
-.tt-name{display:inline-block;padding:6px 18px;background:rgba(10,8,18,.6);border-radius:8px;font-size:18px;letter-spacing:2px;color:#fff}
-.tt-dots{margin-top:10px;display:flex;justify-content:center;gap:8px}
-.tt-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);display:block}
-.tt-dots i.on{background:#e0b35a}
 .tt-start{position:absolute;left:0;right:0;bottom:20px;text-align:center;z-index:2;font-size:16px;letter-spacing:4px;color:#f1e9d2;animation:ttBlink 1.8s ease-in-out infinite;pointer-events:none}
 @keyframes ttBlink{0%,100%{opacity:1}50%{opacity:.35}}
 .tt-info{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:rgba(7,6,13,.82);padding:16px}
 .tt-info[hidden]{display:none}
 .tt-info-box{background:#15102a;border:2px solid #e0b35a;border-radius:12px;padding:22px;max-width:620px;width:100%;max-height:90%;overflow:auto}
 #introOverlay.title .modes{margin-top:14px}
+#introOverlay.title{background:radial-gradient(ellipse at 50% 30%,#2a2350 0%,#07060d 75%)}
+.tt-scene{position:absolute;left:0;right:0;top:0;bottom:64px;display:flex;align-items:flex-end;justify-content:center;z-index:1;pointer-events:none}
+.tt-scene::after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:60px;background:radial-gradient(ellipse at 50% 50%,rgba(224,179,90,.35),rgba(224,179,90,0) 70%);pointer-events:none}
+.tt-hero{position:relative;margin:0 -26px;animation:ttRise .9s ease-out both}
+.tt-hero img{display:block;height:46vh;max-height:430px;image-rendering:pixelated;filter:drop-shadow(0 6px 10px rgba(0,0,0,.85))}
+.tt-hero.mid{z-index:2}
+.tt-hero.mid img{height:60vh;max-height:560px}
+.tt-hero:nth-child(1){animation-delay:.05s}
+.tt-hero:nth-child(2){animation-delay:.15s}
+.tt-hero:nth-child(3){animation-delay:0s}
+.tt-hero:nth-child(4){animation-delay:.2s}
+.tt-hero:nth-child(5){animation-delay:.25s}
+@keyframes ttRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes introIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #introBtn{display:none}
 .banner{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;font-size:clamp(20px,5vw,36px);font-weight:900;letter-spacing:4px;color:#f5e7c0;text-shadow:0 0 16px #000;opacity:0;white-space:nowrap}
@@ -383,7 +385,7 @@ button.small{padding:6px 12px;font-size:13px}
 </div>
 
 <div id="introOverlay" class="ov intro title">
-  <div id="ttSlides"></div>
+  <div class="tt-scene" id="ttScene"></div>
   <div class="tt-shade"></div>
   <div class="tt-top">
     <button class="tt-btn" id="ttInfo">Thông tin</button>
@@ -392,12 +394,6 @@ button.small{padding:6px 12px;font-size:13px}
   <div class="tt-logo">
     <h1 class="big">CHIẾN QUỐC THẺ TƯỚNG</h1>
     <div class="sub">THỜI LOẠN SENGOKU</div>
-  </div>
-  <button class="tt-arrow" id="ttPrev" aria-label="Trước">‹</button>
-  <button class="tt-arrow" id="ttNext" aria-label="Sau">›</button>
-  <div class="tt-foot">
-    <div class="tt-name" id="ttName"></div>
-    <div class="tt-dots" id="ttDots"></div>
   </div>
   <div class="tt-start">Nhấn để bắt đầu</div>
   <div class="tt-info" id="ttInfoPanel" hidden>
@@ -1567,32 +1563,15 @@ const INTRO_LINES = [
   'Hãy bắt đầu từ những trận đầu, rồi đi đến ngày thiên hạ thống nhất.'
 ];
 let introToken = 0;
-const TT_LORDS = ['Oda Nobunaga', 'Takeda Shingen', 'Tokugawa Ieyasu', 'Uesugi Kenshin', 'Sanada Yukimura'];
-let ttIdx = 0, ttTimer = null, ttList = [];
-function ttGo(d) {
-  const n = ttList.length;
-  if (!n) return;
-  ttIdx = (ttIdx + d + n) % n;
-  document.querySelectorAll('#ttSlides .tt-slide').forEach((el, i) => el.classList.toggle('on', i === ttIdx));
-  document.querySelectorAll('#ttDots i').forEach((el, i) => el.classList.toggle('on', i === ttIdx));
-  document.getElementById('ttName').textContent = ttList[ttIdx].name;
-}
-function ttStart() {
-  clearInterval(ttTimer);
-  ttTimer = setInterval(() => ttGo(1), 6000);
-}
+const TT_LORDS = ['Takeda Shingen', 'Uesugi Kenshin', 'Oda Nobunaga', 'Tokugawa Ieyasu', 'Sanada Yukimura'];
 function ttBuild() {
-  ttList = TT_LORDS.map(n => CARD_POOL.find(c => c.name === n)).filter(c => c && c.img);
-  ttIdx = 0;
-  document.getElementById('ttSlides').innerHTML = ttList.map((c, i) => `<div class="tt-slide${i === 0 ? ' on' : ''}" style="background-image:url('${c.img}')"></div>`).join('');
-  document.getElementById('ttDots').innerHTML = ttList.map((c, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
-  document.getElementById('ttName').textContent = ttList.length ? ttList[0].name : '';
+  const lords = TT_LORDS.map(n => CARD_POOL.find(c => c.name === n)).filter(c => c && c.img);
+  document.getElementById('ttScene').innerHTML = lords.map(c => `<div class="tt-hero${c.name === 'Oda Nobunaga' ? ' mid' : ''}"><img src="${c.img}" alt="${c.name}"></div>`).join('');
 }
 function showIntro() {
   ttBuild();
   document.getElementById('ttInfoPanel').hidden = true;
   document.getElementById('introOverlay').style.display = 'flex';
-  ttStart();
 }
 function openInfo() {
   document.getElementById('ttInfoPanel').hidden = false;
@@ -1632,7 +1611,6 @@ function skipIntro() {
 }
 function closeIntro() {
   introToken++;
-  clearInterval(ttTimer);
   document.getElementById('introOverlay').style.display = 'none';
   showStart();
 }
@@ -2667,8 +2645,6 @@ document.getElementById('closeStartBtn').addEventListener('click', hideAll);
 document.getElementById('introSkip').addEventListener('click', closeInfo);
 document.getElementById('ttInfo').addEventListener('click', openInfo);
 document.getElementById('ttSound').addEventListener('click', () => toggleMute());
-document.getElementById('ttPrev').addEventListener('click', () => { ttGo(-1); ttStart(); });
-document.getElementById('ttNext').addEventListener('click', () => { ttGo(1); ttStart(); });
 document.getElementById('introOverlay').addEventListener('click', ev => {
   if (ev.target.closest('button, .tt-info')) return;
   closeIntro();
