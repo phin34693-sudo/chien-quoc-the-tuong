@@ -338,6 +338,7 @@ button.small{padding:6px 12px;font-size:13px}
     <br><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.
     <br><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.
     <br><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.
+    <br><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.
     <br><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.
   </div>
 </div>
@@ -486,13 +487,14 @@ button.small{padding:6px 12px;font-size:13px}
         <li><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</li>
         <li><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</li>
         <li><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.</li>
+        <li><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.</li>
       </ol>
       <div class="combo-guide">
         <h3>Combo của từng bộ</h3>
         <ul>
           <li><b>Thành Tokugawa:</b> đặt Tokugawa Ieyasu với Honda Tadakatsu, hoặc Ii Naomasa với Thống lĩnh Edo, để nhận Hợp lực. Đánh đủ ba tướng trong một lượt để tướng thứ ba mạnh thêm.</li>
           <li><b>Xung phong:</b> Hattori Hanzo đi cùng Fūma Kotarō để nhận Hợp lực. Tướng có Xung trận đánh được ngay khi vào sân, nên dùng chúng để đánh thẳng lãnh chúa địch.</li>
-          <li><b>Hiệu lệnh Takeda:</b> Takeda Shingen đi cùng Yamamoto Kansuke để nhận Hợp lực. Đặt hai tướng này trước, rồi đặt lính Chūbu sau để chúng nhận chuỗi cổ vũ.</li>
+          <li><b>Hiệu lệnh Takeda:</b> Takeda Shingen đi cùng Yamamoto Kansuke để nhận Hợp lực. Đặt hai tướng này trước, rồi đặt lính Chūbu sau để chúng nhận chuỗi cổ vũ. Đánh lệnh sau khi có Trống trận trên sân để cộng công cho đồng minh.</li>
           <li><b>Hợp quân vùng:</b> ba cặp Oda Nobunaga với Katō Kiyomasa, Takeda với Kansuke, Chōsokabe với Asai đều nhận Hợp lực. Đánh các tướng Chūbu hoặc Kinai trong cùng một lượt để nhận Liên đòn vùng.</li>
         </ul>
       </div>
@@ -1585,6 +1587,7 @@ function enemyDiscard() {
 function startTurn(side) {
   const s = state[side];
   s.playedRegions = [];
+  s.drumUsed = false;
   s.unitsThisTurn = 0;
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
   s.energy = s.maxEnergy;
@@ -1676,6 +1679,13 @@ function castSpell(side, hi) {
   if (ok && chain && s.deck.length && s.hand.length < MAX_HAND) {
     draw(side);
     log('Chuỗi lệnh: rút thêm 1 thẻ.');
+  }
+  // Trống trận: lệnh đầu tiên mỗi lượt khi có Trống trận trên sân thì các tướng đồng minh khác +1 công
+  const drum = s.field.find(x => x && x.skill === 'drum');
+  if (ok && drum && !s.drumUsed) {
+    s.drumUsed = true;
+    s.field.forEach(x => { if (x && x !== drum) x.atk += 1; });
+    log(`${drum.name}: lệnh đầu lượt, các tướng đồng minh khác +1 công.`);
   }
   return ok;
 }
