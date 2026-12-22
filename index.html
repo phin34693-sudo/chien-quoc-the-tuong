@@ -182,6 +182,8 @@ button.small{padding:6px 12px;font-size:13px}
 .combo-guide h3{margin:0 0 6px}
 .combo-guide ul{padding-left:18px;margin:0}
 .combo-guide li{margin:4px 0}
+#starterBtns{gap:8px}
+#starterBtns .deck-tile{width:120px;height:160px}
 .dk-tile.max{opacity:.45;cursor:not-allowed}
 .dk-cost{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd0ff,#1f5fb8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;border:2px solid #f5e7c0}
 .dk-name{flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -437,6 +439,7 @@ button.small{padding:6px 12px;font-size:13px}
     <button class="lb-nav" data-lb="free">Đấu tự do</button>
     <button class="lb-nav" data-lb="deck">Bộ bài</button>
     <button class="lb-nav" data-lb="wiki">Thư viện thẻ</button>
+    <button class="lb-nav" data-lb="ach">Thành tựu &amp; ví</button>
     <button class="lb-nav" data-lb="help">Cách chơi</button>
     <button class="lb-nav" data-lb="sound" id="lbSound">Âm thanh: bật</button>
     <button class="lb-nav" data-lb="reset" id="lbReset">Đặt lại tiến trình</button>
@@ -499,6 +502,14 @@ button.small{padding:6px 12px;font-size:13px}
         </ul>
       </div>
     </div>
+  </div>
+</div>
+<div id="achOverlay" class="ov">
+  <div class="panel" style="max-width:460px">
+    <button class="ghost small closeX" id="closeAchBtn" aria-label="Đóng">✕</button>
+    <h2>THÀNH TỰU</h2>
+    <div id="walletLine" class="note" style="text-align:center;margin-bottom:12px"></div>
+    <div id="achList"></div>
   </div>
 </div>
 <div id="deckOverlay" class="ov">
@@ -753,7 +764,16 @@ const CARD_POOL = [
   { type:'equip', name:'Đoản đao', slot:'Vũ khí', cost:1, bonusAtk:1, bonusHp:0, kw:[], desc:'Trang bị: +1 công.' },
   { type:'equip', name:'Tấm chắn gỗ', slot:'Giáp', cost:1, bonusAtk:0, bonusHp:1, kw:[], desc:'Trang bị: +1 HP.' },
   { type:'equip', name:'Súng hỏa mai', slot:'Vũ khí', cost:3, bonusAtk:1, bonusHp:0, grant:'Xạ', kw:['Xạ'], desc:'Trang bị: +1 công và có Xạ.' },
-  { type:'equip', name:'Lá cờ dòng họ', slot:'Ngựa', cost:2, bonusAtk:0, bonusHp:2, kw:[], desc:'Trang bị: +2 HP.' }
+  { type:'equip', name:'Lá cờ dòng họ', slot:'Ngựa', cost:2, bonusAtk:0, bonusHp:2, kw:[], desc:'Trang bị: +2 HP.' },
+  { name:'Ashigaru tiên phong', cost:1, atk:1, hp:2, skill:'legacy', skillName:'Di sản', kw:[], desc:'Khi bị hạ, rút 1 thẻ.' },
+  { name:'Hộ giá tử sĩ', cost:2, atk:2, hp:2, skill:'legacy', skillName:'Di sản', kw:['Chắn'], desc:'Khi bị hạ, rút 1 thẻ. Có Chắn.' },
+  { name:'Thân binh tuẫn tiết', cost:3, atk:3, hp:2, skill:'legacy', skillName:'Di sản', kw:['Tuẫn tiết'], desc:'Khi bị hạ, rút 1 thẻ và gây 2 sát thương cho mọi tướng đối phương.' },
+  { name:'Thám báo', cost:2, atk:1, hp:3, skill:'scout', skillName:'Trinh sát', kw:[], desc:'Khi vào sân, rút 1 thẻ.' },
+  { name:'Thợ rèn Sakai', cost:2, atk:1, hp:3, skill:'ramp', skillName:'Tích trữ', kw:[], desc:'Khi vào sân, lượt sau nhận thêm 1 năng lượng.' },
+  { name:'Phu mỏ Iwami', cost:1, atk:1, hp:2, skill:'ramp', skillName:'Tích trữ', kw:[], desc:'Khi vào sân, lượt sau nhận thêm 1 năng lượng.' },
+  { type:'spell', name:'Băng giá', cost:3, spell:'freeze', kw:[], desc:'Tướng địch không thể tấn công ở lượt kế tiếp.' },
+  { type:'spell', name:'Suy yếu', cost:2, spell:'weaken', kw:[], desc:'Tướng địch -1 công.' },
+  { type:'spell', name:'Dồn lực', cost:1, spell:'surge', kw:[], desc:'Nhận thêm 2 năng lượng trong lượt này.' }
 ];
 
 const QUESTS = [
@@ -955,7 +975,13 @@ const STARTER_DECKS = [
   { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
     cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 3, 'Saigō Takamori': 1, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 2, 'Hiệu lệnh': 3, 'Cầu hồn': 2, 'Lính Chūbu': 3, 'Ngựa thuần chủng': 1, 'Sōhei tu sĩ': 1, 'Ō-yoroi': 1 } },
   { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
-    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2 } }
+    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2 } },
+  { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
+    cards: { 'Sanada Yukimura': 3, 'Ashigaru tiên phong': 3, 'Hộ giá tử sĩ': 3, 'Thân binh tuẫn tiết': 3, 'Võ sĩ tuẫn tiết': 3, 'Thị vệ trung thành': 2, 'Kỵ binh xung phong': 2, 'Akechi Mitsuhide': 2, 'Lính Kinai': 2, 'Hiến tế': 3, 'Cầu hồn': 2, 'Dạ tập': 2 } },
+  { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
+    cards: { 'Mochizuki Chiyome': 3, 'Thám báo': 3, 'Mōri Motonari': 3, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Hōjō Sōun': 2, 'Kobayakawa Takakage': 2, 'Lính Chūbu': 2, 'Lính Kinai': 1, 'Băng giá': 3, 'Suy yếu': 3, 'Hỏa công': 2, 'Mai phục': 2 } },
+  { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
+    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Lính Tōhoku': 2, 'Lính Kantō': 2, 'Dồn lực': 3, 'Hiệu lệnh': 3, 'Cầu hồn': 2, 'Tấm chắn gỗ': 1, 'Lá cờ dòng họ': 1 } },
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -1604,7 +1630,9 @@ function startTurn(side) {
   s.drumUsed = false;
   s.unitsThisTurn = 0;
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
-  s.energy = s.maxEnergy;
+  const extraEnergy = s.bonusEnergy || 0;
+  s.bonusEnergy = 0;
+  s.energy = Math.min(MAX_ENERGY, s.maxEnergy + extraEnergy);
   if (side === 'p') state.swapMode = false;
   if (side === 'p') {
     const chanters = s.field.filter(u => u && u.skill === 'chant').length;
@@ -1745,6 +1773,15 @@ function castSpellBase(side, hi) {
     if (side === 'p') s.faceHits = (s.faceHits || 0) + 1;
     state.fx.push({ side: side === 'p' ? 'e' : 'p', i: -1, text: '-' + c.dmg, kind: 'dmg' });
     log(`${c.name}: gây ${c.dmg} sát thương cho lãnh chúa đối phương.`);
+  } else if (c.spell === 'freeze') {
+    opp.field.forEach(x => { if (x) x.frozen = true; });
+    log(`${c.name}: tướng địch không thể tấn công lượt kế tiếp.`);
+  } else if (c.spell === 'weaken') {
+    opp.field.forEach(x => { if (x) x.atk = Math.max(0, x.atk - 1); });
+    log(`${c.name}: tướng địch -1 công.`);
+  } else if (c.spell === 'surge') {
+    s.energy = Math.min(MAX_ENERGY, s.energy + 2);
+    log(`${c.name}: thêm 2 năng lượng.`);
   } else if (c.spell === 'sacrifice') {
     const weakest = s.field.filter(Boolean).sort((a, b) => a.hp - b.hp)[0];
     dmgUnit(weakest, weakest.hp);
@@ -1936,6 +1973,10 @@ function onEnter(side, slot) {
       if (!me.field.some(x => x && x !== u)) { draw(side); log(`${u.name}: ${u.skillName}, đứng một mình nên rút 1 thẻ.`); }
       else log(`${u.name}: ${u.skillName}, có đồng minh nên không rút thẻ.`);
       break;
+    case 'ramp':
+      me.bonusEnergy = (me.bonusEnergy || 0) + 1;
+      log(`${u.name}: ${u.skillName}, lượt sau nhận thêm 1 năng lượng.`);
+      break;
     case 'drum':
       buffAllies(side, u, true);
       log(`${u.name}: ${u.skillName}, các tướng đồng minh khác +1 HP.`);
@@ -1961,6 +2002,7 @@ function attackPhase(side) {
   const opp = state[side === 'p' ? 'e' : 'p'];
   for (let i = 0; i < SLOTS; i++) {
     const u = me.field[i];
+    if (u && u.frozen) { u.frozen = false; log(`${u.name} bị đóng băng, không tấn công lượt này.`); continue; }
     if (!u || u.sick || u.hp <= 0) continue;
     state.fx.push({ side, i, kind: 'lunge' });
     if (hasKw(u, 'Xạ')) {
@@ -2029,6 +2071,7 @@ function cleanup() {
           state[s === 'p' ? 'e' : 'p'].field.forEach(x => { if (x) dmgUnit(x, 2); });
           log(`${u.name} tuẫn tiết, gây 2 sát thương cho mọi tướng đối phương.`);
         }
+        if (u.skill === 'legacy') { draw(s); log(`${u.name}: ${u.skillName}, rút 1 thẻ.`); }
         side.field.forEach(x => { if (x && x.skill === 'avenge') { x.atk += 1; log(`${x.name}: ${x.skillName}, +1 công.`); } });
       }
     });
@@ -2039,6 +2082,7 @@ function cleanup() {
   if (!state.over && (state.p.hp <= 0 || state.e.hp <= 0)) {
     state.over = true;
     const won = state.e.hp <= 0 && state.p.hp > 0;
+    recordResult(won, state.stage);
     state.result = won ? (state.deckOut === 'e' ? 'Chiến thắng! Địch đã hết bài.' : 'Chiến thắng!') : (state.deckOut === 'p' ? 'Thất bại! Bạn đã hết bài.' : (state.p.hp <= 0 && state.e.hp <= 0 ? 'Hòa!' : 'Thất bại! Lãnh chúa của bạn đã gục ngã.'));
     if (won && state.stage !== null && STAGE_OBJ(state.stage).ok(state)) {
       stars[state.stage] = 1;
@@ -2556,6 +2600,7 @@ document.getElementById('lobby').addEventListener('click', ev => {
   if (k === 'reset') return resetProgress();
   if (k === 'deck') return openDeck();
   if (k === 'wiki') return openWiki();
+  if (k === 'ach') return openAch();
 });
 document.getElementById('menuOverlay').addEventListener('click', ev => {
   if (ev.target.closest('[data-back]')) { showLobby(); return; }
@@ -2620,6 +2665,50 @@ loadProgress();
 loadStars();
 startFree('easy');
 showIntro();
+
+// ví: vàng và kim cương, lưu trong trình duyệt. Kim cương chỉ nhận từ thành tựu, không bán bằng tiền thật.
+const WALLET_KEY = 'cq_wallet';
+const ACHIEVEMENTS = [
+  { id: 'first', name: 'Trận thắng đầu tiên', reward: 10, ok: w => w.wins >= 1 },
+  { id: 'wins10', name: 'Thắng 10 trận', reward: 30, ok: w => w.wins >= 10 },
+  { id: 'stage10', name: 'Qua ải 10', reward: 20, ok: w => (w.bestStage || 0) >= 10 },
+  { id: 'stage30', name: 'Thống nhất thiên hạ (qua ải 30)', reward: 100, ok: w => (w.bestStage || 0) >= 30 },
+];
+let wallet = null;
+function loadWallet() {
+  try { wallet = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null'); } catch (e) { wallet = null; }
+  if (!wallet || typeof wallet !== 'object') wallet = {};
+  wallet.gold = wallet.gold || 0; wallet.diamonds = wallet.diamonds || 0;
+  wallet.wins = wallet.wins || 0; wallet.bestStage = wallet.bestStage || 0; wallet.done = wallet.done || {};
+}
+function saveWallet() { try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch (e) {} }
+function recordResult(won, stageIdx) {
+  if (!wallet) loadWallet();
+  if (won) {
+    wallet.wins += 1;
+    wallet.gold += stageIdx != null ? 20 : 15;
+    if (stageIdx != null) wallet.bestStage = Math.max(wallet.bestStage, stageIdx + 1);
+  }
+  ACHIEVEMENTS.forEach(a => {
+    if (!wallet.done[a.id] && a.ok(wallet)) {
+      wallet.done[a.id] = true; wallet.diamonds += a.reward;
+      log(`Thành tựu "${a.name}": +${a.reward} kim cương.`, 'sys');
+      setTimeout(() => showBanner('Thành tựu: ' + a.name), 600);
+    }
+  });
+  saveWallet();
+}
+function renderAch() {
+  if (!wallet) loadWallet();
+  document.getElementById('walletLine').innerHTML = `Vàng: <b style="color:#e0b35a">${wallet.gold}</b> · Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Thắng: ${wallet.wins} · Ải cao nhất: ${wallet.bestStage}`;
+  document.getElementById('achList').innerHTML = ACHIEVEMENTS.map(a => {
+    const done = !!wallet.done[a.id];
+    return `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 10px;margin:6px 0;border:1px solid ${done ? '#e0b35a' : '#5a4422'};border-radius:8px;opacity:${done ? 1 : .6}">
+      <span>${done ? '✔ ' : ''}${a.name}</span><b style="color:#8fd0ff">${a.reward} 💎</b></div>`;
+  }).join('');
+}
+function openAch() { renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
+document.getElementById('closeAchBtn').addEventListener('click', () => { document.getElementById('achOverlay').style.display = 'none'; });
 </script>
 <div style="position:fixed;bottom:2px;left:0;right:0;text-align:center;font-size:11px;opacity:.55;color:#d8cfb8;pointer-events:none;z-index:99">Hiệu ứng pixel: pixelfx (MIT), dựa trên Sprite Fusion VFX của Hugo Duprez (MIT).</div>
 </body>
