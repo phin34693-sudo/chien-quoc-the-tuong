@@ -228,6 +228,13 @@ button.small{padding:6px 12px;font-size:13px}
 .tt-hero:nth-child(4){animation-delay:.2s}
 .tt-hero:nth-child(5){animation-delay:.25s}
 @keyframes ttRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+body.bf-night #app{background:linear-gradient(rgba(6,8,30,.55),rgba(6,8,30,.55)),radial-gradient(ellipse at 50% 20%,#2b3a7a 0%,#0b0f24 70%)}
+body.bf-snow #app{background:linear-gradient(rgba(20,30,50,.3),rgba(20,30,50,.3)),linear-gradient(180deg,#dfeaf5 0%,#7f9bbd 60%,#2d3f5c 100%)}
+body.bf-ember #app{background:linear-gradient(rgba(20,4,0,.45),rgba(20,4,0,.45)),radial-gradient(ellipse at 50% 80%,#c2410c 0%,#5a1408 55%,#140302 100%)}
+body.fr-gold .card{box-shadow:inset 0 0 0 2px #e0b35a,0 0 10px rgba(224,179,90,.45)}
+body.fr-jade .card{box-shadow:inset 0 0 0 2px #6fd3a0,0 0 10px rgba(111,211,160,.45)}
+body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59,.5)}
+#shopOverlay .shop-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border:1px solid #5a4422;border-radius:8px}
 @keyframes introIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #introBtn{display:none}
 .banner{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;font-size:clamp(20px,5vw,36px);font-weight:900;letter-spacing:4px;color:#f5e7c0;text-shadow:0 0 16px #000;opacity:0;white-space:nowrap}
@@ -479,6 +486,7 @@ button.small{padding:6px 12px;font-size:13px}
     <button class="lb-nav" data-lb="deck">Bộ bài</button>
     <button class="lb-nav" data-lb="wiki">Thư viện thẻ</button>
     <button class="lb-nav" data-lb="ach">Thành tựu &amp; ví</button>
+    <button class="lb-nav" data-lb="shop">Chợ</button>
     <button class="lb-nav" data-lb="help">Cách chơi</button>
     <button class="lb-nav" data-lb="sound" id="lbSound">Âm thanh: bật</button>
     <button class="lb-nav" data-lb="reset" id="lbReset">Đặt lại tiến trình</button>
@@ -549,6 +557,15 @@ button.small{padding:6px 12px;font-size:13px}
     <h2>THÀNH TỰU</h2>
     <div id="walletLine" class="note" style="text-align:center;margin-bottom:12px"></div>
     <div id="questList"></div><h3 style="margin:10px 0 2px">Thành tựu</h3><div id="achList" style="max-height:34vh;overflow:auto;padding-right:4px"></div>
+  </div>
+</div>
+<div id="shopOverlay" class="ov">
+  <div class="panel" style="max-width:520px">
+    <button class="ghost small closeX" id="closeShopBtn" aria-label="Đóng">✕</button>
+    <h2>CHỢ</h2>
+    <div id="shopLine" class="note" style="text-align:center;margin-bottom:6px"></div>
+    <div class="note" style="text-align:center;margin-top:0">Mua bằng kim cương kiếm được từ thành tựu và nhiệm vụ. Không mua bằng tiền thật.</div>
+    <div id="shopList" style="max-height:60vh;overflow:auto;padding-right:4px"></div>
   </div>
 </div>
 <div id="deckOverlay" class="ov">
@@ -2668,6 +2685,7 @@ document.getElementById('lobby').addEventListener('click', ev => {
   if (k === 'deck') return openDeck();
   if (k === 'wiki') return openWiki();
   if (k === 'ach') return openAch();
+  if (k === 'shop') return openShop();
 });
 document.getElementById('menuOverlay').addEventListener('click', ev => {
   if (ev.target.closest('[data-back]')) { showLobby(); return; }
@@ -2771,7 +2789,7 @@ function rollPeriods() {
 function loadWallet() {
   try { wallet = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null'); } catch (e) { wallet = null; }
   if (!wallet || typeof wallet !== 'object') wallet = {};
-  const defaults = { bestSpells: 0, wqdone: 0, goldEarned: 0, qdone: 0, gold: 0, diamonds: 0, wins: 0, bestStage: 0, battles: 0, kills: 0, bestKills: 0, plays: 0, spells: 0, face: 0, pairs: 0, dk: 0, lk: 0, cc: 0, promos: 0, stages: 0, bestHp: 0, cards: {}, cleared: {}, flawless: {}, stageWins: {}, leadWins: {}, done: {} };
+  const defaults = { owned: {}, equip: {}, bestSpells: 0, wqdone: 0, goldEarned: 0, qdone: 0, gold: 0, diamonds: 0, wins: 0, bestStage: 0, battles: 0, kills: 0, bestKills: 0, plays: 0, spells: 0, face: 0, pairs: 0, dk: 0, lk: 0, cc: 0, promos: 0, stages: 0, bestHp: 0, cards: {}, cleared: {}, flawless: {}, stageWins: {}, leadWins: {}, done: {} };
   Object.keys(defaults).forEach(k => { if (wallet[k] === undefined) wallet[k] = defaults[k]; });
   rollPeriods();
 }
@@ -2880,7 +2898,58 @@ function renderAch() {
   }).join('');
 }
 function openAch() { hideAll(); renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
+const SHOP_KINDS = { bf: 'Sàn đấu', fr: 'Khung thẻ' };
+const SHOP_ITEMS = [
+  { id: 'bf_def', kind: 'bf', cls: null, name: 'Sàn gốc', cost: 0, desc: 'Giao diện sàn đấu mặc định' },
+  { id: 'bf_night', kind: 'bf', cls: 'bf-night', name: 'Đêm Kyoto', cost: 40, desc: 'Sàn đấu xanh đêm' },
+  { id: 'bf_snow', kind: 'bf', cls: 'bf-snow', name: 'Tuyết Echigo', cost: 60, desc: 'Sàn đấu phủ tuyết' },
+  { id: 'bf_ember', kind: 'bf', cls: 'bf-ember', name: 'Lửa Honnō-ji', cost: 80, desc: 'Sàn đấu rực lửa' },
+  { id: 'fr_def', kind: 'fr', cls: null, name: 'Khung gốc', cost: 0, desc: 'Viền thẻ mặc định' },
+  { id: 'fr_gold', kind: 'fr', cls: 'fr-gold', name: 'Khung vàng', cost: 30, desc: 'Viền thẻ ánh vàng' },
+  { id: 'fr_jade', kind: 'fr', cls: 'fr-jade', name: 'Khung ngọc', cost: 50, desc: 'Viền thẻ xanh ngọc' },
+  { id: 'fr_crimson', kind: 'fr', cls: 'fr-crimson', name: 'Khung đỏ thẫm', cost: 70, desc: 'Viền thẻ đỏ thẫm' },
+];
+function applySkins() {
+  if (!wallet) loadWallet();
+  SHOP_ITEMS.forEach(it => { if (it.cls) document.body.classList.remove(it.cls); });
+  Object.values(wallet.equip || {}).forEach(cls => { if (cls) document.body.classList.add(cls); });
+}
+function renderShop() {
+  if (!wallet) loadWallet();
+  document.getElementById('shopLine').innerHTML = `Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Vàng: <b style="color:#e0b35a">${wallet.gold}</b>`;
+  document.getElementById('shopList').innerHTML = Object.keys(SHOP_KINDS).map(k => {
+    const rows = SHOP_ITEMS.filter(x => x.kind === k).map(it => {
+      const owned = it.cost === 0 || wallet.owned[it.id];
+      const on = (wallet.equip[k] || null) === it.cls;
+      const label = on ? 'Đang dùng' : (owned ? 'Trang bị' : `Mua · ${it.cost} 💎`);
+      return `<div class="shop-row" style="border-color:${on ? '#e0b35a' : '#5a4422'}"><span><b>${it.name}</b><br><span class="note">${it.desc}</span></span><button class="ghost small" data-shop="${it.id}" ${on ? 'disabled' : ''}>${label}</button></div>`;
+    }).join('');
+    return `<h3 style="margin:10px 0 2px">${SHOP_KINDS[k]}</h3>${rows}`;
+  }).join('');
+}
+function shopClick(id) {
+  if (!wallet) loadWallet();
+  const it = SHOP_ITEMS.find(x => x.id === id);
+  if (!it) return;
+  const owned = it.cost === 0 || wallet.owned[it.id];
+  if (!owned) {
+    if (wallet.diamonds < it.cost) { showBanner('Chưa đủ kim cương'); renderShop(); return; }
+    wallet.diamonds -= it.cost;
+    wallet.owned[it.id] = true;
+  }
+  wallet.equip[it.kind] = it.cls;
+  saveWallet();
+  applySkins();
+  renderShop();
+}
+function openShop() { hideAll(); renderShop(); document.getElementById('shopOverlay').style.display = 'flex'; }
 document.getElementById('closeAchBtn').addEventListener('click', () => { document.getElementById('achOverlay').style.display = 'none'; showLobby(); });
+document.getElementById('closeShopBtn').addEventListener('click', () => { document.getElementById('shopOverlay').style.display = 'none'; showLobby(); });
+document.getElementById('shopList').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-shop]');
+  if (b && !b.disabled) shopClick(b.dataset.shop);
+});
+applySkins();
 buildAch();
 
 </script>
