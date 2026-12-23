@@ -155,6 +155,11 @@ button.small{padding:6px 12px;font-size:13px}
 .fd-stack{position:absolute;inset:0;pointer-events:none}
 .fd-stack .fd{position:absolute;left:calc(50% - 20px + var(--i) * 3px);top:calc(50% - 28px - var(--i) * 3px)}
 #zDeck>span,#zDeck>b{position:relative;z-index:1}
+#zDeck{min-height:150px}
+#zDeckFx .fd{width:80px;height:112px;border-width:3px;border-radius:9px;box-shadow:inset 0 0 0 3px #120d09,0 4px 8px rgba(0,0,0,.6)}
+#zDeckFx .fd{left:calc(50% - 40px + var(--i) * 6px);top:calc(50% - 56px - var(--i) * 5px)}
+#zDeckFx .fd::after{width:24px;height:24px;border-width:3px}
+#zDeck>span.zl,#zDeck>b{background:rgba(10,8,14,.78);border-radius:6px;padding:1px 8px}
 .fd.mini{width:12px;height:17px;border-width:1px;border-radius:3px;margin-left:2px;vertical-align:middle;box-shadow:none}
 .fd.mini::after{width:5px;height:5px;border-width:1px}
 .fd-row{display:inline-flex;align-items:center;margin-left:8px}
