@@ -150,6 +150,14 @@ button.small{padding:6px 12px;font-size:13px}
 .panel-info .zones{order:1}
 #zGrave{order:-1;background:linear-gradient(180deg,#3a3a3a,#1c1c1c)}
 #zDeck{background:repeating-linear-gradient(45deg,#2a1d10 0 6px,#1d140a 6px 12px);border:2px solid #c9a24a}
+.fd{display:inline-block;position:relative;width:40px;height:56px;border-radius:6px;border:2px solid #c9a24a;background:repeating-linear-gradient(45deg,#3a2a14 0 5px,#241a0c 5px 10px);box-shadow:inset 0 0 0 2px #120d09,0 2px 4px rgba(0,0,0,.5)}
+.fd::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #e0b35a;background:#2a1d10}
+.fd-stack{position:absolute;inset:0;pointer-events:none}
+.fd-stack .fd{position:absolute;left:calc(50% - 20px + var(--i) * 3px);top:calc(50% - 28px - var(--i) * 3px)}
+#zDeck>span,#zDeck>b{position:relative;z-index:1}
+.fd.mini{width:12px;height:17px;border-width:1px;border-radius:3px;margin-left:2px;vertical-align:middle;box-shadow:none}
+.fd.mini::after{width:5px;height:5px;border-width:1px}
+.fd-row{display:inline-flex;align-items:center;margin-left:8px}
 .zone{min-height:72px;flex-direction:column;justify-content:center;gap:2px;text-align:center}
 .lobby{position:fixed;inset:0;z-index:12;display:none;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:0;padding:0;text-align:left;overflow:hidden;background:#0a0d12 url('img/bg-sanh.png') center/cover no-repeat;image-rendering:pixelated}
 .lb-art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -339,7 +347,7 @@ body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59
     </div>
 
     <div class="lanes">
-      <div class="lane-label"><span>Sân đối phương</span><span id="eInfo"></span></div>
+      <div class="lane-label"><span>Sân đối phương</span><span id="eInfo"></span><span class="fd-row" id="eHand"></span></div>
       <div class="field" id="eField"></div>
       <div class="divider"></div>
       <div class="field" id="pField"></div>
@@ -351,7 +359,7 @@ body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59
         <div class="label" style="text-align:center">Năng lượng</div>
         <div class="energy" id="energy"></div>
         <div class="zones">
-          <div class="zone" id="zDeck"><span class="zl">Bộ bài</span><b id="zDeckN">0</b><div class="tip" id="tDeck"></div></div>
+          <div class="zone" id="zDeck"><div class="fd-stack" id="zDeckFx"></div><span class="zl">Bộ bài</span><b id="zDeckN">0</b><div class="tip" id="tDeck"></div></div>
           <div class="zone" id="zGrave"><span class="zl">Mộ</span><b id="zGraveN">0</b><div class="tip" id="tGrave"></div></div>
         </div>
         <div class="info-line" id="cmdInfo"></div>
@@ -2556,6 +2564,8 @@ function render() {
   document.getElementById('hand').innerHTML = p.hand.map((c, i) => cardHtml(c, i)).join('');
 
   document.getElementById('zDeckN').textContent = p.deck.length;
+  document.getElementById('zDeckFx').innerHTML = Array.from({ length: Math.min(3, p.deck.length) }, (_, i) => `<i class="fd" style="--i:${i}"></i>`).join('');
+  document.getElementById('eHand').innerHTML = Array.from({ length: Math.min(8, e.hand.length) }, () => '<i class="fd mini"></i>').join('');
   document.getElementById('zGraveN').textContent = p.grave.length;
   document.getElementById('tDeck').innerHTML = `Còn <b>${p.deck.length}</b> lá trong bộ bài.<br>Hết bài khi cần rút là thua.`;
   document.getElementById('tGrave').innerHTML = p.grave.length ? `<b>${p.grave.length}</b> lá trong mộ:<br>` + p.grave.map(c => c.name).join('<br>') : 'Mộ đang trống.';
