@@ -326,6 +326,30 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 #upList .shop-row{gap:8px}
 #hand .card .cname{padding-left:1px;padding-right:1px;letter-spacing:0;overflow-wrap:anywhere}
 @media (min-width:700px) and (max-height:760px){.lb-side{gap:4px !important}.lb-nav{padding:5px 12px;font-size:13px}}
+
+/* sân đấu có hình tướng */
+.uart{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse 46% 9% at 50% 93%,rgba(0,0,0,.6),transparent 100%)}
+.uart img{height:100%;width:100%;object-fit:contain;image-rendering:pixelated;animation:idle 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes idle{50%{transform:scaleY(1.035)}}
+@media(min-width:700px){
+  .unit{height:clamp(112px,calc((100vh - 430px)/2),176px);min-height:0;padding:5px 6px;position:relative;overflow:hidden}
+  .unit .uname{font-size:12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .unit .ustats{margin:0;font-size:15px;font-weight:800;justify-content:space-between}
+  .unit .ustats span{background:rgba(0,0,0,.65);border-radius:8px;padding:0 6px}
+  .unit .skill{font-size:10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+  .unit .gear:empty{display:none}
+  .unit .gear{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:700px) and (max-height:720px){
+  .unit .skill{display:none}
+  .unit .ustats{position:absolute;left:5px;right:5px;bottom:4px;z-index:1}
+  .unit .uname{font-size:11px;position:relative;z-index:1;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000}
+  .uart img{scale:1.08;transform-origin:50% 100%}
+}
+.unit.shield{box-shadow:0 0 0 2px #7fd8ff,0 0 14px rgba(127,216,255,.55)}
+.unit.hurt .uart img{animation:hurt .45s}
+@keyframes hurt{0%,60%{filter:brightness(2.2) sepia(1) hue-rotate(-50deg) saturate(4)}30%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.card .art .glyph{font-size:38px;position:relative;top:-6px;line-height:1;color:#f6e3ad;text-shadow:0 0 14px rgba(255,200,80,.55),0 3px 4px #000;font-family:'Yu Mincho','Noto Serif CJK JP',serif}
 </style>
 </head>
 <body>
@@ -2628,8 +2652,9 @@ function slotHtml(u, side, i, target) {
   const sprites = liveFx.filter(f => f.side === side && f.i === i).map(f => spriteHtml(f.name, (performance.now() - f.start) / 1000, false)).join('');
   let inner = '';
   if (u) {
-    inner = `<div class="unit ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''}" title="${u.desc}">
+    inner = `<div class="unit ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''}" title="${u.desc}">
       <div class="uname">${u.name}${u.barrier ? ' 🛡' : ''}</div>
+      <div class="uart">${u.img ? `<img src="${u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : ''}</div>
       <div class="ustats"><span class="atk">⚔ ${u.atk}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       <div class="gear">${Object.values(u.gear || {}).map(g => g.name).join(' · ')}</div>
@@ -2638,6 +2663,12 @@ function slotHtml(u, side, i, target) {
   return `<div class="slot ${target ? 'target' : ''}" data-side="${side}" data-i="${i}">${inner}${dmgs}${sprites}</div>`;
 }
 
+const SPELL_GLYPH = { boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
+function glyphOf(c, isEquip) {
+  if (!isEquip) return SPELL_GLYPH[c.spell] || '令';
+  const slot = (c.slot || '').toLowerCase();
+  return slot.includes('khí') ? '刀' : slot.includes('giáp') ? '鎧' : slot.includes('ngựa') || slot.includes('cưỡi') ? '馬' : '宝';
+}
 function cardHtml(c, i) {
   const isEquip = c.type === 'equip';
   if (isEquip) c = Object.assign({}, c, { type: 'spell' });
@@ -2645,7 +2676,7 @@ function cardHtml(c, i) {
   const can = c.cost <= state.p.energy && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length);
   const initials = c.name.split(' ').map(w => w[0]).join('');
   const art = `<div class="art" style="background:linear-gradient(160deg,${isEquip ? '#2a5a3a' : COST_BG[c.cost]},${isEquip ? '#0c1e12' : '#100c08'})">${
-    c.type === 'spell' ? (isEquip ? 'TRANG BỊ' : 'LỆNH') : (c.img ? `<img src="${c.img}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
+    c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${c.img}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }</div>`;
   if (c.type === 'spell') {
     return `<div class="card ${isEquip ? 'equip' : 'spell'} ${can ? '' : 'dim'}" data-hi="${i}">
