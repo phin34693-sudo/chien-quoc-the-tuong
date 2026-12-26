@@ -253,7 +253,7 @@ body[class*="bf-"] #pField{background:rgba(20,70,130,.22);border-radius:10px;pad
 body.fr-gold .card{box-shadow:inset 0 0 0 2px #e0b35a,0 0 10px rgba(224,179,90,.45)}
 body.fr-jade .card{box-shadow:inset 0 0 0 2px #6fd3a0,0 0 10px rgba(111,211,160,.45)}
 body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59,.5)}
-#shopOverlay .shop-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border:1px solid #5a4422;border-radius:8px}
+#upList .shop-row,#shopOverlay .shop-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border:1px solid #5a4422;border-radius:8px}
 @keyframes introIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #introBtn{display:none}
 .banner{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;font-size:clamp(20px,5vw,36px);font-weight:900;letter-spacing:4px;color:#f5e7c0;text-shadow:0 0 16px #000;opacity:0;white-space:nowrap}
@@ -282,6 +282,50 @@ body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59
 .tut{outline:3px solid #ffd54a !important;outline-offset:3px;animation:tutPulse 1.1s ease-in-out infinite}
 @keyframes tutPulse{50%{outline-color:transparent}}
 .cname{white-space:normal !important;line-height:1.15;font-size:10px}
+
+/* bố cục máy tính: cả sân và tay bài nằm gọn trong màn hình */
+@media (min-width:700px){
+body{padding:4px}
+#app{gap:4px}
+#hint{padding:3px 12px;font-size:13px}
+.arena{padding:8px}
+.side{gap:6px}
+.lanes{gap:4px}
+.slot{min-height:100px}
+.hand{min-height:0;padding-top:12px;padding-bottom:4px;gap:10px;flex-wrap:nowrap}
+#hand .card{width:112px}
+#hand .card .art{height:74px}
+#hand .card .art img{width:74px !important;height:74px !important}
+#hand .card .cdesc,#hand .card .clore{display:none}
+#hand .card:hover .cdesc{display:block;position:absolute;left:-34px;right:-34px;bottom:calc(100% + 8px);margin:0;padding:8px 10px;background:#15102a;border:2px solid #e0b35a;border-radius:10px;font-size:12px;line-height:1.4;z-index:20;box-shadow:0 6px 16px rgba(0,0,0,.7)}
+}
+@media (min-width:700px) and (max-height:820px){
+header h1{font-size:16px}
+#zDeck{min-height:96px}
+#zDeckFx .fd{width:56px;height:78px;left:calc(50% - 28px + var(--i) * 5px);top:calc(50% - 39px - var(--i) * 4px)}
+#zDeckFx .fd::after{width:16px;height:16px}
+.orb{width:70px;height:70px}
+}
+@media (min-width:700px) and (max-height:720px){
+.side .btn,.side button{padding:6px 8px;font-size:13px;line-height:1.25}
+.side{gap:4px}
+.zones{display:grid !important;grid-template-columns:1fr 1fr;gap:6px}
+.zones .zone{min-height:74px !important;min-width:0;padding:4px 2px}
+#zDeckFx .fd{width:40px;height:56px;left:calc(50% - 20px + var(--i) * 3px);top:calc(50% - 28px - var(--i) * 3px)}
+}
+body.cb-wave .fd,.sw.cb-wave .fd{background:radial-gradient(circle at 50% 100%,#123041 0 20%,#7fc3d6 21% 26%,#1d4a63 27% 48%,#7fc3d6 49% 54%,#1d4a63 55%) 0 0/22px 13px;border-color:#9fd3e0}
+body.cb-hemp .fd,.sw.cb-hemp .fd{background:repeating-linear-gradient(60deg,transparent 0 9px,#e0b35a 9px 10px),repeating-linear-gradient(-60deg,transparent 0 9px,#e0b35a 9px 10px),#7a1f22;border-color:#e0b35a}
+body.cb-night .fd,.sw.cb-night .fd{background:radial-gradient(circle at 62% 30%,#ffe9a8 0 16%,transparent 17%),linear-gradient(180deg,#241f57,#0b0a22);border-color:#c9c2ff}
+body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-wave .fd::after{display:none}
+.sw.cb-base .fd,.sw.cb-hemp .fd{border-color:#e0b35a}
+.sw.cb-base .fd{background:repeating-linear-gradient(45deg,#3a2a14 0 5px,#241a0c 5px 10px)}
+.sw.cb-base .fd::after,.sw.cb-hemp .fd::after{display:block}
+#shopOverlay .sw .fd{width:34px;height:47px}
+#upList .shop-row,#shopOverlay .shop-row{text-align:left}
+#bkText{width:100%;height:120px;background:#0f0b1c;color:#f1e9d2;border:1px solid #5a4422;border-radius:8px;padding:8px;font-size:12px}
+#upList .shop-row{gap:8px}
+#hand .card .cname{padding-left:1px;padding-right:1px;letter-spacing:0;overflow-wrap:anywhere}
+@media (min-width:700px) and (max-height:760px){.lb-side{gap:4px !important}.lb-nav{padding:5px 12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -506,6 +550,8 @@ body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59
     <button class="lb-nav" data-lb="wiki">Thư viện thẻ</button>
     <button class="lb-nav" data-lb="ach">Thành tựu &amp; ví</button>
     <button class="lb-nav" data-lb="shop">Chợ</button>
+    <button class="lb-nav" data-lb="up">Nâng cấp thẻ</button>
+    <button class="lb-nav" data-lb="backup">Sao lưu</button>
     <button class="lb-nav" data-lb="help">Cách chơi</button>
     <button class="lb-nav" data-lb="sound" id="lbSound">Âm thanh: bật</button>
     <button class="lb-nav" data-lb="reset" id="lbReset">Đặt lại tiến trình</button>
@@ -585,6 +631,25 @@ body.fr-crimson .card{box-shadow:inset 0 0 0 2px #b4233b,0 0 10px rgba(180,35,59
     <div id="shopLine" style="text-align:left;font-size:20px;font-weight:700;margin:6px 0 10px;letter-spacing:.5px"></div>
     <div class="note" style="text-align:center;margin-top:0">Mua bằng kim cương kiếm được từ thành tựu và nhiệm vụ. Không mua bằng tiền thật.</div>
     <div id="shopList" style="max-height:60vh;overflow:auto;padding-right:4px"></div>
+  </div>
+</div>
+<div id="upOverlay" class="ov">
+  <div class="panel" style="max-width:560px">
+    <button class="ghost small closeX" id="closeUpBtn" aria-label="Đóng">✕</button>
+    <h2>NÂNG CẤP THẺ</h2>
+    <div id="upLine" style="text-align:left;font-size:20px;font-weight:700;margin:6px 0"></div>
+    <div class="note" style="margin-top:0">Cấp ★ thêm 1 HP (100 vàng), cấp ★★ thêm 1 công (250 vàng). Chỉ có tác dụng trong Chiến dịch.</div>
+    <div id="upList" style="max-height:55vh;overflow:auto;padding-right:4px"></div>
+  </div>
+</div>
+<div id="bkOverlay" class="ov">
+  <div class="panel" style="max-width:520px">
+    <button class="ghost small closeX" id="closeBkBtn" aria-label="Đóng">✕</button>
+    <h2>SAO LƯU TIẾN TRÌNH</h2>
+    <div class="note" style="margin-top:0">Bấm Tạo mã rồi chép lại và cất giữ. Muốn khôi phục thì dán mã vào ô và bấm Khôi phục (tiến trình hiện tại sẽ bị thay).</div>
+    <textarea id="bkText" spellcheck="false"></textarea>
+    <div class="modes"><button id="bkMake">Tạo mã</button><button class="ghost" id="bkLoad">Khôi phục</button></div>
+    <div id="bkMsg" class="note"></div>
   </div>
 </div>
 <div id="deckOverlay" class="ov">
@@ -827,28 +892,50 @@ const CARD_POOL = [
   { type:'spell', name:'Tập kích', cost:4, spell:'face', dmg:4, kw:[],
     desc:'Gây 4 sát thương thẳng cho lãnh chúa địch.',
     lore:'Cả đội đánh thẳng vào thành chính.' },
-  { name:'Sen no Rikyū', cost:2, atk:1, hp:3, skill:'tea', skillName:'Trà đạo', kw:[], desc:'Khi vào sân, hồi 2 HP cho đồng minh bị thương yếu nhất.' },
-  { name:'Sasaki Kojirō', cost:2, atk:2, hp:2, skill:'ronin', skillName:'Lãng nhân', pair:['Miyamoto Musashi'], kw:['Xung trận'], desc:'Khi vào sân mà không có đồng minh nào khác trên sân thì rút 1 thẻ.' },
-  { name:'Hōjō Ujimasa', cost:3, atk:3, hp:4, skill:'breach', skillName:'Phá vây', kw:['Bền'], desc:'Tướng bền bỉ, có Bền.' },
-  { name:'Mori Ranmaru', cost:2, atk:2, hp:2, skill:'arrow', skillName:'Cung thủ', pair:['Oda Nobunaga'], kw:['Xạ'], desc:'Khi vào sân, gây 1 sát thương cho tướng đối diện.' },
-  { name:'Nabeshima Naoshige', cost:3, atk:3, hp:3, skill:'scoutRegion', skillName:'Dò đường', kw:[], desc:'Khi vào sân, rút 1 thẻ nếu có tướng cùng vùng trên sân.' },
-  { name:'Ukita Hideie', cost:4, atk:4, hp:5, skill:'fortify', skillName:'Trấn giữ', kw:['Chắn'], desc:'Trấn giữ, có Chắn.' },
-  { name:'Sakakibara Yasumasa', cost:2, atk:1, hp:4, skill:'regionGuard', skillName:'Trấn thủ', kw:[], desc:'Trấn thủ cho hàng phòng ngự cùng vùng.' },
-  { type:'spell', name:'Hiến tế', cost:1, spell:'sacrifice', kw:[], desc:'Tướng yếu nhất của bạn hy sinh, rút thêm 2 thẻ.' },
-  { type:'spell', name:'Dạ tập', cost:3, spell:'snipe', kw:[], desc:'Gây 3 sát thương cho tướng địch yếu nhất.' },
-  { type:'equip', name:'Đoản đao', slot:'Vũ khí', cost:1, bonusAtk:1, bonusHp:0, kw:[], desc:'Trang bị: +1 công.' },
-  { type:'equip', name:'Tấm chắn gỗ', slot:'Giáp', cost:1, bonusAtk:0, bonusHp:1, kw:[], desc:'Trang bị: +1 HP.' },
-  { type:'equip', name:'Súng hỏa mai', slot:'Vũ khí', cost:3, bonusAtk:1, bonusHp:0, grant:'Xạ', kw:['Xạ'], desc:'Trang bị: +1 công và có Xạ.' },
-  { type:'equip', name:'Lá cờ dòng họ', slot:'Ngựa', cost:2, bonusAtk:0, bonusHp:2, kw:[], desc:'Trang bị: +2 HP.' },
-  { name:'Ashigaru tiên phong', cost:1, atk:1, hp:2, skill:'legacy', skillName:'Di sản', kw:[], desc:'Khi bị hạ, rút 1 thẻ.' },
-  { name:'Hộ giá tử sĩ', cost:2, atk:2, hp:2, skill:'legacy', skillName:'Di sản', kw:['Chắn'], desc:'Khi bị hạ, rút 1 thẻ. Có Chắn.' },
-  { name:'Thân binh tuẫn tiết', cost:3, atk:3, hp:2, skill:'legacy', skillName:'Di sản', kw:['Tuẫn tiết'], desc:'Khi bị hạ, rút 1 thẻ và gây 2 sát thương cho mọi tướng đối phương.' },
-  { name:'Thám báo', cost:2, atk:1, hp:3, skill:'scout', skillName:'Trinh sát', kw:[], desc:'Khi vào sân, rút 1 thẻ.' },
-  { name:'Thợ rèn Sakai', cost:2, atk:1, hp:3, skill:'ramp', skillName:'Tích trữ', kw:[], desc:'Khi vào sân, lượt sau nhận thêm 1 năng lượng.' },
-  { name:'Phu mỏ Iwami', cost:1, atk:1, hp:2, skill:'ramp', skillName:'Tích trữ', kw:[], desc:'Khi vào sân, lượt sau nhận thêm 1 năng lượng.' },
-  { type:'spell', name:'Băng giá', cost:3, spell:'freeze', kw:[], desc:'Tướng địch không thể tấn công ở lượt kế tiếp.' },
-  { type:'spell', name:'Suy yếu', cost:2, spell:'weaken', kw:[], desc:'Tướng địch -1 công.' },
-  { type:'spell', name:'Dồn lực', cost:1, spell:'surge', kw:[], desc:'Nhận thêm 2 năng lượng trong lượt này.' }
+  { name:'Sen no Rikyū', cost:2, atk:1, hp:3, skill:'tea', skillName:'Trà đạo', kw:[], desc:'Khi vào sân, hồi 2 HP cho đồng minh bị thương yếu nhất.', lore:'Bậc thầy trà đạo phục vụ Nobunaga và Hideyoshi.', img:'img/v14.png' },
+  { name:'Sasaki Kojirō', cost:2, atk:2, hp:2, skill:'ronin', skillName:'Lãng nhân', pair:['Miyamoto Musashi'], kw:['Xung trận'], desc:'Khi vào sân mà không có đồng minh nào khác thì rút 1 thẻ. Xung trận.', lore:'Kiếm khách nổi tiếng với trận đấu trên đảo Ganryū.', img:'img/v15.png' },
+  { name:'Hōjō Ujimasa', cost:3, atk:3, hp:4, skill:'breach', skillName:'Phá vây', kw:['Bền'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch. Bền.', lore:'Chủ nhà Hậu Hōjō ở Odawara.', img:'img/v16.png' },
+  { name:'Mori Ranmaru', cost:2, atk:2, hp:2, skill:'arrow', skillName:'Cung thủ', pair:['Oda Nobunaga'], kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Cận thần trẻ của Nobunaga, ngã xuống ở Honnō-ji.', img:'img/v17.png' },
+  { name:'Nabeshima Naoshige', cost:3, atk:3, hp:3, skill:'scoutRegion', skillName:'Dò đường', kw:[], desc:'Khi vào sân: rút 1 thẻ nếu có tướng cùng vùng trên sân.', lore:'Trụ cột của xứ Hizen.', img:'img/v18.png' },
+  { name:'Ukita Hideie', cost:4, atk:4, hp:5, skill:'fortify', skillName:'Trấn giữ', kw:['Chắn'], desc:'Khi vào sân: tướng cùng phe ở ô cạnh nhận Chắn. Chắn.', lore:'Đại lão trẻ nhất dưới thời Hideyoshi.', img:'img/v19.png' },
+  { name:'Sakakibara Yasumasa', cost:2, atk:1, hp:4, skill:'regionGuard', skillName:'Trấn thủ', kw:[], desc:'Khi vào sân: nếu có tướng cùng vùng trên sân thì có Chắn.', lore:'Một trong bốn đại tướng của Tokugawa.', img:'img/v20.png' },
+  { type:'spell', name:'Hiến tế', cost:1, spell:'sacrifice', kw:[], desc:'Tướng yếu nhất của bạn hy sinh, rút thêm 2 thẻ.', lore:'Một người ngã xuống để cả đội có đường đi.' },
+  { type:'spell', name:'Dạ tập', cost:3, spell:'snipe', kw:[], desc:'Gây 3 sát thương cho tướng địch yếu nhất.', lore:'Đánh úp trong đêm, kẻ yếu gục trước.' },
+  { type:'equip', name:'Đoản đao', slot:'Vũ khí', cost:1, bonusAtk:1, bonusHp:0, kw:[], desc:'Trang bị: +1 công.', lore:'Dao ngắn giắt lưng của võ sĩ.' },
+  { type:'equip', name:'Tấm chắn gỗ', slot:'Giáp', cost:1, bonusAtk:0, bonusHp:1, kw:[], desc:'Trang bị: +1 HP.', lore:'Tấm ván dựng trước đội hình.' },
+  { type:'equip', name:'Súng hỏa mai', slot:'Vũ khí', cost:3, bonusAtk:1, bonusHp:0, grant:'Xạ', kw:['Xạ'], desc:'Trang bị: +1 công và có Xạ.', lore:'Súng truyền từ Tanegashima.' },
+  { type:'equip', name:'Lá cờ dòng họ', slot:'Ngựa', cost:2, bonusAtk:0, bonusHp:2, kw:[], desc:'Trang bị: +2 HP.', lore:'Cờ còn đứng thì quân chưa lui.' },
+  { name:'Ashigaru tiên phong', cost:1, atk:1, hp:2, skill:'legacy', skillName:'Di sản', kw:[], desc:'Khi bị hạ, rút 1 thẻ.', lore:'Bộ binh đi đầu, mở đường bằng chính mình.', img:'img/v21.png' },
+  { name:'Hộ giá tử sĩ', cost:2, atk:2, hp:2, skill:'legacy', skillName:'Di sản', kw:['Chắn'], desc:'Khi bị hạ, rút 1 thẻ. Có Chắn.', lore:'Thề giữ chủ tướng đến hơi cuối.', img:'img/v22.png' },
+  { name:'Thân binh tuẫn tiết', cost:3, atk:3, hp:2, skill:'legacy', skillName:'Di sản', kw:['Tuẫn tiết'], desc:'Khi bị hạ, rút 1 thẻ và gây 2 sát thương cho mọi tướng đối phương.', lore:'Không để địch bắt sống.', img:'img/v23.png' },
+  { name:'Thám báo', cost:2, atk:1, hp:3, skill:'scout', skillName:'Trinh sát', kw:[], desc:'Khi vào sân, rút 1 thẻ.', lore:'Đi trước quân nửa ngày đường.', img:'img/v24.png' },
+  { name:'Thợ rèn Sakai', cost:2, atk:1, hp:3, skill:'ramp', skillName:'Tích trữ', kw:[], desc:'Khi vào sân: từ lượt sau nhận thêm 1 năng lượng.', lore:'Phố Sakai nổi tiếng rèn đao và súng.', img:'img/v25.png' },
+  { name:'Phu mỏ Iwami', cost:1, atk:1, hp:2, skill:'ramp', skillName:'Tích trữ', kw:[], desc:'Khi vào sân: từ lượt sau nhận thêm 1 năng lượng.', lore:'Mỏ bạc Iwami nuôi cả một đạo quân.', img:'img/v26.png' },
+  { type:'spell', name:'Băng giá', cost:3, spell:'freeze', kw:[], desc:'Mọi tướng địch trên sân không thể tấn công ở lượt kế tiếp.', lore:'Tuyết phủ, quân địch không nhấc nổi chân.' },
+  { type:'spell', name:'Suy yếu', cost:2, spell:'weaken', kw:[], desc:'Mọi tướng địch trên sân -1 công.', lore:'Tin đồn làm quân địch nhụt chí.' },
+  { type:'spell', name:'Dồn lực', cost:1, spell:'surge', kw:[], desc:'Nhận thêm 2 năng lượng trong lượt này.', lore:'Dốc hết kho cho một trận.' },
+  { name:'Naoe Kanetsugu', cost:3, atk:2, hp:4, skill:'medic', skillName:'Quân y', kw:[], desc:'Khi vào sân: các tướng đồng minh khác hồi 2 HP.', lore:'Gia thần nhà Uesugi, nổi tiếng với mũ giáp chữ Ái.', img:'img/v00.png' },
+  { name:'Hachisuka Koroku', cost:3, atk:2, hp:3, skill:'muster', skillName:'Chiêu mộ', kw:[], desc:'Khi vào sân: gọi 1 Dân binh 1/1 ra ô cạnh còn trống.', lore:'Thủ lĩnh hào tộc theo phò Hideyoshi từ sớm.', img:'img/v01.png' },
+  { name:'Shima Sakon', cost:4, atk:3, hp:3, skill:'execute', skillName:'Trảm tướng', kw:[], desc:'Khi vào sân: hạ tướng đối diện nếu nó còn từ 3 HP trở xuống.', lore:'Mãnh tướng dưới trướng Ishida Mitsunari.', img:'img/v02.png' },
+  { name:'Kagemusha', cost:2, atk:1, hp:4, skill:'mirror', skillName:'Thế thân', kw:[], desc:'Khi vào sân: công bằng công của tướng đối diện nếu cao hơn.', lore:'Người đóng thế chủ tướng giữa trận tiền.', img:'img/v03.png' },
+  { name:'Sarutobi Sasuke', cost:2, atk:2, hp:2, skill:'ambush', skillName:'Đột nhập', kw:[], desc:'Khi vào sân: nếu ô đối diện trống, gây 2 sát thương cho lãnh chúa địch.', lore:'Ninja trong truyện kể dân gian về Sanada Yukimura.', img:'img/v04.png' },
+  { name:'Tachibana Dōsetsu', cost:3, atk:2, hp:4, skill:'veteran', skillName:'Lão tướng', kw:[], desc:'Khi vào sân: mỗi 2 lá trong mộ của bạn cho +1 công, tối đa +3.', lore:'Lão tướng Kyūshū, cả đời chinh chiến.', img:'img/v05.png' },
+  { name:'Matsunaga Hisahide', cost:5, atk:3, hp:5, skill:'drain', skillName:'Thu hồn', kw:[], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng địch, mỗi tướng trúng đòn hồi 1 HP cho lãnh chúa.', lore:'Daimyo xứ Yamato, khét tiếng mưu mô.', img:'img/v06.png' },
+  { name:'Maeda Keiji', cost:4, atk:5, hp:3, skill:'duel', skillName:'Cuồng sĩ', kw:['Xuyên'], desc:'Khi vào sân: gây 3 sát thương cho tướng đối diện. Xuyên.', lore:'Võ sĩ phóng túng, tính khí không theo khuôn phép.', img:'img/v07.png' },
+  { name:'Tachibana Ginchiyo', cost:3, atk:3, hp:3, skill:'arrow', skillName:'Thiết pháo', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Nữ tướng từng đứng đầu gia tộc Tachibana.', img:'img/v08.png' },
+  { name:'Saika Magoichi', cost:4, atk:2, hp:4, skill:'fire', skillName:'Loạt đạn', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng đối phương. Xạ.', lore:'Thủ lĩnh đội súng hỏa mai Saika.', img:'img/v09.png' },
+  { name:'Gamō Ujisato', cost:2, atk:2, hp:3, skill:'oath', skillName:'Đồng lòng', kw:[], desc:'Khi vào sân: tướng cùng phe ở ô cạnh +1 công.', lore:'Tướng trẻ tài năng, được giao trấn giữ Aizu.', img:'img/v10.png' },
+  { name:'Tōdō Takatora', cost:3, atk:2, hp:5, skill:'fortify', skillName:'Xây thành', kw:[], desc:'Khi vào sân: tướng cùng phe ở ô cạnh nhận Chắn.', lore:'Bậc thầy dựng thành thời Sengoku.', img:'img/v11.png' },
+  { name:'Ōtani Yoshitsugu', cost:3, atk:2, hp:3, skill:'poison', skillName:'Kế độc', kw:['Độc'], desc:'Khi vào sân: tướng đối diện nhiễm độc, mất 1 HP vào đầu lượt của nó. Độc.', lore:'Tướng mưu lược, giữ trọn nghĩa bạn bè.', img:'img/v12.png' },
+  { name:'Kai-hime', cost:2, atk:2, hp:2, skill:'intel', skillName:'Nữ kiếm', kw:['Hút máu'], desc:'Khi vào sân: lãnh chúa địch -1 HP. Hút máu.', lore:'Nữ võ sĩ gắn với cuộc vây thành Oshi.', img:'img/v13.png' },
+  { type:'spell', name:'Chiêu binh', cost:2, spell:'muster2', kw:[], desc:'Gọi 2 Dân binh 1/1 ra các ô trống.', lore:'Trống giục, dân làng cầm giáo đứng lên.' },
+  { type:'spell', name:'Lá chắn tre', cost:3, spell:'shieldall', kw:[], desc:'Mọi tướng đồng minh trên sân nhận Chắn.', lore:'Bó tre dựng thành hàng, đỡ loạt đạn đầu.' },
+  { type:'spell', name:'Hậu cần', cost:2, spell:'mend', kw:[], desc:'Mọi tướng đồng minh hồi đầy HP, lãnh chúa hồi 2 HP.', lore:'Lương đến đúng lúc, quân lại đứng vững.' },
+  { type:'spell', name:'Lấy thủ cấp', cost:4, spell:'behead', kw:[], desc:'Gây 6 sát thương cho tướng địch có công cao nhất.', lore:'Hạ được chủ tướng, thế trận đổi chiều.' },
+  { type:'equip', name:'Áo choàng Horo', slot:'Giáp', cost:3, bonusAtk:0, bonusHp:1, grant:'Bền', kw:['Bền'], desc:'Gắn vào tướng đồng minh: +1 HP và có Bền.', lore:'Áo choàng căng gió, đỡ tên từ phía sau.' },
+  { type:'equip', name:'Yêu đao', slot:'Vũ khí', cost:3, bonusAtk:1, bonusHp:0, grant:'Hút máu', kw:['Hút máu'], desc:'Gắn vào tướng đồng minh: +1 công và có Hút máu.', lore:'Lưỡi đao người ta đồn là khát máu.' },
+  { type:'equip', name:'Phi tiêu tẩm độc', slot:'Vũ khí', cost:2, bonusAtk:0, bonusHp:0, grant:'Độc', kw:['Độc'], desc:'Gắn vào tướng đồng minh: có Độc.', lore:'Vũ khí nhỏ, vết thương khó lành.' },
+  { type:'equip', name:'Mũ sừng hươu', slot:'Giáp', cost:4, bonusAtk:1, bonusHp:2, kw:[], desc:'Gắn vào tướng đồng minh: +1 công và +2 HP.', lore:'Chiếc mũ khiến địch nhận ra chủ nhân từ xa.' }
 ];
 
 const QUESTS = [
@@ -903,6 +990,7 @@ const TRIBE = {
 CARD_POOL.forEach(c => { if (TRIBE[c.name]) c.tribe = TRIBE[c.name]; });
 const REGIONS = ['Kinai', 'Kantō', 'Tōhoku', 'Chūbu', 'Chūgoku-Shikoku', 'Kyūshū'];
 const REGION_OF = {
+  'Naoe Kanetsugu': 'Chūbu', 'Hachisuka Koroku': 'Chūbu', 'Shima Sakon': 'Kinai', 'Kagemusha': 'Chūbu', 'Sarutobi Sasuke': 'Kinai', 'Tachibana Dōsetsu': 'Kyūshū', 'Matsunaga Hisahide': 'Kinai', 'Maeda Keiji': 'Chūbu', 'Tachibana Ginchiyo': 'Kyūshū', 'Saika Magoichi': 'Kinai', 'Gamō Ujisato': 'Tōhoku', 'Tōdō Takatora': 'Kinai', 'Ōtani Yoshitsugu': 'Chūbu', 'Kai-hime': 'Kantō',
   'Sen no Rikyū': 'Kinai', 'Sasaki Kojirō': 'Kinai', 'Hōjō Ujimasa': 'Kantō', 'Mori Ranmaru': 'Kinai', 'Nabeshima Naoshige': 'Kyūshū', 'Ukita Hideie': 'Chūgoku-Shikoku', 'Sakakibara Yasumasa': 'Kantō',
   'Chōsokabe Motochika': 'Chūgoku-Shikoku', 'Asai Nagamasa': 'Chūbu', 'Yamamoto Kansuke': 'Chūbu', 'Trinh sát Kinai': 'Kinai',
   'Oda Nobunaga': 'Chūbu', 'Takeda Shingen': 'Chūbu', 'Uesugi Kenshin': 'Chūbu', 'Sanada Yukimura': 'Chūbu', 'Maeda Toshiie': 'Chūbu', 'Katō Kiyomasa': 'Chūbu', 'Akechi Mitsuhide': 'Chūbu', 'Mochizuki Chiyome': 'Chūbu',
@@ -1048,15 +1136,15 @@ const STARTER_DECKS = [
   { name: 'Xung phong', lead: 'Hattori Hanzo', plan: 'Đánh nhanh · đánh thẳng', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
     cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Hiệu lệnh': 1, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Sōhei tu sĩ': 1, 'Võ sĩ tuẫn tiết': 1, 'Nodachi': 1, 'Cung dài': 1 } },
   { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
-    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 3, 'Saigō Takamori': 1, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 2, 'Hiệu lệnh': 3, 'Cầu hồn': 2, 'Lính Chūbu': 3, 'Ngựa thuần chủng': 1, 'Sōhei tu sĩ': 1, 'Ō-yoroi': 1 } },
+    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 3, 'Saigō Takamori': 1, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 2, 'Hiệu lệnh': 3, 'Lính Chūbu': 3, 'Ō-yoroi': 1, 'Tōdō Takatora': 1, 'Đội tường thành': 2, 'Nanbu Toshinao': 1 } },
   { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
     cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2 } },
   { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
-    cards: { 'Sanada Yukimura': 3, 'Ashigaru tiên phong': 3, 'Hộ giá tử sĩ': 3, 'Thân binh tuẫn tiết': 3, 'Võ sĩ tuẫn tiết': 3, 'Thị vệ trung thành': 2, 'Kỵ binh xung phong': 2, 'Akechi Mitsuhide': 2, 'Lính Kinai': 2, 'Hiến tế': 3, 'Cầu hồn': 2, 'Dạ tập': 2 } },
+    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 3, 'Hộ giá tử sĩ': 3, 'Thân binh tuẫn tiết': 3, 'Võ sĩ tuẫn tiết': 3, 'Kỵ binh xung phong': 1, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Hattori Hanzo': 2, 'Takenaka Hanbei': 1, 'Sōhei tu sĩ': 1, 'Giáp sắt': 1, 'Phu mỏ Iwami': 2 } },
   { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
-    cards: { 'Mochizuki Chiyome': 3, 'Thám báo': 3, 'Mōri Motonari': 3, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Hōjō Sōun': 2, 'Kobayakawa Takakage': 2, 'Lính Chūbu': 2, 'Lính Kinai': 1, 'Băng giá': 3, 'Suy yếu': 3, 'Hỏa công': 2, 'Mai phục': 2 } },
+    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 3, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Lính Kinai': 1, 'Băng giá': 2, 'Suy yếu': 3, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Minamoto no Yoshitsune': 1, 'Cung dài': 1, 'Thống lĩnh Edo': 1 } },
   { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
-    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Lính Tōhoku': 2, 'Lính Kantō': 2, 'Dồn lực': 3, 'Hiệu lệnh': 3, 'Cầu hồn': 2, 'Tấm chắn gỗ': 1, 'Lá cờ dòng họ': 1 } },
+    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Lính Tōhoku': 2, 'Lính Kantō': 2, 'Dồn lực': 3, 'Hiệu lệnh': 3, 'Tấm chắn gỗ': 1, 'Lá cờ dòng họ': 1, 'Kỵ binh xung phong': 2 } },
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -1395,7 +1483,7 @@ function newGame(cfg) {
   };
   state = {
     gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {},
-    p: { cmd: playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: START_HP, energy: 2, maxEnergy: 2, deck: cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
+    p: { cmd: playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: START_HP, energy: 2, maxEnergy: 2, deck: cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
     e: { hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool), hand: [], grave: [], field: Array(SLOTS).fill(null) }
   };
   liveFx = [];
@@ -1459,6 +1547,12 @@ function fireCommander() {
 }
 function bonusList() {
   try { return JSON.parse(localStorage.getItem('cq_bonus') || '[]') || []; } catch (e) { return []; }
+}
+const LV_COST = [100, 250];
+function cardLevel(name) { if (!wallet) loadWallet(); return Math.max(0, Math.min(2, Number((wallet.lv || {})[name]) || 0)); }
+function withLevel(c) {
+  const lv = c.type === 'spell' || c.type === 'equip' ? 0 : cardLevel(c.name);
+  return lv ? { ...c, lvl: lv, hp: c.hp + 1, atk: c.atk + (lv >= 2 ? 1 : 0) } : { ...c };
 }
 function withBonus(d) {
   bonusList().forEach(name => { const c = CARD_POOL.find(x => x.name === name); if (c) d.push({ ...c }); });
@@ -1881,6 +1975,21 @@ function castSpellBase(side, hi) {
     dmgUnit(weakest, weakest.hp);
     draw(side); draw(side);
     log(`${c.name}: ${weakest.name} hy sinh, rút thêm 2 thẻ.`);
+  } else if (c.spell === 'muster2') {
+    let n = 0;
+    for (let i = 0; i < SLOTS && n < 2; i++) if (!s.field[i]) { s.field[i] = militia(); n++; }
+    log(`${c.name}: ${n} Dân binh ra sân.`);
+  } else if (c.spell === 'shieldall') {
+    s.field.forEach(x => { if (x) x.barrier = true; });
+    log(`${c.name}: tướng đồng minh có Chắn.`);
+  } else if (c.spell === 'mend') {
+    s.field.forEach((x, i) => { if (x) { x.hp = x.maxHp; state.fx.push({ side, i, kind: 'heal' }); } });
+    healLeader(side, 2);
+    log(`${c.name}: tướng đồng minh hồi đầy HP, lãnh chúa hồi 2 HP.`);
+  } else if (c.spell === 'behead') {
+    const t = opp.field.filter(Boolean).sort((a, b) => b.atk - a.atk)[0];
+    if (t) { dmgUnit(t, 6); log(`${c.name}: gây 6 sát thương cho ${t.name}.`); }
+    else log(`${c.name}: không có tướng địch để đánh.`);
   } else if (c.spell === 'draw') {
     draw(side); draw(side);
     log(`${c.name}: rút thêm 2 thẻ.`);
@@ -1924,6 +2033,10 @@ function healLeader(side, amt) {
 function buffAllies(side, u, hp) {
   state[side].field.forEach(x => { if (x && x !== u) { if (hp) { x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: state[side].field.indexOf(x), kind: 'heal' }); } } });
 }
+// lính gọi thêm: không nằm trong bộ bài và không vào mộ
+function militia() {
+  return { name: 'Dân binh', token: true, cost: 0, atk: 1, hp: 1, maxHp: 1, kw: [], skill: 'none', skillName: 'Dân binh', desc: 'Lính được gọi thêm.', gear: {}, sick: true, barrier: false, img: 'img/v27.png' };
+}
 function neighbours(side, slot) {
   return [slot - 1, slot + 1].map(j => state[side].field[j]).filter(Boolean);
 }
@@ -1964,6 +2077,42 @@ function onEnter(side, slot) {
     }
   }
   switch (u.skill) {
+    case 'medic':
+      me.field.forEach((x, i) => { if (x && x !== u && x.hp < x.maxHp) { x.hp = Math.min(x.maxHp, x.hp + 2); state.fx.push({ side, i, kind: 'heal' }); } });
+      log(`${u.name}: ${u.skillName}, đồng minh hồi 2 HP.`);
+      break;
+    case 'muster': {
+      const j = [slot - 1, slot + 1].find(k => k >= 0 && k < SLOTS && !me.field[k]);
+      if (j !== undefined) { me.field[j] = militia(); log(`${u.name}: ${u.skillName}, 1 Dân binh ra sân.`); }
+      else log(`${u.name}: không còn ô cạnh trống.`);
+      break;
+    }
+    case 'execute': {
+      const t = opp.field[slot];
+      if (t && t.hp <= 3) { dmgUnit(t, t.hp); log(`${u.name}: ${u.skillName} ${t.name}.`); }
+      else log(`${u.name}: không có tướng đối diện đủ yếu để trảm.`);
+      break;
+    }
+    case 'mirror': {
+      const t = opp.field[slot];
+      if (t && t.atk > u.atk) { u.atk = t.atk; log(`${u.name}: ${u.skillName}, công thành ${u.atk}.`); }
+      break;
+    }
+    case 'ambush':
+      if (!opp.field[slot]) { faceHit(side, 2); log(`${u.name}: ${u.skillName}, gây 2 sát thương cho lãnh chúa địch.`); }
+      break;
+    case 'veteran': {
+      const n = Math.min(3, Math.floor((me.grave || []).length / 2));
+      if (n) { u.atk += n; log(`${u.name}: ${u.skillName}, +${n} công.`); }
+      break;
+    }
+    case 'drain': {
+      let n = 0;
+      opp.field.forEach(x => { if (x) { dmgUnit(x, 1); n++; } });
+      if (n) healLeader(side, n);
+      log(`${u.name}: ${u.skillName}, ${n} tướng địch trúng đòn.`);
+      break;
+    }
     case 'fire':
       opp.field.forEach(x => { if (x) dmgUnit(x, 1); });
       log(`${u.name}: ${u.skillName}, mọi tướng đối phương -1 HP.`);
@@ -2158,7 +2307,7 @@ function cleanup() {
         }
         if (s === 'e') state.kills = (state.kills || 0) + 1;
         side.grave = side.grave || [];
-        side.grave.push({ ...(CARD_POOL.find(c => c.name === u.name) || u) });
+        if (!u.token) { const base = CARD_POOL.find(c => c.name === u.name) || u; side.grave.push(s === 'p' && state.stage !== null ? withLevel(base) : { ...base }); }
         state.gravePulse = 1;
         state.fx.push({ side: s, i, kind: 'death' });
         SFX.death();
@@ -2227,6 +2376,13 @@ function spellUseful(spell, side) {
   if (spell === 'fire2') return opp.field.filter(Boolean).length >= 2;
   if (spell === 'heal') return me.hp <= 10 + Math.floor(aiStage() * 0.3);
   if (spell === 'face') return true;
+  if (spell === 'nagashino') return opp.field.filter(Boolean).length >= 2;
+  if (spell === 'freeze') return opp.field.filter(Boolean).length >= 2;
+  if (spell === 'weaken') return opp.field.filter(x => x && x.atk > 0).length >= 2;
+  if (spell === 'behead') return opp.field.some(x => x && x.atk >= 3);
+  if (spell === 'muster2') return me.field.filter(x => !x).length >= 2;
+  if (spell === 'shieldall') return me.field.filter(x => x && !x.barrier).length >= 2;
+  if (spell === 'mend') return me.field.some(x => x && x.hp < x.maxHp);
   if (spell === 'draw') return me.hand.length <= 4;
   if (spell === 'boost') return me.field.filter(Boolean).length >= 2;
   if (spell === 'charge') return me.field.some(x => x && x.sick);
@@ -2354,6 +2510,7 @@ function applyEquip(u, c) {
   u.maxHp += c.bonusHp || 0;
   if (c.grant === 'Chắn') u.barrier = true;
   if (c.grant === 'Xung trận') u.sick = false;
+  if (c.grant && !(u.kw || []).includes(c.grant)) u.kw = [...(u.kw || []), c.grant];
   u.gear = u.gear || {};
   u.gear[c.slot + '_' + Object.keys(u.gear).length] = { name: c.name };
 }
@@ -2506,7 +2663,7 @@ function cardHtml(c, i) {
   return `<div class="card ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
     <div class="cost">${c.cost}</div>
     ${art}
-    <div class="cname">${c.name}</div>
+    <div class="cname">${c.name}${c.lvl ? ' ' + '★'.repeat(c.lvl) : ''}</div>
     <div class="kw">${c.skillName}</div>
     ${tribeTag}${kws}
     <div class="cdesc">${c.desc}</div>
@@ -2707,6 +2864,8 @@ document.getElementById('lobby').addEventListener('click', ev => {
   if (k === 'wiki') return openWiki();
   if (k === 'ach') return openAch();
   if (k === 'shop') return openShop();
+  if (k === 'up') return openUp();
+  if (k === 'backup') return openBackup();
 });
 document.getElementById('menuOverlay').addEventListener('click', ev => {
   if (ev.target.closest('[data-back]')) { showLobby(); return; }
@@ -2810,7 +2969,7 @@ function rollPeriods() {
 function loadWallet() {
   try { wallet = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null'); } catch (e) { wallet = null; }
   if (!wallet || typeof wallet !== 'object') wallet = {};
-  const defaults = { owned: {}, equip: {}, bestSpells: 0, wqdone: 0, goldEarned: 0, qdone: 0, gold: 0, diamonds: 0, wins: 0, bestStage: 0, battles: 0, kills: 0, bestKills: 0, plays: 0, spells: 0, face: 0, pairs: 0, dk: 0, lk: 0, cc: 0, promos: 0, stages: 0, bestHp: 0, cards: {}, cleared: {}, flawless: {}, stageWins: {}, leadWins: {}, done: {} };
+  const defaults = { lv: {}, owned: {}, equip: {}, bestSpells: 0, wqdone: 0, goldEarned: 0, qdone: 0, gold: 0, diamonds: 0, wins: 0, bestStage: 0, battles: 0, kills: 0, bestKills: 0, plays: 0, spells: 0, face: 0, pairs: 0, dk: 0, lk: 0, cc: 0, promos: 0, stages: 0, bestHp: 0, cards: {}, cleared: {}, flawless: {}, stageWins: {}, leadWins: {}, done: {} };
   Object.keys(defaults).forEach(k => { if (wallet[k] === undefined) wallet[k] = defaults[k]; });
   rollPeriods();
 }
@@ -2818,7 +2977,7 @@ function addGold(n) { wallet.gold += n; wallet.goldEarned = (wallet.goldEarned |
 function saveWallet() { try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch (e) {} }
 function buildAch() {
   const A = [];
-  const add = (id, name, reward, ok) => A.push({ id, name, reward, ok });
+  const add = (id, name, reward, ok) => A.push({ id, name, reward: Math.max(1, Math.round(reward / 4)), ok });
   [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300].forEach(n => add('w' + n, `Thắng ${n} trận`, 5 + Math.round(n / 10), w => w.wins >= n));
   for (let i = 1; i <= 30; i++) add('s' + i, `Qua ải ${i}`, i % 10 === 0 ? 30 : (i % 5 === 0 ? 15 : 5), w => !!w.cleared[i - 1]);
   for (let i = 1; i <= 30; i++) add('f' + i, `Thắng ải ${i} không mất máu`, i >= 20 ? 6 : 3, w => !!w.flawless[i - 1]);
@@ -2919,12 +3078,16 @@ function renderAch() {
   }).join('');
 }
 function openAch() { hideAll(); renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
-const SHOP_KINDS = { bf: 'Sàn đấu', fr: 'Khung thẻ' };
+const SHOP_KINDS = { bf: 'Sàn đấu', fr: 'Khung thẻ', cb: 'Mặt sau thẻ' };
 const SHOP_ITEMS = [
   { id: 'bf_def', kind: 'bf', cls: null, name: 'Sàn gốc', cost: 0, desc: 'Giao diện sàn đấu mặc định' },
   { id: 'bf_night', kind: 'bf', cls: 'bf-night', name: 'Đêm Kyoto', cost: 40, desc: 'Sàn đấu xanh đêm' },
   { id: 'bf_snow', kind: 'bf', cls: 'bf-snow', name: 'Tuyết Echigo', cost: 60, desc: 'Sàn đấu phủ tuyết' },
   { id: 'bf_ember', kind: 'bf', cls: 'bf-ember', name: 'Lửa Honnō-ji', cost: 80, desc: 'Sàn đấu rực lửa' },
+  { id: 'cb_def', kind: 'cb', cls: null, name: 'Mặt sau gốc', cost: 0, desc: 'Sọc nâu viền vàng' },
+  { id: 'cb_wave', kind: 'cb', cls: 'cb-wave', name: 'Sóng biển', cost: 40, desc: 'Vảy sóng xanh kiểu Nhật' },
+  { id: 'cb_hemp', kind: 'cb', cls: 'cb-hemp', name: 'Lưới đỏ son', cost: 60, desc: 'Ô trám trên nền đỏ' },
+  { id: 'cb_night', kind: 'cb', cls: 'cb-night', name: 'Trăng đêm', cost: 90, desc: 'Trăng vàng trên nền chàm' },
   { id: 'fr_def', kind: 'fr', cls: null, name: 'Khung gốc', cost: 0, desc: 'Viền thẻ mặc định' },
   { id: 'fr_gold', kind: 'fr', cls: 'fr-gold', name: 'Khung vàng', cost: 30, desc: 'Viền thẻ ánh vàng' },
   { id: 'fr_jade', kind: 'fr', cls: 'fr-jade', name: 'Khung ngọc', cost: 50, desc: 'Viền thẻ xanh ngọc' },
@@ -2943,7 +3106,8 @@ function renderShop() {
       const owned = it.cost === 0 || wallet.owned[it.id];
       const on = (wallet.equip[k] || null) === it.cls;
       const label = on ? 'Đang dùng' : (owned ? 'Trang bị' : `Mua · ${it.cost} 💎`);
-      return `<div class="shop-row" style="border-color:${on ? '#e0b35a' : '#5a4422'}"><span><b>${it.name}</b><br><span class="note">${it.desc}</span></span><button class="ghost small" data-shop="${it.id}" ${on ? 'disabled' : ''}>${label}</button></div>`;
+      const swatch = k === 'cb' ? `<span class="${it.cls || 'cb-base'} sw"><i class="fd"></i></span>` : '';
+      return `<div class="shop-row" style="border-color:${on ? '#e0b35a' : '#5a4422'}">${swatch}<span style="flex:1"><b>${it.name}</b><br><span class="note">${it.desc}</span></span><button class="ghost small" data-shop="${it.id}" ${on ? 'disabled' : ''}>${label}</button></div>`;
     }).join('');
     return `<h3 style="margin:10px 0 2px">${SHOP_KINDS[k]}</h3>${rows}`;
   }).join('');
@@ -2963,8 +3127,61 @@ function shopClick(id) {
   applySkins();
   renderShop();
 }
+function renderUp() {
+  if (!wallet) loadWallet();
+  document.getElementById('upLine').innerHTML = `Vàng: <b style="color:#e0b35a">${Number(wallet.gold) || 0}</b>`;
+  const deck = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
+  const units = CARD_POOL.filter(c => c.type !== 'spell' && c.type !== 'equip').sort((a, b) => (deck[b.name] ? 1 : 0) - (deck[a.name] ? 1 : 0) || a.cost - b.cost);
+  document.getElementById('upList').innerHTML = units.map(c => {
+    const lv = cardLevel(c.name), w = withLevel(c), cost = LV_COST[lv];
+    return `<div class="shop-row"><span style="flex:1"><b>${c.name}</b> <span style="color:#e0b35a">${'★'.repeat(lv)}</span><br><span class="note">Công ${w.atk} · HP ${w.hp}${deck[c.name] ? ' · trong bộ bài' : ''}</span></span><button class="ghost small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Tối đa' : 'Nâng · ' + cost + ' vàng'}</button></div>`;
+  }).join('');
+}
+function upClick(name) {
+  const lv = cardLevel(name), cost = LV_COST[lv];
+  if (cost === undefined || wallet.gold < cost) return;
+  wallet.gold -= cost; wallet.lv[name] = lv + 1;
+  saveWallet(); SFX.equip(); renderUp();
+}
+function openUp() { hideAll(); renderUp(); document.getElementById('upOverlay').style.display = 'flex'; }
+const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute'];
+function makeBackup() {
+  const d = {};
+  BK_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
+  return 'CQ1.' + btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+function readBackup(code) {
+  code = (code || '').trim();
+  if (!code.startsWith('CQ1.')) return null;
+  try {
+    const d = JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
+    const keys = Object.keys(d).filter(k => BK_KEYS.includes(k) && typeof d[k] === 'string');
+    if (!keys.length) return null;
+    if (d.cq_wallet) {
+      const w = JSON.parse(d.cq_wallet);
+      ['gold', 'diamonds', 'wins', 'goldEarned'].forEach(k => { w[k] = Number(w[k]) || 0; });
+      d.cq_wallet = JSON.stringify(w);
+    }
+    return keys.map(k => [k, d[k]]);
+  } catch (e) { return null; }
+}
+function openBackup() { hideAll(); document.getElementById('bkText').value = ''; document.getElementById('bkMsg').textContent = ''; document.getElementById('bkOverlay').style.display = 'flex'; }
 function openShop() { hideAll(); renderShop(); document.getElementById('shopOverlay').style.display = 'flex'; }
 document.getElementById('closeAchBtn').addEventListener('click', () => { document.getElementById('achOverlay').style.display = 'none'; showLobby(); });
+document.getElementById('closeUpBtn').addEventListener('click', () => { document.getElementById('upOverlay').style.display = 'none'; showLobby(); });
+document.getElementById('upList').addEventListener('click', ev => { const b = ev.target.closest('[data-up]'); if (b && !b.disabled) upClick(b.dataset.up); });
+document.getElementById('closeBkBtn').addEventListener('click', () => { document.getElementById('bkOverlay').style.display = 'none'; showLobby(); });
+document.getElementById('bkMake').addEventListener('click', () => {
+  const t = document.getElementById('bkText'); t.value = makeBackup(); t.select();
+  document.getElementById('bkMsg').textContent = 'Đã tạo mã. Hãy chép toàn bộ (Ctrl+C) và lưu vào nơi an toàn.';
+});
+document.getElementById('bkLoad').addEventListener('click', () => {
+  const d = readBackup(document.getElementById('bkText').value);
+  if (!d) { document.getElementById('bkMsg').textContent = 'Mã không hợp lệ.'; return; }
+  try { d.forEach(([k, v]) => localStorage.setItem(k, v)); } catch (e) { document.getElementById('bkMsg').textContent = 'Trình duyệt không cho lưu.'; return; }
+  document.getElementById('bkMsg').textContent = 'Đã khôi phục, đang tải lại...';
+  setTimeout(() => location.reload(), 600);
+});
 document.getElementById('closeShopBtn').addEventListener('click', () => { document.getElementById('shopOverlay').style.display = 'none'; showLobby(); });
 document.getElementById('shopList').addEventListener('click', ev => {
   const b = ev.target.closest('[data-shop]');
