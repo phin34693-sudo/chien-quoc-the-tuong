@@ -373,6 +373,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 #tacBar b.fe{color:#8be08b}
 #tacBar b.fp{color:#ff8a7a}
 #moveInfo{color:#7fd4ff}
+#moveInfo.tip{background:#7fd4ff;color:#0b1220;font-weight:700;border-radius:6px;padding:1px 8px;animation:bondPulse 1.2s ease-in-out infinite}
 .slot.linked .unit{border-color:#ffd54a;box-shadow:0 0 14px rgba(255,213,74,.7)}
 .slot.bondslot{border-color:#ffd54a;box-shadow:0 0 16px #ffd54a;animation:bondPulse 1s ease-in-out infinite}
 @keyframes bondPulse{50%{box-shadow:0 0 4px #ffd54a}}
@@ -743,7 +744,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
   </div>
 </div>
 <script>
-const SLOTS = 5, MAX_HAND = 8, MAX_ENERGY = 8, START_HP = 20, DECK_SIZE = 30;
+const SLOTS = 5, MAX_HAND = 8, MAX_ENERGY = 8, START_HP = 30, DECK_SIZE = 30;
 const STAGE_COUNT = 30;
 const CHAPTERS = [
   { title: 'Chương 1: Loạn thế', from: 0 },
@@ -1041,7 +1042,7 @@ function rallyCheck(side, slot) {
 }
 
 const STAGE_OBJ = n => n < 10
-  ? { text: 'thắng trong tối đa 8 lượt', ok: s => s.turn <= 8 }
+  ? { text: 'thắng trong tối đa 10 lượt', ok: s => s.turn <= 10 }
   : { text: 'thắng khi còn ít nhất 2 tướng trên sân', ok: s => s.p.field.filter(Boolean).length >= 2 };
 
 const TRIBE = {
@@ -1884,7 +1885,8 @@ function placeBoss(n) {
 function startStage(n, route = 'easy') {
   const chap = CHAPTERS.find(c => c.from === n);
   if (chap) showBanner(chap.title);
-  const hp = Math.min(30, 10 + Math.floor(n * 0.8)) + (route === 'hard' ? 4 : 0);
+  // Ba ải đầu ngắn để làm quen, từ ải 4 lãnh chúa địch dày máu hơn hẳn.
+  const hp = (n < 3 ? 10 + n * 2 : Math.min(55, 28 + n)) + (route === 'hard' ? 4 : 0);
   const maxCost = Math.min(5, 2 + Math.floor(n / 4));
   newGame({
     stage: n,
@@ -1894,6 +1896,8 @@ function startStage(n, route = 'easy') {
     intro: `Bắt đầu ải ${n + 1}${route === 'hard' ? ' (đường hiểm)' : ''}.${STAGE_RULE[n] ? ' Luật ải: ' + RULES[STAGE_RULE[n]].name + ' — ' + RULES[STAGE_RULE[n]].desc : ''}`
   });
   placeBoss(n);
+  // Từ ải 9 địch đi trước một bậc năng lượng.
+  if (n >= 8) { state.e.maxEnergy += 1; state.e.energy += 1; }
 }
 
 function draw(side) {
@@ -2733,6 +2737,7 @@ function moveUnit(from, to) {
   f[from] = b;
   state.p.moved = true;
   state.p.energy -= MOVE_COST;
+  try { localStorage.setItem('cq_moved', '1'); } catch (e) {}
   state.fx.push({ side: 'p', i: to, kind: 'dash' });
   if (b) state.fx.push({ side: 'p', i: from, kind: 'dash' });
   log(b ? `Dời quân: ${a.name} đổi chỗ với ${b.name}.` : `Dời quân: ${a.name} sang ô ${to + 1}.`);
@@ -3022,7 +3027,13 @@ function render() {
   document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, false)).join('');
   document.getElementById('coreBar').innerHTML = coreBarHtml();
   document.getElementById('forecast').innerHTML = forecastHtml(fcNow);
+  // Mẹo dời quân: hiện cho tới khi người chơi dời lần đầu.
+  let movedOnce = false;
+  try { movedOnce = localStorage.getItem('cq_moved') === '1'; } catch (e) {}
+  const tip = !movedOnce && state.stage !== 0 && p.field.some((u, i) => u && canMove(i));
+  document.getElementById('moveInfo').classList.toggle('tip', tip);
   document.getElementById('moveInfo').textContent = state.over || state.active !== 'p' ? '' : p.moved ? 'Dời quân: đã dùng' : p.energy < MOVE_COST ? (p.field.some(Boolean) ? 'Dời quân: thiếu năng lượng' : '') : state.moveFrom != null ? 'Bấm ô khác để dời (bấm lại tướng để xem thẻ)' : 'Dời quân: còn 1 lần (bấm tướng của bạn)';
+  if (tip && state.moveFrom == null) document.getElementById('moveInfo').textContent = 'Mẹo: bấm tướng của bạn rồi bấm ô khác để dời (tốn 1 ◆), né đòn hoặc chặn địch';
   document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (!u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
   document.getElementById('hand').innerHTML = p.hand.map((c, i) => cardHtml(c, i)).join('');
 
