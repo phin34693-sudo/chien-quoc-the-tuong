@@ -332,7 +332,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 .uart img{height:100%;width:100%;object-fit:contain;image-rendering:pixelated;animation:idle 2.4s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes idle{50%{transform:scaleY(1.035)}}
 @media(min-width:700px){
-  .unit{height:clamp(112px,calc((100vh - 430px)/2),176px);min-height:0;padding:5px 6px;position:relative;overflow:hidden}
+  .unit{height:clamp(100px,calc((100vh - 500px)/2),176px);min-height:0;padding:5px 6px;position:relative;overflow:hidden}
   .unit .uname{font-size:12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .unit .ustats{margin:0;font-size:15px;font-weight:800;justify-content:space-between}
   .unit .ustats span{background:rgba(0,0,0,.65);border-radius:8px;padding:0 6px}
@@ -351,6 +351,28 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 .unit.hurt .uart img{animation:hurt .45s}
 @keyframes hurt{0%,60%{filter:brightness(2.2) sepia(1) hue-rotate(-50deg) saturate(4)}30%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .card .art .glyph{font-size:38px;position:relative;top:-6px;line-height:1;color:#f6e3ad;text-shadow:0 0 14px rgba(255,200,80,.55),0 3px 4px #000;font-family:'Yu Mincho','Noto Serif CJK JP',serif}
+
+.bondhint{font-size:10px;text-align:center;color:#9d93b8;border:1px dashed #5b4f7a;border-radius:8px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bondhint.on{color:#1d1400;background:#ffd54a;border:1px solid #fff2b0;font-weight:800;box-shadow:0 0 10px #ffd54a}
+.bondtag{position:absolute;left:4px;right:4px;top:22px;z-index:2;font-size:10px;text-align:center;color:#cfc4e8;background:rgba(10,8,20,.75);border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bondtag.on{color:#1d1400;background:#ffd54a;font-weight:800}
+.unit{position:relative}
+.slot.linked .unit{border-color:#ffd54a;box-shadow:0 0 14px rgba(255,213,74,.7)}
+.slot.bondslot{border-color:#ffd54a;box-shadow:0 0 16px #ffd54a;animation:bondPulse 1s ease-in-out infinite}
+@keyframes bondPulse{50%{box-shadow:0 0 4px #ffd54a}}
+.bondprev{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;color:#ffd54a;font-size:11px;padding:6px;pointer-events:none}
+.bondprev b{font-size:14px}
+.bondrow{display:flex;flex-direction:column;border:1px solid #b08a3e;border-radius:8px;padding:5px 8px;margin:5px 0;font-size:12px;text-align:left}
+.bondrow b{color:#ffd54a}.bondrow i{color:#9fe0b4;font-style:normal}
+
+#coreBar{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 0}
+#coreBar .core{flex:1 1 150px;display:flex;flex-wrap:wrap;gap:0 4px;align-items:baseline;font-size:11px;color:#8d84a8;background:rgba(8,6,18,.8);border:1px solid #4a3f66;border-radius:8px;padding:3px 8px}
+#coreBar .core b{color:#e0b35a;width:100%}
+#coreBar .core em{font-style:normal}#coreBar .core em.h{color:#fff}#coreBar .core em.f{color:#ffd54a;font-weight:800}
+#coreBar .core i{width:100%;font-style:normal;font-size:10px;color:#9fe0b4}
+#coreBar .core.live{border-color:#ffd54a;box-shadow:0 0 10px rgba(255,213,74,.6)}
+.dt-cores{display:block;font-size:10px;color:#ffd54a;line-height:1.4;margin-top:3px}
+@media(max-height:900px){#coreBar .core i{display:none}#coreBar .core{padding:1px 8px;font-size:10px;flex-wrap:nowrap;gap:0 5px;white-space:nowrap;overflow:hidden}#coreBar .core b{width:auto}#coreBar{margin-top:3px;flex-wrap:nowrap}#coreBar .core{min-width:0}}
 </style>
 </head>
 <body>
@@ -425,6 +447,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
       <div class="field" id="eField"></div>
       <div class="divider"></div>
       <div class="field" id="pField"></div>
+<div id="coreBar"></div>
       <div class="lane-label"><span>Sân của bạn</span><span id="pInfo"></span></div>
     </div>
 
@@ -622,7 +645,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
         <li>Mỗi lượt được thêm 1 năng lượng, tối đa 8. Chi tiết từ khóa và tướng xem trong <b>Thư viện thẻ</b>.</li>
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
-        <li><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.</li>
+        <li><b>Liên kết:</b> hai tướng cùng cặp cùng ở trên sân thì cả hai +1 công, +1 HP. Đặt <b>sát nhau</b> còn bung hiệu ứng riêng (Chắn, rút bài, đánh, hồi máu...). Ô nên đặt sẽ sáng vàng.</li>
         <li><b>Đòn kết:</b> đánh ba tướng trong cùng một lượt thì tướng thứ ba +1 công và +1 HP.</li>
         <li><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</li>
         <li><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</li>
@@ -630,13 +653,8 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
         <li><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.</li>
       </ol>
       <div class="combo-guide">
-        <h3>Combo của từng bộ</h3>
-        <ul>
-          <li><b>Thành Tokugawa:</b> đặt Tokugawa Ieyasu với Honda Tadakatsu, hoặc Ii Naomasa với Thống lĩnh Edo, để nhận Hợp lực. Đánh đủ ba tướng trong một lượt để tướng thứ ba mạnh thêm.</li>
-          <li><b>Xung phong:</b> Hattori Hanzo đi cùng Fūma Kotarō để nhận Hợp lực. Tướng có Xung trận đánh được ngay khi vào sân, nên dùng chúng để đánh thẳng lãnh chúa địch.</li>
-          <li><b>Hiệu lệnh Takeda:</b> Takeda Shingen đi cùng Yamamoto Kansuke để nhận Hợp lực. Đặt hai tướng này trước, rồi đặt lính Chūbu sau để chúng nhận chuỗi cổ vũ. Đánh lệnh sau khi có Trống trận trên sân để cộng công cho đồng minh.</li>
-          <li><b>Hợp quân vùng:</b> ba cặp Oda Nobunaga với Katō Kiyomasa, Takeda với Kansuke, Chōsokabe với Asai đều nhận Hợp lực. Đánh các tướng Chūbu hoặc Kinai trong cùng một lượt để nhận Liên đòn vùng.</li>
-        </ul>
+        <h3>Mỗi bộ có 3 lõi</h3>
+        <ul><li>Không cần chờ chủ tướng: ghép được cặp nào thì đánh theo lối của cặp đó.</li><li>Thanh ⚭ dưới sân ghi các cặp trong bộ. Tên sáng vàng là đang trên sân, tên trắng là đang trên tay.</li></ul>
       </div>
     </div>
   </div>
@@ -684,7 +702,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
     <div class="note" id="deckCount" style="margin-top:0"></div>
     <div class="deck-cols">
       <div><h3>Thư viện</h3><div class="modes" id="regionBtns" style="margin:0 0 8px"></div><div id="deckCollection"></div></div>
-      <div><h3>Bộ bài của bạn</h3><div id="deckList"></div></div>
+      <div><h3>Bộ bài của bạn</h3><div id="deckList"></div><div id="deckBonds"></div></div>
     </div>
     <div class="section-title">Bộ bài mẫu cho người mới</div>
     <div class="modes" id="starterBtns"></div>
@@ -1027,6 +1045,55 @@ const REGION_OF = {
   'Lính Kinai': 'Kinai', 'Lính Kantō': 'Kantō', 'Lính Tōhoku': 'Tōhoku', 'Lính Chūbu': 'Chūbu', 'Lính Chūgoku-Shikoku': 'Chūgoku-Shikoku', 'Lính Kyūshū': 'Kyūshū'
 };
 CARD_POOL.forEach(c => { if (REGION_OF[c.name]) c.region = REGION_OF[c.name]; });
+// Liên kết: hai tướng cùng trên sân được +1/+1; đặt SÁT NHAU thì bung thêm hiệu ứng riêng
+const BOND_FX = { wall: 'cả hai có Chắn', draw: 'rút 1 lá', strike: 'đánh 2 vào tướng địch yếu máu nhất', heal: 'lãnh chúa hồi 4 HP', power: 'cả hai thêm +1 công', energy: '+1 năng lượng lượt này', freeze: 'đóng băng tướng địch mạnh nhất' };
+const BONDS = [
+  ['Tokugawa Ieyasu', 'Honda Tadakatsu', 'Thành đồng', 'wall'], ['Ii Naomasa', 'Thống lĩnh Edo', 'Giữ cổng', 'heal'], ['Mōri Motonari', 'Maeda Toshiie', 'Hậu phương', 'draw'],
+  ['Hattori Hanzo', 'Fūma Kotarō', 'Song ảnh', 'strike'], ['Oda Nobunaga', 'Katō Kiyomasa', 'Mãnh công', 'power'], ['Minamoto no Yoshitsune', 'Sakamoto Ryōma', 'Phá lệ', 'energy'],
+  ['Takeda Shingen', 'Yamamoto Kansuke', 'Quân sư', 'draw'], ['Toyotomi Hideyoshi', 'Saigō Takamori', 'Đại nghiệp', 'power'], ['Takeda Shingen', 'Uesugi Kenshin', 'Long hổ', 'power'],
+  ['Chōsokabe Motochika', 'Asai Nagamasa', 'Liên minh', 'wall'], ['Date Masamune', 'Sanada Yukimura', 'Song hùng', 'strike'], ['Sanada Yukimura', 'Shima Sakon', 'Tử chiến', 'strike'],
+  ['Mōri Motonari', 'Kobayakawa Takakage', 'Cha con', 'wall'], ['Mochizuki Chiyome', 'Hattori Hanzo', 'Lưới nhẫn', 'freeze'], ['Toyotomi Hideyoshi', 'Takenaka Hanbei', 'Hiến kế', 'draw'],
+  ['Phu mỏ Iwami', 'Thợ rèn Sakai', 'Lò rèn', 'energy'], ['Miyamoto Musashi', 'Sasaki Kojirō', 'Kỳ phùng', 'power'], ['Oda Nobunaga', 'Mori Ranmaru', 'Cận thần', 'wall'],
+  ['Oda Nobunaga', 'Akechi Mitsuhide', 'Phản trắc', 'strike'], ['Maeda Toshiie', 'Maeda Keiji', 'Nhà Maeda', 'heal'], ['Uesugi Kenshin', 'Naoe Kanetsugu', 'Chữ Ái', 'heal']
+].map(([a, b, name, fx]) => ({ a, b, name, fx }));
+CARD_POOL.forEach(c => { delete c.pair; });
+const bondOf = (x, y) => BONDS.find(k => (k.a === x && k.b === y) || (k.a === y && k.b === x));
+const matesOf = n => BONDS.filter(k => k.a === n || k.b === n).map(k => ({ ...k, mate: k.a === n ? k.b : k.a }));
+function findBond(field, name, slot, skip) {
+  const hits = [];
+  field.forEach((x, j) => { if (x && x !== skip && j !== slot) { const k = bondOf(name, x.name); if (k) hits.push({ ...k, unit: x, j, near: Math.abs(j - slot) === 1 }); } });
+  return hits.find(h => h.near) || hits[0];
+}
+function bondBurst(side, u, k) {
+  const me = state[side], opp = state[side === 'p' ? 'e' : 'p'];
+  const foes = opp.field.filter(Boolean);
+  if (k.fx === 'wall') { u.barrier = true; k.unit.barrier = true; }
+  if (k.fx === 'power') { u.atk += 1; k.unit.atk += 1; }
+  if (k.fx === 'heal') healCmd(side, 4);
+  if (k.fx === 'energy') me.energy = Math.min(MAX_ENERGY, me.energy + 1);
+  if (k.fx === 'strike') { if (foes.length) dmgUnit(foes.sort((a, b) => a.hp - b.hp)[0], 2); else opp.hp -= 2; }
+  if (k.fx === 'freeze' && foes.length) foes.sort((a, b) => b.atk - a.atk)[0].frozen = true;
+  log(`Liên kết ${k.name}: ${BOND_FX[k.fx]}.`, 'sys');
+  if (k.fx === 'draw') draw(side);
+}
+const coresOf = names => BONDS.filter(k => names.has(k.a) && names.has(k.b));
+function coreBarHtml() {
+  const p = state.p;
+  const onField = new Set(p.field.filter(Boolean).map(x => x.name)), inHand = new Set(p.hand.map(x => x.name));
+  const all = new Set([...onField, ...inHand, ...p.deck.map(x => x.name), ...(p.grave || []).map(x => x.name)]);
+  const who = n => `<em class="${onField.has(n) ? 'f' : inHand.has(n) ? 'h' : ''}">${n}</em>`;
+  return coresOf(all).slice(0, 5).map(k => {
+    const near = p.field.some((x, j) => x && x.name === k.a && [p.field[j - 1], p.field[j + 1]].some(y => y && y.name === k.b));
+    return `<span class="core ${near ? 'live' : ''}" title="Đặt sát nhau: ${BOND_FX[k.fx]}"><b>⚭ ${k.name}</b> ${who(k.a)} + ${who(k.b)}<i>${BOND_FX[k.fx]}</i></span>`;
+  }).join('');
+}
+function bondListHtml(map) {
+  const have = BONDS.filter(k => map[k.a] && map[k.b]);
+  const half = BONDS.filter(k => !map[k.a] !== !map[k.b]).slice(0, 4);
+  return '<h3>Liên kết trong bộ (' + have.length + ')</h3>'
+    + (have.map(k => `<div class="bondrow"><b>⚭ ${k.name}</b><span>${k.a} + ${k.b}</span><i>Sát nhau: ${BOND_FX[k.fx]}</i></div>`).join('') || '<div class="note">Bộ này chưa có cặp nào.</div>')
+    + (half.length ? '<div class="note">Còn thiếu một nửa: ' + half.map(k => `thêm ${map[k.a] ? k.b : k.a} để có ${k.name}`).join(' · ') + '</div>' : '');
+}
 const REGION_KANJI = { 'Kinai': '畳', 'Kantō': '関', 'Tōhoku': '奥', 'Chūbu': '中', 'Chūgoku-Shikoku': '西', 'Kyūshū': '九' };
 let regionFilter = 'Tất cả';
 let wikiRegion = 'Tất cả';
@@ -1161,15 +1228,15 @@ const STARTER_DECKS = [
   { name: 'Xung phong', lead: 'Hattori Hanzo', plan: 'Đánh nhanh · đánh thẳng', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
     cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Hiệu lệnh': 1, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Sōhei tu sĩ': 1, 'Võ sĩ tuẫn tiết': 1, 'Nodachi': 1, 'Cung dài': 1 } },
   { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
-    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 3, 'Saigō Takamori': 1, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 2, 'Hiệu lệnh': 3, 'Lính Chūbu': 3, 'Ō-yoroi': 1, 'Tōdō Takatora': 1, 'Đội tường thành': 2, 'Nanbu Toshinao': 1 } },
+    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 2, 'Saigō Takamori': 2, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 1, 'Hiệu lệnh': 2, 'Lính Chūbu': 2, 'Ō-yoroi': 1, 'Tōdō Takatora': 1, 'Đội tường thành': 1, 'Nanbu Toshinao': 1, 'Uesugi Kenshin': 2, 'Naoe Kanetsugu': 2 } },
   { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
     cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2 } },
   { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
-    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 3, 'Hộ giá tử sĩ': 3, 'Thân binh tuẫn tiết': 3, 'Võ sĩ tuẫn tiết': 3, 'Kỵ binh xung phong': 1, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Hattori Hanzo': 2, 'Takenaka Hanbei': 1, 'Sōhei tu sĩ': 1, 'Giáp sắt': 1, 'Phu mỏ Iwami': 2 } },
+    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 2, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Kỵ binh xung phong': 1, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Hattori Hanzo': 2, 'Takenaka Hanbei': 1, 'Sōhei tu sĩ': 1, 'Giáp sắt': 1, 'Phu mỏ Iwami': 2, 'Fūma Kotarō': 2, 'Thợ rèn Sakai': 2 } },
   { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
-    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 3, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Lính Kinai': 1, 'Băng giá': 2, 'Suy yếu': 3, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Minamoto no Yoshitsune': 1, 'Cung dài': 1, 'Thống lĩnh Edo': 1 } },
+    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Lính Kinai': 1, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Minamoto no Yoshitsune': 1, 'Cung dài': 1, 'Thống lĩnh Edo': 1, 'Akechi Mitsuhide': 2 } },
   { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
-    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Lính Tōhoku': 2, 'Lính Kantō': 2, 'Dồn lực': 3, 'Hiệu lệnh': 3, 'Tấm chắn gỗ': 1, 'Lá cờ dòng họ': 1, 'Kỵ binh xung phong': 2 } },
+    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Lính Tōhoku': 1, 'Lính Kantō': 1, 'Dồn lực': 2, 'Hiệu lệnh': 2, 'Tấm chắn gỗ': 1, 'Lá cờ dòng họ': 1, 'Kỵ binh xung phong': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2 } },
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -1194,9 +1261,10 @@ function renderDeck() {
   }).join('');
   const rows = CARD_POOL.slice().sort((a, b) => a.cost - b.cost).filter(c => deckDraft[c.name] > 0).map(c => `<div class="dk-tile" data-rem="${c.name}"><span class="dk-cost">${c.cost}</span><span class="dk-name">${c.name}</span><span class="dk-type">${c.type === 'equip' ? 'Trang bị' : c.type === 'spell' ? 'Thẻ lệnh' : `⚔${c.atk} ♥${c.hp}`}</span><span class="dk-cnt full">x${deckDraft[c.name]}</span></div>`).join('');
   document.getElementById('deckList').innerHTML = rows || '<div class="note">Chưa có lá nào. Bấm lá bên trái để thêm.</div>';
-  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span></button>`; }).join('');
+  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span><span class="dt-cores">${coresOf(new Set(Object.keys(d.cards))).slice(0, 3).map(k => '⚭ ' + k.name).join('<br>')}</span></button>`; }).join('');
   document.getElementById('regionBtns').innerHTML = ['Tất cả', ...REGIONS].map(r => `<button class="small ${r === regionFilter ? '' : 'ghost'}" data-region="${r}">${r}</button>`).join('');
   document.getElementById('deckSave').disabled = total < DECK_MIN;
+  document.getElementById('deckBonds').innerHTML = bondListHtml(deckDraft);
 }
 function openDeck() {
   deckDraft = loadDeckMap();
@@ -2093,13 +2161,12 @@ function onEnter(side, slot) {
     log(`${u.name} đòn kết: +1 công và +1 HP.`);
     if (side === 'p') trackEvent('dk', 1);
   }
-  if (u.pair) {
-    const mate = me.field.find(x => x && x !== u && u.pair.includes(x.name));
-    if (mate) {
-      [u, mate].forEach(x => { x.atk += 1; x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: me.field.indexOf(x), kind: 'pow' }); });
-      log(`${u.name} và ${mate.name} hợp lực: +1 công và +1 HP.`);
-      if (side === 'p') trackEvent('pairs', 1);
-    }
+  const bond = findBond(me.field, u.name, slot, u);
+  if (bond) {
+    [u, bond.unit].forEach(x => { x.atk += 1; x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: me.field.indexOf(x), kind: 'pow' }); });
+    log(`${u.name} và ${bond.unit.name} hợp lực: +1 công và +1 HP.`);
+    if (side === 'p') trackEvent('pairs', 1);
+    if (bond.near) bondBurst(side, u, bond);
   }
   switch (u.skill) {
     case 'medic':
@@ -2390,6 +2457,8 @@ function aiSlot(c) {
   const empties = [];
   for (let i = 0; i < SLOTS; i++) if (!e.field[i]) empties.push(i);
   if (aiStage() < 6) return empties[0];
+  const near = empties.find(i => { const k = findBond(e.field, c.name, i); return k && k.near; });
+  if (near !== undefined) return near;
   const safe = empties.filter(i => { const t = state.p.field[i]; return !t || t.atk < c.hp; });
   return (safe.length ? safe : empties)[0];
 }
@@ -2651,17 +2720,27 @@ function slotHtml(u, side, i, target) {
   const lunge = fx.find(f => f.kind === 'lunge');
   const dmgs = fx.filter(f => f.text).map(f => `<div class="fxnum ${f.kind === 'block' ? 'block' : ''}">${f.text}</div>`).join('');
   const sprites = liveFx.filter(f => f.side === side && f.i === i).map(f => spriteHtml(f.name, (performance.now() - f.start) / 1000, false)).join('');
-  let inner = '';
+  let inner = '', slotCls = '';
+  const field = state[side].field;
+  if (!u && side === 'p' && state.selected != null) {
+    const sel = state.p.hand[state.selected];
+    const k = sel && !sel.type && findBond(field, sel.name, i);
+    if (k && k.near) { slotCls = 'bondslot'; inner = `<div class="bondprev"><b>⚭ ${k.name}</b><span>${BOND_FX[k.fx]}</span></div>`; }
+  }
   if (u) {
+    const k = findBond(field, u.name, i, u);
+    const wait = !k && side === 'p' && matesOf(u.name).find(m => state.p.hand.some(h => h.name === m.mate));
+    const tag = k ? `<div class="bondtag ${k.near ? 'on' : ''}">⚭ ${k.name}</div>` : wait ? `<div class="bondtag wait">chờ ${wait.mate}</div>` : '';
+    if (k && k.near) slotCls = 'linked';
     inner = `<div class="unit ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''}" title="${u.desc}">
-      <div class="uname">${u.name}${u.barrier ? ' 🛡' : ''}</div>
+      <div class="uname">${u.name}${u.barrier ? ' 🛡' : ''}</div>${tag}
       <div class="uart">${u.img ? `<img src="${u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : ''}</div>
       <div class="ustats"><span class="atk">⚔ ${u.atk}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       <div class="gear">${Object.values(u.gear || {}).map(g => g.name).join(' · ')}</div>
     </div>`;
   }
-  return `<div class="slot ${target ? 'target' : ''}" data-side="${side}" data-i="${i}">${inner}${dmgs}${sprites}</div>`;
+  return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}">${inner}${dmgs}${sprites}</div>`;
 }
 
 const SPELL_GLYPH = { boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
@@ -2669,6 +2748,13 @@ function glyphOf(c, isEquip) {
   if (!isEquip) return SPELL_GLYPH[c.spell] || '令';
   const slot = (c.slot || '').toLowerCase();
   return slot.includes('khí') ? '刀' : slot.includes('giáp') ? '鎧' : slot.includes('ngựa') || slot.includes('cưỡi') ? '馬' : '宝';
+}
+function bondHintHtml(c) {
+  const list = matesOf(c.name);
+  if (!list.length) return '';
+  const on = list.find(k => state && state.p.field.some(x => x && x.name === k.mate));
+  const k = on || list[0];
+  return `<div class="bondhint ${on ? 'on' : ''}" title="${list.map(m => m.name + ': với ' + m.mate + ', sát nhau thì ' + BOND_FX[m.fx]).join(' | ')}">⚭ ${k.mate}</div>`;
 }
 function cardHtml(c, i) {
   const isEquip = c.type === 'equip';
@@ -2697,7 +2783,7 @@ function cardHtml(c, i) {
     ${art}
     <div class="cname">${c.name}${c.lvl ? ' ' + '★'.repeat(c.lvl) : ''}</div>
     <div class="kw">${c.skillName}</div>
-    ${tribeTag}${kws}
+    ${bondHintHtml(c)}${tribeTag}${kws}
     <div class="cdesc">${c.desc}</div>
     <div class="clore">${c.lore}</div>
     <div class="rgn" title="${c.region || ''}">${REGION_KANJI[c.region] || ''}</div>
@@ -2754,6 +2840,7 @@ function render() {
 
   const placing = state.active === 'p' && state.selected !== null && !state.over;
   document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, false)).join('');
+  document.getElementById('coreBar').innerHTML = coreBarHtml();
   document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (!u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
   document.getElementById('hand').innerHTML = p.hand.map((c, i) => cardHtml(c, i)).join('');
 
