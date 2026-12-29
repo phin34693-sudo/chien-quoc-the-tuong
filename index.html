@@ -618,7 +618,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
     <button class="lb-nav" data-lb="ach">Thành tựu &amp; ví</button>
     <button class="lb-nav" data-lb="shop">Chợ</button>
     <button class="lb-nav" data-lb="up">Nâng cấp thẻ</button>
-    <button class="lb-nav" data-lb="backup">Sao lưu</button>
+    <button class="lb-nav" data-lb="backup">Sao lưu &amp; số liệu</button>
     <button class="lb-nav" data-lb="help">Cách chơi</button>
     <button class="lb-nav" data-lb="sound" id="lbSound">Âm thanh: bật</button>
     <button class="lb-nav" data-lb="reset" id="lbReset">Đặt lại tiến trình</button>
@@ -709,11 +709,14 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 <div id="bkOverlay" class="ov">
   <div class="panel" style="max-width:520px">
     <button class="ghost small closeX" id="closeBkBtn" aria-label="Đóng">✕</button>
-    <h2>SAO LƯU TIẾN TRÌNH</h2>
+    <h2>SAO LƯU VÀ SỐ LIỆU</h2>
     <div class="note" style="margin-top:0">Bấm Tạo mã rồi chép lại và cất giữ. Muốn khôi phục thì dán mã vào ô và bấm Khôi phục (tiến trình hiện tại sẽ bị thay).</div>
     <textarea id="bkText" spellcheck="false"></textarea>
     <div class="modes"><button id="bkMake">Tạo mã</button><button class="ghost" id="bkLoad">Khôi phục</button></div>
     <div id="bkMsg" class="note"></div>
+    <h3>Số liệu chơi thử</h3>
+    <div class="note" style="margin-top:0">Chơi xong, bấm nút này rồi dán gửi cho người làm game. Chỉ có số trận, ải và số lần dời quân.</div>
+    <div class="modes"><button id="bkStats">Chép số liệu</button></div>
   </div>
 </div>
 <div id="deckOverlay" class="ov">
@@ -1262,7 +1265,7 @@ const STARTER_DECKS = [
   { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
     cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Lính Kinai': 1, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Minamoto no Yoshitsune': 1, 'Cung dài': 1, 'Thống lĩnh Edo': 1, 'Akechi Mitsuhide': 2 } },
   { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
-    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Lính Tōhoku': 1, 'Lính Kantō': 1, 'Dồn lực': 2, 'Hiệu lệnh': 2, 'Tấm chắn gỗ': 1, 'Lá cờ dòng họ': 1, 'Kỵ binh xung phong': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2 } },
+    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Dồn lực': 1, 'Hiệu lệnh': 2, 'Lá cờ dòng họ': 1, 'Kỵ binh xung phong': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2, 'Maeda Toshiie': 2, 'Mōri Motonari': 2 } },
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -1786,6 +1789,7 @@ function openPick() {
 function pickCard(i) {
   const c = state.picks && state.picks[i];
   if (!c) return;
+  bumpStats(d => statRow(d, state.stage).n++);  // chỉ tính trận người chơi thật sự vào
   state.p.hand.push({ ...c });
   state.picks = null;
   state.active = 'p';
@@ -2737,6 +2741,7 @@ function moveUnit(from, to) {
   f[from] = b;
   state.p.moved = true;
   state.p.energy -= MOVE_COST;
+  bumpStats(d => d.moves++);
   try { localStorage.setItem('cq_moved', '1'); } catch (e) {}
   state.fx.push({ side: 'p', i: to, kind: 'dash' });
   if (b) state.fx.push({ side: 'p', i: from, kind: 'dash' });
@@ -3356,7 +3361,30 @@ function trackEvent(k, n) {
 }
 function trackPlay(name) { if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('plays', 1); }
 function trackSpell(name) { if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('spells', 1); }
+// Số liệu chơi thử: chỉ lưu trên máy người chơi, họ tự chép gửi nếu muốn.
+function loadStats() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('cq_stats')); } catch (e) {}
+  return Object.assign({ st: {}, free: { n: 0, w: 0, l: 0, t: 0 }, moves: 0 }, d || {});
+}
+function bumpStats(fn) { const d = loadStats(); fn(d); try { localStorage.setItem('cq_stats', JSON.stringify(d)); } catch (e) {} }
+function statRow(d, i) { return i == null ? d.free : (d.st[i] = d.st[i] || { n: 0, w: 0, l: 0, t: 0 }); }
+function statsText() {
+  const d = loadStats();
+  const rows = Object.keys(d.st).map(Number).sort((a, b) => a - b);
+  const all = [...rows.map(i => d.st[i]), d.free];
+  const sum = k => all.reduce((a, r) => a + (r[k] || 0), 0);
+  const done = sum('w') + sum('l');
+  const line = (name, r) => `${name}: vào ${r.n}, thắng ${r.w}, thua ${r.l}, bỏ dở ${Math.max(0, r.n - r.w - r.l)}${r.w + r.l ? ', trung bình ' + (r.t / (r.w + r.l)).toFixed(1) + ' lượt' : ''}`;
+  return ['SỐ LIỆU CHƠI THỬ - Chiến Quốc Thẻ Tướng',
+    `Tổng: vào ${sum('n')} trận, thắng ${sum('w')}, thua ${sum('l')}`,
+    `Ải xa nhất đã vào: ${rows.length ? rows[rows.length - 1] + 1 : 'chưa vào ải nào'}`,
+    `Số lần dời quân: ${d.moves}${done ? ' (' + (d.moves / done).toFixed(1) + ' lần mỗi trận đã xong)' : ''}`,
+    ...rows.map(i => line('Ải ' + (i + 1), d.st[i])),
+    ...(d.free.n ? [line('Đấu tự do', d.free)] : [])].join('\n');
+}
 function recordResult(won, stageIdx) {
+  bumpStats(d => { const r = statRow(d, stageIdx); if (won) r.w++; else r.l++; r.t += state.turn; });
   if (!wallet) loadWallet();
   rollPeriods();
   trackEvent('battles', 1);
@@ -3465,7 +3493,7 @@ function upClick(name) {
   saveWallet(); SFX.equip(); renderUp();
 }
 function openUp() { hideAll(); renderUp(); document.getElementById('upOverlay').style.display = 'flex'; }
-const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute'];
+const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats'];
 function makeBackup() {
   const d = {};
   BK_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
@@ -3495,6 +3523,12 @@ document.getElementById('closeBkBtn').addEventListener('click', () => { document
 document.getElementById('bkMake').addEventListener('click', () => {
   const t = document.getElementById('bkText'); t.value = makeBackup(); t.select();
   document.getElementById('bkMsg').textContent = 'Đã tạo mã. Hãy chép toàn bộ (Ctrl+C) và lưu vào nơi an toàn.';
+});
+document.getElementById('bkStats').addEventListener('click', () => {
+  const t = document.getElementById('bkText'); t.value = statsText(); t.select();
+  const msg = m => { document.getElementById('bkMsg').textContent = m; };
+  msg('Số liệu đã hiện trong ô trên. Bấm Ctrl+C để chép.');
+  try { navigator.clipboard.writeText(t.value).then(() => msg('Đã chép. Dán gửi là xong.'), () => {}); } catch (e) {}
 });
 document.getElementById('bkLoad').addEventListener('click', () => {
   const d = readBackup(document.getElementById('bkText').value);
