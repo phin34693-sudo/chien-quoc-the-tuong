@@ -1082,6 +1082,7 @@ function findBond(field, name, slot, skip) {
   return hits.find(h => h.near) || hits[0];
 }
 function bondBurst(side, u, k) {
+  [u, k.unit].forEach(x => { const i = state[side].field.indexOf(x); if (i >= 0) state.fx.push({ side, i, kind: 'bond' }); });
   u.bonded = [...(u.bonded || []), k.name];
   k.unit.bonded = [...(k.unit.bonded || []), k.name];
   const me = state[side], opp = state[side === 'p' ? 'e' : 'p'];
@@ -1171,6 +1172,8 @@ let fxNow = [];
 let liveFx = [];
 const S = 1.5;
 const SPRITES = {
+  'bond-ring': { url: 'img/fx-bond.png', fw: 96, fh: 96, cols: 6, n: 18, fps: 30 },
+  'move-dash': { url: 'img/fx-dash.png', fw: 96, fh: 96, cols: 6, n: 18, fps: 30 },
   'hit-spark': { url: 'img/c6aebb2bd6b9e176832f585f9357aa7c.png', fw: 136, fh: 80, cols: 4, n: 16, fps: 30 },
   'shield-block': { url: 'img/8600175f7b1049b1bad903f5ccbecad0.png', fw: 148, fh: 104, cols: 6, n: 34, fps: 30 },
   'poof': { url: 'img/1f4ed9c7291e3c46515c589d80f23f7e.png', fw: 112, fh: 92, cols: 7, n: 49, fps: 30 },
@@ -1179,7 +1182,7 @@ const SPRITES = {
   'flame-pillar': { url: 'img/965c41fa6a7c166703cfa006c25df677.png', fw: 92, fh: 128, cols: 9, n: 76, fps: 15 },
   'confetti': { url: 'img/e6df7fb210ac532faf2f90a467d77226.png', fw: 100, fh: 70, cols: 8, n: 52, fps: 15 }
 };
-const SPRITE_FOR = { dmg: 'hit-spark', block: 'shield-block', death: 'poof', heal: 'heal', flame: 'flame-pillar', pow: 'cartoon-pow' };
+const SPRITE_FOR = { dmg: 'hit-spark', block: 'shield-block', death: 'poof', heal: 'heal', flame: 'flame-pillar', pow: 'cartoon-pow', bond: 'bond-ring', dash: 'move-dash' };
 
 function ensureKf(name) {
   const s = SPRITES[name];
@@ -2727,6 +2730,8 @@ function moveUnit(from, to) {
   f[from] = b;
   state.p.moved = true;
   state.p.energy -= MOVE_COST;
+  state.fx.push({ side: 'p', i: to, kind: 'dash' });
+  if (b) state.fx.push({ side: 'p', i: from, kind: 'dash' });
   log(b ? `Dời quân: ${a.name} đổi chỗ với ${b.name}.` : `Dời quân: ${a.name} sang ô ${to + 1}.`);
   // Cặp liên kết lần đầu đứng sát nhau nhờ dời quân cũng được kích hoạt.
   [a, b].forEach(x => {
