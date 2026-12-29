@@ -373,7 +373,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 #tacBar b.fe{color:#8be08b}
 #tacBar b.fp{color:#ff8a7a}
 #moveInfo{color:#7fd4ff}
-#moveInfo.tip{background:#7fd4ff;color:#0b1220;font-weight:700;border-radius:6px;padding:1px 8px;animation:bondPulse 1.2s ease-in-out infinite}
+#moveInfo.mtip{background:#7fd4ff;color:#0b1220;font-weight:700;border-radius:6px;padding:1px 8px;animation:bondPulse 1.2s ease-in-out infinite}
 .slot.linked .unit{border-color:#ffd54a;box-shadow:0 0 14px rgba(255,213,74,.7)}
 .slot.bondslot{border-color:#ffd54a;box-shadow:0 0 16px #ffd54a;animation:bondPulse 1s ease-in-out infinite}
 @keyframes bondPulse{50%{box-shadow:0 0 4px #ffd54a}}
@@ -3031,7 +3031,7 @@ function render() {
   let movedOnce = false;
   try { movedOnce = localStorage.getItem('cq_moved') === '1'; } catch (e) {}
   const tip = !movedOnce && state.stage !== 0 && p.field.some((u, i) => u && canMove(i));
-  document.getElementById('moveInfo').classList.toggle('tip', tip);
+  document.getElementById('moveInfo').classList.toggle('mtip', tip);
   document.getElementById('moveInfo').textContent = state.over || state.active !== 'p' ? '' : p.moved ? 'Dời quân: đã dùng' : p.energy < MOVE_COST ? (p.field.some(Boolean) ? 'Dời quân: thiếu năng lượng' : '') : state.moveFrom != null ? 'Bấm ô khác để dời (bấm lại tướng để xem thẻ)' : 'Dời quân: còn 1 lần (bấm tướng của bạn)';
   if (tip && state.moveFrom == null) document.getElementById('moveInfo').textContent = 'Mẹo: bấm tướng của bạn rồi bấm ô khác để dời (tốn 1 ◆), né đòn hoặc chặn địch';
   document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (!u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
