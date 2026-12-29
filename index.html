@@ -357,6 +357,19 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 .bondtag{position:absolute;left:4px;right:4px;top:22px;z-index:2;font-size:10px;text-align:center;color:#cfc4e8;background:rgba(10,8,20,.75);border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bondtag.on{color:#1d1400;background:#ffd54a;font-weight:800}
 .unit{position:relative}
+.slot.moving .unit{border-color:#7fd4ff;box-shadow:0 0 16px #7fd4ff;transform:translateY(-4px)}
+.slot.intent{border-style:dashed;border-color:#ff6b5a;cursor:pointer}
+.slot.intent::after{content:none}
+.intentbox{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;line-height:1.2;color:#ffd9d3;text-align:center;max-width:100%;max-height:100%;overflow:hidden}
+.intentbox b{color:#ff8a7a;font-size:11px}
+.intentbox img{height:clamp(30px,6vh,60px);image-rendering:pixelated;opacity:.6}
+.intentbox em{font-style:normal;font-weight:700}
+.unit{position:relative}
+.doom{position:absolute;right:3px;top:2px;font-size:17px;line-height:1;color:#fff;background:#a3241c;border-radius:50%;padding:2px 4px;z-index:3}
+#tacBar{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;line-height:1.3;color:#cfd6e4;min-height:16px;margin:1px 0}
+#tacBar b.fe{color:#8be08b}
+#tacBar b.fp{color:#ff8a7a}
+#moveInfo{color:#7fd4ff}
 .slot.linked .unit{border-color:#ffd54a;box-shadow:0 0 14px rgba(255,213,74,.7)}
 .slot.bondslot{border-color:#ffd54a;box-shadow:0 0 16px #ffd54a;animation:bondPulse 1s ease-in-out infinite}
 @keyframes bondPulse{50%{box-shadow:0 0 4px #ffd54a}}
@@ -373,6 +386,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 #coreBar .core.live{border-color:#ffd54a;box-shadow:0 0 10px rgba(255,213,74,.6)}
 .dt-cores{display:block;font-size:10px;color:#ffd54a;line-height:1.4;margin-top:3px}
 @media(max-height:900px){#coreBar .core i{display:none}#coreBar .core{padding:1px 8px;font-size:10px;flex-wrap:nowrap;gap:0 5px;white-space:nowrap;overflow:hidden}#coreBar .core b{width:auto}#coreBar{margin-top:3px;flex-wrap:nowrap}#coreBar .core{min-width:0}}
+@media (min-width:700px) and (max-height:700px){#coreBar{display:none}}
 </style>
 </head>
 <body>
@@ -447,6 +461,7 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
       <div class="field" id="eField"></div>
       <div class="divider"></div>
       <div class="field" id="pField"></div>
+<div id="tacBar"><span id="moveInfo"></span><span id="forecast"></span></div>
 <div id="coreBar"></div>
       <div class="lane-label"><span>Sân của bạn</span><span id="pInfo"></span></div>
     </div>
@@ -645,6 +660,8 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
         <li>Mỗi lượt được thêm 1 năng lượng, tối đa 8. Chi tiết từ khóa và tướng xem trong <b>Thư viện thẻ</b>.</li>
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
+        <li><b>Dời quân:</b> mỗi lượt 1 lần, tốn 1 năng lượng. Bấm (hoặc kéo) tướng của bạn rồi bấm ô muốn tới; ô có tướng thì hai bên đổi chỗ. Tướng bị đóng băng đứng yên.</li>
+        <li><b>Ý đồ địch:</b> ô viền đỏ đứt cho biết lượt tới địch sẽ ra tướng nào, đứng ô nào. Dòng dự báo và dấu ☠ cho biết ai sẽ gục nếu bạn kết thúc lượt ngay (chưa tính bài mới của địch).</li>
         <li><b>Liên kết:</b> hai tướng cùng cặp cùng ở trên sân thì cả hai +1 công, +1 HP. Đặt <b>sát nhau</b> còn bung hiệu ứng riêng (Chắn, rút bài, đánh, hồi máu...). Ô nên đặt sẽ sáng vàng.</li>
         <li><b>Đòn kết:</b> đánh ba tướng trong cùng một lượt thì tướng thứ ba +1 công và +1 HP.</li>
         <li><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</li>
@@ -1065,6 +1082,8 @@ function findBond(field, name, slot, skip) {
   return hits.find(h => h.near) || hits[0];
 }
 function bondBurst(side, u, k) {
+  u.bonded = [...(u.bonded || []), k.name];
+  k.unit.bonded = [...(k.unit.bonded || []), k.name];
   const me = state[side], opp = state[side === 'p' ? 'e' : 'p'];
   const foes = opp.field.filter(Boolean);
   if (k.fx === 'wall') { u.barrier = true; k.unit.barrier = true; }
@@ -1905,6 +1924,7 @@ function startTurn(side) {
   s.playedRegions = [];
   s.drumUsed = false;
   s.unitsThisTurn = 0;
+  s.moved = false;
   s.maxEnergy = Math.min(MAX_ENERGY, s.maxEnergy + 1);
   const extraEnergy = s.bonusEnergy || 0;
   s.bonusEnergy = 0;
@@ -2544,6 +2564,11 @@ async function enemyTurn() {
   render();
   await sleep(600);
   if (state.gen !== g) return;
+  if (playIntent()) {
+    render();
+    await sleep(700);
+    if (state.gen !== g) return;
+  }
   while (!state.over) {
     if (!enemyPlayOne()) break;
     render();
@@ -2568,6 +2593,7 @@ async function endTurn() {
   if (state.active !== 'p' || state.over) return;
   state.selected = null;
   state.swapMode = false;
+  state.moveFrom = null;
   attackPhase('p');
   render();
   if (state.over) return;
@@ -2687,9 +2713,129 @@ function showUnitInfo(u) {
 function closeUnitInfo() {
   document.getElementById('unitInfo').style.display = 'none';
 }
+// Dời quân: mỗi lượt 1 lần, tốn 1 năng lượng. Tướng đang bị đóng băng đứng yên.
+const MOVE_COST = 1;
+function canMove(i) {
+  const u = state.p.field[i];
+  return !!u && !u.frozen && !state.p.moved && state.p.energy >= MOVE_COST && state.active === 'p' && !state.over && state.selected === null && state.equipPick == null && !(state.pendingDiscard > 0) && !state.swapMode;
+}
+function moveUnit(from, to) {
+  if (!canMove(from) || from === to || to < 0 || to >= SLOTS) return false;
+  const f = state.p.field, a = f[from], b = f[to];
+  if (b && b.frozen) { log(`${b.name} đang bị đóng băng, không đổi chỗ được.`); return false; }
+  f[to] = a;
+  f[from] = b;
+  state.p.moved = true;
+  state.p.energy -= MOVE_COST;
+  log(b ? `Dời quân: ${a.name} đổi chỗ với ${b.name}.` : `Dời quân: ${a.name} sang ô ${to + 1}.`);
+  // Cặp liên kết lần đầu đứng sát nhau nhờ dời quân cũng được kích hoạt.
+  [a, b].forEach(x => {
+    if (!x || x.hp <= 0 || !f.includes(x)) return;
+    const k = findBond(f, x.name, f.indexOf(x), x);
+    if (k && k.near && !(x.bonded || []).includes(k.name)) { bondBurst('p', x, k); cleanup(); }
+  });
+  return true;
+}
+// Ý đồ địch: máy chốt trước tướng sẽ ra và ô sẽ đứng, để người chơi kịp đối phó.
+function planIntent() {
+  const e = state.e;
+  state.intent = null;
+  const energy = Math.min(MAX_ENERGY, Math.min(MAX_ENERGY, e.maxEnergy + 1) + (e.bonusEnergy || 0));
+  let best = null, bestSc = -Infinity;
+  e.hand.forEach(c => {
+    if (c.type || c.cost > energy) return;
+    const sc = aiScore(c) + aiComboBonus(c);
+    if (sc > bestSc) { best = c; bestSc = sc; }
+  });
+  if (!best) return;
+  const slot = aiSlot(best);
+  if (slot !== undefined) state.intent = { card: best, slot };
+}
+function playIntent() {
+  const it = state.intent;
+  state.intent = undefined;
+  if (!it || state.over) return false;
+  const i = state.e.hand.indexOf(it.card);
+  if (i < 0 || state.e.field[it.slot] || it.card.cost > state.e.energy) return false;
+  return playCard('e', i, it.slot) !== false;
+}
+// Dự đoán đòn đánh nếu kết thúc lượt ngay (chưa tính bài mới địch sẽ ra).
+function forecast() {
+  const copy = u => u && { ...u, kw: [...(u.kw || [])] };
+  const sim = { p: { field: state.p.field.map(copy), hp: state.p.hp, max: START_HP }, e: { field: state.e.field.map(copy), hp: state.e.hp, max: state.e.maxHp } };
+  const die = { p: new Set(), e: new Set() };
+  const up = (u, cond) => { const x = u.up; if (!x || u.upDone || x.cond !== cond) return; u.upDone = true; u.atk += x.dAtk; u.hp += x.dHp; u.maxHp += x.dHp; if (x.kw && x.kw.length) { u.kw.push(...x.kw); if (x.kw.includes('Chắn')) u.barrier = true; } };
+  const hit = (u, n) => { if (u.barrier) { u.barrier = false; return; } u.hp -= n; if (u.hp > 0) up(u, 'survive'); };
+  const heal = (s, n) => { sim[s].hp = Math.min(sim[s].max, sim[s].hp + n); };
+  const clean = () => {
+    let again = false;
+    ['p', 'e'].forEach(s => sim[s].field.forEach((u, i) => {
+      if (!u || u.hp > 0) return;
+      if (hasKw(u, 'Bền') && !u.revived) { u.revived = true; u.hp = 1; return; }
+      sim[s].field[i] = null;
+      die[s].add(i);
+      if (hasKw(u, 'Tuẫn tiết')) { sim[s === 'p' ? 'e' : 'p'].field.forEach(x => { if (x) hit(x, 2); }); again = true; }
+      sim[s].field.forEach(x => { if (x && x.skill === 'avenge') x.atk += 1; });
+    }));
+    if (again) clean();
+  };
+  const over = () => sim.p.hp <= 0 || sim.e.hp <= 0;
+  const phase = side => {
+    const me = sim[side], os = side === 'p' ? 'e' : 'p', opp = sim[os];
+    for (let i = 0; i < SLOTS && !over(); i++) {
+      const u = me.field[i];
+      if (!u) continue;
+      if (u.frozen) { u.frozen = false; continue; }
+      if (u.sick || u.hp <= 0) continue;
+      const atk = () => u.atk + (u.skill === 'pack' ? me.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0);
+      if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, j) => x && j !== i).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); }
+      const t = opp.field[i];
+      if (t) {
+        const a = atk(), b = t.atk, before = t.hp, bar = !!t.barrier;
+        hit(t, a);
+        hit(u, b);
+        const dealt = bar ? 0 : Math.min(a, before);
+        if (hasKw(u, 'Hút máu') && dealt > 0) heal(side, dealt);
+        if (hasKw(u, 'Xuyên') && !bar && a > before) opp.hp -= a - before;
+        if (hasKw(u, 'Quét') && t.hp <= 0) [i - 1, i + 1].forEach(j => { if (opp.field[j]) hit(opp.field[j], 1); });
+        if (hasKw(u, 'Độc') && !bar) t.poison = true;
+      } else if (!(state.rule === 'fog' && state.turn <= 2)) {
+        const d = atk();
+        opp.hp -= d;
+        up(u, 'face');
+        if (u.skill === 'assassin') { opp.hp -= 1; me.hp = Math.min(me.max, me.hp + 1); }
+        if (hasKw(u, 'Hút máu')) heal(side, d);
+      }
+      clean();
+    }
+  };
+  phase('p');
+  if (!over()) {
+    // đầu lượt địch: hồi máu do luật tiếp tế, độc ngấm, quân mới hết chờ
+    if (state.rule === 'supply') heal('e', 1);
+    sim.e.field.forEach(u => { if (u && u.poison) { u.hp -= 1; u.poison = false; } });
+    clean();
+    sim.e.field.forEach(u => { if (u) u.sick = false; });
+    phase('e');
+  }
+  return { pDmg: state.p.hp - Math.max(0, sim.p.hp), eDmg: state.e.hp - Math.max(0, sim.e.hp), pDie: die.p, eDie: die.e, sim };
+}
+
 function slotClick(i) {
   const own = state.p.field[i];
-  if (own && !(state.pendingDiscard > 0) && state.equipPick == null && !(state.selected !== null && state.p.field.every(Boolean))) { showUnitInfo(own); return; }
+  if (state.moveFrom != null) {
+    const from = state.moveFrom;
+    state.moveFrom = null;
+    if (canMove(from)) {
+      if (from === i) showUnitInfo(state.p.field[i]); else moveUnit(from, i);
+      render();
+      return;
+    }
+  }
+  if (own && !(state.pendingDiscard > 0) && state.equipPick == null && !(state.selected !== null && state.p.field.every(Boolean))) {
+    if (canMove(i)) { state.moveFrom = i; render(); } else showUnitInfo(own);
+    return;
+  }
   if (state.pendingDiscard > 0) return;
   if (state.equipPick != null && state.active === 'p' && !state.over) {
     if (!state.p.field[i]) { log('Chọn một tướng của bạn để gắn trang bị.'); render(); return; }
@@ -2715,6 +2861,7 @@ function slotClick(i) {
   render();
 }
 
+let fcNow = null;
 function slotHtml(u, side, i, target) {
   const fx = fxNow.filter(f => f.side === side && f.i === i);
   const lunge = fx.find(f => f.kind === 'lunge');
@@ -2727,20 +2874,28 @@ function slotHtml(u, side, i, target) {
     const k = sel && !sel.type && findBond(field, sel.name, i);
     if (k && k.near) { slotCls = 'bondslot'; inner = `<div class="bondprev"><b>⚭ ${k.name}</b><span>${BOND_FX[k.fx]}</span></div>`; }
   }
+  if (!u && side === 'e' && state.intent && state.intent.slot === i && state.active === 'p' && !state.over) {
+    const c = state.intent.card;
+    slotCls = 'intent';
+    inner = `<div class="intentbox" title="Lượt tới địch sẽ ra ${c.name} ở ô này"><b>⚠ Địch sắp ra</b>${c.img ? `<img src="${c.img}" alt="">` : ''}<span>${c.name}</span><em>⚔ ${c.atk} ♥ ${c.hp}</em></div>`;
+  }
+  if (side === 'p' && state.moveFrom != null) slotCls += state.moveFrom === i ? ' moving' : ' target';
+  const doomed = u && fcNow && fcNow[side === 'p' ? 'pDie' : 'eDie'].has(i);
   if (u) {
     const k = findBond(field, u.name, i, u);
     const wait = !k && side === 'p' && matesOf(u.name).find(m => state.p.hand.some(h => h.name === m.mate));
     const tag = k ? `<div class="bondtag ${k.near ? 'on' : ''}">⚭ ${k.name}</div>` : wait ? `<div class="bondtag wait">chờ ${wait.mate}</div>` : '';
-    if (k && k.near) slotCls = 'linked';
+    if (k && k.near) slotCls += ' linked';
     inner = `<div class="unit ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''}" title="${u.desc}">
       <div class="uname">${u.name}${u.barrier ? ' 🛡' : ''}</div>${tag}
       <div class="uart">${u.img ? `<img src="${u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : ''}</div>
       <div class="ustats"><span class="atk">⚔ ${u.atk}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       <div class="gear">${Object.values(u.gear || {}).map(g => g.name).join(' · ')}</div>
+      ${doomed ? '<div class="doom" title="Dự đoán: sẽ gục nếu kết thúc lượt ngay">☠</div>' : ''}
     </div>`;
   }
-  return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}">${inner}${dmgs}${sprites}</div>`;
+  return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}"${u && side === 'p' && canMove(i) ? ' draggable="true"' : ''}>${inner}${dmgs}${sprites}</div>`;
 }
 
 const SPELL_GLYPH = { boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
@@ -2800,7 +2955,14 @@ function cmdTexts(side) {
   return fxNow.filter(f => f.side === side && f.i === -1 && f.text).map(f => `<span class="cmdfx">${f.text}</span>`).join('');
 }
 
+function forecastHtml(f) {
+  if (!f) return '';
+  return `Nếu kết thúc lượt: lãnh chúa địch <b class="fe">−${f.eDmg}</b> · lãnh chúa ta <b class="fp">−${f.pDmg}</b> · địch mất ${f.eDie.size} tướng · ta mất ${f.pDie.size} tướng`;
+}
 function render() {
+  if (state.active === 'p' && !state.over && state.intent === undefined) planIntent();
+  if (state.moveFrom != null && !canMove(state.moveFrom)) state.moveFrom = null;
+  fcNow = state.active === 'p' && !state.over ? forecast() : null;
   fxNow = state.fx;
   state.fx = [];
   const nowT = performance.now();
@@ -2841,6 +3003,8 @@ function render() {
   const placing = state.active === 'p' && state.selected !== null && !state.over;
   document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, false)).join('');
   document.getElementById('coreBar').innerHTML = coreBarHtml();
+  document.getElementById('forecast').innerHTML = forecastHtml(fcNow);
+  document.getElementById('moveInfo').textContent = state.over || state.active !== 'p' ? '' : p.moved ? 'Dời quân: đã dùng' : p.energy < MOVE_COST ? (p.field.some(Boolean) ? 'Dời quân: thiếu năng lượng' : '') : state.moveFrom != null ? 'Bấm ô khác để dời (bấm lại tướng để xem thẻ)' : 'Dời quân: còn 1 lần (bấm tướng của bạn)';
   document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (!u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
   document.getElementById('hand').innerHTML = p.hand.map((c, i) => cardHtml(c, i)).join('');
 
@@ -2933,7 +3097,10 @@ document.getElementById('unitInfo').addEventListener('click', ev => {
 });
 document.getElementById('eField').addEventListener('click', ev => {
   const el = ev.target.closest('.slot');
-  if (el && state.e.field[+el.dataset.i]) showUnitInfo(state.e.field[+el.dataset.i]);
+  if (!el) return;
+  const i = +el.dataset.i;
+  if (state.e.field[i]) showUnitInfo(state.e.field[i]);
+  else if (state.intent && state.intent.slot === i) showUnitInfo(state.intent.card);
 });
 document.getElementById('routeList').addEventListener('click', ev => { const b = ev.target.closest('[data-route]'); if (b) chooseRoute(b.dataset.route); });
 document.getElementById('rewardList').addEventListener('click', ev => { const el = ev.target.closest('.card'); if (el) pickReward(+el.dataset.hi); });
@@ -2944,6 +3111,12 @@ document.getElementById('hand').addEventListener('dragstart', ev => { const el =
 document.addEventListener('dragend', () => { dragIdx = null; });
 document.querySelector('.arena').addEventListener('dragover', ev => { if (dragIdx !== null && state.active === 'p' && !state.over) ev.preventDefault(); });
 document.querySelector('.arena').addEventListener('drop', onDropCard);
+// Kéo thả tướng của mình để dời quân.
+let dragUnit = null;
+document.getElementById('pField').addEventListener('dragstart', ev => { const el = ev.target.closest('.slot'); if (!el || !canMove(+el.dataset.i)) { ev.preventDefault(); return; } dragUnit = +el.dataset.i; ev.dataTransfer.setData('text/plain', 'u'); ev.dataTransfer.effectAllowed = 'move'; });
+document.getElementById('pField').addEventListener('dragover', ev => { if (dragUnit !== null) ev.preventDefault(); });
+document.getElementById('pField').addEventListener('drop', ev => { const el = ev.target.closest('.slot'); if (dragUnit === null || !el) return; ev.preventDefault(); const from = dragUnit; dragUnit = null; state.moveFrom = null; if (moveUnit(from, +el.dataset.i)) render(); });
+document.getElementById('pField').addEventListener('dragend', () => { dragUnit = null; });
 document.getElementById('endBtn').addEventListener('click', endTurn);
 document.getElementById('swapBtn').addEventListener('click', toggleSwap);
 document.getElementById('restartBtn').addEventListener('click', showStart);
