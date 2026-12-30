@@ -510,6 +510,13 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .info-side h6{font-size:12px}
 .info-side p{margin:6px 0 0}
 #hand .card.dim:hover{opacity:1;filter:none}
+
+/* kế úp & thẻ địa thế */
+.trapmark{position:absolute;right:0;top:48px;z-index:4;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;background:repeating-linear-gradient(45deg,#3b1c5e 0 5px,#2a1346 5px 10px);border:2px solid #b98cff;color:#f0e2ff}
+.trapmark.e{border-color:#ff8a7a;background:repeating-linear-gradient(45deg,#5e1c1c 0 5px,#461313 5px 10px)}
+.card.spell.trapc{border-color:#b98cff}
+.card.spell.terrc{border-color:#8fd16a}
+.slot.target:has(>.trapmark:only-child)::after{content:'';position:absolute;left:14%;right:14%;bottom:9%;height:22%;border-radius:50%;border:3px solid #ffd54a;background:rgba(255,213,74,.22)}
 </style>
 </head>
 <body>
@@ -570,7 +577,8 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
     <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
     <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
     <br><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.
-    <br><b>Địa thế:</b> từ ải 3, mỗi trận có 2 hàng đặc biệt cho cả hai bên. ⛰ Gò cao +1 công. 🎋 Rừng tre cho Chắn lần đầu đứng vào. ≈ Đầm lầy −1 công, không dời đi được.
+    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+    <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
     <br><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.
     <br><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.
@@ -737,7 +745,8 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</li>
-        <li><b>Địa thế:</b> từ ải 3, mỗi trận có 2 hàng đặc biệt cho cả hai bên. ⛰ Gò cao +1 công. 🎋 Rừng tre cho Chắn lần đầu đứng vào. ≈ Đầm lầy −1 công, không dời đi được.</li>
+        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+    <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.</li>
         <li><b>Dời quân:</b> mỗi lượt 1 lần, tốn 1 năng lượng. Bấm (hoặc kéo) tướng của bạn rồi bấm ô muốn tới; ô có tướng thì hai bên đổi chỗ. Tướng bị đóng băng đứng yên.</li>
         <li><b>Ý đồ địch:</b> ô viền đỏ đứt cho biết lượt tới địch sẽ ra tướng nào, đứng ô nào. Dòng dự báo và dấu ☠ cho biết ai sẽ gục nếu bạn kết thúc lượt ngay (chưa tính bài mới của địch).</li>
         <li><b>Liên kết:</b> hai tướng cùng cặp cùng ở trên sân thì cả hai +1 công, +1 HP. Đặt <b>sát nhau</b> còn bung hiệu ứng riêng (Chắn, rút bài, đánh, hồi máu...). Ô nên đặt sẽ sáng vàng.</li>
@@ -1024,6 +1033,20 @@ const CARD_POOL = [
   { type:'spell', name:'Cố thủ', cost:2, spell:'heal', kw:[],
     desc:'Hồi 4 HP cho lãnh chúa của bạn, tối đa 20.',
     lore:'Củng cố thành lũy trước khi địch kéo tới.' },
+  { type:'spell', name:'Đắp gò', cost:1, spell:'terr', terr:'hill', kw:[],
+    desc:'Đặt Gò cao vào một hàng: tướng hai bên ở hàng đó +1 công.', lore:'Chiếm được đất cao là chiếm được nửa trận.' },
+  { type:'spell', name:'Trồng tre', cost:1, spell:'terr', terr:'forest', kw:[],
+    desc:'Đặt Rừng tre vào một hàng: tướng đứng vào đó lần đầu được Chắn.', lore:'Tre dày che được cả một đội quân.' },
+  { type:'spell', name:'Khơi đầm', cost:1, spell:'terr', terr:'swamp', kw:[],
+    desc:'Đặt Đầm lầy vào một hàng: tướng ở đó -1 công và không dời đi được.', lore:'Ngựa sa lầy thì kỵ binh cũng vô dụng.' },
+  { type:'spell', name:'Hố chông', cost:2, spell:'trap', trap:'pit', kw:[],
+    desc:'Kế úp. Tướng địch ra quân hoặc dời tới hàng này chịu 3 sát thương.', lore:'Cỏ phủ lên trên, chông nằm bên dưới.' },
+  { type:'spell', name:'Phục binh', cost:2, spell:'trap', trap:'ambush', kw:[],
+    desc:'Kế úp. Tướng địch ở hàng này sắp ra đòn thì chịu 3 sát thương trước.', lore:'Quân nấp hai bên đường chờ hiệu trống.' },
+  { type:'spell', name:'Lưới vây', cost:2, spell:'trap', trap:'net', kw:[],
+    desc:'Kế úp. Chặn đòn kế tiếp của tướng địch ở hàng này.', lore:'Một tấm lưới đúng lúc hơn cả trăm mũi giáo.' },
+  { type:'spell', name:'Không thành kế', cost:1, spell:'trap', trap:'castle', kw:[],
+    desc:'Kế úp. Đòn đánh thẳng vào lãnh chúa qua hàng này bị chặn, bạn rút 1 thẻ.', lore:'Cổng thành mở toang, địch lại không dám vào.' },
   { type:'spell', name:'Mai phục', cost:2, spell:'draw', kw:[],
     desc:'Rút thêm 2 thẻ.',
     lore:'Gửi người do thám đi trước để nắm tình hình.' },
@@ -1131,17 +1154,12 @@ function showAscend(q) {
 }
 function closeAscend() { const d = document.getElementById('ascendFx'); if (d) d.remove(); }
 
-// ----- Địa thế: mỗi trận có 2 hàng đặc biệt, hai bên cùng chịu
+// ----- Địa thế: đặt bằng thẻ, tác dụng lên cả hàng của hai bên
 const TERRAIN = {
   hill: { name: 'Gò cao', chip: '⛰ +1⚔', atk: 1, text: 'tướng đứng ở hàng này được +1 công' },
   forest: { name: 'Rừng tre', chip: '🎋 Chắn', atk: 0, text: 'tướng đứng vào đây lần đầu được 1 lớp Chắn' },
   swamp: { name: 'Đầm lầy', chip: '≈ −1⚔', atk: -1, text: 'tướng ở đây bị −1 công và không dời đi được' }
 };
-function rollTerrain(stage) {
-  if (stage !== null && stage < 3) return {};
-  const lanes = shuffle([...Array(SLOTS).keys()]);
-  return { [lanes[0]]: 'hill', [lanes[1]]: Math.random() < .5 ? 'forest' : 'swamp' };
-}
 function terrAt(i) { return (state && state.terrain && state.terrain[i]) || null; }
 function terrAtk(i) { const t = terrAt(i); return t ? TERRAIN[t].atk : 0; }
 function terrainSweep() {
@@ -1385,19 +1403,19 @@ function saveDeckMap(m) { try { localStorage.setItem('cq_deck', JSON.stringify(m
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
 const STARTER_DECKS = [
   { name: 'Thành Tokugawa', lead: 'Tokugawa Ieyasu', plan: 'Phòng thủ · hồi máu', cmd: 'heal6', desc: 'Phòng thủ: nhiều Chắn, hồi máu cho lãnh chúa và Hộ tống.',
-    cards: { 'Tokugawa Ieyasu': 3, 'Mōri Motonari': 3, 'Maeda Toshiie': 3, 'Đội tường thành': 3, 'Thống lĩnh Edo': 2, 'Honda Tadakatsu': 3, 'Ii Naomasa': 2, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Giáp sắt': 2, 'Sōhei tu sĩ': 2, 'Lính Kantō': 2 } },
+    cards: { 'Tokugawa Ieyasu': 3, 'Mōri Motonari': 3, 'Maeda Toshiie': 3, 'Đội tường thành': 3, 'Thống lĩnh Edo': 1, 'Honda Tadakatsu': 3, 'Ii Naomasa': 2, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Giáp sắt': 2, 'Sōhei tu sĩ': 1, 'Không thành kế': 2, 'Trồng tre': 2 } },
   { name: 'Xung phong', lead: 'Hattori Hanzo', plan: 'Đánh nhanh · đánh thẳng', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
-    cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Hiệu lệnh': 1, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Sōhei tu sĩ': 1, 'Võ sĩ tuẫn tiết': 1, 'Nodachi': 1, 'Cung dài': 1 } },
+    cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Võ sĩ tuẫn tiết': 1, 'Hố chông': 2, 'Đắp gò': 2 } },
   { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
-    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 2, 'Saigō Takamori': 2, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 1, 'Hiệu lệnh': 2, 'Lính Chūbu': 2, 'Ō-yoroi': 1, 'Tōdō Takatora': 1, 'Đội tường thành': 1, 'Nanbu Toshinao': 1, 'Uesugi Kenshin': 2, 'Naoe Kanetsugu': 2 } },
+    cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 2, 'Saigō Takamori': 2, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 1, 'Hiệu lệnh': 2, 'Lính Chūbu': 1, 'Ō-yoroi': 1, 'Uesugi Kenshin': 2, 'Naoe Kanetsugu': 2, 'Phục binh': 2, 'Đắp gò': 2 } },
   { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
-    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Tōhoku': 2, 'Lính Chūbu': 3, 'Lính Chūgoku-Shikoku': 2, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2 } },
+    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Chūbu': 3, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 2, 'Katō Kiyomasa': 2, 'Yamamoto Kansuke': 2, 'Phục binh': 2, 'Đắp gò': 2 } },
   { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
-    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 2, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Kỵ binh xung phong': 1, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Hattori Hanzo': 2, 'Takenaka Hanbei': 1, 'Sōhei tu sĩ': 1, 'Giáp sắt': 1, 'Phu mỏ Iwami': 2, 'Fūma Kotarō': 2, 'Thợ rèn Sakai': 2 } },
+    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 2, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Hattori Hanzo': 2, 'Phu mỏ Iwami': 2, 'Fūma Kotarō': 2, 'Thợ rèn Sakai': 2, 'Hố chông': 2, 'Khơi đầm': 2 } },
   { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
-    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Lính Kinai': 1, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Minamoto no Yoshitsune': 1, 'Cung dài': 1, 'Thống lĩnh Edo': 1, 'Akechi Mitsuhide': 2 } },
+    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Lưới vây': 2, 'Khơi đầm': 2 } },
   { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
-    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Dồn lực': 1, 'Hiệu lệnh': 2, 'Lá cờ dòng họ': 1, 'Kỵ binh xung phong': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2, 'Maeda Toshiie': 2, 'Mōri Motonari': 2 } },
+    cards: { 'Uesugi Kenshin': 3, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Katō Kiyomasa': 2, 'Miyamoto Musashi': 2, 'Honda Tadakatsu': 2, 'Hiệu lệnh': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2, 'Maeda Toshiie': 2, 'Mōri Motonari': 2, 'Không thành kế': 2, 'Trồng tre': 2 } },
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -1736,16 +1754,14 @@ function newGame(cfg) {
     return shuffle(d);
   };
   state = {
-    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: rollTerrain(cfg.stage),
-    p: { cmd: playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: START_HP, energy: 2, maxEnergy: 2, deck: cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
-    e: { hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool), hand: [], grave: [], field: Array(SLOTS).fill(null) }
+    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {},
+    p: { traps: Array(SLOTS).fill(null), cmd: playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: START_HP, energy: 2, maxEnergy: 2, deck: cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
+    e: { traps: Array(SLOTS).fill(null), hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool), hand: [], grave: [], field: Array(SLOTS).fill(null) }
   };
   liveFx = [];
   closeAscend();
   for (let i = 0; i < 5; i++) { draw('p'); draw('e'); }
   log(cfg.intro, 'sys');
-  const terr = Object.entries(state.terrain).map(([i, t]) => `${TERRAIN[t].name} ở hàng ${+i + 1} (${TERRAIN[t].text})`);
-  if (terr.length) log(`Địa thế: ${terr.join('; ')}.`, 'sys');
   openPick();
   render();
 }
@@ -1908,6 +1924,11 @@ function onDropCard(ev) {
   const card = state.p.hand[idx];
   if (!card) return;
   const slotEl = ev.target.closest('#pField .slot');
+  if (isLaneCard(card)) {
+    const el = ev.target.closest('.slot');
+    if (el && card.cost <= state.p.energy) { state.selected = idx; playLane(+el.dataset.i); }
+    return;
+  }
   if (card.type === 'spell') { handClick(idx); return; }
   if (card.type === 'equip') {
     if (slotEl && state.p.field[+slotEl.dataset.i]) { handClick(idx); if (state.equipPick === idx) equipOn(+slotEl.dataset.i); }
@@ -2031,7 +2052,7 @@ function startStage(n, route = 'easy') {
     stage: n,
     rule: STAGE_RULE[n] || 'none',
     hp,
-    pool: CARD_POOL.filter(c => c.cost <= maxCost),
+    pool: CARD_POOL.filter(c => c.cost <= maxCost && !(n < 6 && c.spell === 'trap') && !(n < 3 && isLaneCard(c))),
     intro: `Bắt đầu ải ${n + 1}${route === 'hard' ? ' (đường hiểm)' : ''}.${STAGE_RULE[n] ? ' Luật ải: ' + RULES[STAGE_RULE[n]].name + ' — ' + RULES[STAGE_RULE[n]].desc : ''}`
   });
   placeBoss(n);
@@ -2158,17 +2179,19 @@ function playCard(side, hi, slot) {
   log(`${side === 'p' ? 'Bạn' : 'Địch'} đưa ${c.name} vào sân.`);
   onEnter(side, slot);
   terrainSweep();
+  if (s.field[slot]) scoutTraps(side, s.field[slot]);
+  trapEnter(side, slot);
   if (side === 'p') trackPlay(c.name);
   rallyCheck(side, slot);
   return true;
 }
 
-function castSpell(side, hi) {
+function castSpell(side, hi, lane) {
   // chuỗi lệnh: lệnh đánh sau khi đã đánh một tướng trong lượt thì rút thêm 1 thẻ
   const s = state[side];
   const chain = (s.unitsThisTurn || 0) > 0;
   const cname = s.hand[hi] && s.hand[hi].name;
-  const ok = castSpellBase(side, hi);
+  const ok = castSpellBase(side, hi, lane);
   if (ok) terrainSweep();
   if (ok && side === 'p') trackSpell(cname);
   if (ok && chain && s.deck.length && s.hand.length < MAX_HAND) {
@@ -2185,11 +2208,12 @@ function castSpell(side, hi) {
   }
   return ok;
 }
-function castSpellBase(side, hi) {
+function castSpellBase(side, hi, lane) {
   const s = state[side];
   const opp = state[side === 'p' ? 'e' : 'p'];
   const c = s.hand[hi];
   if (!c || c.type !== 'spell' || c.cost > s.energy) return false;
+  if (isLaneCard(c)) return placeLaneCard(side, hi, lane);
   if (c.spell === 'sacrifice' && !s.field.some(Boolean)) { log('Không có tướng để hiến tế.'); return false; }
   if (c.spell === 'recall' && !recallable(side).length) { log('Không có tướng hoặc thẻ lệnh nào trong mộ.'); return false; }
   if (c.requires && !s.field.some(x => x && x.name === c.requires)) { log(`${c.name} cần ${c.requires} còn trên sân.`); return false; }
@@ -2516,6 +2540,15 @@ function attackPhase(side) {
     if (u && u.frozen) { u.frozen = false; log(`${u.name} bị đóng băng, không tấn công lượt này.`); continue; }
     if (!u || u.sick || u.hp <= 0) continue;
     state.fx.push({ side, i, kind: 'lunge' });
+    const oside = side === 'p' ? 'e' : 'p', tr = opp.traps[i];
+    if (tr && (tr.trap === 'ambush' || tr.trap === 'net')) {
+      takeTrap(oside, i);
+      if (tr.trap === 'net') { pushFx(u, 'Lưới', 'block'); continue; }
+      dmgUnit(u, 3);
+      cleanup();
+      if (state.over) return;
+      if (me.field[i] !== u) continue;
+    }
     if (side === 'p') u.fights = (u.fights || 0) + 1;
     if (hasKw(u, 'Xạ')) {
       const others = opp.field.filter((x, j) => x && j !== i).sort((a, b) => a.hp - b.hp);
@@ -2545,6 +2578,9 @@ function attackPhase(side) {
       log(`${u.name} giao chiến với ${t.name}.`);
     } else if (state.rule === 'fog' && state.turn <= 2) {
       log(`${u.name}: sương mù che tầm nhìn, không đánh được lãnh chúa.`);
+    } else if (opp.traps[i] && opp.traps[i].trap === 'castle') {
+      takeTrap(side === 'p' ? 'e' : 'p', i);
+      draw(side === 'p' ? 'e' : 'p');
     } else {
       const dmgC = effAtk(u, side);
       opp.hp -= dmgC;
@@ -2631,7 +2667,7 @@ function aiSlot(c) {
   const empties = [];
   for (let i = 0; i < SLOTS; i++) if (!e.field[i]) empties.push(i);
   if (aiStage() < 6) return empties[0];
-  const pref = i => ({ hill: 2, forest: 1, swamp: -2 }[terrAt(i)] || 0);
+  const pref = i => ({ hill: 2, forest: 1, swamp: -2 }[terrAt(i)] || 0) - (state.p.traps[i] ? 1.5 : 0);
   empties.sort((a, b) => pref(b) - pref(a));
   const near = empties.find(i => { const k = findBond(e.field, c.name, i); return k && k.near; });
   if (near !== undefined) return near;
@@ -2642,6 +2678,8 @@ function aiSlot(c) {
 function spellUseful(spell, side) {
   const me = state[side];
   const opp = state[side === 'p' ? 'e' : 'p'];
+  if (spell === 'trap') return me.traps.filter(Boolean).length < MAX_TRAPS;
+  if (spell === 'terr') return me.hand.some(x => x.spell === 'terr' && laneFor(side, x) >= 0);
   if (spell === 'recall') return recallable(side).length > 0 && me.hand.length < MAX_HAND;
   if (spell === 'fire2') return opp.field.filter(Boolean).length >= 2;
   if (spell === 'heal') return me.hp <= 10 + Math.floor(aiStage() * 0.3);
@@ -2698,7 +2736,8 @@ function enemyPlayOne() {
   e.hand.forEach((c, i) => {
     if (c.cost > e.energy) return;
     const ok = c.type === 'spell' ? spellUseful(c.spell, 'e') : c.type === 'equip' ? e.field.some(u => canEquip(u, c)) : (e.field.indexOf(null) >= 0 || enemyWeakSlot(c) >= 0);
-    const sc = (c.type === 'equip' ? 2 + c.cost : c.type === 'spell' ? 5 + c.cost : aiScore(c)) + aiComboBonus(c);
+    const sc = (c.type === 'equip' ? 2 + c.cost : isLaneCard(c) ? 4 : c.type === 'spell' ? 5 + c.cost : aiScore(c)) + aiComboBonus(c);
+    if (isLaneCard(c) && laneFor('e', c) < 0) return;
     if (ok && (choice < 0 || sc > bestSc)) { choice = i; bestSc = sc; }
   });
   if (choice < 0) return false;
@@ -2847,7 +2886,7 @@ function handClick(i) {
   if (c && c.type !== 'equip') state.equipPick = null;
   if (c && c.type === 'equip') { equipHandClick(i, c); return; }
   if (!c) return;
-  if (c.type === 'spell') {
+  if (c.type === 'spell' && !isLaneCard(c)) {
     if (c.cost > state.p.energy) log(`Không đủ năng lượng để dùng ${c.name}.`);
     else castSpell('p', i);
     state.selected = null;
@@ -2883,6 +2922,84 @@ function closeUnitInfo() {
 }
 // Dời quân: mỗi lượt 1 lần, tốn 1 năng lượng. Tướng đang bị đóng băng đứng yên.
 const MOVE_COST = 1;
+const MAX_TRAPS = 2;
+const isLaneCard = c => !!c && (c.spell === 'trap' || c.spell === 'terr');
+// Máy (và bot thử) tự chọn hàng cho thẻ đặt theo hàng; trả về -1 nếu không có chỗ đáng đặt.
+function laneFor(side, c) {
+  const me = state[side], opp = state[side === 'p' ? 'e' : 'p'];
+  let best = -1, bestSc = 0;
+  for (let i = 0; i < SLOTS; i++) {
+    const a = me.field[i], t = opp.field[i];
+    let sc = 0;
+    if (c.spell === 'trap') {
+      if (me.traps[i] || me.traps.filter(Boolean).length >= MAX_TRAPS) continue;
+      if (c.trap === 'pit') sc = t ? 0 : (a ? 2 : 1) + Math.random();
+      else if (c.trap === 'castle') sc = !a && t ? 2 + t.atk : !a ? .5 : 0;
+      else sc = t ? 1 + t.atk + Math.random() : .3;
+    } else {
+      const now = terrAt(i);
+      if (now === c.terr) continue;
+      if (c.terr === 'hill') sc = a && now !== 'hill' ? (t ? 1 + (t.hp === a.atk + 1 ? 3 : 0) : 3) : 0;
+      else if (c.terr === 'forest') sc = a && !a.barrier && !a.forested && now !== 'hill' ? 3 + Math.random() : 0;
+      else sc = t && t.atk > 0 && !a ? 1 + t.atk : 0;
+    }
+    if (sc > bestSc) { bestSc = sc; best = i; }
+  }
+  return best;
+}
+function placeLaneCard(side, hi, lane) {
+  const s = state[side];
+  const c = s.hand[hi];
+  if (lane === undefined || lane === null) lane = laneFor(side, c);
+  if (lane < 0 || lane >= SLOTS) return false;
+  if (c.spell === 'trap' && (s.traps[lane] || s.traps.filter(Boolean).length >= MAX_TRAPS)) {
+    log(`Mỗi hàng 1 kế úp, tối đa ${MAX_TRAPS} kế trên sân.`);
+    return false;
+  }
+  s.hand.splice(hi, 1);
+  s.energy -= c.cost;
+  if (side === 'p') s.spellsUsed = (s.spellsUsed || 0) + 1;
+  SFX.cast(c.spell);
+  if (c.spell === 'trap') {
+    s.traps[lane] = { ...c };
+    log(`${side === 'p' ? `Bạn đặt kế úp ${c.name}` : 'Địch đặt một kế úp'} ở hàng ${lane + 1}.`);
+  } else {
+    state.terrain[lane] = c.terr;
+    s.grave = s.grave || [];
+    s.grave.push({ ...c });
+    state.fx.push({ side, i: lane, kind: 'dash' });
+    log(`${side === 'p' ? 'Bạn' : 'Địch'} dùng ${c.name}: hàng ${lane + 1} thành ${TERRAIN[c.terr].name}.`);
+  }
+  cleanup();
+  return true;
+}
+function takeTrap(owner, i) {
+  const c = state[owner].traps[i];
+  state[owner].traps[i] = null;
+  state[owner].grave = state[owner].grave || [];
+  state[owner].grave.push({ ...c, seen: false });
+  showBanner(`Kế úp: ${c.name}!`);
+  log(`Kế úp ${c.name} của ${owner === 'p' ? 'bạn' : 'địch'} phát động ở hàng ${i + 1}.`, 'sys');
+  return c;
+}
+// Tướng vừa tới một hàng: có hố chông đối diện thì dính.
+function trapEnter(side, i) {
+  const owner = side === 'p' ? 'e' : 'p';
+  const u = state[side].field[i], tr = state[owner].traps[i];
+  if (!u || !tr || tr.trap !== 'pit') return;
+  takeTrap(owner, i);
+  dmgUnit(u, 3);
+  state.fx.push({ side, i, kind: 'pow' });
+  cleanup();
+}
+// Quân do thám vào sân thì lật được kế úp của đối phương.
+function scoutTraps(side, u) {
+  if (u.skill !== 'scout') return;
+  const found = state[side === 'p' ? 'e' : 'p'].traps.filter(x => x && !x.seen);
+  if (!found.length) return;
+  found.forEach(x => { x.seen = true; });
+  log(side === 'p' ? `${u.name} do thám ra: ${found.map(x => x.name).join(', ')}.` : `${u.name} của địch đã nhìn thấy kế úp của bạn.`);
+}
 function canMove(i) {
   const u = state.p.field[i];
   return !!u && !u.frozen && terrAt(i) !== 'swamp' && !state.p.moved && state.p.energy >= MOVE_COST && state.active === 'p' && !state.over && state.selected === null && state.equipPick == null && !(state.pendingDiscard > 0) && !state.swapMode;
@@ -2902,6 +3019,8 @@ function moveUnit(from, to) {
   if (b) state.fx.push({ side: 'p', i: from, kind: 'dash' });
   log(b ? `Dời quân: ${a.name} đổi chỗ với ${b.name}.` : `Dời quân: ${a.name} sang ô ${to + 1}.`);
   terrainSweep();
+  trapEnter('p', to);
+  if (b) trapEnter('p', from);
   // Cặp liên kết lần đầu đứng sát nhau nhờ dời quân cũng được kích hoạt.
   [a, b].forEach(x => {
     if (!x || x.hp <= 0 || !f.includes(x)) return;
@@ -2936,7 +3055,7 @@ function playIntent() {
 // Dự đoán đòn đánh nếu kết thúc lượt ngay (chưa tính bài mới địch sẽ ra).
 function forecast() {
   const copy = u => u && { ...u, kw: [...(u.kw || [])] };
-  const sim = { p: { field: state.p.field.map(copy), hp: state.p.hp, max: START_HP }, e: { field: state.e.field.map(copy), hp: state.e.hp, max: state.e.maxHp } };
+  const sim = { p: { field: state.p.field.map(copy), hp: state.p.hp, max: START_HP, traps: state.p.traps.slice() }, e: { field: state.e.field.map(copy), hp: state.e.hp, max: state.e.maxHp, traps: state.e.traps.map(x => x && x.seen ? x : null) } };
   const die = { p: new Set(), e: new Set() };
   const up = (u, cond) => { const x = u.up; if (!x || u.upDone || x.cond !== cond) return; u.upDone = true; u.atk += x.dAtk; u.hp += x.dHp; u.maxHp += x.dHp; if (x.kw && x.kw.length) { u.kw.push(...x.kw); if (x.kw.includes('Chắn')) u.barrier = true; } };
   const hit = (u, n) => { if (u.barrier) { u.barrier = false; return; } u.hp -= n; if (u.hp > 0) up(u, 'survive'); };
@@ -2961,6 +3080,14 @@ function forecast() {
       if (!u) continue;
       if (u.frozen) { u.frozen = false; continue; }
       if (u.sick || u.hp <= 0) continue;
+      const tr = opp.traps[i];
+      if (tr && (tr.trap === 'ambush' || tr.trap === 'net')) {
+        opp.traps[i] = null;
+        if (tr.trap === 'net') continue;
+        hit(u, 3);
+        clean();
+        if (me.field[i] !== u) continue;
+      }
       const atk = () => Math.max(0, u.atk + (u.skill === 'pack' ? me.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + terrAtk(i));
       if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, j) => x && j !== i).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); }
       const t = opp.field[i];
@@ -2974,6 +3101,7 @@ function forecast() {
         if (hasKw(u, 'Quét') && t.hp <= 0) [i - 1, i + 1].forEach(j => { if (opp.field[j]) hit(opp.field[j], 1); });
         if (hasKw(u, 'Độc') && !bar) t.poison = true;
       } else if (!(state.rule === 'fog' && state.turn <= 2)) {
+        if (opp.traps[i] && opp.traps[i].trap === 'castle') { opp.traps[i] = null; clean(); continue; }
         const d = atk();
         opp.hp -= d;
         up(u, 'face');
@@ -2995,7 +3123,15 @@ function forecast() {
   return { pDmg: state.p.hp - Math.max(0, sim.p.hp), eDmg: state.e.hp - Math.max(0, sim.e.hp), pDie: die.p, eDie: die.e, sim };
 }
 
+function playLane(i) {
+  const sel = state.selected !== null && state.p.hand[state.selected];
+  if (!isLaneCard(sel) || state.active !== 'p' || state.over) return false;
+  if (castSpell('p', state.selected, i)) state.selected = null;
+  render();
+  return true;
+}
 function slotClick(i) {
+  if (playLane(i)) return;
   const own = state.p.field[i];
   if (state.moveFrom != null) {
     const from = state.moveFrom;
@@ -3078,6 +3214,11 @@ function slotHtml(u, side, i, target) {
       ${doomed ? '<div class="doom" title="Dự đoán: sẽ gục nếu kết thúc lượt ngay">☠</div>' : ''}
     </div>`;
   }
+  const trap = state[side].traps[i];
+  if (trap) {
+    const known = side === 'p' || trap.seen;
+    inner += `<div class="trapmark ${side}" title="${known ? trap.name + ': ' + trap.desc : 'Kế úp của địch: chưa biết là gì'}">${known ? '伏 ' + trap.name : '？ Kế úp'}</div>`;
+  }
   const terr = terrAt(i);
   if (terr) slotCls += ' terr terr-' + terr;
   return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}"${terr ? ` data-terr="${TERRAIN[terr].chip}" title="${TERRAIN[terr].name}: ${TERRAIN[terr].text}"` : ''}${u && side === 'p' && canMove(i) ? ' draggable="true"' : ''}>${inner}${dmgs}${sprites}</div>`;
@@ -3085,6 +3226,8 @@ function slotHtml(u, side, i, target) {
 
 const SPELL_GLYPH = { boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
 function glyphOf(c, isEquip) {
+  if (c.trap) return '伏';
+  if (c.terr) return { hill: '丘', forest: '竹', swamp: '沼' }[c.terr];
   if (!isEquip) return SPELL_GLYPH[c.spell] || '令';
   const slot = (c.slot || '').toLowerCase();
   return slot.includes('khí') ? '刀' : slot.includes('giáp') ? '鎧' : slot.includes('ngựa') || slot.includes('cưỡi') ? '馬' : '宝';
@@ -3126,17 +3269,17 @@ function cardHtml(c, i) {
   const isEquip = c.type === 'equip';
   if (isEquip) c = Object.assign({}, c, { type: 'spell' });
   const sel = state.selected === i;
-  const can = c.cost <= state.p.energy && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length);
+  const can = c.cost <= state.p.energy && !(c.spell === 'trap' && state.p.traps.filter(Boolean).length >= MAX_TRAPS) && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length);
   const initials = c.name.split(' ').map(w => w[0]).join('');
   const art = `<div class="art" style="background:linear-gradient(160deg,${isEquip ? '#2a5a3a' : COST_BG[c.cost]},${isEquip ? '#0c1e12' : '#100c08'})">${
     c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${c.img}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }${c.type !== 'spell' && (c.up || QUESTS.some(q => q.unit === c.name)) ? '<span class="qbadge" title="Có nhiệm vụ thăng quan">★</span>' : ''}</div>`;
   if (c.type === 'spell') {
-    return `<div class="card ${isEquip ? 'equip' : 'spell'} ${can ? '' : 'dim'}" data-hi="${i}">
+    return `<div class="card ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
       <div class="cost">${c.cost}</div>
       ${art}
       <div class="cname">${c.name}</div>
-      <div class="kw">${isEquip ? 'Trang bị · ' + c.slot : 'Thẻ lệnh'}</div>
+      <div class="kw">${isEquip ? 'Trang bị · ' + c.slot : c.spell === 'trap' ? 'Kế úp' : c.spell === 'terr' ? 'Địa thế' : 'Thẻ lệnh'}</div>
       <div class="cdesc">${c.desc}</div>
       <div class="clore">${c.lore}</div>
       ${isEquip ? (c.bonusAtk ? `<div class="atkb">+${c.bonusAtk}</div>` : '') + (c.bonusHp ? `<div class="hpb">+${c.bonusHp}</div>` : '') : ''}
@@ -3214,7 +3357,7 @@ function render() {
   document.getElementById('pInfo').textContent = `${p.hand.length} thẻ trên tay · ${p.deck.length} trong bộ bài · mộ ${p.grave.length}` + (qq ? ` · Nhiệm vụ ${qq.unit}: ${qq.goal} (${Math.min(qq.count(p.field.find(x => x && x.name === qq.unit)), qq.need)}/${qq.need})` : '');
 
   const placing = state.active === 'p' && state.selected !== null && !state.over;
-  document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, false)).join('');
+  document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, placing && isLaneCard(p.hand[state.selected]) && p.hand[state.selected].spell === 'terr')).join('');
   document.getElementById('coreBar').innerHTML = coreBarHtml();
   document.getElementById('forecast').innerHTML = forecastHtml(fcNow);
   // Mẹo dời quân: hiện cho tới khi người chơi dời lần đầu.
@@ -3224,7 +3367,7 @@ function render() {
   document.getElementById('moveInfo').classList.toggle('mtip', tip);
   document.getElementById('moveInfo').textContent = state.over || state.active !== 'p' ? '' : p.moved ? 'Dời quân: đã dùng' : p.energy < MOVE_COST ? (p.field.some(Boolean) ? 'Dời quân: thiếu năng lượng' : '') : state.moveFrom != null ? 'Bấm ô khác để dời (bấm lại tướng để xem thẻ)' : 'Còn 1 lần dời quân';
   if (tip && state.moveFrom == null) document.getElementById('moveInfo').textContent = 'Mẹo: bấm tướng của bạn rồi bấm ô khác để dời (tốn 1 ◆), né đòn hoặc chặn địch';
-  document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (!u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
+  document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (isLaneCard(p.hand[state.selected]) ? p.hand[state.selected].spell === 'terr' || !p.traps[i] : !u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
   document.getElementById('hand').innerHTML = p.hand.map((c, i) => cardHtml(c, i)).join('');
 
   document.getElementById('zDeckN').textContent = p.deck.length;
@@ -3318,6 +3461,7 @@ document.getElementById('eField').addEventListener('click', ev => {
   const el = ev.target.closest('.slot');
   if (!el) return;
   const i = +el.dataset.i;
+  if (playLane(i)) return;
   if (state.e.field[i]) showUnitInfo(state.e.field[i]);
   else if (state.intent && state.intent.slot === i) showUnitInfo(state.intent.card);
 });
