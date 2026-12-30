@@ -468,13 +468,13 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .unit.ascended .uart{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c));animation:ascGlow 1.6s ease-in-out infinite}
 .unit.ascended .uname{border-color:var(--c);color:var(--c);font-weight:700}
 @keyframes ascGlow{50%{filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 8px var(--c))}}
-#ascendFx{position:fixed;inset:0;z-index:999;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 45%,rgba(20,8,24,.72),rgba(3,2,8,.95));animation:ascIn .25s ease-out,ascOut .4s 3.2s forwards}
+#ascendFx{position:fixed;inset:0;z-index:999;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 45%,rgba(20,8,24,.72),rgba(3,2,8,.95));animation:ascIn .25s ease-out,ascOut .4s 4.1s forwards}
 .asc-rays{position:absolute;left:50%;top:45%;width:180vmax;height:180vmax;margin:-90vmax;background:repeating-conic-gradient(var(--c) 0 5deg,transparent 5deg 18deg);opacity:.16;animation:ascSpin 9s linear infinite;-webkit-mask:radial-gradient(circle,#000 5%,transparent 45%);mask:radial-gradient(circle,#000 5%,transparent 45%)}
-.asc-pillar{position:absolute;left:50%;top:0;bottom:0;width:240px;margin-left:-120px;background:linear-gradient(90deg,transparent,var(--c) 35%,#fff 50%,var(--c) 65%,transparent);animation:ascPillar 1.5s ease-out forwards}
+.asc-pillar{position:absolute;left:50%;top:0;bottom:0;width:240px;margin-left:-120px;background:linear-gradient(90deg,transparent,var(--c) 35%,#fff 50%,var(--c) 65%,transparent);animation:ascPillar 1.5s 1s ease-out both}
 .asc-hero{position:absolute;left:50%;top:44%;width:min(52vh,420px);height:min(52vh,420px);transform:translate(-50%,-50%)}
-.asc-hero img{width:100%;height:100%;image-rendering:pixelated;animation:ascRise 1.1s .35s cubic-bezier(.2,.9,.3,1.25) both,ascHide .85s 1.6s step-end;filter:drop-shadow(0 0 18px var(--c))}
+.asc-hero img{width:100%;height:100%;image-rendering:pixelated;animation:ascHide 2s step-end,ascHide .85s 2.3s step-end;filter:drop-shadow(0 0 18px var(--c))}
 .asc-hero i{position:absolute;bottom:0;width:7px;height:7px;background:var(--c);opacity:0;animation:ascEmber 1.3s ease-out infinite}
-.asc-text{position:absolute;left:0;right:0;bottom:6%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;text-shadow:0 2px 8px #000;animation:ascText .5s .9s both}
+.asc-text{position:absolute;left:0;right:0;bottom:6%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;text-shadow:0 2px 8px #000;animation:ascText .5s 1.8s both}
 .asc-text small{letter-spacing:10px;font-size:14px;color:#fff}
 .asc-text b{font-size:22px;color:#fff}
 .asc-text em{font-style:normal;font-weight:900;font-size:clamp(30px,6vh,56px);color:var(--c)}
@@ -487,13 +487,19 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 @keyframes ascEmber{15%{opacity:1}to{opacity:0;transform:translateY(-44vh)}}
 @keyframes ascText{from{opacity:0;transform:translateY(24px) scale(1.15)}}
 
-.asc-atk{position:absolute;left:50%;bottom:0;height:120%;aspect-ratio:192/152;transform:translateX(-50%);opacity:0;background-repeat:no-repeat;background-size:400% 100%;image-rendering:pixelated;filter:drop-shadow(0 0 18px var(--c));animation:ascStrip .85s 1.6s step-end}
+.asc-atk{position:absolute;left:50%;bottom:0;height:120%;aspect-ratio:192/152;transform:translateX(-50%);opacity:0;background-repeat:no-repeat;background-size:400% 100%;image-rendering:pixelated;filter:drop-shadow(0 0 18px var(--c));animation:ascStrip .85s 2.3s step-end}
 @keyframes ascStrip{0%{opacity:1;background-position:0 0}22%{opacity:1;background-position:33.333% 0}45%{opacity:1;background-position:66.667% 0}80%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:100% 0}}
 @keyframes ascHide{from,to{opacity:0}}
-.asc-slash{position:absolute;left:-40%;right:-40%;top:52%;height:12px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--c) 25%,#fff 50%,var(--c) 75%,transparent);animation:ascSlash .45s 1.95s ease-out}
+.asc-slash{position:absolute;left:-40%;right:-40%;top:52%;height:12px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--c) 25%,#fff 50%,var(--c) 75%,transparent);animation:ascSlash .45s 2.65s ease-out}
 @keyframes ascSlash{0%{opacity:1;transform:rotate(-24deg) scaleX(0)}45%{opacity:1;transform:rotate(-24deg) scaleX(1)}100%{opacity:0;transform:rotate(-24deg) scaleX(1.15) scaleY(.2)}}
 .asc-rays,.asc-pillar{pointer-events:none}
-.asc-hero{animation:ascShake .35s 1.98s linear}
+.asc-hero{animation:ascShake .35s 2.68s linear}
+/* 4 khung biến hình: chân và cỡ người khớp với hình thăng thiên */
+.asc-morph{position:absolute;width:113%;height:113%;left:-6.5%;bottom:-6.5%;opacity:0;background-repeat:no-repeat;background-size:400% 100%;image-rendering:pixelated;animation:ascMorph 1.7s .3s step-end,ascPop .3s 1.18s ease-out}
+@keyframes ascMorph{0%{opacity:1;background-position:0 0}26%{opacity:1;background-position:33.333% 0}52%{opacity:1;background-position:66.667% 0}82%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:100% 0}}
+@keyframes ascPop{0%{filter:brightness(5);transform:scale(1.08)}}
+.asc-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:ascFlash .4s 1.16s ease-out}
+@keyframes ascFlash{0%{opacity:.75}100%{opacity:0}}
 @keyframes ascShake{20%{margin:6px 0 0 -10px}40%{margin:-5px 0 0 9px}60%{margin:4px 0 0 -6px}80%{margin:-2px 0 0 4px}}
 
 /* thẻ hai phần: kỹ năng | nhiệm vụ */
@@ -1148,16 +1154,16 @@ const CARD_POOL = [
 
 const QUESTS = [
   { unit: 'Oda Nobunaga', need: 3, goal: 'hạ 3 tướng địch', count: () => state.kills || 0,
-    title: 'Ma Vương', color: '#ff3b52', art: 'img/asc-oda.png', atkArt: 'img/asc-atk-oda.png', gain: '+2 công, +2 HP, Xuyên · mở Súng Nagashino',
+    title: 'Ma Vương', color: '#ff3b52', art: 'img/asc-oda.png', morph: 'img/morph-oda.png', atkArt: 'img/asc-atk-oda.png', gain: '+2 công, +2 HP, Xuyên · mở Súng Nagashino',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Xuyên')) u.kw = [...(u.kw || []), 'Xuyên']; },
     reward: { type:'spell', name:'Súng Nagashino', cost:3, spell:'nagashino', requires:'Oda Nobunaga', kw:[],
     desc:'Khi Nobunaga còn trên sân: gây 2 sát thương cho mọi tướng địch.',
     lore:'Ba hàng súng luân phiên bắn tại Nagashino.' } },
   { unit: 'Takeda Shingen', need: 3, goal: 'ra đòn 3 lần', count: u => u.fights || 0,
-    title: 'Phong Lâm Hỏa Sơn', color: '#ff8a1f', art: 'img/asc-takeda.png', atkArt: 'img/asc-atk-takeda.png', gain: '+2 công, +3 HP · đồng minh khác +1 công',
+    title: 'Phong Lâm Hỏa Sơn', color: '#ff8a1f', art: 'img/asc-takeda.png', morph: 'img/morph-takeda.png', atkArt: 'img/asc-atk-takeda.png', gain: '+2 công, +3 HP · đồng minh khác +1 công',
     buff: u => { u.atk += 2; u.hp += 3; u.maxHp += 3; state.p.field.forEach(x => { if (x && x !== u) { x.atk += 1; pushFx(x, '+1', 'block'); } }); } },
   { unit: 'Tokugawa Ieyasu', need: 3, goal: 'trụ qua 3 lượt địch', count: u => u.stood || 0,
-    title: 'Đại Ngự Sở', color: '#ffd54a', art: 'img/asc-tokugawa.png', atkArt: 'img/asc-atk-tokugawa.png', gain: '+2 công, +4 HP · lãnh chúa hồi 6 · toàn quân được Chắn',
+    title: 'Đại Ngự Sở', color: '#ffd54a', art: 'img/asc-tokugawa.png', morph: 'img/morph-tokugawa.png', atkArt: 'img/asc-atk-tokugawa.png', gain: '+2 công, +4 HP · lãnh chúa hồi 6 · toàn quân được Chắn',
     buff: u => { u.atk += 2; u.hp += 4; u.maxHp += 4; healCmd('p', 6); state.fx.push({ side: 'p', i: -1, kind: 'heal' }); state.p.field.forEach(x => { if (x) x.barrier = true; }); } }
 ];
 function checkUnlock() {
@@ -1188,14 +1194,15 @@ function showAscend(q) {
   d.id = 'ascendFx';
   d.style.setProperty('--c', q.color);
   d.innerHTML = `<div class="asc-rays"></div><div class="asc-pillar"></div>
-    <div class="asc-hero"><img src="${q.art}" alt=""><div class="asc-atk" style="background-image:url(${q.atkArt})"></div><div class="asc-slash"></div>${'<i></i>'.repeat(18)}</div>
+    <div class="asc-flash"></div>
+    <div class="asc-hero"><img src="${q.art}" alt=""><div class="asc-morph" style="background-image:url(${q.morph})"></div><div class="asc-atk" style="background-image:url(${q.atkArt})"></div><div class="asc-slash"></div>${'<i></i>'.repeat(18)}</div>
     <div class="asc-text"><small>THĂNG THIÊN</small><b>${q.unit}</b><em>${q.title}</em><span>${q.gain}</span></div>`;
   d.querySelectorAll('i').forEach((p, k) => { p.style.left = (k * 37 % 100) + '%'; p.style.animationDelay = (k % 7) * .17 + 's'; });
   d.onclick = closeAscend;
   document.body.appendChild(d);
-  setTimeout(() => d.remove(), 3600);
+  setTimeout(() => d.remove(), 4500);
   SFX.cast('boost');
-  setTimeout(() => { if (d.isConnected) SFX.hit(); }, 1950);
+  setTimeout(() => { if (d.isConnected) SFX.hit(); }, 2650);
 }
 function closeAscend() { const d = document.getElementById('ascendFx'); if (d) d.remove(); }
 
@@ -2877,7 +2884,7 @@ async function endTurn() {
   if (document.getElementById('ascendFx')) {
     const g = state.gen;
     state.active = 'e';
-    await sleep(3400);
+    await sleep(4100);
     if (state.gen !== g) return;
   }
   await enemyTurn();
