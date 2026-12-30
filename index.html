@@ -468,11 +468,11 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .unit.ascended .uart{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c));animation:ascGlow 1.6s ease-in-out infinite}
 .unit.ascended .uname{border-color:var(--c);color:var(--c);font-weight:700}
 @keyframes ascGlow{50%{filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 8px var(--c))}}
-#ascendFx{position:fixed;inset:0;z-index:999;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 45%,rgba(20,8,24,.72),rgba(3,2,8,.95));animation:ascIn .25s ease-out,ascOut .4s 2.6s forwards}
+#ascendFx{position:fixed;inset:0;z-index:999;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 45%,rgba(20,8,24,.72),rgba(3,2,8,.95));animation:ascIn .25s ease-out,ascOut .4s 3.2s forwards}
 .asc-rays{position:absolute;left:50%;top:45%;width:180vmax;height:180vmax;margin:-90vmax;background:repeating-conic-gradient(var(--c) 0 5deg,transparent 5deg 18deg);opacity:.16;animation:ascSpin 9s linear infinite;-webkit-mask:radial-gradient(circle,#000 5%,transparent 45%);mask:radial-gradient(circle,#000 5%,transparent 45%)}
 .asc-pillar{position:absolute;left:50%;top:0;bottom:0;width:240px;margin-left:-120px;background:linear-gradient(90deg,transparent,var(--c) 35%,#fff 50%,var(--c) 65%,transparent);animation:ascPillar 1.5s ease-out forwards}
 .asc-hero{position:absolute;left:50%;top:44%;width:min(52vh,420px);height:min(52vh,420px);transform:translate(-50%,-50%)}
-.asc-hero img{width:100%;height:100%;image-rendering:pixelated;animation:ascRise 1.1s .35s cubic-bezier(.2,.9,.3,1.25) both;filter:drop-shadow(0 0 18px var(--c))}
+.asc-hero img{width:100%;height:100%;image-rendering:pixelated;animation:ascRise 1.1s .35s cubic-bezier(.2,.9,.3,1.25) both,ascHide .85s 1.6s step-end;filter:drop-shadow(0 0 18px var(--c))}
 .asc-hero i{position:absolute;bottom:0;width:7px;height:7px;background:var(--c);opacity:0;animation:ascEmber 1.3s ease-out infinite}
 .asc-text{position:absolute;left:0;right:0;bottom:6%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;text-shadow:0 2px 8px #000;animation:ascText .5s .9s both}
 .asc-text small{letter-spacing:10px;font-size:14px;color:#fff}
@@ -486,6 +486,15 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 @keyframes ascRise{from{opacity:0;transform:translateY(90px) scale(.6);filter:brightness(6)}}
 @keyframes ascEmber{15%{opacity:1}to{opacity:0;transform:translateY(-44vh)}}
 @keyframes ascText{from{opacity:0;transform:translateY(24px) scale(1.15)}}
+
+.asc-atk{position:absolute;left:50%;bottom:0;height:120%;aspect-ratio:192/152;transform:translateX(-50%);opacity:0;background-repeat:no-repeat;background-size:400% 100%;image-rendering:pixelated;filter:drop-shadow(0 0 18px var(--c));animation:ascStrip .85s 1.6s step-end}
+@keyframes ascStrip{0%{opacity:1;background-position:0 0}22%{opacity:1;background-position:33.333% 0}45%{opacity:1;background-position:66.667% 0}80%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:100% 0}}
+@keyframes ascHide{from,to{opacity:0}}
+.asc-slash{position:absolute;left:-40%;right:-40%;top:52%;height:12px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--c) 25%,#fff 50%,var(--c) 75%,transparent);animation:ascSlash .45s 1.95s ease-out}
+@keyframes ascSlash{0%{opacity:1;transform:rotate(-24deg) scaleX(0)}45%{opacity:1;transform:rotate(-24deg) scaleX(1)}100%{opacity:0;transform:rotate(-24deg) scaleX(1.15) scaleY(.2)}}
+.asc-rays,.asc-pillar{pointer-events:none}
+.asc-hero{animation:ascShake .35s 1.98s linear}
+@keyframes ascShake{20%{margin:6px 0 0 -10px}40%{margin:-5px 0 0 9px}60%{margin:4px 0 0 -6px}80%{margin:-2px 0 0 4px}}
 
 /* thẻ hai phần: kỹ năng | nhiệm vụ */
 .qbadge{position:absolute;right:1px;top:42%;z-index:3;font-size:12px;width:18px;height:18px;line-height:17px;text-align:center;border-radius:50%;background:#3a2606;border:1px solid #ffd54a;color:#ffe28a}
@@ -1179,13 +1188,14 @@ function showAscend(q) {
   d.id = 'ascendFx';
   d.style.setProperty('--c', q.color);
   d.innerHTML = `<div class="asc-rays"></div><div class="asc-pillar"></div>
-    <div class="asc-hero"><img src="${q.art}" alt="">${'<i></i>'.repeat(18)}</div>
+    <div class="asc-hero"><img src="${q.art}" alt=""><div class="asc-atk" style="background-image:url(${q.atkArt})"></div><div class="asc-slash"></div>${'<i></i>'.repeat(18)}</div>
     <div class="asc-text"><small>THĂNG THIÊN</small><b>${q.unit}</b><em>${q.title}</em><span>${q.gain}</span></div>`;
   d.querySelectorAll('i').forEach((p, k) => { p.style.left = (k * 37 % 100) + '%'; p.style.animationDelay = (k % 7) * .17 + 's'; });
   d.onclick = closeAscend;
   document.body.appendChild(d);
-  setTimeout(() => d.remove(), 3000);
+  setTimeout(() => d.remove(), 3600);
   SFX.cast('boost');
+  setTimeout(() => { if (d.isConnected) SFX.hit(); }, 1950);
 }
 function closeAscend() { const d = document.getElementById('ascendFx'); if (d) d.remove(); }
 
@@ -2867,7 +2877,7 @@ async function endTurn() {
   if (document.getElementById('ascendFx')) {
     const g = state.gen;
     state.active = 'e';
-    await sleep(2800);
+    await sleep(3400);
     if (state.gen !== g) return;
   }
   await enemyTurn();
