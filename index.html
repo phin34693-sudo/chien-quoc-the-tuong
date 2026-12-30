@@ -593,7 +593,7 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
     <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
     <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
     <br><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.
-    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
     <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.
     <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
@@ -762,7 +762,7 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</li>
-        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
     <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.</li>
         <li><b>Dời quân:</b> mỗi lượt 1 lần, tốn 1 năng lượng. Bấm (hoặc kéo) tướng của bạn rồi bấm ô muốn tới; ô có tướng thì hai bên đổi chỗ. Tướng bị đóng băng đứng yên.</li>
@@ -1052,11 +1052,11 @@ const CARD_POOL = [
     desc:'Hồi 4 HP cho lãnh chúa của bạn, tối đa 20.',
     lore:'Củng cố thành lũy trước khi địch kéo tới.' },
   { type:'spell', name:'Đắp gò', cost:1, spell:'terr', terr:'hill', kw:[],
-    desc:'Đặt Gò cao vào một hàng: tướng hai bên ở hàng đó +1 công.', lore:'Chiếm được đất cao là chiếm được nửa trận.' },
+    desc:'Đặt Gò cao vào một hàng: tướng hai bên ở hàng đó +1 công. Cả sân chỉ 1 địa thế.', lore:'Chiếm được đất cao là chiếm được nửa trận.' },
   { type:'spell', name:'Trồng tre', cost:1, spell:'terr', terr:'forest', kw:[],
-    desc:'Đặt Rừng tre vào một hàng: tướng đứng vào đó lần đầu được Chắn.', lore:'Tre dày che được cả một đội quân.' },
+    desc:'Đặt Rừng tre vào một hàng: tướng đứng vào đó lần đầu được Chắn. Cả sân chỉ 1 địa thế.', lore:'Tre dày che được cả một đội quân.' },
   { type:'spell', name:'Khơi đầm', cost:1, spell:'terr', terr:'swamp', kw:[],
-    desc:'Đặt Đầm lầy vào một hàng: tướng ở đó -1 công và không dời đi được.', lore:'Ngựa sa lầy thì kỵ binh cũng vô dụng.' },
+    desc:'Đặt Đầm lầy vào một hàng: tướng ở đó -1 công và không dời đi được. Cả sân chỉ 1 địa thế.', lore:'Ngựa sa lầy thì kỵ binh cũng vô dụng.' },
   { type:'spell', name:'Hố chông', cost:2, spell:'trap', trap:'pit', kw:[],
     desc:'Kế úp. Tướng địch ra quân hoặc dời tới hàng này chịu 3 sát thương.', lore:'Cỏ phủ lên trên, chông nằm bên dưới.' },
   { type:'spell', name:'Phục binh', cost:2, spell:'trap', trap:'ambush', kw:[],
@@ -1219,6 +1219,19 @@ function terrAtk(i, u) {
   if (u && u.skill === 'mountain' && t === 'hill') return 3;
   if (u && u.skill === 'marine' && t === 'swamp') return 2;
   return TERRAIN[t].atk;
+}
+// Cả sân chỉ có 1 địa thế: đặt cái mới thì lá địa thế cũ rời sân xuống mộ chủ của nó
+function setTerrain(lane, type, card, side) {
+  const old = state.terrCard;
+  if (old) {
+    const s = state[old.side];
+    s.grave = s.grave || [];
+    s.grave.push(old.card);
+    state.gravePulse = 1;
+    log(`${old.card.name} rời sân, xuống mộ.`);
+  }
+  state.terrain = { [lane]: type };
+  state.terrCard = card ? { side, card: { ...card } } : null;
 }
 function terrainSweep() {
   ['p', 'e'].forEach(side => state[side].field.forEach((u, i) => {
@@ -1818,7 +1831,7 @@ function newGame(cfg) {
     return shuffle(d);
   };
   state = {
-    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {},
+    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {}, terrCard: null,
     p: { traps: Array(SLOTS).fill(null), cmd: playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: START_HP, energy: 2, maxEnergy: 2, deck: cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
     e: { traps: Array(SLOTS).fill(null), hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool), hand: [], grave: [], field: Array(SLOTS).fill(null) }
   };
@@ -2445,7 +2458,7 @@ function onEnter(side, slot) {
   }
   switch (u.skill) {
     case 'sapper':
-      state.terrain[slot] = 'hill';
+      setTerrain(slot, 'hill', null, side);
       log(`${u.name} đắp lũy: hàng ${slot + 1} thành Gò cao.`);
       break;
     case 'agent': {
@@ -3053,9 +3066,7 @@ function placeLaneCard(side, hi, lane) {
     s.traps[lane] = { ...c };
     log(`${side === 'p' ? `Bạn đặt kế úp ${c.name}` : 'Địch đặt một kế úp'} ở hàng ${lane + 1}.`);
   } else {
-    state.terrain[lane] = c.terr;
-    s.grave = s.grave || [];
-    s.grave.push({ ...c });
+    setTerrain(lane, c.terr, c, side);
     state.fx.push({ side, i: lane, kind: 'dash' });
     log(`${side === 'p' ? 'Bạn' : 'Địch'} dùng ${c.name}: hàng ${lane + 1} thành ${TERRAIN[c.terr].name}.`);
     const opp = state[side === 'p' ? 'e' : 'p'];
