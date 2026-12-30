@@ -1357,6 +1357,7 @@ function pushFx(u, text, kind) {
 function pct(v, m) { return Math.max(0, v) / m * 100; }
 
 let state = { gen: 0, logs: [] };
+const TEST_GIFT = 99999;
 let progress = 0;
 
 function loadProgress() {
@@ -3482,6 +3483,8 @@ function loadWallet() {
   const defaults = { lv: {}, owned: {}, equip: {}, bestSpells: 0, wqdone: 0, goldEarned: 0, qdone: 0, gold: 0, diamonds: 0, wins: 0, bestStage: 0, battles: 0, kills: 0, bestKills: 0, plays: 0, spells: 0, face: 0, pairs: 0, dk: 0, lk: 0, cc: 0, promos: 0, stages: 0, bestHp: 0, cards: {}, cleared: {}, flawless: {}, stageWins: {}, leadWins: {}, done: {} };
   Object.keys(defaults).forEach(k => { if (wallet[k] === undefined) wallet[k] = defaults[k]; });
   rollPeriods();
+  // Quà thử nghiệm: tặng một lần để test cửa hàng và nâng cấp. Đặt TEST_GIFT = 0 khi phát hành thật.
+  if (TEST_GIFT && !wallet.testGift) { wallet.testGift = 1; wallet.gold += TEST_GIFT; wallet.diamonds += TEST_GIFT; saveWallet(); }
 }
 function addGold(n) { wallet.gold += n; wallet.goldEarned = (wallet.goldEarned || 0) + n; }
 function saveWallet() { try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch (e) {} }
