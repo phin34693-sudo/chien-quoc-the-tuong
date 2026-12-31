@@ -1072,6 +1072,22 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 .asc-canh{position:absolute;inset:0;background-position:center 60%;background-size:cover;animation:ascCanh 3.4s 1.16s ease-out both}
 .asc-canh::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(10,4,18,.62),rgba(10,4,18,.25) 45%,rgba(6,2,12,.8))}
 @keyframes ascCanh{from{opacity:0;transform:scale(1.14)}14%{opacity:1}to{opacity:1;transform:none}}
+
+/* ===== thăng thiên: to hẳn, lửa hào quang, vòng sáng ===== */
+:root{--hq:url('img/fx-haoquang.png')}
+.unit.ascended .uart{scale:1.2;transform-origin:50% 100%;z-index:1}
+.unit.ascended .uname,#pField .unit.ascended .bondtag,#eField .unit.ascended .bondtag{translate:0 -24px}
+.slot:has(.unit.ascended){z-index:4}
+.unit.ascended .uart::before{content:'';position:absolute;left:50%;top:auto;right:auto;bottom:-1%;height:112%;width:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:72/88;translate:-50% 0;z-index:-1;opacity:.8;pointer-events:none;background:linear-gradient(0deg,#fff 0,var(--c) 26%,var(--c));-webkit-mask:var(--hq) 0 0/800% 100% no-repeat;mask:var(--hq) 0 0/800% 100% no-repeat;image-rendering:pixelated;animation:hqLua .8s steps(8,jump-none) infinite}
+@keyframes hqLua{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.unit.ascended .uart::after{content:'';position:absolute;left:50%;top:auto;right:auto;bottom:-7%;height:20%;width:auto;aspect-ratio:5/1;translate:-50% 0;z-index:-2;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#fff 0,var(--c) 34%,transparent);opacity:.85;animation:hqVong 1.1s ease-in-out infinite alternate}
+@keyframes hqVong{to{opacity:.45;scale:1.14 1}}
+.unit.ascended .ustats{z-index:5}.unit.ascended .uname{position:relative;z-index:6}
+.asc-hero::before{content:'';position:absolute;left:50%;bottom:-6%;width:150%;aspect-ratio:72/88;translate:-50% 0;opacity:0;z-index:-1;background:linear-gradient(0deg,transparent 3%,var(--c) 30%,transparent 96%);-webkit-mask:var(--hq) 0 0/800% 100% no-repeat;mask:var(--hq) 0 0/800% 100% no-repeat;image-rendering:pixelated;animation:hqLua .8s steps(8,jump-none) infinite,hqHien 3s 1.16s both}
+@keyframes hqHien{0%{opacity:0}10%,100%{opacity:.6}}
+.asc-hero{animation:ascShake .35s 2.68s linear,ascTo .5s 1.16s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes ascTo{from{scale:1}to{scale:1.26}}
+@media(prefers-reduced-motion:reduce){.unit.ascended .uart::before,.unit.ascended .uart::after,.asc-hero::before{animation-duration:0s,0s}}
 </style>
 </head>
 <body>
@@ -1431,8 +1447,8 @@ const CARD_POOL = [
     desc:'Khi vào sân: gây 2 sát thương cho tướng đối diện. Hạ được nó thì đánh ngay lượt này.',
     lore:'Có biệt danh Độc Nhãn Long, cai quản xứ Sendai.',
     img:'img/cbc43789345ae202c9ccbf7bb2600f3c.png' },
-  { name:'Sanada Yukimura', cost:5, atk:6, hp:4, skill:'finish', skillName:'Liều mình', pair:['Date Masamune'], up:{cond:'face', dAtk:2, dHp:2, kw:[], text:'+2 công và +2 HP'}, kw:['Xung trận'],
-    desc:'Khi vào sân: nếu lãnh chúa địch dưới 10 HP thì gây 3 sát thương cho lãnh chúa địch. Xung trận. Thăng quan: sau khi gây sát thương lên lãnh chúa địch, +2 công và +2 HP.',
+  { name:'Sanada Yukimura', cost:5, atk:6, hp:4, skill:'finish', skillName:'Liều mình', pair:['Date Masamune'], kw:['Xung trận'],
+    desc:'Khi vào sân: nếu lãnh chúa địch dưới 10 HP thì gây 3 sát thương cho lãnh chúa địch. Xung trận.',
     lore:'Chiến đấu trong trận vây thành Osaka năm 1614–1615.',
     img:'img/ea9b9a4b8ce7681fe80362bb621e7f40.png' },
   { name:'Thị vệ trung thành', img:'img/thi-ve-trung-thanh.png', cost:2, atk:2, hp:3, skill:'guard', skillName:'Hộ tống', kw:[],
@@ -1792,7 +1808,13 @@ const QUESTS = [
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Quét')) u.kw = [...(u.kw || []), 'Quét']; } },
   { unit: 'Akechi Mitsuhide', need: 2, goal: 'trụ qua 2 lượt địch', count: u => u.stood || 0,
     title: 'Kẻ Đốt Honnō-ji', canh: 'den', color: '#c07aff', art: 'img/asc-akechi.png', morph: 'img/morph-akechi.png', atkArt: 'img/asc-atk-akechi.png', gain: '+2 công, +2 HP · thành địch Cháy 4',
-    buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; addBurn('e', 4); } }
+    buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; addBurn('e', 4); } },
+  { unit: 'Sanada Yukimura', need: 2, goal: 'ra đòn 2 lần', count: u => u.fights || 0,
+    title: 'Quỷ Đỏ Ōsaka', color: '#ff5a2a', art: 'img/asc-yukimura.png', morph: 'img/morph-yukimura.png', atkArt: 'img/asc-atk-yukimura.png', gain: '+3 công, +2 HP, Quét',
+    buff: u => { u.atk += 3; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Quét')) u.kw = [...(u.kw || []), 'Quét']; } },
+  { unit: 'Date Masamune', need: 2, goal: 'hạ 2 tướng địch', count: () => state.kills || 0,
+    title: 'Rồng Phương Bắc', color: '#4fb4ff', art: 'img/asc-masamune.png', morph: 'img/morph-masamune.png', atkArt: 'img/asc-atk-masamune.png', gain: '+2 công, +2 HP · sét đánh mọi tướng địch 2 sát thương',
+    buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; state.e.field.forEach((x, i) => { if (x) { dmgUnit(x, 2); state.fx.push({ side: 'e', i, kind: 'pow' }); } }); cleanup(); } }
 ];
 function checkUnlock() {
   if (state.over) return;
@@ -5741,6 +5763,8 @@ const SHOP_ITEMS = [
   { id: 'cb_asckenshin', kind: 'cb', cls: 'cb-asckenshin', name: 'Quân Thần Kenshin', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Uesugi Kenshin', c: ['#2a5aa8', '#081430', '#8fe0ff'] },
   { id: 'cb_asckiyo', kind: 'cb', cls: 'cb-asckiyo', name: 'Mãnh Hổ Kiyomasa', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Katō Kiyomasa', c: ['#a8500e', '#200c02', '#ffb040'] },
   { id: 'cb_ascakechi', kind: 'cb', cls: 'cb-ascakechi', name: 'Akechi mắt tím', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Akechi Mitsuhide', c: ['#54278a', '#12061f', '#c07aff'] },
+  { id: 'cb_ascyuki', kind: 'cb', cls: 'cb-ascyuki', name: 'Quỷ Đỏ Yukimura', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Sanada Yukimura', c: ['#a02414', '#1e0504', '#ffa040'] },
+  { id: 'cb_ascmasa', kind: 'cb', cls: 'cb-ascmasa', name: 'Rồng Masamune', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Date Masamune', c: ['#1d3f8f', '#060c22', '#6cc8ff'] },
   { id: 'cb_asctoku', kind: 'cb', cls: 'cb-asctoku', name: 'Đại Ngự Sở Ieyasu', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Tokugawa Ieyasu', c: ['#b08a1e', '#1c1404', '#ffd54a'] },
   { id: 'fr_def', kind: 'fr', cls: null, name: 'Khung gốc', cost: 0, desc: 'Viền thẻ mặc định' },
   { id: 'fr_gold', kind: 'fr', cls: 'fr-gold', name: 'Khung vàng', cost: 30, desc: 'Viền thẻ ánh vàng' },
