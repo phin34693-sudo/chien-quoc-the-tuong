@@ -518,7 +518,7 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .info-side h6{font-size:12px}
 .info-side p{margin:6px 0 0}
 #hand .card.dim:hover{opacity:1;filter:none}
-.card .art .ibtn{position:absolute;left:3px;bottom:3px;z-index:5;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(255,236,190,.8);background:rgba(10,8,18,.85);color:#ffe9b8;font:700 12px/18px serif;cursor:pointer}
+.card .art .ibtn{position:absolute;left:3px;bottom:14px;z-index:5;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(255,236,190,.8);background:rgba(10,8,18,.85);color:#ffe9b8;font:700 12px/18px serif;cursor:pointer}
 .card .art .ibtn:hover{background:#e0b35a;color:#1a1208}
 
 /* hiệu ứng bẫy & địa thế */
@@ -548,6 +548,8 @@ button.stbtn:hover{background:#e0b35a;color:#1a1208}
 .stbtn.guard{border-color:#8fd0ff;background:#16395c;color:#dcefff}
 .stbtn.left,.stbtn.right{border-color:#ffb46a;background:#5c3214;color:#ffe6cc}
 .stbtn.still{cursor:default}
+.stbtn.wait{border-color:#9a93ad;background:#2b2640;color:#cfc8e6}
+body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-events:none}
 .card .art .terrart{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
 .terrart.t-hill{background-image:url('img/card-hill.png')}
 .terrart.t-forest{background-image:url('img/card-forest.png')}
@@ -2739,13 +2741,28 @@ function aiStance(mine, theirs, lordHp) {
   });
 }
 function stanceHtml(u, side, i) {
+  if (u.sick && side === 'p') return '<span class="stbtn still wait" title="Tướng mới ra sân phải chờ một lượt mới đánh được">⏳ Lượt sau đánh</span>';
   if (!stancesOn()) return '';
   const s = u.stance && stanceOk(u.stance, i) ? u.stance : null;
   const label = !s ? '⚔ Công' : s === 'guard' ? '🛡 Thủ' : side === 'p' ? (s === 'left' ? '↖ Chéo' : 'Chéo ↗') : (s === 'left' ? '↙ Chéo' : 'Chéo ↘');
   if (side === 'p' && state.active === 'p' && !state.over && !u.sick) return `<button type="button" class="stbtn ${s || ''}" data-st="${i}" title="Bấm để đổi thế: Công (đánh thẳng) · Thủ (không đánh, chịu nửa sát thương) · Chéo (đánh hàng bên, -1 công)">${label}</button>`;
   return s ? `<span class="stbtn still ${s}">${label}</span>` : '';
 }
-function attackPhase(side) {
+// Máy tính luật chạy một mạch; khi chơi thật thì dừng sau mỗi tướng để thấy đòn đánh
+function attackPhase(side) { for (const _ of attackSteps(side)); }
+async function playAttacks(side) {
+  const g = state.gen;
+  state.attacking = true;
+  document.body.classList.add('attacking');
+  for (const _ of attackSteps(side)) {
+    render();
+    await sleep(document.getElementById('ascendFx') ? 4100 : 650);
+    if (state.gen !== g) break;
+  }
+  if (state.gen === g) state.attacking = false;
+  document.body.classList.remove('attacking');
+}
+function* attackSteps(side) {
   const me = state[side];
   const opp = state[side === 'p' ? 'e' : 'p'];
   if (side === 'e') aiStance(me.field, opp.field, opp.hp);
@@ -2760,7 +2777,7 @@ function attackPhase(side) {
       takeTrap(oside, i);
       cleanup();
       if (state.over) return;
-      if (tr.trap === 'net') { pushFx(u, 'Lưới', 'block'); continue; }
+      if (tr.trap === 'net') { pushFx(u, 'Lưới', 'block'); yield; continue; }
       dmgUnit(u, 3);
       cleanup();
       if (state.over) return;
@@ -2810,6 +2827,7 @@ function attackPhase(side) {
     }
     cleanup();
     if (state.over) return;
+    yield;
   }
 }
 
@@ -2988,9 +3006,10 @@ async function enemyTurn() {
     if (state.gen !== g) return;
   }
   if (state.over) { render(); return; }
-  attackPhase('e');
+  await playAttacks('e');
+  if (state.gen !== g) return;
   render();
-  await sleep(700);
+  await sleep(500);
   if (state.gen !== g) return;
   if (state.over) { render(); return; }
   state.turn++;
@@ -3002,19 +3021,17 @@ async function enemyTurn() {
 
 async function endTurn() {
   if (state.pendingDiscard > 0) return;
-  if (state.active !== 'p' || state.over) return;
+  if (state.active !== 'p' || state.over || state.attacking) return;
   state.selected = null;
+  state.equipPick = null;
   state.swapMode = false;
   state.moveFrom = null;
-  attackPhase('p');
+  const g = state.gen;
+  await playAttacks('p');
+  if (state.gen !== g) return;
   render();
   if (state.over) return;
-  if (document.getElementById('ascendFx')) {
-    const g = state.gen;
-    state.active = 'e';
-    await sleep(4100);
-    if (state.gen !== g) return;
-  }
+  state.active = 'e';
   await enemyTurn();
 }
 
