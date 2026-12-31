@@ -1057,6 +1057,17 @@ body.bai #hand{translate:clamp(70px,7vw,110px) 0}
 body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #pInfo,body.bai #eHand,body.bai #moveInfo.mtip,body.moi #swapBtn,body.moi #cmdInfo,body.moi .corewrap{display:none!important}
 #baiKet{z-index:22}.bk{background:linear-gradient(#3a1c14,#160a10);border:3px solid #ffd54a;border-radius:8px;padding:22px 40px 26px;max-width:520px;animation:bkVao .35s both}.bk small{color:#ffb98a;font-weight:800}.bk h2{margin:2px 0 8px;font-size:40px;color:#ffe28a}.bk p{margin:0 0 14px;font-size:18px;line-height:1.45}.bk .thuong{color:#8fd0ff;font-weight:800}
 @keyframes bkVao{from{transform:scale(.7);opacity:0}}
+
+/* ===== tranh cảnh sự kiện ===== */
+.sucanh{position:absolute;inset:0;background:#0c0714 center/cover no-repeat;image-rendering:auto;animation:suVao .9s both}
+.sucanh::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(10,5,18,.72),transparent 26%),linear-gradient(270deg,rgba(10,5,18,.72),transparent 48%)}
+@keyframes suVao{from{opacity:0;transform:scale(1.05)}}
+.sudau{position:absolute;left:34px;top:22px;text-align:left}.sudau small{font-size:14px;color:#ffd9a0;text-shadow:0 1px 3px #000}#cp .sudau h2{font-size:clamp(32px,3.6vw,54px);line-height:1.1;letter-spacing:0;color:#fff0c4;text-shadow:0 4px 0 #2a0c10,0 0 22px #000}
+.suve{position:absolute;right:26px;top:18px;background:rgba(16,8,22,.7)!important}
+.subang{position:absolute;right:26px;bottom:26px;width:min(430px,36vw);max-height:calc(100vh - 110px);overflow:auto;box-sizing:border-box;padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;text-align:left;background:rgba(18,9,22,.93);border:2px solid #c9a24a;border-radius:6px;animation:subVao .5s .25s both}
+@keyframes subVao{from{opacity:0;transform:translateX(40px)}}
+.subang p{margin:2px 0 6px;font-size:17.5px;line-height:1.5;color:#f6e3c0}.subang.xong p{font-size:19px;color:#ffe28a}.subang .cpmau{margin:0}.subang>button:not(.cpv){align-self:flex-start}
+@media(prefers-reduced-motion:reduce){.sucanh,.subang{animation:none}}
 </style>
 </head>
 <body>
@@ -5472,6 +5483,8 @@ const cpThem = (r, n, x = 0) => { r.bo.push({ n, r: x }); return n + (x ? ' ' + 
 const cpBaoMoi = r => { const k = cpRut(Object.keys(CP_BAO).filter(x => !r.bao.includes(x)), 1)[0]; if (!k) return 'không còn bảo vật nào'; r.bao.push(k); return CP_BAO[k].ten + ': ' + CP_BAO[k].mo; };
 const cpMat = (r, n) => { r.hp = Math.max(1, r.hp - n); };
 const cpHoi = (r, n) => { r.hp = Math.min(START_HP, r.hp + n); };
+// Tranh cảnh từng sự kiện
+const SU_CANH = { sakai: 'img/su-sakai.webp', den: 'img/su-den.webp', ronin: 'img/su-ronin.webp', tra: 'img/su-tra.webp', guong: 'img/su-guong.webp', lang: 'img/su-lang.webp', cau: 'img/su-cau.webp' };
 // Mỗi sự kiện: hinh là tướng minh họa, chon là các lựa chọn [nhãn, cái giá và phần thưởng, việc xảy ra -> câu kết]
 const CP_SU = {
   sakai: { ten: 'Thương nhân Sakai', hinh: 'Imai Sōkyū', ke: 'Một đoàn buôn dừng bên đường. Người chủ mở nắp rương, bên trong là danh sách những võ sĩ đang tìm chủ mới.', chon: [
@@ -5641,7 +5654,13 @@ function cpVe() {
   else if (b === 'the') giua = `<h3>Chọn 1 lá thêm vào bộ</h3><div class="cphang">${r.moi.map((n, i) => the(cpLa(r, { n, r: 0 }), i, 'the', cpHop(r, n) ? '⚙ Ghép với ' + cpHop(r, n) : '')).join('')}</div><button type="button" class="ghost" data-cp="the" data-x="">Không lấy lá nào</button>`;
   else if (b === 'bao') giua = `<h3>Chọn 1 bảo vật</h3><div class="cphang">${r.baoMoi.map(k => `<button type="button" class="cpbv" data-cp="bao" data-x="${k}"><i>${CP_BAO[k].k}</i><b>${CP_BAO[k].ten}</b><span>${CP_BAO[k].mo}</span></button>`).join('')}</div>`;
   else if (b === 'trai') giua = `<h3>Dựng trại: làm 1 việc</h3><div class="cphang"><button type="button" class="cpbv" data-cp="nghi"><i>休</i><b>Nghỉ quân</b><span>Thành hồi 8 máu (đang ${r.hp}/${START_HP}).</span></button><button type="button" class="cpbv" data-cp="ren"><i>鍛</i><b>Rèn 1 lá</b><span>Quân +1 công, +1 máu. Lệnh và trang bị giảm 1 năng lượng.</span></button><button type="button" class="cpbv" data-cp="thai" ${r.bo.length > 8 ? '' : 'disabled'}><i>解</i><b>Cho giải ngũ</b><span>Bỏ hẳn 1 lá để rút trúng lá hay thường hơn.</span></button></div>`;
-  else if (b === 'su') { const v = CP_SU[r.su]; giua = `<div class="cpsu">${hinh(v.hinh)}<div><h3>${v.ten}</h3><p>${r.suKet || v.ke}</p>${r.suKet ? '<button type="button" data-cp="suxong">Đi tiếp</button>' : v.chon.map((c, i) => `<button type="button" class="cpv" data-cp="su" data-x="${i}" ${c[3] && !c[3](r) ? 'disabled' : ''}><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div></div>`; }
+  else if (b === 'su') {
+    // sự kiện: tranh phủ kín màn hình, lời kể và lựa chọn ở bảng bên phải
+    const v = CP_SU[r.su];
+    el.innerHTML = `<div class="sucanh" style="background-image:url('${SU_CANH[r.su]}')"></div><div class="sudau"><small>${r.lord} · qua ${r.k}/${CP_TRAN} trận</small><h2>${v.ten}</h2></div><button type="button" class="ghost suve" data-cp="ra">Về sảnh</button>`
+      + `<div class="subang ${r.suKet ? 'xong' : ''}"><div class="cpmau"><i style="width:${r.hp / START_HP * 100}%"></i><b>Thành ${r.hp}/${START_HP}</b></div><p>${r.suKet || v.ke}</p>${r.suKet ? '<button type="button" data-cp="suxong">Đi tiếp</button>' : v.chon.map((c, i) => `<button type="button" class="cpv" data-cp="su" data-x="${i}" ${c[3] && !c[3](r) ? 'disabled' : ''}><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div>`;
+    return;
+  }
   else if (b === 'ren' || b === 'thai') giua = `<h3>${b === 'ren' ? 'Rèn lá nào?' : 'Cho lá nào giải ngũ?'}</h3><div class="cphang nho">${ks.filter(k => b === 'thai' || k.o.r < 3).map(({ o, i, c }) => `<button type="button" class="cpo1" data-cp="la" data-x="${i}" title="${c.desc}"><span class="gia">${c.cost}</span><span class="a">${artOf(c)}</span><b>${o.n}${o.r ? ' ' + '★'.repeat(o.r) : ''}</b><small>${b === 'thai' ? (c.type ? 'Lệnh / trang bị' : c.atk + '/' + c.hp) : c.type ? `giá ${c.cost} → ${Math.max(0, c.cost - 1)}` : `${c.atk}/${c.hp} → ${c.atk + 1}/${c.hp + 1}`}</small></button>`).join('')}</div><button type="button" class="ghost" data-cp="lui">Quay lại</button>`;
   else giua = `<h3>${r.dich[0].boss ? 'Trùm chặn đường' : 'Chọn đường đi'}</h3><div class="cphang">${r.dich.map((o, i) => { const d = STARTER_DECKS[o.d]; return `<button type="button" class="cpdich ${o.boss ? 'trum' : o.tinh ? 'tinh' : ''}" data-cp="danh" data-x="${i}">${o.boss ? `<img src="${hinhTrum(cpThe(o.boss))}" alt="">` : hinh(d.lead)}<b>${o.boss || d.name}</b><em>${o.boss ? `<strong>${LUAT_TRUM[o.boss].ten}</strong> ${LUAT_TRUM[o.boss].mo} Hạ được tướng này trên sân là hết.` : d.plan}</em><span>Thành ${cpMau(r, o)} máu${o.tinh ? ' · thêm 1 năng lượng' : ''}</span><small>${o.boss ? (r.k === 8 ? 'Trận cuối' : 'Thưởng: thẻ và bảo vật') : o.tinh ? 'Tinh nhuệ · thưởng thẻ và bảo vật' : 'Thưởng: thẻ'}</small></button>`; }).join('')}</div>`;
   el.innerHTML = dau('CHINH PHẠT', `${r.lord} · ${r.ten}${r.cap ? ' · Loạn thế ' + r.cap : ''}`) + duong
