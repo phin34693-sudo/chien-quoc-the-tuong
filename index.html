@@ -1068,6 +1068,10 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 @keyframes subVao{from{opacity:0;transform:translateX(40px)}}
 .subang p{margin:2px 0 6px;font-size:17.5px;line-height:1.5;color:#f6e3c0}.subang.xong p{font-size:19px;color:#ffe28a}.subang .cpmau{margin:0}.subang>button:not(.cpv){align-self:flex-start}
 @media(prefers-reduced-motion:reduce){.sucanh,.subang{animation:none}}
+
+.asc-canh{position:absolute;inset:0;background-position:center 60%;background-size:cover;animation:ascCanh 3.4s 1.16s ease-out both}
+.asc-canh::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(10,4,18,.62),rgba(10,4,18,.25) 45%,rgba(6,2,12,.8))}
+@keyframes ascCanh{from{opacity:0;transform:scale(1.14)}14%{opacity:1}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1787,7 +1791,7 @@ const QUESTS = [
     title: 'Mãnh Hổ Higo', color: '#ffa53a', art: 'img/asc-kiyomasa.png', morph: 'img/morph-kiyomasa.png', atkArt: 'img/asc-atk-kiyomasa.png', gain: '+2 công, +2 HP, Quét',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Quét')) u.kw = [...(u.kw || []), 'Quét']; } },
   { unit: 'Akechi Mitsuhide', need: 2, goal: 'trụ qua 2 lượt địch', count: u => u.stood || 0,
-    title: 'Kẻ Đốt Honnō-ji', color: '#c07aff', art: 'img/asc-akechi.png', morph: 'img/morph-akechi.png', atkArt: 'img/asc-atk-akechi.png', gain: '+2 công, +2 HP · thành địch Cháy 4',
+    title: 'Kẻ Đốt Honnō-ji', canh: 'den', color: '#c07aff', art: 'img/asc-akechi.png', morph: 'img/morph-akechi.png', atkArt: 'img/asc-atk-akechi.png', gain: '+2 công, +2 HP · thành địch Cháy 4',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; addBurn('e', 4); } }
 ];
 function checkUnlock() {
@@ -1817,7 +1821,7 @@ function showAscend(q) {
   const d = document.createElement('div');
   d.id = 'ascendFx';
   d.style.setProperty('--c', q.color);
-  d.innerHTML = `<div class="asc-rays"></div><div class="asc-pillar"></div>
+  d.innerHTML = `${q.canh ? `<div class="asc-canh" style="background-image:url('${SU_CANH[q.canh]}')"></div>` : ''}<div class="asc-rays"></div><div class="asc-pillar"></div>
     <div class="asc-flash"></div>
     <div class="asc-hero"><img src="${q.art}" alt=""><div class="asc-morph" style="background-image:url(${q.morph})"></div><div class="asc-atk" style="background-image:url(${q.atkArt})"></div><div class="asc-slash"></div>${'<i></i>'.repeat(18)}</div>
     <div class="asc-text"><small>THĂNG THIÊN</small><b>${q.unit}</b><em>${q.title}</em><span>${q.gain}</span></div>`;
