@@ -6125,7 +6125,8 @@ const SHOP_KINDS = { cb: 'Mặt sau thẻ', bf: 'Sàn đấu', fr: 'Khung thẻ'
 
 // ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
 const SKIN = [
-  { id: 'nobu-tay', unit: 'Oda Nobunaga', name: 'Nam Man Đại Tướng', desc: 'Áo choàng phương Tây, lông vũ đen', cost: 120, img: 'img/sk-nobu-tay.png', atk: 'img/sk-nobu-tay-atk.png' }
+  { id: 'nobu-tay', unit: 'Oda Nobunaga', name: 'Nam Man Đại Tướng', desc: 'Áo choàng phương Tây, lông vũ đen', cost: 120, img: 'img/sk-nobu-tay.png', atk: 'img/sk-nobu-tay-atk.png' },
+  { id: 'yuki-hoi', unit: 'Sanada Yukimura', name: 'Hỏa Tiết Ōsaka', desc: 'Áo hội mùa hè, khăn buộc trán', cost: 120, img: 'img/sk-yuki-hoi.png', atk: 'img/sk-yuki-hoi-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
