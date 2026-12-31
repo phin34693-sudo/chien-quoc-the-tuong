@@ -810,6 +810,83 @@ body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab
 .khac{position:absolute;left:50%;top:18%;z-index:9;pointer-events:none;font-size:22px;font-weight:900;color:#ffd54a;text-shadow:0 2px 0 #5c150f,0 0 10px #000;animation:khac .9s ease-out forwards}
 @keyframes khac{0%{transform:translate(-50%,10px) scale(.5);opacity:0}25%{transform:translate(-50%,0) scale(1.25);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-22px);opacity:0}}
 #luatBox .bc{width:26px;height:26px;vertical-align:-8px}
+
+/* ===== Thẻ có hình trong Bộ bài và Nâng cấp ===== */
+#unitInfo{z-index:25}
+.mt{position:relative;border-radius:8px;border:2px solid #7a5c22;background:#171226;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s;text-align:center;user-select:none}
+.mt:hover{border-color:#ffd54a;transform:translateY(-3px)}
+.mt.spell{border-color:#4a78b0}.mt.trap{border-color:#8a62c4}.mt.terr{border-color:#5f9a45}.mt.equip{border-color:#4a9a6c}
+.mt .hinh{position:relative;height:112px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:linear-gradient(160deg,var(--bg,#2c3e66),#100c14)}
+.mt .hinh img{width:112px;height:112px;image-rendering:pixelated}
+.mt .hinh .glyph{font-size:62px;line-height:112px;color:#f6e3ad;text-shadow:0 0 14px rgba(255,200,80,.5),0 3px 4px #000;font-family:'Yu Mincho','Noto Serif CJK JP',serif}
+.mt .hinh .terrart{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
+.mt .gia{position:absolute;left:4px;top:4px;z-index:2;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8fd0ff,#1f5fb8);color:#fff;font-weight:900;font-size:15px;line-height:25px;border:2px solid #f5e7c0}
+.mt .bc{position:absolute;right:4px;top:4px;z-index:2;width:24px;height:24px}
+.mt .cs{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;padding:0 4px 3px;font-size:14px;font-weight:900}
+.mt .cs span{background:rgba(10,8,14,.88);border-radius:4px;padding:0 6px}.mt .cs .a{color:#ffb36b}.mt .cs .h{color:#7fe0a0}
+.mt .ten{font-size:12.5px;font-weight:800;line-height:1.2;min-height:34px;display:grid;place-items:center;padding:2px 5px;color:#fff3d6}
+.mt .phu{font-size:10.5px;color:#cdbf98;line-height:1.2;padding:0 4px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt .sl{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px;background:rgba(0,0,0,.4)}
+.mt .sl i{width:15px;height:15px;border-radius:3px;border:1px solid #7a5c22;background:#0c0914}
+.mt .sl i.du{background:#ffd54a;border-color:#fff3c4}
+.mt.trong{border-color:#ffd54a;box-shadow:0 0 0 1px #ffd54a}
+.mt.max .hinh{filter:saturate(.8)}
+.mt .bot,.mt .xem{padding:0;width:24px;height:24px;border-radius:5px;font-size:16px;line-height:1;font-weight:900}
+.mt .sl .bot{margin-right:auto;background:#7a231c;color:#fff}.mt .sl .xem{margin-left:auto;background:#24304a;color:#cfe3ff;font-size:13px;font-family:serif}
+.mt .sl .bot[hidden]{display:block!important;visibility:hidden}
+#deckOverlay{padding:0}
+#deckOverlay .panel.wide{max-width:none;width:100vw;height:100vh;max-height:none;border:0;border-radius:0;padding:12px 18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto minmax(0,1fr);gap:8px 18px;overflow:hidden;text-align:left}
+#deckOverlay h2{margin:0;grid-column:1/-1}
+.dkloc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dkloc button{display:flex;align-items:center;gap:5px;padding:6px 11px;font-size:13px;border-radius:6px}
+.dkloc input,.dkloc select{background:#0f0b1c;color:#f1e9d2;border:1px solid #7a5c22;border-radius:6px;padding:7px 10px;font-size:13px}
+.dkloc input{width:150px}
+#deckCollection,#upList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;align-content:start;grid-auto-rows:max-content}
+#deckCollection{overflow-y:auto;grid-column:1;grid-row:3;padding:4px 8px 14px 2px}
+.dkphai{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;gap:8px;min-height:0;background:rgba(0,0,0,.28);border:1px solid #5a4422;border-radius:8px;padding:10px}
+.dkphai #deckCount{margin:0;font-size:13px;opacity:1}
+.dkduong{display:flex;align-items:flex-end;gap:6px;height:64px}
+.dkduong div{flex:1;text-align:center;font-size:11px;color:#cdbf98;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.dkduong i{display:block;background:linear-gradient(#8fd0ff,#1f5fb8);border-radius:3px 3px 0 0;min-height:2px}
+.dkduong b{font-size:11px;color:#fff}
+.dkarm{display:flex;gap:12px;justify-content:center;font-size:14px;font-weight:800}
+#deckList{flex:1;overflow-y:auto;gap:4px!important;min-height:80px}
+.dr{display:flex;align-items:center;gap:8px;border-radius:6px;background:linear-gradient(90deg,#2c2440,#171226);border:1px solid #4d3b1c;padding:0 8px 0 0;height:44px;flex:none;cursor:pointer;overflow:hidden;font-size:13px;font-weight:700}
+.dr:hover{border-color:#ff7a68}
+.dr .anh{width:52px;height:44px;flex:none;overflow:hidden;position:relative;background:#0d0a14;display:grid;place-items:center}
+.dr .anh img{width:72px;height:72px;image-rendering:pixelated;position:absolute;left:-10px;top:-4px}
+.dr .anh .glyph{font-size:28px;color:#f6e3ad;font-family:'Yu Mincho','Noto Serif CJK JP',serif}
+.dr .anh .terrart{position:absolute;inset:0;background-size:cover;image-rendering:pixelated}
+.dr .g{width:20px;height:20px;border-radius:50%;background:#1f5fb8;color:#fff;font-size:12px;line-height:20px;text-align:center;flex:none}
+.dr .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr .n{color:#ffd54a;font-size:15px}
+#deckBonds{max-height:92px;overflow-y:auto;font-size:12px}
+#deckBonds h3{margin:0 0 4px}
+.dkphai .modes{margin:0;gap:8px}.dkphai .modes button{flex:1;padding:9px 6px}
+#deckMsg{margin:0}#deckMsg:empty{display:none}
+#mauHop{position:absolute;z-index:5;left:18px;right:376px;top:96px;bottom:14px;background:#1c1830;border:2px solid #c9a24a;border-radius:8px;padding:12px;overflow-y:auto;display:none}
+#mauHop.mo{display:block}
+#mauHop #starterBtns{margin:0;gap:12px;justify-content:center}
+#starterBtns .deck-tile{width:168px!important;height:232px!important}
+#starterBtns .deck-tile img{image-rendering:pixelated;height:62%;object-fit:contain;object-position:center}
+#starterBtns .deck-tile::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(12,9,20,.96) 62%)}
+@media(max-width:1000px){#deckOverlay .panel.wide{grid-template-columns:minmax(0,1fr) 270px;padding:10px}#mauHop{right:300px;left:10px}}
+#starterBtns .dt-cores{display:none}
+#deckMsg{color:#ffe28a;opacity:1}
+/* nâng cấp */
+#upOverlay .panel{max-width:min(1240px,96vw)!important;width:96vw}
+#upList{max-height:66vh!important;grid-template-columns:repeat(auto-fill,minmax(262px,1fr))!important}
+.up{display:grid;grid-template-columns:104px 1fr;border:2px solid #5a4422;border-radius:8px;overflow:hidden;background:linear-gradient(120deg,#2a2240,#15101f);text-align:left}
+.up.trong{border-color:#c9a24a}.up.ba{border-color:#ffd54a;box-shadow:0 0 12px rgba(255,213,74,.45)}
+.up .hinh{position:relative;background:linear-gradient(160deg,var(--bg,#2c3e66),#100c14);display:flex;align-items:flex-end;justify-content:center;cursor:pointer;min-height:124px}
+.up .hinh img{width:112px;height:112px;image-rendering:pixelated;margin:0 -4px}
+.up .hinh .bc{position:absolute;left:5px;top:5px;width:24px;height:24px}
+.up .nd{padding:8px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.up .nd b{font-size:14.5px;line-height:1.2;color:#fff3d6}
+.up .sao{font-size:16px;letter-spacing:2px;line-height:1;color:#ffd54a}.up .sao s{text-decoration:none;color:#5d5270}
+.up .cso{font-size:14px;font-weight:800}.up .cso .a{color:#ffb36b}.up .cso .h{color:#7fe0a0;margin-left:10px}.up .cso em{font-style:normal;color:#fff}
+.up .s3{font-size:11.5px;line-height:1.3;color:#cdbf98}
+.up button{margin-top:auto;padding:7px 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -1085,18 +1162,18 @@ body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab
   <div class="panel wide">
     <button class="ghost small closeX" id="closeDeckBtn" aria-label="Đóng">✕</button>
     <h2>BỘ BÀI</h2>
-    <div class="note" id="deckCount" style="margin-top:0"></div>
-    <div class="deck-cols">
-      <div><h3>Thư viện</h3><div class="modes" id="regionBtns" style="margin:0 0 8px"></div><div id="deckCollection"></div></div>
-      <div><h3>Bộ bài của bạn</h3><div id="deckList"></div><div id="deckBonds"></div></div>
+    <div class="dkloc"><input id="dkTim" type="search" placeholder="Tìm tên thẻ" aria-label="Tìm tên thẻ"><span class="dkloc" id="kindBtns"></span><select id="regionBtns" aria-label="Lọc theo vùng"></select><button id="mauBtn" type="button">📚 Bộ bài mẫu</button></div>
+    <div id="deckCollection"></div>
+    <div class="dkphai">
+      <div class="note" id="deckCount"></div>
+      <div class="dkduong" id="deckCurve" title="Số lá theo năng lượng"></div>
+      <div class="dkarm" id="deckArms"></div>
+      <div id="deckList"></div>
+      <div id="deckBonds"></div>
+      <div class="note" id="deckMsg"></div>
+      <div class="modes"><button id="deckSave">Lưu bộ bài</button><button id="deckClear" class="ghost">Xóa hết</button></div>
     </div>
-    <div class="section-title">Bộ bài mẫu cho người mới</div>
-    <div class="modes" id="starterBtns"></div>
-    <div class="note" id="deckMsg"></div>
-    <div class="modes">
-      <button id="deckSave">Lưu bộ bài</button>
-      <button id="deckClear" class="ghost">Xóa hết</button>
-    </div>
+    <div id="mauHop"><div class="modes" id="starterBtns"></div></div>
   </div>
 </div>
 <div id="wikiOverlay" class="ov">
@@ -1818,28 +1895,46 @@ function playerDeck() {
   if (d.length < DECK_MIN) return null;
   return shuffle(d).slice(0, DECK_MAX);
 }
+// Thẻ thu nhỏ có hình, dùng cho màn Bộ bài
+let kindFilter = 'all';
+const KINDS = [['all', 'Tất cả'], ['G', 'Giáo'], ['K', 'Kỵ'], ['C', 'Cung'], ['spell', 'Lệnh'], ['terr', 'Địa thế'], ['trap', 'Kế úp'], ['equip', 'Trang bị']];
+const kindOf = c => !c.type ? armOf(c) : c.type === 'equip' ? 'equip' : c.spell === 'terr' ? 'terr' : c.spell === 'trap' ? 'trap' : 'spell';
+const foldVi = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+const artOf = c => c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type ? `<span class="glyph">${glyphOf(c, c.type === 'equip')}</span>` : `<img src="${c.img}" alt="">`;
+function miniTile(c, n, deckFull) {
+  const w = withLevel(c), k = kindOf(c);
+  const sub = c.type === 'equip' ? c.slot : c.type ? { terr: 'Địa thế', trap: 'Kế úp', spell: 'Thẻ lệnh' }[k] : c.skillName;
+  return `<div class="mt ${c.type ? k : ''} ${n ? 'trong' : ''} ${n >= COPY_MAX || deckFull ? 'max' : ''}" data-add="${c.name}" style="--bg:${COST_BG[c.cost]}" title="${c.desc}">
+    <div class="hinh">${artOf(c)}<span class="gia">${c.cost}</span>${c.type ? '' : armHtml(c)}${c.type ? '' : `<div class="cs"><span class="a">⚔ ${w.atk}</span><span class="h">♥ ${w.hp}</span></div>`}</div>
+    <div class="ten">${c.name}</div><div class="phu">${sub}${!c.type && cardLevel(c.name) ? ' <span style="color:#ffd54a">' + '★'.repeat(cardLevel(c.name)) + '</span>' : ''}</div>
+    <div class="sl"><button type="button" class="bot" data-bot="${c.name}" title="Bớt 1 lá" ${n ? '' : 'hidden'}>−</button>${[1, 2, 3].map(j => `<i class="${j <= n ? 'du' : ''}"></i>`).join('')}<button type="button" class="xem" data-xem="${c.name}" title="Xem chi tiết">i</button></div></div>`;
+}
 let deckDraft = {};
 function deckMsg(t) { document.getElementById('deckMsg').textContent = t; }
 function renderDeck() {
   const total = deckTotal(deckDraft);
   document.getElementById('deckCount').innerHTML = `<div>${total}/${DECK_MAX} lá · tối thiểu ${DECK_MIN} lá · mỗi lá tối đa ${COPY_MAX} bản</div><div class="dk-bar ${total < DECK_MIN ? 'bad' : ''}"><i style="width:${Math.min(100, total / DECK_MAX * 100)}%"></i></div>`;
-  document.getElementById('deckCollection').innerHTML = CARD_POOL.slice().sort((a, b) => a.cost - b.cost).filter(c => regionFilter === 'Tất cả' || c.region === regionFilter).map(c => {
-    const n = deckDraft[c.name] || 0;
-    const info = c.type === 'equip' ? 'Trang bị · ' + c.slot : c.type === 'spell' ? 'Thẻ lệnh' : `⚔${c.atk} ♥${c.hp}`;
-    const full = n >= COPY_MAX || total >= DECK_MAX;
-    return `<div class="dk-tile ${full ? 'max' : ''}" data-add="${c.name}"><span class="dk-cost">${c.cost}</span><span class="dk-name">${c.name}</span><span class="dk-type">${info}</span><span class="dk-cnt ${n >= COPY_MAX ? 'full' : ''}">${n}/${COPY_MAX}</span></div>`;
-  }).join('');
-  const rows = CARD_POOL.slice().sort((a, b) => a.cost - b.cost).filter(c => deckDraft[c.name] > 0).map(c => `<div class="dk-tile" data-rem="${c.name}"><span class="dk-cost">${c.cost}</span><span class="dk-name">${c.name}</span><span class="dk-type">${c.type === 'equip' ? 'Trang bị' : c.type === 'spell' ? 'Thẻ lệnh' : `⚔${c.atk} ♥${c.hp}`}</span><span class="dk-cnt full">x${deckDraft[c.name]}</span></div>`).join('');
-  document.getElementById('deckList').innerHTML = rows || '<div class="note">Chưa có lá nào. Bấm lá bên trái để thêm.</div>';
+  const byCost = CARD_POOL.slice().sort((a, b) => a.cost - b.cost);
+  const q = foldVi(document.getElementById('dkTim').value || '');
+  document.getElementById('deckCollection').innerHTML = byCost.filter(c => (regionFilter === 'Tất cả' || c.region === regionFilter) && (kindFilter === 'all' || kindOf(c) === kindFilter) && (!q || foldVi(c.name).includes(q))).map(c => miniTile(c, deckDraft[c.name] || 0, total >= DECK_MAX)).join('') || '<div class="note">Không có thẻ nào khớp.</div>';
+  const mine = byCost.filter(c => deckDraft[c.name] > 0);
+  document.getElementById('deckList').innerHTML = mine.map(c => `<div class="dr" data-rem="${c.name}" title="Bấm để bớt 1 lá"><span class="anh">${artOf(c)}</span><span class="g">${c.cost}</span><span class="t">${c.name}</span>${c.type ? '' : armHtml(c)}<span class="n">×${deckDraft[c.name]}</span></div>`).join('') || '<div class="note">Chưa có lá nào. Bấm vào thẻ để thêm, hoặc chọn một bộ bài mẫu.</div>';
+  const cur = [1, 2, 3, 4, 5].map(k => mine.filter(c => c.cost === k).reduce((a, c) => a + deckDraft[c.name], 0)), top = Math.max(1, ...cur);
+  document.getElementById('deckCurve').innerHTML = cur.map((n, i) => `<div><b>${n || ''}</b><i style="height:${Math.round(n / top * 32)}px"></i>${i + 1}◆</div>`).join('');
+  document.getElementById('deckArms').innerHTML = ['G', 'K', 'C'].map(k => `<span title="${ARM_NAME[k]}"><i class="bc ${k}"></i> ${mine.filter(c => !c.type && armOf(c) === k).reduce((a, c) => a + deckDraft[c.name], 0)}</span>`).join('');
   document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span><span class="dt-cores">${coresOf(new Set(Object.keys(d.cards))).slice(0, 3).map(k => '⚭ ' + k.name).join('<br>')}</span></button>`; }).join('');
-  document.getElementById('regionBtns').innerHTML = ['Tất cả', ...REGIONS].map(r => `<button class="small ${r === regionFilter ? '' : 'ghost'}" data-region="${r}">${r}</button>`).join('');
+  document.getElementById('regionBtns').innerHTML = ['Tất cả', ...REGIONS].map(r => `<option value="${r}" ${r === regionFilter ? 'selected' : ''}>${r === 'Tất cả' ? 'Mọi vùng' : r}</option>`).join('');
+  document.getElementById('kindBtns').innerHTML = KINDS.map(([k, t]) => `<button type="button" class="${k === kindFilter ? '' : 'ghost'}" data-kind="${k}">${ARM_NAME[k] ? `<i class="bc ${k}"></i>` : ''}${t}</button>`).join('');
   document.getElementById('deckSave').disabled = total < DECK_MIN;
   document.getElementById('deckBonds').innerHTML = bondListHtml(deckDraft);
 }
 function openDeck() {
   deckDraft = loadDeckMap();
   deckCmdId = playerCmdId();
-  deckMsg(deckTotal(deckDraft) ? '' : 'Bấm một bộ bài mẫu bên dưới để bắt đầu nhanh.');
+  deckMsg(deckTotal(deckDraft) ? '' : 'Chọn một bộ bài mẫu để bắt đầu nhanh.');
+  document.getElementById('dkTim').value = '';
+  kindFilter = 'all';
+  document.getElementById('mauHop').classList.toggle('mo', !deckTotal(deckDraft));
   renderDeck();
   hideAll();
   document.getElementById('deckOverlay').style.display = 'flex';
@@ -3908,8 +4003,9 @@ function fitBoard() {
 }
 let canhKey = '';
 // Khai trận: người chơi kéo (hoặc bấm) bộ bài để rút 5 lá đầu; không làm gì thì tự chia sau 4 giây.
+let booted = false; // lúc mở trang game dựng sẵn một ván nền, không khai trận cho ván đó
 function dealOpening() {
-  if (!window.matchMedia) return;
+  if (!window.matchMedia || !booted) return;
   const pick = document.getElementById('pickOverlay'), gen = state.gen, old = document.getElementById('khai');
   if (old) old.remove();
   pick.style.display = 'none';
@@ -4238,12 +4334,12 @@ document.getElementById('wikiBtn').addEventListener('click', openWiki);
 document.getElementById('closeDeckBtn').addEventListener('click', closeDeck);
 document.getElementById('closeWikiBtn').addEventListener('click', closeWiki);
 document.getElementById('wikiBackBtn').addEventListener('click', closeWiki);
-document.getElementById('regionBtns').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-region]');
-  if (!b) return;
-  regionFilter = b.dataset.region;
-  renderDeck();
-});
+document.getElementById('regionBtns').addEventListener('change', ev => { regionFilter = ev.target.value; renderDeck(); });
+document.getElementById('kindBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-kind]'); if (b) { kindFilter = b.dataset.kind; renderDeck(); } });
+document.getElementById('dkTim').addEventListener('input', renderDeck);
+document.getElementById('mauBtn').addEventListener('click', () => document.getElementById('mauHop').classList.toggle('mo'));
+document.getElementById('deckCollection').addEventListener('contextmenu', ev => { const b = ev.target.closest('[data-add]'); if (b) { ev.preventDefault(); showUnitInfo(withLevel(CARD_POOL.find(c => c.name === b.dataset.add))); } });
+document.getElementById('upList').addEventListener('click', ev => { const b = ev.target.closest('[data-xem]'); if (b) showUnitInfo(withLevel(CARD_POOL.find(c => c.name === b.dataset.xem))); });
 document.getElementById('wikiRegions').addEventListener('click', ev => {
   const b = ev.target.closest('[data-wregion]');
   if (!b) return;
@@ -4255,12 +4351,16 @@ document.getElementById('starterBtns').addEventListener('click', ev => {
   if (!b) return;
   const d = STARTER_DECKS[+b.dataset.starter];
   deckDraft = { ...d.cards };
+  document.getElementById('mauHop').classList.remove('mo');
   deckMsg(`Đã nạp "${d.name}": ${d.desc}`);
   renderDeck();
 });
 document.getElementById('deckSave').addEventListener('click', saveDeck);
 document.getElementById('deckClear').addEventListener('click', () => { deckDraft = {}; deckMsg(''); renderDeck(); });
 document.getElementById('deckCollection').addEventListener('click', ev => {
+  const xem = ev.target.closest('[data-xem]'), bot = ev.target.closest('[data-bot]');
+  if (xem) { showUnitInfo(withLevel(CARD_POOL.find(c => c.name === xem.dataset.xem))); return; }
+  if (bot) { const k = bot.dataset.bot; if (deckDraft[k] && --deckDraft[k] <= 0) delete deckDraft[k]; deckMsg(''); renderDeck(); return; }
   const el = ev.target.closest('[data-add]');
   if (!el) return;
   const n = el.dataset.add;
@@ -4286,6 +4386,7 @@ document.getElementById('pickList').addEventListener('click', ev => {
 loadProgress();
 loadStars();
 startFree('easy');
+booted = true;
 showIntro();
 
 // ví, thành tựu và nhiệm vụ: lưu trong trình duyệt. Kim cương chỉ nhận từ thành tựu và nhiệm vụ, không bán bằng tiền thật.
@@ -4515,9 +4616,18 @@ function renderUp() {
   const deck = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
   const units = CARD_POOL.filter(c => c.type !== 'spell' && c.type !== 'equip').sort((a, b) => (STAR3[b.name] ? 1 : 0) - (STAR3[a.name] ? 1 : 0) || (deck[b.name] ? 1 : 0) - (deck[a.name] ? 1 : 0) || a.cost - b.cost);
   document.getElementById('upList').innerHTML = units.map(c => {
-    const lv = cardLevel(c.name), w = withLevel(c), cost = upCost(c.name);
-    const s3 = STAR3[c.name] ? `<br><span class="note" style="color:${lv >= 3 ? '#ffd54a' : '#b9a878'}">★★★ ${STAR3[c.name].text}</span>` : '';
-    return `<div class="shop-row"><span style="flex:1"><b>${c.name}</b> <span style="color:#e0b35a">${'★'.repeat(lv)}</span><br><span class="note">Công ${w.atk} · HP ${w.hp}${deck[c.name] ? ' · trong bộ bài' : ''}</span>${s3}</span><button class="ghost small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Tối đa' : 'Nâng · ' + cost + ' vàng'}</button></div>`;
+    const lv = cardLevel(c.name), w = withLevel(c), cost = upCost(c.name), cap = STAR3[c.name] ? 3 : 2;
+    const old = (wallet.lv || {})[c.name];
+    wallet.lv = wallet.lv || {};
+    wallet.lv[c.name] = lv + 1;
+    const nx = cost === undefined ? w : withLevel(c);
+    if (old === undefined) delete wallet.lv[c.name]; else wallet.lv[c.name] = old;
+    const step = (x, y) => x === y ? x : `${x} <em>→ ${y}</em>`;
+    return `<div class="up ${deck[c.name] ? 'trong' : ''} ${lv >= 3 ? 'ba' : ''}" style="--bg:${COST_BG[c.cost]}"><div class="hinh" data-xem="${c.name}" title="Bấm để xem thẻ">${artOf(c)}${armHtml(c)}</div><div class="nd"><b>${c.name}</b>
+      <span class="sao">${'★'.repeat(lv)}<s>${'★'.repeat(cap - lv)}</s></span>
+      <span class="cso"><span class="a">⚔ ${step(w.atk, nx.atk)}</span><span class="h">♥ ${step(w.hp, nx.hp)}</span></span>
+      ${STAR3[c.name] ? `<span class="s3" style="${lv >= 3 ? 'color:#ffd54a' : ''}">★★★ ${STAR3[c.name].text}</span>` : ''}${deck[c.name] ? '<span class="s3">Đang trong bộ bài</span>' : ''}
+      <button class="small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Đã tối đa' : 'Nâng · ' + cost + ' vàng'}</button></div></div>`;
   }).join('');
 }
 function upClick(name) {
