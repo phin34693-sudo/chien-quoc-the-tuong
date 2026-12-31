@@ -1048,6 +1048,15 @@ body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab
 .cpsu{display:flex;align-items:center;gap:26px;max-width:760px;padding:20px 24px;background:rgba(16,8,22,.86);border:2px solid #a5713f;border-radius:6px;text-align:left}.cpsu img{width:min(240px,34vh);image-rendering:pixelated;filter:brightness(1.1);flex:none}.cpsu>div{display:flex;flex-direction:column;gap:10px;flex:1}.cpsu p{margin:0 0 4px;font-size:16px;line-height:1.5;color:#f3dcb4}
 .cpv{display:block;width:100%;text-align:left;background:#33182a;border:1px solid #a5713f;color:#f1e9d2;padding:9px 13px;border-radius:5px}.cpv b{display:block;color:#fff0c4;font-size:15.5px}.cpv span{font-weight:400;font-size:13.5px;color:#f0c98a}.cpv:hover:not(:disabled){border-color:#ffd54a;background:#4a2030}.cpv:disabled{opacity:.42}
 .cpdich.trum{width:330px}.cpdich.trum em{line-height:1.35}.cpdich.trum strong{display:block;color:#ffd54a;font-size:15px}
+
+/* ===== Võ đường ===== */
+#bai{position:fixed;left:clamp(176px,15vw,240px);bottom:12px;width:clamp(230px,21vw,320px);z-index:9;background:#1d120a;border:2px solid #c9a24a;border-radius:6px;padding:8px 14px 10px;text-align:center;color:#f6e9cc}#bai[hidden]{display:none}
+#bai small{color:#ffb98a;font-size:11.5px;font-weight:800;letter-spacing:1px}#bai b{display:block;font-size:19px;color:#ffe6a8;line-height:1.2}#bai p{margin:3px 0 0;font-size:15px;line-height:1.35}#bai .goi{color:#ffd54a}
+#bai div{display:flex;gap:6px;justify-content:center;margin-top:7px}#bai button{padding:4px 12px;font-size:12.5px;border-radius:5px;background:#3a2612;color:#ffe6a8;border:1px solid #a5713f}#bai button:hover{border-color:#ffd54a}
+body.bai #hand{translate:clamp(70px,7vw,110px) 0}
+body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #pInfo,body.bai #eHand,body.bai #moveInfo.mtip,body.moi #swapBtn,body.moi #cmdInfo,body.moi .corewrap{display:none!important}
+#baiKet{z-index:22}.bk{background:linear-gradient(#3a1c14,#160a10);border:3px solid #ffd54a;border-radius:8px;padding:22px 40px 26px;max-width:520px;animation:bkVao .35s both}.bk small{color:#ffb98a;font-weight:800}.bk h2{margin:2px 0 8px;font-size:40px;color:#ffe28a}.bk p{margin:0 0 14px;font-size:18px;line-height:1.45}.bk .thuong{color:#8fd0ff;font-weight:800}
+@keyframes bkVao{from{transform:scale(.7);opacity:0}}
 </style>
 </head>
 <body>
@@ -1214,6 +1223,7 @@ body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab
     <button class="lb-nav on" data-lb="home">Màn hình chính</button>
     <button class="lb-nav" data-lb="play">Chơi ngay</button>
     <button class="lb-nav cpnav" data-lb="run">⚔ Chinh phạt</button>
+    <button class="lb-nav" data-lb="bai">Võ đường</button>
     <button class="lb-nav" data-lb="stage">Chiến dịch</button>
     <button class="lb-nav" data-lb="free">Đấu tự do</button>
     <button class="lb-nav" data-lb="deck">Bộ bài</button>
@@ -1346,6 +1356,8 @@ body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab
   </div>
 </div>
 <div id="cp" class="ov"></div>
+<div id="bai" hidden></div>
+<div id="baiKet" class="ov"></div>
 <div id="tkOverlay" class="ov" style="z-index:22"><div class="panel"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>THỐNG KÊ BỘ BÀI</h2><div class="modes" id="tkTabs"><button type="button" data-tk="me">Bạn hay dùng</button><button type="button" data-tk="bot">Máy đánh thử</button></div><div id="tkNoiDung"></div></div></div>
 <div id="wikiOverlay" class="ov">
   <div class="panel wide">
@@ -2273,7 +2285,7 @@ function renderLobby() {
   const done = progress >= STAGE_COUNT;
   document.getElementById('lbNext').innerHTML = done
     ? `<b style="color:#e0b35a">Đã hoàn thành ${STAGE_COUNT} ải</b><div class="note">Thử đấu tự do hoặc xây bộ bài mới.</div>`
-    : `<div class="label">Ải tiếp theo</div><b style="color:#e0b35a">Ải ${next + 1}</b><div class="note" style="margin:6px 0 10px">${STAGE_HINTS[next]}</div><button data-lb="play">Chơi ngay</button>`;
+    : `<div class="label">${progress === 0 && !baiDoc() ? 'Mới chơi? Vào Võ đường' : 'Ải tiếp theo'}</div><b style="color:#e0b35a">${progress === 0 && !baiDoc() ? '7 thế cờ nhập môn' : 'Ải ' + (next + 1)}</b><div class="note" style="margin:6px 0 10px">${progress === 0 && !baiDoc() ? 'Mỗi thế cờ một lượt đánh, học xong là biết chơi.' : STAGE_HINTS[next]}</div><button data-lb="play">Chơi ngay</button>`;
   const r = cpDoc();
   document.getElementById('lbRun').innerHTML = `<div class="label">Chế độ mới</div><b style="color:#ffb0a0">Chinh phạt</b><div class="note" style="margin:6px 0 10px">${r ? `Đang đi dở: ${r.lord}, trận ${r.k + 1}/${CP_TRAN}, thành còn ${r.hp} máu.` : 'Bắt đầu với 12 lá, thắng mỗi trận chọn thêm thẻ. Mỗi chuyến ra một bộ bài khác.'}</div><button data-lb="run">${r ? 'Đi tiếp' : 'Lên đường'}</button>`;
   document.getElementById('lbSound').textContent = muted ? 'Âm thanh: tắt' : 'Âm thanh: bật';
@@ -2544,7 +2556,7 @@ function newGame(cfg) {
     return shuffle(d);
   };
   state = {
-    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', run: cfg.run || null, over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {}, terrCard: null, flags: Array(SLOTS).fill(null),
+    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', run: cfg.run || null, lesson: cfg.lesson === undefined ? null : cfg.lesson, over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {}, terrCard: null, flags: Array(SLOTS).fill(null),
     p: { traps: Array(SLOTS).fill(null), cmd: cfg.cmd || playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: cfg.php || START_HP, energy: 2, maxEnergy: 2, deck: cfg.deck ? shuffle(cfg.deck) : cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
     e: { traps: Array(SLOTS).fill(null), hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool, cfg.foe), hand: [], grave: [], field: Array(SLOTS).fill(null) }
   };
@@ -2553,7 +2565,7 @@ function newGame(cfg) {
   closeAscend();
   for (let i = 0; i < 5; i++) { draw('p'); draw('e'); }
   log(cfg.intro, 'sys');
-  if (cfg.run) state.active = 'p'; else openPick();
+  if (cfg.run || cfg.lesson !== undefined) { state.active = 'p'; document.getElementById('pickOverlay').style.display = 'none'; } else openPick();
   if (window.matchMedia) state.pDraws = 0;
   render();
   dealOpening();
@@ -3165,7 +3177,7 @@ function playCard(side, hi, slot) {
   s.energy -= c.cost;
   const allies = s.field.filter(x => x && x.tribe && x.tribe === c.tribe).length;
   const syn = allies > 0;
-  s.field[slot] = { ...c, atk: c.atk + (syn ? 1 : 0), maxHp: c.hp, sick: !hasKw(c, 'Xung trận'), barrier: hasKw(c, 'Chắn'), synergy: syn, gear: {} };
+  s.field[slot] = { ...c, atk: c.atk + (syn ? 1 : 0), maxHp: c.hp, sick: !hasKw(c, 'Xung trận') && state.lesson == null, barrier: hasKw(c, 'Chắn'), synergy: syn, gear: {} };
   if (syn) log(`${c.name} đồng loại với tướng trên sân: +1 công.`);
   SFX.play();
   state.enter = { side, slot };
@@ -3877,6 +3889,7 @@ function cleanup() {
   if (!state.over && (state.p.hp <= 0 || state.e.hp <= 0)) {
     state.over = true;
     const won = state.e.hp <= 0 && state.p.hp > 0;
+    if (state.lesson != null) { baiXong(); return; }
     recordResult(won, state.stage);
     if (state.run) cpXong(won);
     state.result = won ? (state.deckOut === 'e' ? 'Chiến thắng! Địch đã hết bài.' : 'Chiến thắng!') : (state.deckOut === 'p' ? 'Thất bại! Bạn đã hết bài.' : (state.p.hp <= 0 && state.e.hp <= 0 ? 'Hòa!' : 'Thất bại! Lãnh chúa của bạn đã gục ngã.'));
@@ -4089,6 +4102,7 @@ async function endTurn() {
   const g = state.gen;
   await playAttacks('p');
   if (state.gen !== g) return;
+  if (state.lesson != null) { baiXong(); return; }
   render();
   if (state.over) return;
   state.active = 'e';
@@ -4736,7 +4750,7 @@ let canhKey = '';
 // Khai trận: người chơi kéo (hoặc bấm) bộ bài để rút 5 lá đầu; không làm gì thì tự chia sau 4 giây.
 let booted = false; // lúc mở trang game dựng sẵn một ván nền, không khai trận cho ván đó
 function dealOpening() {
-  if (!window.matchMedia || !booted) return;
+  if (!window.matchMedia || !booted || state.lesson !== null) return;
   const pick = document.getElementById('pickOverlay'), gen = state.gen, old = document.getElementById('khai');
   if (old) old.remove();
   pick.style.display = 'none';
@@ -4842,6 +4856,9 @@ function render() {
   eOrb.innerHTML = castleHtml('e', e.hp, e.maxHp) + cmdFx('e');
   pOrb.innerHTML = castleHtml('p', p.hp, START_HP) + cmdFx('p');
   document.getElementById('luatTrum').innerHTML = luatHtml();
+  document.body.classList.toggle('bai', state.lesson != null);
+  document.body.classList.toggle('moi', state.stage !== null && state.stage < 2 && progress < 2);
+  baiVe();
   drawLanes();
   drawTerrSlot();
   if (window.matchMedia) {
@@ -4926,7 +4943,7 @@ function render() {
     const orb = document.getElementById('pOrb');
     if (orb && orb.animate) orb.animate([{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.3)', filter: 'brightness(1.8)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 900, easing: 'ease-out' });
   }
-  document.getElementById('overlay').style.display = state.over ? 'flex' : 'none';
+  document.getElementById('overlay').style.display = state.over && state.lesson == null ? 'flex' : 'none';
   let resultText = state.result;
   if (hasStage && state.over) {
     resultText = won ? `Thắng ải ${state.stage + 1}!${state.stage + 1 < STAGE_COUNT ? ' Ải tiếp theo đã mở.' : ' Bạn đã hoàn thành các ải.'}` : `Thua ải ${state.stage + 1}. Thử lại nhé!`;
@@ -5052,6 +5069,8 @@ document.getElementById('lobby').addEventListener('click', ev => {
   if (!b) return;
   const k = b.dataset.lb;
   if (k === 'home') return;
+  if (k === 'bai') { baiMo(Math.min(baiDoc(), BAI.length - 1) % BAI.length); return; }
+  if (k === 'play' && progress === 0 && !baiDoc()) { baiMo(0); return; }
   if (k === 'play') { hideAll(); if (progress >= STAGE_COUNT) startFree('normal'); else startStage(Math.min(progress, STAGE_COUNT - 1)); return; }
   if (k === 'run') return cpMo();
   if (k === 'stage') return openMenu('cd');
@@ -5084,6 +5103,7 @@ document.getElementById('regionBtns').addEventListener('change', ev => { regionF
 document.getElementById('kindBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-kind]'); if (b) { kindFilter = b.dataset.kind; feedFilter = null; renderDeck(); } });
 document.getElementById('deckEng').addEventListener('click', ev => { const b = ev.target.closest('[data-feed]'); if (b) { feedFilter = feedFilter === b.dataset.feed ? null : b.dataset.feed; renderDeck(); } });
 document.getElementById('dkTim').addEventListener('input', renderDeck);
+['bai', 'baiKet'].forEach(id => document.getElementById(id).addEventListener('click', ev => { const b = ev.target.closest('[data-bai]'); if (b) baiBam(b.dataset.bai); }));
 document.getElementById('cp').addEventListener('click', ev => { const b = ev.target.closest('[data-cp]'); if (b && !b.disabled) cpLam(b.dataset.cp, b.dataset.x || ''); });
 document.getElementById('cp').addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('.cpla')) ev.target.click(); });
 document.getElementById('overlayRun').addEventListener('click', cpMo);
@@ -5245,8 +5265,8 @@ function trackEvent(k, n) {
   checkRewards();
   saveWallet();
 }
-function trackPlay(name) { if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('plays', 1); }
-function trackSpell(name) { if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('spells', 1); }
+function trackPlay(name) { if (state.lesson != null) return; if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('plays', 1); }
+function trackSpell(name) { if (state.lesson != null) return; if (!wallet) loadWallet(); wallet.cards[name] = true; trackEvent('spells', 1); }
 // Số liệu chơi thử: chỉ lưu trên máy người chơi, họ tự chép gửi nếu muốn.
 function loadStats() {
   let d = null;
@@ -5331,6 +5351,94 @@ function statsText() {
     `Số lần dời quân: ${d.moves}${done ? ' (' + (d.moves / done).toFixed(1) + ' lần mỗi trận đã xong)' : ''}`,
     ...rows.map(i => line('Ải ' + (i + 1), d.st[i])),
     ...(d.free.n ? [line('Đấu tự do', d.free)] : []), ...(d.cp ? [line('Chinh phạt', d.cp)] : [])].join('\n');
+}
+// ----- VÕ ĐƯỜNG -----
+// Mỗi bài một ý, một lượt. ta/dich: [tên, ô, sửa chỉ số]; sai thì bày lại y như cũ.
+const BAI = [
+  { ten: 'Đánh thẳng', de: 'Hạ thành địch ngay lượt này.', goi: 'Quân chỉ đánh ô đối diện. Tìm hàng không có ai chặn.', biet: 'Hàng trống thì quân đánh thẳng vào thành.',
+    hp: 4, nl: 3, tay: ['Kỵ binh xung phong'], dich: [['Đội tường thành', 0], ['Đội tường thành', 1], ['Đội tường thành', 3], ['Đội tường thành', 4]] },
+  { ten: 'Khắc binh chủng', de: 'Hạ quân Kỵ của địch. Bạn chỉ đủ năng lượng cho 1 quân.', goi: 'Giáo thắng Kỵ, Kỵ thắng Cung, Cung thắng Giáo. Nhìn biểu tượng tròn trên thẻ.', biet: 'Gặp quân mình khắc thì đánh mạnh thêm 1.',
+    hp: 20, nl: 3, tay: ['Trinh sát Kinai', 'Lính Chūbu', 'Honda Tadakatsu'], dich: [['Khinh kỵ', 2]], xong: () => !state.e.field.some(Boolean) },
+  { ten: 'Dời quân', de: 'Hạ thành địch ngay lượt này.', goi: 'Bấm Masamune, rồi bấm một ô trống khác. Dời quân tốn 1 năng lượng.', biet: 'Bị chặn thì dời sang hàng khác. Mỗi lượt dời được 1 lần.',
+    hp: 4, nl: 1, tay: [], ta: [['Date Masamune', 1]], dich: [['Đội tường thành', 0], ['Đội tường thành', 1], ['Honda Tadakatsu', 2], ['Đội tường thành', 3]] },
+  { ten: 'Thẻ lệnh', de: 'Hạ thành địch ngay lượt này.', goi: 'Thẻ viền xanh dùng được ngay, không cần đặt xuống sân. Dọn kẻ đang chặn Kenshin.', biet: 'Lệnh dọn đường trước, quân đánh sau.',
+    hp: 4, nl: 3, tay: ['Cố thủ', 'Dạ tập'], ta: [['Uesugi Kenshin', 2]], dich: [['Honda Tadakatsu', 0, { hp: 7 }], ['Honda Tadakatsu', 1, { hp: 7 }], ['Lính Kantō', 2], ['Honda Tadakatsu', 3, { hp: 7 }], ['Honda Tadakatsu', 4, { hp: 7 }]] },
+  { ten: 'Địa thế', de: 'Hạ thành địch ngay lượt này. Đắp gò cho ai thì đủ?', goi: 'Gò cao cho +1 công, riêng Cung được +2. Ginchiyo cầm súng nên tính là Cung.', biet: 'Đất hợp với quân nào thì quân đó mạnh hơn hẳn.',
+    hp: 7, nl: 1, tay: ['Đắp gò'], ta: [['Honda Tadakatsu', 1], ['Tachibana Ginchiyo', 3]], dich: [] },
+  { ten: 'Giữ cầu', de: 'Thành còn 3 máu mà quân bạn chỉ có 1 công. Vẫn thắng được!', goi: 'Bạn đã cắm cờ ở 2 cầu. Đánh qua cây cầu thứ ba.', biet: 'Giữ 3 cầu thì mỗi lượt thành địch mất 2 máu.',
+    hp: 3, nl: 1, tay: ['Lính Kinai'], co: [0, 1], dich: [['Đội tường thành', 3], ['Đội tường thành', 4]] },
+  { ten: 'Ghép bài', de: 'Hạ thành 6 máu bằng một quân 2 công.', goi: 'Okuni cho kĩ năng vào sân làm 2 lần. Hanzo vào sân thì bắn thành 2 máu, rồi còn đánh được nữa.', biet: 'Hai lá ghép đúng thì mạnh hơn hai lá đắt tiền. Hãy tự tìm cặp của mình!',
+    hp: 6, nl: 2, tay: ['Đội tường thành', 'Hattori Hanzo'], ta: [['Izumo no Okuni', 0]], dich: [['Honda Tadakatsu', 0, { hp: 7 }], ['Đội tường thành', 1], ['Đội tường thành', 2], ['Đội tường thành', 4]] }
+];
+let baiGoi = false, baiHen = 0;
+function baiDoc() { try { return parseInt(localStorage.getItem('cq_bai') || '0', 10) || 0; } catch (e) { return 0; } }
+function baiGhi(n) { try { localStorage.setItem('cq_bai', String(Math.max(n, baiDoc()))); } catch (e) {} }
+function baiMo(i, giuGoi) {
+  const b = BAI[i], quan = (n, sua) => { const c = CARD_POOL.find(x => x.name === n), u = { ...c, kw: [...(c.kw || [])], ...(sua || {}) }; return { ...u, maxHp: u.hp, sick: false, gear: {}, barrier: hasKw(u, 'Chắn'), up: null, blessed: true }; };
+  clearTimeout(baiHen);
+  baiGoi = !!giuGoi;
+  hideAll();
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('baiKet').style.display = 'none';
+  newGame({ stage: null, lesson: i, hp: b.hp, pool: CARD_POOL, deck: Array.from({ length: 12 }, () => ({ ...CARD_POOL.find(c => c.name === 'Lính Kinai') })), intro: `Võ đường, bài ${i + 1}: ${b.ten}.` });
+  const p = state.p, e = state.e;
+  p.hand = b.tay.map(n => ({ ...CARD_POOL.find(c => c.name === n) }));
+  p.energy = p.maxEnergy = b.nl;
+  p.cmdReady = p.cmdUsed = p.swapUsed = true;
+  (b.ta || []).forEach(([n, o, s]) => { p.field[o] = quan(n, s); });
+  b.dich.forEach(([n, o, s]) => { e.field[o] = quan(n, s); });
+  (b.co || []).forEach(o => { state.flags[o] = 'p'; });
+  state.intent = null;
+  state.done = Object.fromEntries(QUESTS.map(q => [q.unit, true]));
+  state.pDraws = 0;
+  state.fx = [];
+  render();
+}
+function baiXong() {
+  if (state.baiRoi) return;
+  state.baiRoi = true;
+  const i = state.lesson, b = BAI[i], gen = state.gen;
+  if (!b.xong && state.e.hp > 0 && flagsOf('p') >= FLAG_NEED) flagTick('p');
+  const dung = b.xong ? b.xong() : state.e.hp <= 0;
+  state.over = true;
+  render();
+  if (!window.matchMedia) { state.baiDung = dung; return; }
+  if (!dung) {
+    SFX.lose();
+    showBanner('Chưa được, thử lại!');
+    baiHen = setTimeout(() => { if (state.gen === gen) baiMo(i, true); }, 1300);
+    return;
+  }
+  SFX.win();
+  const het = i + 1 >= BAI.length, lanDau = het && baiDoc() < BAI.length;
+  baiGhi(i + 1);
+  if (het) try { localStorage.setItem('cq_tut', '1'); } catch (e) {}
+  if (lanDau) { if (!wallet) loadWallet(); addGold(100); wallet.diamonds += 10; saveWallet(); }
+  baiHen = setTimeout(() => {
+    if (state.gen !== gen) return;
+    const k = document.getElementById('baiKet');
+    k.innerHTML = `<div class="bk"><small>Bài ${i + 1}/${BAI.length}</small><h2>${het ? 'XUẤT SƯ!' : 'ĐÚNG RỒI!'}</h2><p>${b.biet}</p>${lanDau ? '<p class="thuong">+100 vàng · +10 💎</p>' : ''}<div class="modes">${het ? '<button type="button" data-bai="vao">Vào trận thật</button><button type="button" class="ghost" data-bai="sanh">Về sảnh</button>' : `<button type="button" data-bai="${i + 1}">Bài tiếp theo</button>`}</div></div>`;
+    k.style.display = 'flex';
+  }, 900);
+}
+function baiVe() {
+  const el = document.getElementById('bai');
+  el.hidden = state.lesson == null;
+  if (state.lesson == null) return;
+  const i = state.lesson, b = BAI[i];
+  el.innerHTML = `<small>VÕ ĐƯỜNG · ${i + 1}/${BAI.length}</small><b>${b.ten}</b><p>${b.de}</p>${baiGoi ? `<p class="goi">💡 ${b.goi}</p>` : ''}<div>${baiGoi ? '' : '<button type="button" data-bai="goi">Gợi ý</button>'}<button type="button" data-bai="${i}">Bày lại</button><button type="button" data-bai="thoat">Bỏ qua</button></div>`;
+}
+function baiBam(k) {
+  if (k === 'goi') { baiGoi = true; baiVe(); return; }
+  if (/^\d+$/.test(k)) { baiMo(+k, +k === state.lesson && baiGoi); return; }
+  clearTimeout(baiHen);
+  document.getElementById('baiKet').style.display = 'none';
+  if (k === 'vao') { hideAll(); startStage(Math.min(progress, STAGE_COUNT - 1)); return; }
+  if (k === 'thoat') baiGhi(1);
+  state.lesson = null;
+  document.body.classList.remove('bai');
+  document.getElementById('bai').hidden = true;
+  showStart();
 }
 // ----- CHINH PHẠT -----
 const CP_TRAN = 9;
@@ -5690,7 +5798,7 @@ function upClick(name) {
   saveWallet(); SFX.equip(); renderUp();
 }
 function openUp() { hideAll(); renderUp(); document.getElementById('upOverlay').style.display = 'flex'; }
-const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs'];
+const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs', 'cq_bai'];
 function makeBackup() {
   const d = {};
   BK_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
