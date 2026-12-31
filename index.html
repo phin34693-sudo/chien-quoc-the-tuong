@@ -1105,6 +1105,71 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 @media(prefers-reduced-motion:reduce){#chuoi.on{animation:none;opacity:1}}
 #noiCv{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none;image-rendering:pixelated;display:none}
 
+/* ===== MÀN TIÊU ĐỀ MỚI ===== */
+.tt-logo{top:2.2vh}.tt-logo .lg{width:min(82vw,1184px);image-rendering:pixelated;filter:drop-shadow(0 0 26px rgba(255,130,40,.65));animation:lgVao .7s .15s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes lgVao{from{opacity:0;scale:1.7}}
+.tt-logo .sub{margin-top:2px;font-size:17px;font-weight:700;letter-spacing:9px}
+#introOverlay.title .tt-top{top:auto;bottom:18px;right:18px}
+.tt-scene{bottom:0;overflow:hidden}.tt-scene::after{display:none}
+.tt-tia{position:absolute;left:50%;top:46.5%;width:190vmax;height:190vmax;translate:-50% -50%;opacity:.2;background:repeating-conic-gradient(#ffb45a 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,transparent 15vh,#000 27vh,transparent 62vmax);mask:radial-gradient(circle,transparent 15vh,#000 27vh,transparent 62vmax);animation:ttXoay 90s linear infinite}
+@keyframes ttXoay{to{rotate:360deg}}
+.tt-hang{position:absolute;left:0;right:0;bottom:13.5vh;display:flex;justify-content:center;align-items:flex-end}
+.tt-hang.sau{bottom:29vh;gap:1.5vw}
+.tt-hero{margin:0 -3.2vw;animation:ttRise .8s cubic-bezier(.2,1.2,.4,1) both}
+.tt-hero .tt-than{height:43vh;aspect-ratio:1;position:relative}.tt-hero.mid .tt-than{height:55vh}.tt-hero.xa .tt-than{height:33vh}
+.tt-hero:nth-child(1),.tt-hero:nth-child(5){margin-bottom:0}.tt-hero:nth-child(2):not(.xa),.tt-hero:nth-child(4):not(.xa){translate:0 1.5vh}.tt-hero.mid{translate:0 3vh}
+.tt-hang.sau .tt-hero:nth-child(2){margin-right:12vw}.tt-hang.sau .tt-hero{margin-left:-1vw;margin-right:-1vw}
+.tt-hero img,.tt-hero.mid img{height:100%;max-height:none;width:100%;object-fit:contain;object-position:bottom;image-rendering:pixelated;animation:ttTho 2.4s ease-in-out infinite alternate;transform-origin:50% 100%;filter:none}
+@keyframes ttTho{to{transform:scaleY(1.018)}}
+.tt-hero .tt-than{filter:drop-shadow(0 0 1px #ffb869) drop-shadow(0 0 12px rgba(20,4,16,.9))}
+.tt-hero.xa .tt-than{filter:brightness(.42) saturate(.8) drop-shadow(0 0 2px #ff9a4a)}
+.tt-hero.xa.dang .tt-than{filter:brightness(.85) drop-shadow(0 0 3px #ffb869)}
+.dang>.tt-than>img{opacity:0;animation:none!important}.tt-hero.dang{z-index:6}
+.tt-lua{position:absolute;inset:0;pointer-events:none;z-index:7}
+.tt-lua i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);background:#ffb347;box-shadow:0 0 6px #ff6a1f;animation:luaBay 6s linear infinite}
+@keyframes luaBay{0%{opacity:0;transform:none}8%{opacity:1}70%{opacity:.9;background:#ff7a2a}100%{opacity:0;transform:translate(var(--x),-92vh);background:#a02414}}
+#introOverlay.title .tt-shade{z-index:2;background:linear-gradient(180deg,rgba(10,6,20,.5),transparent 24%,transparent 72%,rgba(10,4,14,.92) 96%)}
+.tt-start{bottom:26px;left:50%;right:auto;translate:-50% 0;padding:13px 44px;font-size:21px;font-weight:800;letter-spacing:4px;color:#2b1206;text-shadow:none;background:linear-gradient(#ffe9a0,#f0a83c 60%,#c9742a);border:3px solid #fff3c4;outline:3px solid #3a0c10;box-shadow:0 6px 0 #3a0c10,0 0 34px rgba(255,150,50,.7);z-index:8;animation:ttMoi 1.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ttMoi{to{box-shadow:0 6px 0 #3a0c10,0 0 54px rgba(255,190,90,1);scale:1.035}}
+#introOverlay.vao::after{content:'';position:absolute;inset:0;z-index:20;background:#fff6dc;animation:ttLoe .62s ease-in both}
+@keyframes ttLoe{0%,55%{opacity:0}85%,100%{opacity:1}}
+/* ===== SẢNH MỚI ===== */
+.lobby{display:none;grid-template:auto 1fr auto/minmax(0,1.62fr) minmax(300px,1fr);gap:0 26px;padding:16px 26px 18px;background-position:center 60%}
+.lobby[style*="flex"]{display:grid!important}
+.sn-troi{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,6,20,.72),rgba(9,6,20,.34) 55%,rgba(9,6,20,.12)),linear-gradient(0deg,rgba(9,6,20,.9),transparent 30%)}
+.sn-roi{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.sn-roi i{position:absolute;top:-14px;width:8px;height:6px;background:#ffb3cf;border-radius:1px 4px;animation:snRoi 11s linear infinite}.sn-roi i:nth-child(3n){background:#e8759f;width:6px;height:5px}
+@keyframes snRoi{to{transform:translate(-26vw,105vh) rotate(700deg)}}
+.sn-dau{grid-column:1/-1;flex-wrap:nowrap!important;position:relative;z-index:3;display:flex;align-items:center;gap:16px}
+.sn-logo{width:min(41vw,592px);min-width:0;image-rendering:pixelated;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.sn-vi{margin-left:auto;display:flex;gap:8px;font-size:15.5px}.sn-vi span{display:flex;align-items:center;gap:6px;padding:6px 13px;color:#ffe6a8;background:rgba(14,9,26,.86);border:2px solid #8a6238}.sn-vi b{color:#fff}.sn-vi em{width:13px;height:13px;border-radius:50%;background:#ffce4a;box-shadow:inset -2px -2px 0 #b8761c}
+.sn-cu{display:grid;grid-template-columns:auto auto;gap:4px}
+.lobby .sn-cu .lb-nav{padding:4px 11px;font-size:12.5px;font-weight:600;border-radius:0;text-align:center;background:rgba(14,9,26,.8);color:#dccba4;border:1px solid #5a4422}.lobby .sn-cu .lb-nav:hover{color:#fff;border-color:#ffd54a}
+.sn-che{position:relative;z-index:3;display:grid;grid-template:1.18fr 1fr/repeat(3,minmax(0,1fr));gap:13px;padding:14px 0;min-height:0}
+.sn-the{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:14px 16px 15px;cursor:pointer;border:3px solid #a8763a;outline:3px solid #170a10;box-shadow:0 5px 0 3px #170a10;isolation:isolate;transition:translate .14s,border-color .14s;min-height:0}
+.sn-the.lon{grid-column:1/-1;padding:18px 22px 20px}
+.sn-the::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--canh) center 38%/cover;transition:scale .5s}
+.sn-the::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,5,18,.96) 8%,rgba(12,5,18,.55) 52%,rgba(12,5,18,.05))}
+.sn-the.lon::after{background:linear-gradient(90deg,rgba(12,5,18,.95),rgba(12,5,18,.62) 46%,transparent 78%)}
+.sn-the:hover,.sn-the:focus-within{translate:0 -4px;border-color:#ffd54a}.sn-the:hover::before{scale:1.06}
+.sn-the.do{border-color:#d0442e}.sn-the.do:hover{border-color:#ff8a5a}
+.sn-chu small{font-size:13px;font-weight:700;color:#ffcf7a}.sn-chu h3{margin:2px 0 3px;font-size:25px;line-height:1.12;color:#fff4d2;text-shadow:0 2px 0 #1a060c}.sn-the.lon h3{font-size:42px}
+.sn-chu p{margin:0;font-size:14px;line-height:1.38;color:#eadfca}.sn-the.lon p{max-width:430px;font-size:15.5px}
+.sn-nut{display:flex;gap:10px;align-items:center}.sn-bam{padding:8px 20px;font-weight:800;font-size:15px;color:#2b1206;background:linear-gradient(#ffe08a,#e29a35);border:2px solid #fff0bc;box-shadow:0 3px 0 #6b3412}.sn-the.lon .sn-bam{padding:12px 34px;font-size:19px}.sn-the.do .sn-bam{color:#fff;background:linear-gradient(#f0694a,#b32a1c);border-color:#ffc0a4;box-shadow:0 3px 0 #4a0c0a}
+.sn-nut .ghost{border-radius:0;padding:10px 16px;background:rgba(12,5,18,.75)}
+#lbNext::marker{content:none}#lbNext .sn-chu::after{content:'';display:block;width:min(430px,70%);height:9px;margin-top:11px;border:2px solid #170a10;background:linear-gradient(#ffe08a,#e29a35) 0 0/var(--tien,0%) 100% no-repeat,rgba(255,255,255,.16)}
+.sn-tuong{position:relative;z-index:3;align-self:end;justify-self:center;display:flex;flex-direction:column;align-items:center;padding:0;background:none!important;border:0;box-shadow:none;cursor:pointer;min-height:0;color:#fff}
+.sn-tuong .tt-than{position:relative;height:min(58vh,33vw);aspect-ratio:1;filter:drop-shadow(0 0 2px #ffcf7a) drop-shadow(0 10px 14px rgba(0,0,0,.7))}
+.sn-tuong .tt-than::before{content:'';position:absolute;left:6%;right:6%;bottom:-3%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.sn-tuong img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;image-rendering:pixelated;animation:ttTho 2s ease-in-out infinite alternate;transform-origin:50% 100%}
+.sn-bien{position:relative;margin:4px 0 10px;padding:8px 26px 9px;text-align:center;background:rgba(14,6,18,.92);border:3px solid #c9924a;outline:3px solid #170a10}.sn-bien b{display:block;font-size:22px;color:#ffe6a0}.sn-bien span{font-size:13px;color:#dccba4}
+.sn-day{grid-column:1/-1;position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.lobby .sn-day .lb-nav{display:flex;align-items:center;justify-content:center;gap:11px;padding:10px 8px;font-size:17px;font-weight:800;border-radius:0;color:#ffeccb;background:linear-gradient(#3a2230,#1f111d);border:3px solid #8a6238;outline:3px solid #170a10;transition:translate .14s}
+.lobby .sn-day .lb-nav i{font-style:normal;font-size:23px;line-height:1;width:38px;height:38px;display:grid;place-items:center;color:#fff0c4;background:#a32a1c;border:2px solid #e8b46a}
+.lobby .sn-day .lb-nav:hover{translate:0 -3px;border-color:#ffd54a;background:linear-gradient(#5a3040,#2c1626);color:#fff}.lobby .sn-day .nutcho i{background:#1f6a7a}
+@media(max-height:690px){.sn-the.lon h3{font-size:32px}.sn-the.lon{padding:12px 18px}.sn-the .sn-chu p{font-size:13px}.sn-the:not(.lon) .sn-chu p{display:none}.sn-the.lon .sn-bam{padding:8px 24px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tt-tia,.tt-lua i,.sn-roi i,.tt-hero img,.sn-tuong img,.tt-start{animation:none}.tt-lua,.sn-roi{display:none}}
+
 .skghi{text-align:left;margin:0 0 8px}
 .skanh{display:block;width:192px;max-width:100%;aspect-ratio:192/152;margin:0 auto;background-size:400% 100%;background-position:0 0;image-rendering:pixelated}
 .cho.sk:hover .skanh,.cho.sk:focus-within .skanh{animation:atkVe 1.3s step-end infinite}
@@ -1191,7 +1256,7 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
     <button class="tt-btn" id="ttSound">Âm thanh</button>
   </div>
   <div class="tt-logo">
-    <h1 class="big">CHIẾN QUỐC THẺ TƯỚNG</h1>
+    <img class="lg" src="img/logo.png" alt="Chiến Quốc Thẻ Tướng">
     <div class="sub">THỜI LOẠN SENGOKU</div>
   </div>
   <div class="tt-start">Nhấn để bắt đầu</div>
@@ -1266,41 +1331,31 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 </div>
 
 <div id="lobby" class="lobby">
-  <svg class="lb-art" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="lbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a5e"/><stop offset=".6" stop-color="#c99a64"/><stop offset="1" stop-color="#3a2a1a"/></linearGradient></defs>
-    <rect width="1000" height="600" fill="url(#lbSky)"/>
-    <path d="M0 380 L120 260 L220 330 L340 200 L470 340 L600 230 L740 320 L860 210 L1000 330 V600 H0Z" fill="#2a3440" opacity=".85"/>
-    <path d="M0 460 L200 400 L420 450 L640 390 L900 460 V600 H0Z" fill="#1a2430"/>
-    <g fill="#3a3026"><rect x="420" y="250" width="50" height="90"/><path d="M412 252 L445 210 L478 252Z" fill="#7a2a22"/><rect x="560" y="280" width="40" height="70"/><path d="M552 282 L580 248 L608 282Z" fill="#7a2a22"/></g>
-    <path d="M0 520 H1000 V600 H0Z" fill="#0f1620" opacity=".7"/>
-  </svg>
-  <aside class="lb-side">
-    <div class="lb-logo">CHIẾN QUỐC</div>
-    <button class="lb-nav on" data-lb="home">Màn hình chính</button>
-    <button class="lb-nav" data-lb="play">Chơi ngay</button>
-    <button class="lb-nav cpnav" data-lb="run">⚔ Chinh phạt</button>
-    <button class="lb-nav" data-lb="bai">Võ đường</button>
-    <button class="lb-nav" data-lb="stage">Chiến dịch</button>
-    <button class="lb-nav" data-lb="free">Đấu tự do</button>
-    <button class="lb-nav" data-lb="deck">Bộ bài</button>
-    <button class="lb-nav" data-lb="wiki">Thư viện thẻ</button>
-    <button class="lb-nav" data-lb="ach">Thành tựu &amp; ví</button>
-    <button class="lb-nav" data-lb="shop">Chợ</button>
-    <button class="lb-nav" data-lb="up">Nâng cấp thẻ</button>
-    <button class="lb-nav" data-lb="backup">Sao lưu &amp; số liệu</button>
-    <button class="lb-nav" data-lb="help">Cách chơi</button>
-    <button class="lb-nav" data-lb="sound" id="lbSound">Âm thanh: bật</button>
-    <button class="lb-nav" data-lb="reset" id="lbReset">Đặt lại tiến trình</button>
-  </aside>
-  <section class="lb-main">
-    <div class="lb-hero">
-      <h1>CHIẾN QUỐC THẺ TƯỚNG</h1>
-      <p>Thời loạn Sengoku: triệu hồi danh tướng, chinh phục thiên hạ.</p>
-      <p class="gh-link"><a href="https://phin34693-sudo.github.io/chien-quoc-the-tuong/" target="_blank" rel="noopener noreferrer">Chơi trên trình duyệt ↗</a></p>
+  <div class="sn-troi" aria-hidden="true"></div><div class="sn-roi" id="snRoi" aria-hidden="true"></div>
+  <header class="sn-dau">
+    <img class="sn-logo" src="img/logo.png" alt="Chiến Quốc Thẻ Tướng">
+    <div class="sn-vi" id="snVi"></div>
+    <div class="sn-cu">
+      <button class="lb-nav" data-lb="help">Cách chơi</button>
+      <button class="lb-nav" data-lb="sound" id="lbSound">Âm thanh: bật</button>
+      <button class="lb-nav" data-lb="backup">Sao lưu</button>
+      <button class="lb-nav" data-lb="reset" id="lbReset">Đặt lại tiến trình</button>
     </div>
-    <div class="lb-hai"><div class="lb-next" id="lbNext"></div><div class="lb-next cpo" id="lbRun"></div></div>
-    <div class="lb-bottom" id="lbBottom"></div>
+  </header>
+  <section class="sn-che">
+    <div class="sn-the lon" id="lbNext" data-lb="play"></div>
+    <div class="sn-the do" id="lbRun" data-lb="run"></div>
+    <div class="sn-the" id="snBai" data-lb="bai"></div>
+    <div class="sn-the" id="snTuDo" data-lb="free"></div>
   </section>
+  <button type="button" class="sn-tuong" id="snTuong" aria-label="Xem chủ tướng ra đòn"></button>
+  <nav class="sn-day">
+    <button class="lb-nav" data-lb="deck"><i>札</i>Bộ bài</button>
+    <button class="lb-nav" data-lb="wiki"><i>書</i>Thư viện thẻ</button>
+    <button class="lb-nav" data-lb="up"><i>鍛</i>Nâng cấp</button>
+    <button class="lb-nav" data-lb="ach"><i>功</i>Thành tựu</button>
+    <button class="lb-nav nutcho" data-lb="shop"><i>市</i>Chợ</button>
+  </nav>
 </div>
 <div id="menuOverlay" class="ov">
   <div class="panel wide">
@@ -2639,20 +2694,26 @@ function showLobby() {
   renderLobby();
 }
 function renderLobby() {
-  const next = Math.min(progress, STAGE_COUNT - 1);
-  const done = progress >= STAGE_COUNT;
-  document.getElementById('lbNext').innerHTML = done
-    ? `<b style="color:#e0b35a">Đã hoàn thành ${STAGE_COUNT} ải</b><div class="note">Thử đấu tự do hoặc xây bộ bài mới.</div>`
-    : `<div class="label">${progress === 0 && !baiDoc() ? 'Mới chơi? Vào Võ đường' : 'Ải tiếp theo'}</div><b style="color:#e0b35a">${progress === 0 && !baiDoc() ? '7 thế cờ nhập môn' : 'Ải ' + (next + 1)}</b><div class="note" style="margin:6px 0 10px">${progress === 0 && !baiDoc() ? 'Mỗi thế cờ một lượt đánh, học xong là biết chơi.' : STAGE_HINTS[next]}</div><button data-lb="play">Chơi ngay</button>`;
-  const r = cpDoc();
-  document.getElementById('lbRun').innerHTML = `<div class="label">Chế độ mới</div><b style="color:#ffb0a0">Chinh phạt</b><div class="note" style="margin:6px 0 10px">${r ? `Đang đi dở: ${r.lord}, trận ${r.k + 1}/${CP_TRAN}, thành còn ${r.hp} máu.` : 'Bắt đầu với 12 lá, thắng mỗi trận chọn thêm thẻ. Mỗi chuyến ra một bộ bài khác.'}</div><button data-lb="run">${r ? 'Đi tiếp' : 'Lên đường'}</button>`;
+  const next = Math.min(progress, STAGE_COUNT - 1), done = progress >= STAGE_COUNT, moi = progress === 0 && !baiDoc(), r = cpDoc(), so = cpSo();
+  if (!wallet) loadWallet();
+  const the = (id, canh, nhan, ten, mo, nut, them = '') => { const e = document.getElementById(id); e.style.setProperty('--canh', `url('${canh}')`); e.innerHTML = `<div class="sn-chu"><small>${nhan}</small><h3>${ten}</h3><p>${mo}</p></div><div class="sn-nut"><span class="sn-bam">${nut}</span>${them}</div>`; };
+  the('lbNext', SU_CANH.su, done ? 'Chiến dịch' : `Chiến dịch · ${progress}/${STAGE_COUNT} ải`, done ? 'Đã thống nhất thiên hạ' : moi ? 'Bắt đầu cuộc chiến' : 'Ải ' + (next + 1), done ? 'Thử đấu tự do hoặc xây bộ bài mới.' : moi ? 'Lần đầu chơi thì học 7 thế cờ ngắn trước, xong là vào trận.' : STAGE_HINTS[next], done ? 'Đấu tiếp' : moi ? 'Chơi ngay' : 'Đánh tiếp', '<button type="button" class="ghost" data-lb="stage">Bản đồ ải</button>');
+  document.getElementById('lbNext').style.setProperty('--tien', (progress / STAGE_COUNT * 100) + '%');
+  const xa = Object.values(so).reduce((a, s) => a + (s.thang || 0), 0);
+  the('lbRun', SU_CANH.ronin, r ? `Đang đi dở · thành còn ${r.hp} máu` : xa ? `Đã thống nhất ${xa} lần` : 'Mỗi chuyến một bộ bài khác', 'Chinh phạt', r ? `${r.lord}, trận ${r.k + 1}/${CP_TRAN}.` : 'Đi với 12 lá, thắng trận nào nhặt thêm thẻ trận đó.', r ? 'Đi tiếp' : 'Lên đường');
+  the('snBai', SU_CANH.tra, `Xong ${Math.min(baiDoc(), BAI.length)}/${BAI.length} thế cờ`, 'Võ đường', 'Mỗi thế cờ chỉ có một lượt để thắng.', baiDoc() >= BAI.length ? 'Luyện lại' : 'Vào học');
+  the('snTuDo', SU_CANH.sakai, 'Dễ · Vừa · Khó', 'Đấu tự do', 'Chọn độ khó rồi đánh ngay.', 'Chọn trận');
+  document.getElementById('snVi').innerHTML = `<span title="Kim cương">💎 <b>${wallet.diamonds}</b></span><span title="Vàng"><em></em><b>${wallet.gold}</b></span><span title="Sao chiến dịch">★ <b>${Object.keys(stars).length}</b></span>`;
   document.getElementById('lbSound').textContent = muted ? 'Âm thanh: tắt' : 'Âm thanh: bật';
   document.getElementById('lbReset').textContent = resetArmed ? 'Bấm lần nữa để xóa' : 'Đặt lại tiến trình';
-  const deckN = deckTotal(loadDeckMap());
-  document.getElementById('lbBottom').innerHTML = `
-    <div class="lb-tile"><span class="label">Chiến dịch</span><b>${progress}/${STAGE_COUNT} ải</b></div>
-    <div class="lb-tile"><span class="label">Sao</span><b>★ ${Object.keys(stars).length}</b></div>
-    <div class="lb-tile"><span class="label">Bộ bài</span><b>${deckN ? deckN + ' lá' : 'Bộ mẫu mặc định'}</b></div>`;
+  // chủ tướng của bộ bài đang dùng, mặc đúng trang phục đang chọn
+  const ten = currentDeckName(), bo = STARTER_DECKS.find(d => d.name === ten), map = Object.keys(loadDeckMap()).length ? loadDeckMap() : BO_MOI.cards;
+  const nguoi = ATK_VE.filter(n => map[n]).sort((a, b) => (b === (bo && bo.lead)) - (a === (bo && bo.lead)) || map[b] - map[a])[0] || (bo && bo.lead) || 'Oda Nobunaga';
+  const c = CARD_POOL.find(x => x.name === nguoi), sk = skinCua(nguoi), t = document.getElementById('snTuong');
+  t.dataset.n = nguoi;
+  t.innerHTML = `<div class="tt-than"><img src="${anhMac(c)}" alt=""></div><div class="sn-bien"><b>${nguoi}</b><span>${sk ? sk.name + ' · ' : ''}Bộ bài: ${ten}</span></div>`;
+  const roi = document.getElementById('snRoi');
+  if (!roi.firstChild) roi.innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 41.7) % 104}%;animation-delay:-${(i * 1.37) % 13}s;animation-duration:${9 + i % 6}s"></i>`).join('');
 }
 function openMenu(t) {
   hideAll();
@@ -3150,10 +3211,38 @@ const INTRO_LINES = [
   'Hãy bắt đầu từ những trận đầu, rồi đi đến ngày thiên hạ thống nhất.'
 ];
 let introToken = 0;
-const TT_LORDS = ['Takeda Shingen', 'Uesugi Kenshin', 'Oda Nobunaga', 'Tokugawa Ieyasu', 'Sanada Yukimura'];
+const TT_SAU = ['Katō Kiyomasa', 'Akechi Mitsuhide', 'Date Masamune', 'Toyotomi Hideyoshi'], TT_TRUOC = ['Takeda Shingen', 'Uesugi Kenshin', 'Oda Nobunaga', 'Tokugawa Ieyasu', 'Sanada Yukimura'];
+let ttHen = null;
 function ttBuild() {
-  const lords = TT_LORDS.map(n => CARD_POOL.find(c => c.name === n)).filter(c => c && c.img);
-  document.getElementById('ttScene').innerHTML = lords.map(c => `<div class="tt-hero${c.name === 'Oda Nobunaga' ? ' mid' : ''}"><img src="${c.img}" alt="${c.name}"></div>`).join('');
+  const t = (n, k, lop) => { const c = CARD_POOL.find(x => x.name === n); return `<div class="tt-hero ${lop} ${n === 'Oda Nobunaga' ? 'mid' : ''}" style="animation-delay:${k * .09}s" data-n="${n}"><div class="tt-than"><img src="${c.img}" alt="${n}"></div></div>`; };
+  document.getElementById('ttScene').innerHTML = `<div class="tt-tia"></div><div class="tt-hang sau">${TT_SAU.map((n, k) => t(n, k + 5, 'xa')).join('')}</div><div class="tt-hang">${TT_TRUOC.map((n, k) => t(n, [2, 1, 0, 1, 2][k], '')).join('')}</div>${tanLua(34)}`;
+  clearInterval(ttHen);
+  if (!itChuyenDong()) ttHen = setInterval(() => {
+    const o = document.getElementById('introOverlay');
+    if (o.style.display === 'none') { clearInterval(ttHen); return; }
+    const h = [...o.querySelectorAll('.tt-hero:not(.dang)')]; mua(h[Math.random() * h.length | 0]);
+  }, 1150);
+}
+const tanLua = n => '<div class="tt-lua">' + Array.from({ length: n }, (_, i) => `<i style="left:${(i * 37.3) % 100}%;animation-delay:-${(i * .73) % 7}s;animation-duration:${5 + i % 5}s;--x:${(i % 7 - 3) * 22}px;--s:${3 + i % 3 * 2}px"></i>`).join('') + '</div>';
+// cho một tướng ngoài sảnh diễn đòn đánh 4 dáng
+function mua(el) {
+  if (!el || el.classList.contains('dang')) return;
+  const n = el.dataset.n, sk = el.id === 'snTuong' && skinCua(n), dai = sk ? sk.atk : ATK_ART[n], than = el.querySelector('.tt-than');
+  if (!dai || !than) return;
+  el.classList.add('dang');
+  const d = document.createElement('div');
+  d.className = 'atkart ve'; d.style.backgroundImage = `url(${dai})`;
+  than.appendChild(d);
+  setTimeout(() => { d.remove(); el.classList.remove('dang'); }, 820);
+}
+function ttVao() {
+  const o = document.getElementById('introOverlay');
+  if (o.classList.contains('vao')) return;
+  if (itChuyenDong()) { closeIntro(); return; }
+  o.classList.add('vao');
+  mua(o.querySelector('.mid'));
+  setTimeout(() => noiFx('chem', o.querySelector('.mid'), 4), 180);
+  setTimeout(() => { closeIntro(); o.classList.remove('vao'); }, 620);
 }
 function showIntro() {
   ttBuild();
@@ -5444,13 +5533,14 @@ document.getElementById('ttInfo').addEventListener('click', openInfo);
 document.getElementById('ttSound').addEventListener('click', () => toggleMute());
 document.getElementById('introOverlay').addEventListener('click', ev => {
   if (ev.target.closest('button, .tt-info')) return;
-  closeIntro();
+  ttVao();
 });
 document.getElementById('introBtn').addEventListener('click', closeIntro);
 document.getElementById('easyBtn').addEventListener('click', () => { hideAll(); startFree('easy'); });
 document.getElementById('normalBtn').addEventListener('click', () => { hideAll(); startFree('normal'); });
 document.getElementById('hardBtn').addEventListener('click', () => { hideAll(); startFree('hard'); });
 
+document.getElementById('snTuong').addEventListener('click', ev => { mua(ev.currentTarget); SFX.hit(); });
 document.getElementById('lobby').addEventListener('click', ev => {
   const b = ev.target.closest('[data-lb]');
   if (!b) return;
@@ -6126,7 +6216,8 @@ const SHOP_KINDS = { cb: 'Mặt sau thẻ', bf: 'Sàn đấu', fr: 'Khung thẻ'
 // ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
 const SKIN = [
   { id: 'nobu-tay', unit: 'Oda Nobunaga', name: 'Nam Man Đại Tướng', desc: 'Áo choàng phương Tây, lông vũ đen', cost: 120, img: 'img/sk-nobu-tay.png', atk: 'img/sk-nobu-tay-atk.png' },
-  { id: 'yuki-hoi', unit: 'Sanada Yukimura', name: 'Hỏa Tiết Ōsaka', desc: 'Áo hội mùa hè, khăn buộc trán', cost: 120, img: 'img/sk-yuki-hoi.png', atk: 'img/sk-yuki-hoi-atk.png' }
+  { id: 'yuki-hoi', unit: 'Sanada Yukimura', name: 'Hỏa Tiết Ōsaka', desc: 'Áo hội mùa hè, khăn buộc trán', cost: 120, img: 'img/sk-yuki-hoi.png', atk: 'img/sk-yuki-hoi-atk.png' },
+  { id: 'ken-tuyet', unit: 'Uesugi Kenshin', name: 'Tuyết Echigo', desc: 'Áo tuyết trắng, khăn choàng lông', cost: 120, img: 'img/sk-ken-tuyet.png', atk: 'img/sk-ken-tuyet-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
