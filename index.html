@@ -5521,7 +5521,7 @@ const cpBaoMoi = r => { const k = cpRut(Object.keys(CP_BAO).filter(x => !r.bao.i
 const cpMat = (r, n) => { r.hp = Math.max(1, r.hp - n); };
 const cpHoi = (r, n) => { r.hp = Math.min(START_HP, r.hp + n); };
 // Tranh cảnh từng sự kiện
-const SU_CANH = { sakai: 'img/su-sakai.webp', den: 'img/su-den.webp', ronin: 'img/su-ronin.webp', tra: 'img/su-tra.webp', guong: 'img/su-guong.webp', lang: 'img/su-lang.webp', cau: 'img/su-cau.webp' };
+const SU_CANH = { sakai: 'img/su-sakai.webp', den: 'img/su-den.webp', ronin: 'img/su-ronin.webp', tra: 'img/su-tra.webp', guong: 'img/su-guong.webp', lang: 'img/su-lang.webp', cau: 'img/su-cau.webp', quan: 'img/su-quan.webp', lo: 'img/su-lo.webp', mo: 'img/su-mo.webp', su: 'img/su-su.webp', hoa: 'img/su-hoa.webp' };
 // Mỗi sự kiện: hinh là tướng minh họa, chon là các lựa chọn [nhãn, cái giá và phần thưởng, việc xảy ra -> câu kết]
 const CP_SU = {
   sakai: { ten: 'Thương nhân Sakai', hinh: 'Imai Sōkyū', ke: 'Một đoàn buôn dừng bên đường. Người chủ mở nắp rương, bên trong là danh sách những võ sĩ đang tìm chủ mới.', chon: [
@@ -5547,21 +5547,21 @@ const CP_SU = {
   cau: { ten: 'Cây cầu gãy', hinh: 'Kuki Yoshitaka', ke: 'Lũ cuốn mất nhịp giữa. Bên kia sông có một rương gỗ mắc trên cành.', chon: [
     ['Bơi qua lấy rương', 'Một nửa khả năng được bảo vật, một nửa thành mất 6 máu.', r => { if (Math.random() < .5) return 'Rương còn nguyên. ' + cpBaoMoi(r); cpMat(r, 6); return 'Nước cuốn mất cả rương lẫn lương thảo. Thành mất 6 máu.'; }],
     ['Dựng lại cầu', 'Thành mất 2 máu. Nhận 1 lá lệnh đã rèn.', r => { cpMat(r, 2); return cpThem(r, cpRut(CARD_POOL.filter(c => c.type === 'spell' && c.cost >= 2 && !c.requires && c.spell !== 'burnboat'), 1)[0].name, 1) + ' vào bộ.'; }]] },
-  quan: { ten: 'Quán trọ đêm mưa', hinh: 'Fūma Kotarō', canh: 'cau', loc: 'hue-rotate(200deg) brightness(.62) saturate(.8)', ke: 'Mưa đập rát mái tranh. Góc quán có gã áo đen lắc ống xúc xắc, hỏi bạn dám đặt gì.', chon: [
+  quan: { ten: 'Quán trọ đêm mưa', hinh: 'Fūma Kotarō', ke: 'Mưa đập rát mái tranh. Góc quán có gã áo đen lắc ống xúc xắc, hỏi bạn dám đặt gì.', chon: [
     ['Đặt lương thảo', 'Một nửa khả năng được 1 danh tướng giá từ 4 đã rèn 2 lần, một nửa thành mất 6 máu.', r => { if (Math.random() < .5) return 'Gã cười, đứng dậy đi theo bạn. ' + cpThem(r, cpRut(CARD_POOL.filter(c => !c.type && c.cost >= 4 && !c.requires), 1)[0].name, 2) + ' gia nhập.'; cpMat(r, 6); return 'Ống xúc xắc úp xuống, bạn thua. Thành mất 6 máu.'; }],
     ['Ngủ sớm', 'Thành hồi 7 máu.', r => { cpHoi(r, 7); return 'Sáng ra trời tạnh, gã áo đen đã đi từ lúc nào.'; }]] },
-  lo: { ten: 'Lò rèn bỏ hoang', hinh: 'Thợ rèn Sakai', canh: 'den', loc: 'grayscale(.55) brightness(.75)', ke: 'Than còn ấm nhưng người thợ đã bỏ chạy. Búa, đe và một đống sắt vụn nằm ngổn ngang.', chon: [
+  lo: { ten: 'Lò rèn bỏ hoang', hinh: 'Thợ rèn Sakai', ke: 'Than còn ấm nhưng người thợ đã bỏ chạy. Búa, đe và một đống sắt vụn nằm ngổn ngang.', chon: [
     ['Nấu chảy bảo vật', 'Mất 1 bảo vật ngẫu nhiên. Rèn 1 lần cho 4 quân ngẫu nhiên.', r => { const k = cpRut(r.bao, 1)[0]; r.bao.splice(r.bao.indexOf(k), 1); const ds = cpRut(r.bo.map((o, i) => i).filter(i => !cpThe(r.bo[i].n).type && r.bo[i].r < 3), 4); ds.forEach(i => cpRen(r, i)); return `${CP_BAO[k].ten} tan thành nước thép. ${ds.map(i => r.bo[i].n).join(', ')} mạnh hơn.`; }, r => r.bao.length > 0],
     ['Nhặt đồ còn dùng được', 'Nhận 2 trang bị ngẫu nhiên đã rèn 1 lần.', r => cpRut(CARD_POOL.filter(c => c.type === 'equip' && !c.requires), 2).map(c => cpThem(r, c.name, 1)).join(' và ') + ' vào bộ.'],
     ['Tự rèn lấy', 'Rèn 1 lần cho quân đắt nhất chưa đủ sao.', r => { const k = cpManh(r, x => x.o.r < 3); cpRen(r, k.i); return k.o.n + ' mạnh hơn.'; }, r => !!cpManh(r, x => x.o.r < 3)]] },
-  mo: { ten: 'Ngôi mộ vô danh', hinh: 'Kagemusha', canh: 'guong', loc: 'hue-rotate(250deg) brightness(.7)', ke: 'Một thanh gươm cắm trên nấm đất, không tên, không cờ. Đất còn mới.', chon: [
+  mo: { ten: 'Ngôi mộ vô danh', hinh: 'Kagemusha', ke: 'Một thanh gươm cắm trên nấm đất, không tên, không cờ. Đất còn mới.', chon: [
     ['Rút thanh gươm', 'Nhận 1 bảo vật ngẫu nhiên. Quân mạnh nhất đã rèn bị mất hết sao.', r => { const o = r.bo.filter(x => x.r && !cpThe(x.n).type).sort((a, b) => b.r - a.r)[0]; o.r = 0; return `${o.n} run rẩy suốt đêm, mất hết sao. ` + cpBaoMoi(r); }, r => r.bo.some(x => x.r && !cpThe(x.n).type)],
     ['Thắp một nén hương', 'Bỏ 1 lá yếu nhất khỏi bộ. Thành hồi 4 máu.', r => { cpHoi(r, 4); const k = r.bo.map((o, i) => ({ o, i, c: cpLa(r, o) })).filter(x => !x.c.type).sort((a, b) => a.c.atk + a.c.hp - b.c.atk - b.c.hp)[0]; if (!k || r.bo.length <= 9) return 'Khói hương bay thẳng, đêm đó ai cũng ngủ ngon.'; r.bo.splice(k.i, 1); return `${k.o.n} xin ở lại trông mộ.`; }]] },
-  su: { ten: 'Sứ giả bên kia sông', hinh: 'Ishida Mitsunari', canh: 'ronin', loc: 'hue-rotate(320deg) saturate(1.1)', ke: 'Người đưa tin đội nón rộng vành quỳ trước trại. Tay trái là hộp quà, tay phải là chiến thư.', chon: [
+  su: { ten: 'Sứ giả bên kia sông', hinh: 'Ishida Mitsunari', ke: 'Người đưa tin đội nón rộng vành quỳ trước trại. Tay trái là hộp quà, tay phải là chiến thư.', chon: [
     ['Nhận hộp quà', 'Nhận 1 bảo vật. Thành địch trận sau thêm 6 máu.', r => { r.no = 6; return 'Bên kia sông đang đắp thêm lũy. ' + cpBaoMoi(r); }],
     ['Bắt sứ giả lại', 'Thành địch trận sau bớt 5 máu. Thành bạn mất 3 máu.', r => { r.no = -5; cpMat(r, 3); return 'Địch hỗn loạn vì mất tin, nhưng đêm đó chúng đốt trại trả thù.'; }],
     ['Trả lễ rồi tiễn về', 'Thành hồi 4 máu.', r => { cpHoi(r, 4); return 'Hai bên cúi chào. Ngày mai lại là kẻ địch.'; }]] },
-  hoa: { ten: 'Đêm hội hoa anh đào', hinh: 'Izumo no Okuni', canh: 'tra', loc: 'hue-rotate(300deg) saturate(1.25) brightness(.95)', ke: 'Trống hội vọng từ chân núi. Đoàn hát mời cả trại xuống xem, chỉ một đêm nay thôi.', chon: [
+  hoa: { ten: 'Đêm hội hoa anh đào', hinh: 'Izumo no Okuni', ke: 'Trống hội vọng từ chân núi. Đoàn hát mời cả trại xuống xem, chỉ một đêm nay thôi.', chon: [
     ['Cho cả trại đi xem', 'Rèn 1 lần cho tối đa 4 quân chưa có sao. Thành mất 5 máu.', r => { cpMat(r, 5); const ds0 = r.bo.map((o, i) => i).filter(i => !cpThe(r.bo[i].n).type && !r.bo[i].r), ds = cpRut(ds0, 4); ds.forEach(i => cpRen(r, i)); return ds.map(i => r.bo[i].n).join(', ') + ' về trại với khí thế mới.'; }, r => r.bo.some(o => !o.r && !cpThe(o.n).type)],
     ['Mời người múa ở lại', 'Thêm Izumo no Okuni hoặc Nene vào bộ.', r => cpThem(r, cpRut(['Izumo no Okuni', 'Nene'], 1)[0]) + ' gia nhập.'],
     ['Ở lại canh trại', 'Không mất gì.', () => 'Tiếng trống nhỏ dần rồi tắt hẳn.']] }
@@ -5713,7 +5713,7 @@ function cpVe() {
   else if (b === 'su') {
     // sự kiện: tranh phủ kín màn hình, lời kể và lựa chọn ở bảng bên phải
     const v = CP_SU[r.su];
-    el.innerHTML = `<div class="sucanh" style="background-image:url('${SU_CANH[r.su] || SU_CANH[v.canh]}')${SU_CANH[r.su] || !v.loc ? '' : ';filter:' + v.loc}"></div><div class="sudau"><small>${r.lord} · qua ${r.k}/${CP_TRAN} trận</small><h2>${v.ten}</h2></div><button type="button" class="ghost suve" data-cp="ra">Về sảnh</button>`
+    el.innerHTML = `<div class="sucanh" style="background-image:url('${SU_CANH[r.su]}')"></div><div class="sudau"><small>${r.lord} · qua ${r.k}/${CP_TRAN} trận</small><h2>${v.ten}</h2></div><button type="button" class="ghost suve" data-cp="ra">Về sảnh</button>`
       + `<div class="subang ${r.suKet ? 'xong' : ''}"><div class="cpmau"><i style="width:${r.hp / START_HP * 100}%"></i><b>Thành ${r.hp}/${START_HP}</b></div><p>${r.suKet || v.ke}</p>${r.suKet ? '<button type="button" data-cp="suxong">Đi tiếp</button>' : v.chon.map((c, i) => `<button type="button" class="cpv" data-cp="su" data-x="${i}" ${c[3] && !c[3](r) ? 'disabled' : ''}><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}</div>`;
     return;
   }
