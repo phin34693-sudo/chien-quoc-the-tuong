@@ -5381,7 +5381,7 @@ const SHOP_ITEMS = [
 // Mặt sau có hình tướng: dựng kiểu từ chính ảnh tướng trong bộ thẻ
 (function () {
   const css = SHOP_ITEMS.filter(x => x.who || x.asc).map(x => {
-    const img = x.asc ? QUESTS.find(q => q.unit === x.asc).art : CARD_POOL.find(c => c.name === x.who).img, [a, b, l] = x.c, q = `:is(body.${x.cls},.sw.${x.cls}) .fd`;
+    const img = x.asc ? QUESTS.find(q => q.unit === x.asc).art : CARD_POOL.find(c => c.name === x.who).img, [a, b, l] = x.c, q = `:is(body.${x.cls} .fd:not(.sw .fd),.sw.${x.cls} .fd)`;
     return `${q}{background:url("${img}") center 96%/122% auto no-repeat,radial-gradient(circle at 50% 46%,${l}${x.asc ? 'cc' : '88'} 0,transparent ${x.asc ? 52 : 44}%),repeating-conic-gradient(from 0deg at 50% 46%,${a} 0 ${x.asc ? 9 : 15}deg,${b} 0 ${x.asc ? 18 : 30}deg);border-color:${l};image-rendering:pixelated;box-shadow:inset 0 0 0 2px ${b},inset 0 0 0 3px ${l}66,0 2px 5px rgba(0,0,0,.5)${x.asc ? `,0 0 10px ${l}` : ''}}${q}::after{display:none!important}`;
   }).join('');
   const el = document.createElement('style');
