@@ -568,6 +568,233 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
 .card.spell.terrc{border-color:#8fd16a}
 .slot.target:has(>.trapmark:only-child)::after{content:'';position:absolute;left:14%;right:14%;bottom:9%;height:22%;border-radius:50%;border:3px solid #ffd54a;background:rgba(255,213,74,.22)}
 .card .kws.line{color:#8fd0ff;font-weight:700}
+
+/* ===== Sàn mới: năm cây cầu ===== */
+body{--dat:url('img/san-dat-base.png');--hang:url('img/san-hang-base.png');--suoi:url('img/san-suoi-base.png');--cau:url('img/san-cau.png');--h-hill:url('img/san-hang-hill.png');--h-forest:url('img/san-hang-forest.png');--h-swamp:url('img/san-hang-swamp.png');--co-n:url('img/san-co-n.png');--co-p:url('img/san-co-p.png');--co-e:url('img/san-co-e.png');--th-p:url('img/san-thanh-p.png');--th-e:url('img/san-thanh-e.png')}
+body.bf-night{--dat:url('img/san-dat-night.png');--hang:url('img/san-hang-night.png');--suoi:url('img/san-suoi-night.png')}
+body.bf-snow{--dat:url('img/san-dat-snow.png');--hang:url('img/san-hang-snow.png');--suoi:url('img/san-suoi-snow.png')}
+body.bf-ember{--dat:url('img/san-dat-ember.png');--hang:url('img/san-hang-ember.png');--suoi:url('img/san-suoi-ember.png')}
+#app{max-width:min(1560px,100%)}
+#app{background:none}
+.arena,body[class*="bf-"] .arena{--k:3;grid-template-columns:168px minmax(0,1fr) 168px;gap:14px;padding:10px 12px 8px;border:3px solid #8a6238;border-radius:6px;box-shadow:0 0 0 2px #1c120a,0 8px 22px rgba(0,0,0,.6);background:linear-gradient(90deg,rgba(6,5,10,.55),transparent 15%,transparent 85%,rgba(6,5,10,.55)),var(--dat) 0 0/calc(192px*var(--k)) auto;image-rendering:pixelated}
+.arena::before{content:'';position:absolute;left:0;right:0;top:0;height:31%;background:var(--bf) center 37%/100% auto no-repeat;image-rendering:pixelated;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.lanes{gap:0;justify-content:space-between}
+.field,#laneBg,#lineBar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.field{position:relative;z-index:2}
+#laneBg{position:absolute;left:0;right:0;top:17%;bottom:-10px;z-index:0;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
+#laneBg i{background:var(--hang) center top/calc(64px*var(--k)) auto repeat-y;image-rendering:pixelated}
+#laneBg i.hill{background-image:var(--h-hill)}#laneBg i.forest{background-image:var(--h-forest)}#laneBg i.swamp{background-image:var(--h-swamp)}
+#lineBar{position:relative;z-index:1;height:clamp(34px,6vh,64px);margin:2px 0}
+#lineBar::before{content:'';position:absolute;left:-220px;right:-220px;top:50%;height:calc(24px*var(--k));transform:translateY(-50%);background:var(--suoi) 0 0/calc(96px*var(--k)) auto repeat-x;image-rendering:pixelated;animation:suoi 14s steps(48) infinite}
+@keyframes suoi{to{background-position-x:calc(96px*var(--k))}}
+.br{position:relative}
+.cau{position:absolute;left:50%;top:50%;width:calc(56px*var(--k));height:calc(30px*var(--k));transform:translate(-50%,-50%);background:var(--cau) 0 0/100% 100%;image-rendering:pixelated}
+.co{position:absolute;left:calc(50% + 24px*var(--k));bottom:calc(50% - 10px*var(--k));width:calc(20px*var(--k)*.8);height:calc(36px*var(--k)*.8);background:var(--co-n) 0 0/100% 100%;image-rendering:pixelated;transform-origin:30% 100%}
+.co.p{background-image:var(--co-p)}.co.e{background-image:var(--co-e)}
+.co.moi{animation:camco .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes camco{0%{transform:translateY(-60px) scaleY(1.2);opacity:0}70%{transform:none;opacity:1}85%{transform:scaleY(.86)}}
+/* thành hai bên */
+.arena>.side{justify-content:space-between}
+.orb,.side .orb{width:100%!important;height:auto!important;border-radius:0;background:none!important;box-shadow:none!important;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.orb::before,.orb::after{content:none!important}
+.cst{width:min(100%,144px);aspect-ratio:64/56;background:var(--th-e) center/100% 100%;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
+.cst.p{background-image:var(--th-p)}
+.lhp{position:relative;width:100%;height:22px;background:#160e10;border:2px solid #e0b35a;border-radius:3px;overflow:hidden}
+.lhp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ff7a68,#c02c26 55%,#8f1a18);transition:width .35s}
+#pOrb .lhp i{background:linear-gradient(#7db8ff,#2f6fd0 55%,#1d4a96)}
+.lhp .num{position:relative;display:block;text-align:center;font-size:14px;line-height:18px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+.cc{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#e9dcbc;background:rgba(10,8,14,.72);border-radius:3px;padding:2px 7px}
+.cc i{width:7px;height:11px;background:#4b4452;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+#eOrb .cc i.f{background:#ff5b4d}#pOrb .cc i.f{background:#5fa6ff}
+.cc em{font-style:normal;margin-left:4px}
+.cc.on{color:#1a1208;background:#ffd54a;animation:bondPulse 1s ease-in-out infinite}
+.ehandbox{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#e9dcbc;background:rgba(10,8,14,.72);border-radius:3px;padding:3px 6px;margin-bottom:auto}
+.ehandbox .fd-row{margin:0}
+/* thanh chữ chuyển xuống dưới, không cắt ngang trận */
+#tacBar{margin:2px auto 0;min-height:22px;border-radius:3px;font-size:13px;z-index:3;position:relative;gap:14px}
+#tacBar #pInfo{color:#ffd54a}#tacBar #pInfo:empty{display:none}
+/* quân */
+@media (min-width:700px){.unit{height:clamp(100px,calc((100vh - 470px)/2),236px)}.slot{min-height:100px}}
+.uart{filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.unit .uname{font-size:12px;font-weight:700;background:rgba(10,8,14,.8);border-radius:3px;border-bottom:2px solid var(--ring)}
+.unit .ustats{position:absolute;z-index:2;left:50%;right:auto;transform:translateX(-50%);width:min(100%,150px);bottom:0}
+.unit .ustats span{border-radius:3px;background:rgba(10,8,14,.86);border:1px solid rgba(255,236,190,.35);font-size:16px}
+.unit .skill:has(.sicktag){display:none}
+.stbtn{font-family:inherit;font-size:11px;font-weight:700;line-height:1.2;bottom:auto;top:24px;border-radius:3px}
+.bondtag{border-radius:3px!important}
+.slot.intent{border-color:transparent}
+.slot.intent .intentbox{opacity:.92}
+.slot.terr::before{content:none}
+
+.slot.target:empty::after{left:20%;right:20%;border-radius:3px;height:18%}
+/* bên phải và phần dưới */
+.zone{border-radius:3px;background:rgba(10,8,14,.72)}
+.panel-info{background:rgba(10,8,14,.6);border-radius:4px;padding:8px}
+.controls{display:none}
+@media (max-height:800px){.arena,body[class*="bf-"] .arena{--k:2;grid-template-columns:128px minmax(0,1fr) 140px;padding:6px 10px 5px}.cst{width:84px}.lhp{height:19px}.lhp .num{font-size:12px;line-height:15px}.cc{font-size:11px;padding:1px 5px}.ehandbox{padding:1px 4px;font-size:11px}.unit .uname{font-size:11px}.unit .ustats span{font-size:14px}}
+.orb>*{flex:none}
+.arena>.side>*{flex:none}
+.orb>.cmdfx{position:absolute}
+#pField .bondtag,#eField .bondtag{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:96%;padding:0 9px;top:23px}
+.slot:has(.bondtag) .stbtn{top:42px}
+.tn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;white-space:nowrap;font-size:12px;padding:2px 8px;border-radius:3px;background:rgba(10,8,14,.86);color:#ffe9b8;border:1px solid rgba(255,236,190,.5)}
+#app,body[class*="bf-"] #app{background:none}
+.slot.intent .intentbox{background:rgba(24,6,8,.78);border:1px solid rgba(255,107,90,.75);border-radius:4px;padding:6px 12px;font-size:12px;overflow:visible}
+.slot.intent .intentbox b{font-size:12px}
+.slot.intent .intentbox img{height:clamp(34px,9vh,86px);opacity:.85;filter:drop-shadow(0 0 5px #ff5b4d)}
+.ehandbox{width:100%;gap:3px 6px}.ehandbox .fd.mini{margin-left:1px}
+/* cỡ hình tính theo cả bề ngang lẫn bề cao (fitBoard) */
+.arena,body[class*="bf-"] .arena{--k:inherit;grid-template-columns:var(--sw,150px) minmax(0,1fr) var(--sw,150px);gap:var(--gx,12px)}
+body{--k:3}
+.cst{width:min(86%,132px)}
+.unit .uart{flex:none;width:86%;height:min(calc(100% - 22px),var(--uh,170px));margin:auto auto 0}
+.unit .ustats{width:min(100%,140px)}
+.unit .ustats span{white-space:nowrap;font-size:var(--sf,16px);padding:0 5px}
+.unit .uname{font-size:var(--nf,12px);padding:0 5px}
+.doom{right:auto;left:0;top:auto;bottom:26px;font-size:14px}
+#tacBar{white-space:normal;padding:1px 12px}
+#hand{gap:12px!important}
+#hand .card{width:var(--cw,150px)!important;flex:none}
+#hand .card .art{height:var(--ah,110px)!important}
+#hand .card .art img{width:var(--ah,110px)!important;height:var(--ah,110px)!important}
+#hand .card .art .glyph{font-size:calc(var(--ah,110px)*.62)}
+#hand .card .cname{font-size:clamp(9.5px,calc(var(--cw,150px)*.082),13px)}
+body.hep .panel-info{padding:5px}
+body.hep #tacBar{font-size:11px;gap:8px}
+body.hep .stbtn{font-size:9.5px;padding:2px 5px}
+body.hep .slot.intent .intentbox{padding:3px 4px;font-size:10px}
+body.hep .slot.intent .intentbox b{font-size:10px}
+body.hep .tn{font-size:10px;padding:1px 5px}
+body.hep .side button,body.hep #cmdInfo{font-size:12px;padding:5px 4px}
+.cst{width:var(--cs,120px)}
+/* mộ và bộ bài đứng hai bên tay bài, to bằng lá bài */
+.handrow{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 4px}
+.handrow #hand{flex:0 1 auto;min-width:0}
+#zDeck,#zGrave,.handrow .zone{width:var(--pw,120px)!important;height:calc(var(--pw,120px)*1.38)!important;min-height:0!important;flex:none;padding:0;border:0;background:none;display:block;position:relative;margin-top:8px}
+#zGrave{border:2px dashed rgba(224,179,90,.6)!important;border-radius:8px;background:rgba(10,8,14,.55)!important}
+#zGrave::before{content:'墓';position:absolute;inset:0 0 18%;display:grid;place-items:center;font-size:calc(var(--pw,120px)*.42);color:rgba(224,179,90,.35)}
+#zDeckFx,#zDeckFx.fd-stack{position:absolute;inset:0;width:auto;height:auto}
+#zDeckFx .fd{width:92%!important;height:94%!important;left:calc(var(--i)*4%)!important;top:calc(6% - var(--i)*3%)!important;border-radius:8px;border-width:3px;box-shadow:0 3px 8px rgba(0,0,0,.55)}
+#zDeckFx .fd::after{width:34%!important;height:auto!important;aspect-ratio:1;border-width:3px}
+.handrow .zone>.zl,.handrow .zone>b{position:absolute;left:50%;transform:translateX(-50%);z-index:3;background:rgba(10,8,14,.85)!important;border-radius:4px;white-space:nowrap}
+.handrow .zone>.zl{bottom:-9px;font-size:12px;padding:1px 34px 1px 9px!important;color:#e9dcbc;opacity:1}
+.handrow .zone>b{bottom:-9px;margin-left:24px;background:none!important;padding:0!important;font-size:15px;line-height:1.25}
+.handrow .zone .tip{top:auto;bottom:calc(100% + 6px)}
+#zGrave .tip{left:0;right:auto}#zDeck .tip{right:0;left:auto}
+.energy{letter-spacing:0;font-size:var(--ef,16px);line-height:1.25;overflow-wrap:anywhere}
+.handrow .zone>.zl{position:absolute!important}.handrow .zone>b{position:absolute!important}
+#cmdInfo:empty{display:none}
+#helpTip{width:34px;height:34px;padding:0;border-radius:50%;font-size:22px;font-weight:900;line-height:1;background:#ffd54a;color:#1a1208;border:2px solid #fff3c4;box-shadow:0 0 12px rgba(255,213,74,.6)}
+#luatBox{max-width:620px;text-align:left}
+#luatBox h2{text-align:center}
+#luatBox ol{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+#luatBox ol li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font-size:16px;line-height:1.4;background:rgba(255,236,190,.07);border-radius:6px;padding:9px 12px}
+#luatBox ol li>span:first-child{font-size:22px;text-align:center}
+#luatBox details{margin-top:14px;border-top:1px solid #5a4422;padding-top:10px}
+#luatBox summary{cursor:pointer;color:#ffd54a;font-weight:700;font-size:15px}
+#luatBox .ct{font-size:14px;line-height:1.5;max-height:38vh;overflow-y:auto;margin-top:8px;padding-right:8px}
+#luatBox .ct p{margin:0 0 8px}#luatBox .ct b{color:#e0b35a}
+body.hep #hand .card .atkb,body.hep #hand .card .hpb,body.hep #hand .card .cost{width:26px;height:26px;line-height:22px;font-size:14px}
+body.hep #hand .card .atkb{left:-3px}body.hep #hand .card .hpb{right:-3px}body.hep #hand .card .cost{left:-3px}
+#hand .card:hover{z-index:9}
+#hand{gap:max(0px,var(--hg,12px))!important}#hand .card+.card{margin-left:min(0px,var(--hg,0px))}
+body{--be-p:url('img/san-be-p.png');--be-e:url('img/san-be-e.png');--tuong:url('img/san-tuong.png');--thong:url('img/san-thong.png');--leu:url('img/san-leu.png');--den:url('img/san-den.png');--gia:url('img/san-gia.png');}
+/* ===== Sàn tràn màn hình ===== */
+.arena,body[class*="bf-"] .arena{position:fixed;inset:0;z-index:1;display:block;border:0;border-radius:0;box-shadow:none;padding:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(6,5,10,.5)),var(--dat) center/calc(192px*var(--k)) auto}
+.arena::before{content:none}
+.lanes{position:absolute!important;left:50%;top:var(--top);width:var(--lw);transform:translateX(-50%);display:block}
+.field,#laneBg,#lineBar{gap:0}
+#laneBg{top:-30vh;bottom:-60vh;-webkit-mask:none;mask:none}
+#laneBg::before,#laneBg::after{content:'';position:absolute;top:0;bottom:0;width:calc(14px*var(--k));background:var(--tuong) 0 0/100% auto repeat-y;image-rendering:pixelated;filter:drop-shadow(3px 0 0 rgba(0,0,0,.3))}
+#laneBg::before{right:100%}#laneBg::after{left:100%}
+#lineBar{height:var(--sh);margin:0}
+#lineBar::before{left:-100vw;right:-100vw}
+.slot{min-height:0!important;height:var(--rh);padding:0 0 4px;align-items:flex-end}
+.slot::after,.slot.target:empty::after{content:none!important}
+.field .slot{background:var(--be-p) center bottom 2px/min(94%,calc(66px*var(--k)*1.12)) auto no-repeat!important;image-rendering:pixelated}
+#eField .slot{background-image:var(--be-e)!important}
+.field .slot.target{filter:brightness(1.3) drop-shadow(0 0 7px #ffd54a) drop-shadow(0 0 14px #ffd54a)}
+.field .slot.target:hover{filter:brightness(1.55) drop-shadow(0 0 10px #ffd54a) drop-shadow(0 0 20px #ffd54a)}
+.slot.moving,.slot.linked,.slot.bondslot{border-color:transparent!important;animation:none}
+.unit{height:auto!important;justify-content:flex-end;gap:2px;padding:0 0 3px!important}
+.unit .uart{height:var(--uh);width:min(94%,calc(var(--uh)*1.15));margin:0 auto}
+.unit .uname{position:relative;z-index:3}
+.unit .bondtag,#pField .bondtag,#eField .bondtag{position:static;transform:none;align-self:center;order:-1}
+.unit .stbtn{position:static;transform:none;align-self:center;order:-1}
+.slot.intent .intentbox{margin-bottom:8px}
+.slot.intent .intentbox img{height:calc(var(--uh)*.62)}
+.bondprev{padding-bottom:22px}
+.trapmark{top:auto;bottom:34px}
+/* cảnh trại quân hai bên */
+#canh i{position:absolute;image-rendering:pixelated;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+/* góc màn hình */
+#app>header{position:fixed;left:10px;top:8px;z-index:6;display:block}
+#app>header h1,#app>header .turn{display:none}
+#app>header>div{gap:7px!important;flex-direction:row;flex-wrap:nowrap!important}
+#helpBtn{width:34px;height:34px;padding:0!important;border-radius:50%!important;font-size:0!important;background:rgba(12,9,20,.88)!important}
+#helpBtn::before{content:'☰';font-size:17px}
+#logBtn{width:34px;height:34px;padding:0;border-radius:50%;font-size:16px;background:rgba(12,9,20,.88);border:2px solid #c9a24a;color:#ffe9b8}
+#hint{position:fixed;z-index:6;left:50%;transform:translateX(-50%);top:calc(var(--top) - 4px);max-width:min(640px,60vw);background:rgba(12,9,20,.92);border-radius:4px;font-size:13px}
+#hint.an{display:none!important}
+.goc{position:absolute;z-index:4;width:calc(var(--sw) - 20px);display:flex;flex-direction:column;align-items:center;gap:5px}
+.goc-e{right:10px;top:8px}.goc-p{left:10px;bottom:8px}
+.goc .orb{width:100%!important}
+.goc-p .energy{background:rgba(12,9,20,.88);border:2px solid #4d86d8;border-radius:4px;padding:3px 8px;font-size:var(--ef,16px);width:100%;color:#8cc4ff;letter-spacing:0;text-align:center;line-height:1.2}
+.giua{position:absolute;z-index:4;right:10px;top:50%;top:calc(var(--top) + var(--rh) + var(--sh)/2);transform:translateY(-50%);width:calc(var(--sw) - 20px);display:flex;flex-direction:column;align-items:center;gap:6px}
+#endBtn{width:var(--dr);height:var(--dr);border-radius:50%;padding:0 8px;font-weight:900;font-size:calc(var(--dr)*.135);line-height:1.2;color:#3a1208;background:radial-gradient(circle,#fff3cf 0 40%,#e8cd95 58%,#7a2018 60% 64%,#b8362a 65% 82%,#5c150f 84%);border:3px solid #ffd54a;box-shadow:0 5px 0 #3a120c,0 8px 16px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#endBtn small{display:block;font-size:.78em;font-weight:700;color:#8a2a22}
+#endBtn:not(:disabled):hover{filter:brightness(1.12);transform:translateY(2px);box-shadow:0 3px 0 #3a120c,0 5px 12px rgba(0,0,0,.55),0 0 20px rgba(255,213,74,.7)}
+#endBtn:disabled{filter:grayscale(.65) brightness(.75);opacity:1}
+.giua .info-line,.giua #coreBtn,.giua #swapBtn{width:100%;font-size:11.5px;line-height:1.25;padding:4px 6px;background:rgba(12,9,20,.88);color:#e9dcbc;border:1px solid #8a6238;border-radius:4px}
+.giua #swapBtn{background:#e0b35a;color:#1a1208;font-weight:700}
+.giua .corewrap{width:100%}.giua .corewrap #coreBar{bottom:auto;top:-60px}
+.edeck{position:absolute;left:12px;top:50px;z-index:4;width:var(--pw);height:calc(var(--pw)*1.38)}
+.edeck .fd,.handrow .fd{background-size:auto}
+.edeck .fd{position:absolute;width:92%;height:94%;left:calc(var(--i)*4%);top:calc(6% - var(--i)*3%);border-radius:8px;border-width:3px}
+.edeck b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:3;background:rgba(10,8,14,.88);border-radius:4px;font-size:13px;padding:1px 9px;color:#e9dcbc;white-space:nowrap}
+#eHand{position:absolute;z-index:3;left:50%;top:calc(var(--pw)*-.88);transform:translateX(-50%);display:flex;margin:0}
+#eHand .fd.mini{width:calc(var(--pw)*.86);height:calc(var(--pw)*1.2);margin-left:calc(var(--pw)*-.16);border-width:3px;border-radius:7px;box-shadow:0 4px 8px rgba(0,0,0,.45);transform:rotate(calc((var(--i) - (var(--n) - 1)/2)*-2.5deg))}
+/* tay bài xòe sát mép dưới */
+.handrow{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:0;pointer-events:none;display:block;height:0}
+.handrow>*{pointer-events:auto}
+.handrow #hand{position:absolute;left:50%;bottom:calc(var(--ch)*-.13);transform:translateX(-50%);flex-wrap:nowrap;background:none;padding:0;margin:0;align-items:flex-end;width:max-content}
+#hand .card{height:var(--ch);padding-bottom:4px;transform-origin:50% 130%;transform:rotate(calc((var(--i) - (var(--n) - 1)/2)*1.7deg)) translateY(calc(var(--d)*var(--d)*2.2px));transition:transform .14s,filter .14s}
+#hand .card:hover,#hand .card.sel{transform:translateY(calc(var(--ch)*-.15)) scale(1.07);z-index:20}
+#hand .card.dim{opacity:1;filter:brightness(.62) saturate(.7)}
+#hand .card .atkb,#hand .card .hpb{bottom:auto;top:calc(var(--ah) - 16px);width:var(--or)!important;height:var(--or)!important;line-height:1!important;font-size:calc(var(--or)*.52)!important}
+#hand .card .atkb{left:-7px!important}#hand .card .hpb{right:-7px!important}
+#hand .card .cost{width:var(--or)!important;height:var(--or)!important;font-size:calc(var(--or)*.55)!important;line-height:1!important;display:flex;align-items:center;justify-content:center;left:-7px!important;top:-9px}
+#hand .card .cname{margin:-12px calc(var(--or)*.62) 0;padding:3px 1px;font-size:clamp(9px,calc(var(--cw)*.076),12.5px)}
+#hand .card.spell .cname{margin-left:4px;margin-right:4px}
+#hand .card.equip .cname{margin-left:4px;margin-right:calc(var(--or)*.62)}
+#hand .card .ibtn{bottom:auto!important;top:26px;left:2px}
+#hand .card .rgn{width:23px;height:23px;font-size:12px}
+.handrow .zone{position:absolute!important;right:14px;margin:0!important;bottom:16px}
+.handrow #zGrave{bottom:calc(var(--pw)*1.38 + 40px)}
+#tacBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--ch)*.87 + 8px);z-index:4;margin:0;width:max-content;max-width:var(--lw);background:rgba(12,9,20,.9)}
+#log{position:fixed;left:10px;top:50px;z-index:30;width:min(420px,90vw);height:46vh;background:rgba(12,9,20,.96);border:2px solid #c9a24a;display:none}
+body.xemlog #log{display:flex}
+body.attacking .giua{pointer-events:none}
+.cmdfx{top:20%}
+/* khai trận: người chơi tự kéo bộ bài để rút */
+body.khai #hand .card,body.khai #eHand .fd{opacity:0}
+body.khai .handrow{z-index:9}
+#khai{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at center,rgba(6,5,10,.15),rgba(6,5,10,.6));cursor:pointer;touch-action:none;text-align:center;color:#ffe9b8}
+#khai b{position:absolute;left:0;right:0;top:36%;font-size:clamp(34px,7vh,70px);letter-spacing:.18em;text-shadow:0 4px 0 #5c150f,0 0 26px #000;animation:ascText .5s both}
+#khai span{position:absolute;left:0;right:0;top:calc(36% + clamp(54px,10vh,100px));font-size:18px;text-shadow:0 1px 4px #000}
+body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab}
+@keyframes keo{from{filter:drop-shadow(0 0 4px #ffd54a)}to{filter:drop-shadow(0 0 20px #ffd54a) brightness(1.25);transform:translateY(-8px)}}
+.bay{position:fixed;z-index:40;pointer-events:none;margin:0!important}
+#tacBar:not(:has(span:not(:empty))){display:none}
+#app{min-height:0!important}html,body{overflow:hidden;min-height:0;height:100%}
+.arena{overflow:clip!important}html,body{overflow:clip!important}
+/* ô địa thế */
+#diaThe{position:absolute;z-index:4;left:calc((var(--sw) - var(--dw))/2);top:calc(var(--top) + var(--rh) + var(--sh)/2);transform:translateY(-50%);width:var(--dw);height:calc(var(--dw)*1.12);padding:0;border-radius:6px;border:3px solid #6d4a2a;background:#2a1d14;box-shadow:0 0 0 2px #1a110a,inset 0 0 0 2px #a07444,0 5px 12px rgba(0,0,0,.5);color:#e9dcbc;cursor:pointer;display:block}
+#diaThe .hinh{position:absolute;inset:5px 5px 22px;border-radius:3px;background:#1c130c center/cover no-repeat;image-rendering:pixelated;display:grid;place-items:center;font-size:calc(var(--dw)*.36);color:rgba(224,179,90,.4)}
+#diaThe .ten{position:absolute;left:2px;right:2px;bottom:4px;font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}
+#diaThe .hang{position:absolute;left:50%;top:-11px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;padding:1px 8px;border-radius:4px;background:#2f6fd0;color:#fff}
+#diaThe.e .hang{background:#c8322c}#diaThe.p{border-color:#4b8df0}#diaThe.e{border-color:#e0503f}
+#diaThe.sang{border-color:#ffd54a;box-shadow:0 0 0 2px #1a110a,0 0 20px 4px #ffd54a;animation:bondPulse 1s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -576,6 +803,8 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
     <h1>CHIẾN QUỐC THẺ TƯỚNG</h1>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <div class="turn" id="turnInfo"></div>
+      <button id="logBtn" type="button" title="Nhật ký trận" aria-label="Nhật ký trận">📜</button>
+      <button id="helpTip" type="button" title="Cách chơi" aria-label="Cách chơi">!</button>
       <button class="ghost small" id="helpBtn">Màn hình chọn</button>
     </div>
   </header>
@@ -583,37 +812,28 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
   <div id="hint"></div>
 
   <div class="arena">
-    
-    <div class="side">
-      <div class="orb" id="eOrb" style="--c:#e74c3c"></div>
-      <div class="orb" id="pOrb" style="--c:#54a0ff"></div>
-    </div>
-
+    <div id="canh" aria-hidden="true"></div>
     <div class="lanes">
-      <div class="lane-label"><span>Sân đối phương</span><span id="eInfo"></span><span class="fd-row" id="eHand"></span></div>
+      <div id="laneBg" aria-hidden="true"></div>
       <div class="field" id="eField"></div>
-      <div id="tacBar"><span id="moveInfo"></span><span id="forecast"></span></div>
+      <div id="lineBar" aria-label="Năm cây cầu"></div>
       <div class="field" id="pField"></div>
-      <div class="lane-label"><span>Sân của bạn</span><span id="pInfo"></span></div>
     </div>
-
-    <div class="side">
-      <div class="panel-info">
-        <div class="label" style="text-align:center">Năng lượng</div>
-        <div class="energy" id="energy"></div>
-        <div class="zones">
-          <div class="zone" id="zDeck"><div class="fd-stack" id="zDeckFx"></div><span class="zl">Bộ bài</span><b id="zDeckN">0</b><div class="tip" id="tDeck"></div></div>
-          <div class="zone" id="zGrave"><span class="zl">Mộ</span><b id="zGraveN">0</b><div class="tip" id="tGrave"></div></div>
-        </div>
-        <div class="info-line" id="cmdInfo"></div>
-        <div class="corewrap"><button id="coreBtn" class="ghost" type="button">⚭ Liên kết bộ bài</button><div id="coreBar"></div></div>
-        <button id="endBtn">Kết thúc lượt</button>
-        <button id="swapBtn">Đổi 1 lá</button>
-      </div>
+    <span id="eHand"></span>
+    <div class="edeck" title="Bộ bài của địch"><i class="fd" style="--i:0"></i><i class="fd" style="--i:1"></i><i class="fd" style="--i:2"></i><b id="eInfo"></b></div>
+    <button type="button" id="diaThe" aria-label="Ô địa thế"></button>
+    <div class="goc goc-e"><div class="orb" id="eOrb"></div></div>
+    <div class="goc goc-p"><div class="energy" id="energy" title="Năng lượng"></div><div class="orb" id="pOrb"></div></div>
+    <div class="giua">
+      <button id="endBtn">Kết thúc lượt</button>
+      <button id="swapBtn">Đổi 1 lá</button>
+      <div class="info-line" id="cmdInfo"></div>
+      <div class="corewrap"><button id="coreBtn" class="ghost" type="button">⚭ Liên kết</button><div id="coreBar"></div></div>
     </div>
+    <div id="tacBar"><span id="moveInfo"></span><span id="forecast"></span><span id="pInfo"></span></div>
   </div>
 
-  <div class="hand" id="hand"></div>
+  <div class="handrow"><div class="zone" id="zGrave"><span class="zl">Mộ</span><b id="zGraveN">0</b><div class="tip" id="tGrave"></div></div><div class="hand" id="hand"></div><div class="zone" id="zDeck"><div class="fd-stack" id="zDeckFx"></div><span class="zl">Bộ bài</span><b id="zDeckN">0</b><div class="tip" id="tDeck"></div></div></div>
 
   <div class="controls">
     <button class="ghost" id="restartBtn">Về màn hình chọn</button>
@@ -621,25 +841,15 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
 
   <div id="log"></div>
 
-  <div class="help">
-    <b>Cơ bản:</b> Mỗi lượt bạn có năng lượng, tăng dần đến tối đa 8. Chọn một tướng trên tay rồi chọn ô trống trên sân để đặt xuống, hoặc kéo thẻ thả vào ô đó. Thẻ lệnh (viền xanh dương) dùng ngay khi bấm. Trang bị (viền xanh lá) bấm rồi chọn tướng cần gắn.
-    <br><b>Mục tiêu:</b> đưa máu lãnh chúa địch về 0 trước khi họ làm điều đó với bạn. Mỗi ải còn có mục tiêu sao riêng.
-    <br><b>Tấn công:</b> tướng trên sân tự động tấn công vào cuối lượt. Tướng vừa vào sân phải chờ một lượt mới đánh, trừ khi có Xung trận.
-    <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
-    <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
-    <br><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.
-    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
-    <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
-    <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.
-    <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
-    <br><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.
-    <br><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.
-    <br><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.
-    <br><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.
-    <br><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.
-  </div>
 </div>
 
+<div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><ol>
+<li><span>🃏</span><span>Kéo tướng xuống ô trống, xong bấm <b>Kết thúc lượt</b>.</span></li>
+<li><span>⚔</span><span>Tướng tự đánh quân <b>đối diện</b>. Hàng trống thì đánh thẳng vào thành.</span></li>
+<li><span>🚩</span><span>Đánh qua hàng trống là chiếm cầu. Giữ <b>3 cầu</b>: mỗi lượt thành địch mất 2 máu.</span></li>
+<li><span>👣</span><span>Bấm tướng rồi bấm ô khác để <b>dời quân</b>, tốn 1 năng lượng.</span></li>
+<li><span>🏯</span><span>Thành địch hết máu là <b>thắng</b>. Hết bài mà phải rút là thua.</span></li>
+</ol><details><summary>Xem luật chi tiết</summary><div class="ct"><p><b>Cơ bản:</b> Mỗi lượt bạn có năng lượng, tăng dần đến tối đa 10. Chọn một tướng trên tay rồi chọn ô trống trên sân để đặt xuống, hoặc kéo thẻ thả vào ô đó. Thẻ lệnh (viền xanh dương) dùng ngay khi bấm. Trang bị (viền xanh lá) bấm rồi chọn tướng cần gắn.</p><p><b>Mục tiêu:</b> đưa máu lãnh chúa địch về 0 trước khi họ làm điều đó với bạn. Mỗi ải còn có mục tiêu sao riêng.</p><p><b>Năm cây cầu:</b> tướng đánh thẳng qua hàng trống thì cắm cờ lên cầu hàng đó, cờ đứng yên tới khi đối phương chiếm lại. Đầu lượt giữ từ 3 cầu trở lên thì thành đối phương mất 2 máu.</p><p><b>Tấn công:</b> tướng trên sân tự động tấn công vào cuối lượt. Tướng vừa vào sân phải chờ một lượt mới đánh, trừ khi có Xung trận.</p><p><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</p><p><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</p><p><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</p><p><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.</p><p><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.</p><p><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.</p><p><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.</p><p><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</p><p><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</p><p><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.</p><p><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.</p><p><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.</p><p>Hiệu ứng pixel: pixelfx (MIT), dựa trên Sprite Fusion VFX của Hugo Duprez (MIT).</p></div></details></div></div>
 <div id="unitInfo" class="ov"><div class="panel" id="unitInfoBox" style="max-width:360px"></div></div>
 <div id="routeOverlay" class="ov"><div class="panel"><h2>BẢN ĐỒ</h2><div class="note" id="routeNote" style="margin-top:0"></div><div class="modes" id="routeList"></div></div></div>
 <div id="rewardOverlay" class="ov"><div class="panel"><h2>PHẦN THƯỞNG</h2><div class="note" id="rewardNote" style="margin-top:0"></div><div class="pick-row" id="rewardList"></div></div></div>
@@ -702,7 +912,7 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
       <li><b>Nhiệm vụ tướng:</b> một số tướng có nhiệm vụ trong trận. Làm xong khi tướng đó còn trên sân sẽ mở một thẻ riêng ngay trong trận.</li>
       <li><b>Chủ tướng:</b> mỗi bộ bài có một chủ tướng với chiêu riêng. Dòng "Nhiệm vụ" dưới cột năng lượng cho biết điều kiện. Làm xong thì chiêu tự kích hoạt, mỗi trận một lần.</li>
       <li><b>Chiến dịch:</b> thắng ải xong sẽ chọn Đường trơn (2 thẻ thưởng) hoặc Đường hiểm (máy thêm 4 máu, 3 thẻ thưởng). Thẻ thưởng được thêm vào bộ bài cho các ải sau.</li>
-      <li><b>Thắng:</b> hạ HP lãnh chúa địch về 0. Mỗi lượt bạn được thêm 1 năng lượng, tối đa 8.</li>
+      <li><b>Thắng:</b> hạ HP lãnh chúa địch về 0. Mỗi lượt bạn được thêm 1 năng lượng, tối đa 10.</li>
     </ol>
     <div class="modes">
       <button id="stageBtn">Chiến dịch</button>
@@ -793,7 +1003,7 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
         <li><b>Thẻ lệnh (xanh dương):</b> dùng ngay. <b>Trang bị (xanh lá):</b> gắn vào tướng của bạn.</li>
         <li><b>Thắng:</b> hạ máu lãnh chúa địch về 0. <b>Thua:</b> máu bạn về 0, hoặc hết bài.</li>
         <li><b>Chủ tướng:</b> làm xong nhiệm vụ dưới cột năng lượng là chiêu tự kích hoạt, mỗi trận một lần.</li>
-        <li>Mỗi lượt được thêm 1 năng lượng, tối đa 8. Chi tiết từ khóa và tướng xem trong <b>Thư viện thẻ</b>.</li>
+        <li>Mỗi lượt được thêm 1 năng lượng, tối đa 10. Chi tiết từ khóa và tướng xem trong <b>Thư viện thẻ</b>.</li>
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</li>
@@ -883,7 +1093,7 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
   </div>
 </div>
 <script>
-const SLOTS = 5, MAX_HAND = 8, MAX_ENERGY = 8, START_HP = 30, DECK_SIZE = 30;
+const SLOTS = 5, MAX_HAND = 8, MAX_ENERGY = 10, START_HP = 30, DECK_SIZE = 30;
 const STAGE_COUNT = 30;
 const CHAPTERS = [
   { title: 'Chương 1: Loạn thế', from: 0 },
@@ -1455,7 +1665,7 @@ function laneFxHtml(side, i) {
 // Lá địa thế cũ bay xuống mộ (mộ địch không hiện trên bàn nên bay lên phía địch)
 function flyToGrave(lane, side, name) {
   try {
-    const from = document.querySelector(`.slot[data-side="${side}"][data-i="${lane}"]`);
+    const from = document.getElementById('diaThe') || document.querySelector(`.slot[data-side="${side}"][data-i="${lane}"]`);
     const to = document.getElementById(side === 'p' ? 'zGrave' : 'eInfo');
     if (!from || !to) return;
     const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
@@ -1904,7 +2114,7 @@ function newGame(cfg) {
     return shuffle(d);
   };
   state = {
-    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {}, terrCard: null,
+    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {}, terrCard: null, flags: Array(SLOTS).fill(null),
     p: { traps: Array(SLOTS).fill(null), cmd: playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: START_HP, energy: 2, maxEnergy: 2, deck: cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
     e: { traps: Array(SLOTS).fill(null), hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool), hand: [], grave: [], field: Array(SLOTS).fill(null) }
   };
@@ -1914,7 +2124,9 @@ function newGame(cfg) {
   for (let i = 0; i < 5; i++) { draw('p'); draw('e'); }
   log(cfg.intro, 'sys');
   openPick();
+  if (window.matchMedia) state.pDraws = 0;
   render();
+  dealOpening();
 }
 
 // Máy chơi một trong các bộ bài mẫu, lọc theo mức cost của ải rồi bổ sung bằng lá ngẫu nhiên.
@@ -2087,6 +2299,7 @@ function onDropCard(ev) {
   dragIdx = null;
   const card = state.p.hand[idx];
   if (!card) return;
+  if (ev.target.closest('#diaThe') && card.spell === 'terr' && card.cost <= state.p.energy) { state.selected = idx; render(); return; }
   const slotEl = ev.target.closest('#pField .slot');
   if (isLaneCard(card)) {
     const el = ev.target.closest('.slot');
@@ -2254,6 +2467,16 @@ function enemyDiscard() {
   state.gravePulse = 1;
   log('Địch bỏ một lá vào mộ.');
 }
+// Năm cây cầu: quân đánh thẳng qua hàng trống thì cắm cờ. Đầu lượt giữ từ 3 cầu thì thành đối phương mất máu.
+const FLAG_NEED = 3, FLAG_DMG = 2;
+const flagsOf = side => state.flags.filter(f => f === side).length;
+function flagTick(side) {
+  if (flagsOf(side) < FLAG_NEED) return;
+  const foe = side === 'p' ? 'e' : 'p';
+  state[foe].hp -= FLAG_DMG;
+  state.fx.push({ side: foe, i: -1, text: '-' + FLAG_DMG, kind: 'dmg' });
+  log(`${side === 'p' ? 'Bạn' : 'Địch'} giữ ${flagsOf(side)} cầu: thành ${side === 'p' ? 'địch' : 'ta'} mất ${FLAG_DMG} máu.`, 'sys');
+}
 function startTurn(side) {
   const s = state[side];
   s.playedRegions = [];
@@ -2276,6 +2499,7 @@ function startTurn(side) {
     }
   }
   if (state.rule === 'supply') { s.hp = Math.min(side === 'p' ? START_HP : s.maxHp, s.hp + 1); }
+  flagTick(side);
   s.field.forEach(u => { if (u && u.poison) { u.hp -= 1; u.poison = false; pushFx(u, '-1', 'dmg'); log(`${u.name} trúng độc, mất 1 HP.`); } });
   cleanup();
   s.field.forEach(u => { if (u) u.sick = false; });
@@ -2841,6 +3065,7 @@ function* attackSteps(side) {
     } else {
       const dmgC = Math.max(0, effAtk(u, side) - pen);
       opp.hp -= dmgC;
+      if (state.flags[j0] !== side) { state.flags[j0] = side; log(`${u.name} chiếm cầu ${j0 + 1}.`); }
       if (side === 'p') me.faceHits = (me.faceHits || 0) + 1;
       if (u.up && u.up.cond === 'face') promote(u);
       if (u.skill === 'assassin') { opp.hp -= 1; me.hp = Math.min(side === 'p' ? START_HP : me.maxHp, me.hp + 1); }
@@ -3344,7 +3569,7 @@ function playIntent() {
 function forecast() {
   const copy = u => u && { ...u, kw: [...(u.kw || [])] };
   const sim = { p: { field: state.p.field.map(copy), hp: state.p.hp, max: START_HP, traps: state.p.traps.slice() }, e: { field: state.e.field.map(copy), hp: state.e.hp, max: state.e.maxHp, traps: state.e.traps.map(x => x && x.seen ? x : null) } };
-  const die = { p: new Set(), e: new Set() };
+  const die = { p: new Set(), e: new Set() }, flags = state.flags.slice();
   const trapFired = owner => sim[owner].field.forEach(u => {
     if (!u) return;
     if (u.skill === 'kunoichi') { u.atk += 2; u.hp += 1; u.maxHp += 1; }
@@ -3401,6 +3626,7 @@ function forecast() {
         if (opp.traps[j0] && opp.traps[j0].trap === 'castle') { opp.traps[j0] = null; trapFired(os); clean(); continue; }
         const d = Math.max(0, atk() - pen);
         opp.hp -= d;
+        flags[j0] = side;
         up(u, 'face');
         if (u.skill === 'assassin') { opp.hp -= 1; me.hp = Math.min(me.max, me.hp + 1); }
         if (hasKw(u, 'Hút máu')) heal(side, d);
@@ -3412,6 +3638,7 @@ function forecast() {
   if (!over()) {
     // đầu lượt địch: hồi máu do luật tiếp tế, độc ngấm, quân mới hết chờ
     if (state.rule === 'supply') heal('e', 1);
+    if (flags.filter(f => f === 'e').length >= FLAG_NEED) sim.p.hp -= FLAG_DMG;
     sim.e.field.forEach(u => { if (u && u.poison) { u.hp -= 1; u.poison = false; } });
     clean();
     sim.e.field.forEach(u => { if (u) u.sick = false; });
@@ -3609,6 +3836,118 @@ function cmdTexts(side) {
   return fxNow.filter(f => f.side === side && f.i === -1 && f.text).map(f => `<span class="cmdfx">${f.text}</span>`).join('');
 }
 
+// Cỡ quân, cầu, thành và thẻ tính theo bề ngang một hàng và chiều cao cửa sổ, để khung nào cũng cân.
+function fitBoard() {
+  const W = window.innerWidth || 1200, H = window.innerHeight || 800;
+  const sw = Math.round(Math.max(104, Math.min(230, W * .135)));
+  const lane = Math.min((W - 2 * sw - 24) / SLOTS, H * .3);
+  const ch = Math.round(H * .27), top = Math.round(H * .055), sh = Math.round(H * .075);
+  const rh = Math.floor((H - top - sh - ch * .87 - 42) / 2);
+  const uh = Math.floor(Math.min(lane * .74, rh - 40));
+  const k = Math.max(1.25, Math.min(3.5, Math.round(Math.min(lane / 74, H / 290) * 4) / 4));
+  const n = Math.max(1, state.p ? state.p.hand.length : 5), pw = Math.floor(Math.min(H * .115, sw * .62));
+  const cw = Math.floor(Math.min(ch * .72, 190)), room = W - 2 * sw - 10;
+  const hg = Math.floor(Math.min(6, n > 1 ? (room - n * cw) / (n - 1) : 6)), ah = Math.floor(Math.min(ch * .56, cw - 14));
+  const set = (a, v) => document.body.style.setProperty(a, v), px = (a, v) => set(a, Math.round(v) + 'px');
+  set('--k', k); px('--sw', sw); px('--lw', lane * SLOTS); px('--top', top); px('--sh', sh); px('--rh', rh); px('--uh', uh); px('--ch', ch);
+  px('--pw', pw); px('--dw', Math.min(sw * .66, H * .14)); px('--cs', Math.min(sw * .72, H * .15)); px('--cw', cw); px('--ah', ah); px('--hg', hg); px('--or', Math.max(24, Math.min(34, cw * .22)));
+  px('--dr', Math.min(sw - 24, H * .18)); px('--ef', sw < 130 ? 12 : sw < 170 ? 14 : 17); px('--sf', lane < 130 ? 12 : lane < 170 ? 14 : 16); px('--nf', lane < 130 ? 10 : lane < 170 ? 11 : 12.5);
+  document.body.classList.toggle('hep', W < 1100);
+  // cảnh trại quân: đối xứng qua tâm sân
+  const m = (W - lane * SLOTS) / 2 - 14 * k, mid = top + rh + sh / 2, key = [W, H, k].join();
+  if (key === canhKey) return;
+  canhKey = key;
+  const put = [];
+  // x tính theo bề rộng lề, y là chân của vật
+  const add = (img, w, h, right, fx, y, max = 1e4) => { const z = Math.min(k * .8, m * .62 / w), ww = w * z, hh = h * z; if (hh <= max) put.push([img, ww, hh, (right ? W - m * fx : m * fx) - ww / 2, y - hh]); };
+  const cs = Math.min(sw * .72, H * .15), eb = 58 + pw * 1.38 + 14, pt = H - cs - 96, dr = Math.min(sw - 24, H * .18), up = mid - sh * .75, dn = mid + Math.min(sw * .66, H * .14) * .56 + 14;
+  add('thong', 44, 56, 0, .26, dn + (pt - dn) * .72, pt - dn); add('gia', 44, 42, 0, .72, dn + (pt - dn) * .98, pt - dn);
+  add('thong', 44, 56, 1, .28, mid - dr / 2 - 6, mid - dr / 2 - cs - 70); add('den', 22, 36, 1, .84, mid - dr / 2 - 4, mid - dr / 2 - cs - 70);
+  add('den', 22, 36, 1, .84, H - 40); add('thong', 44, 56, 1, .86, H - pw * 1.7, H - pw * 1.7 - mid - dr / 2 - 90);
+  document.getElementById('canh').innerHTML = put.map(a => `<i style="background-image:var(--${a[0]});width:${a[1]}px;height:${a[2]}px;left:${a[3]}px;top:${a[4]}px"></i>`).join('');
+}
+let canhKey = '';
+// Khai trận: người chơi kéo (hoặc bấm) bộ bài để rút 5 lá đầu; không làm gì thì tự chia sau 4 giây.
+function dealOpening() {
+  if (!window.matchMedia) return;
+  const pick = document.getElementById('pickOverlay'), gen = state.gen, old = document.getElementById('khai');
+  if (old) old.remove();
+  pick.style.display = 'none';
+  const el = document.createElement('div');
+  el.id = 'khai';
+  el.innerHTML = '<b>KHAI TRẬN</b><span>Kéo bộ bài để rút 5 lá đầu</span>';
+  document.body.appendChild(el);
+  document.body.classList.add('khai', 'cho');
+  const deck = document.getElementById('zDeck');
+  let going = false, done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    deck.removeEventListener('pointerdown', go);
+    document.body.classList.remove('khai', 'cho');
+    el.remove();
+    document.querySelectorAll('.bay').forEach(x => x.remove());
+    if (state.gen === gen && state.picks) pick.style.display = 'flex';
+  };
+  const fly = (from, target, face) => {
+    const a = from.getBoundingClientRect(), b = target.getBoundingClientRect(), c = document.createElement('i');
+    c.className = 'fd bay';
+    c.style.cssText = `width:${a.width}px;height:${a.height}px;left:${a.left}px;top:${a.top}px`;
+    document.body.appendChild(c);
+    SFX.draw();
+    c.animate([{ transform: 'none' }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top + b.height / 2 - a.top - a.height / 2}px) scale(${b.width / a.width}) rotate(${face ? -6 : 4}deg)` }], { duration: 330, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+    setTimeout(() => {
+      c.remove();
+      target.style.opacity = 1;
+      if (face) target.animate([{ rotate: 'y 90deg', filter: 'brightness(2.4)' }, { rotate: 'y 0deg', filter: 'none' }], { duration: 220 });
+    }, 330);
+  };
+  const go = async () => {
+    if (done) return;
+    if (going) { finish(); return; } // bấm lần nữa để bỏ qua
+    going = true;
+    document.body.classList.remove('cho');
+    el.querySelector('span').textContent = 'Bấm lần nữa để bỏ qua';
+    const mine = [...document.querySelectorAll('#hand .card')], foe = [...document.querySelectorAll('#eHand .fd')], ed = document.querySelector('.edeck .fd');
+    for (let i = 0; i < Math.max(mine.length, foe.length) && !done; i++) {
+      if (mine[i]) fly(document.querySelector('#zDeckFx .fd') || deck, mine[i], true);
+      await sleep(120);
+      if (foe[i] && !done) fly(ed, foe[i], false);
+      await sleep(120);
+    }
+    await sleep(650);
+    finish();
+  };
+  const timer = setTimeout(() => { if (!going) go(); }, 4000);
+  el.addEventListener('pointerdown', go);
+  deck.addEventListener('pointerdown', go);
+}
+if (window.addEventListener) window.addEventListener('resize', () => fitBoard());
+let laneKey = '', lineKey = '', flagSeen = [];
+function drawLanes() {
+  const k = Array.from({ length: SLOTS }, (_, i) => terrAt(i) || '').join();
+  if (k !== laneKey) { laneKey = k; document.getElementById('laneBg').innerHTML = k.split(',').map(t => `<i class="${t}"></i>`).join(''); }
+  const fk = state.flags.map(f => f || 'n').join() + state.gen + k;
+  if (fk === lineKey) return;
+  lineKey = fk;
+  document.getElementById('lineBar').innerHTML = state.flags.map((f, i) => `<div class="br" title="Cầu ${i + 1}: ${f === 'p' ? 'của bạn' : f === 'e' ? 'của địch' : 'chưa ai giữ'}"><i class="cau"></i>${terrAt(i) ? `<b class="tn">${TERRAIN[terrAt(i)].chip}</b>` : ""}<i class="co ${f || 'n'} ${f && flagSeen[i] !== f ? 'moi' : ''}"></i></div>`).join('');
+  flagSeen = state.flags.slice();
+}
+const TERR_ART = { hill: 'img/card-hill.png', forest: 'img/card-forest.png', swamp: 'img/card-swamp.png' };
+// Ô địa thế: lá đang có hiệu lực nằm ở đây; trống thì chờ thẻ mới
+function drawTerrSlot() {
+  const el = document.getElementById('diaThe'), lane = Object.keys(state.terrain)[0], t = lane !== undefined && state.terrain[lane];
+  const sel = state.selected !== null && state.p.hand[state.selected], picking = !!sel && sel.spell === 'terr' && state.active === 'p';
+  el.className = (state.terrCard ? state.terrCard.side : '') + (picking ? ' sang' : '');
+  el.innerHTML = t && !picking ? `<span class="hinh" style="background-image:url('${TERR_ART[t]}')"></span><span class="hang">Hàng ${+lane + 1}</span><span class="ten">${TERRAIN[t].name}</span>`
+    : `<span class="hinh">${picking ? '↦' : '地'}</span><span class="ten">${picking ? 'Chọn 1 hàng' : 'Địa thế'}</span>`;
+  el.title = t ? `${TERRAIN[t].name}: ${TERRAIN[t].text}` : 'Ô địa thế: đánh thẻ địa thế rồi chọn hàng, lá bài sẽ nằm ở đây. Cả sân chỉ có 1 địa thế.';
+}
+function castleHtml(side, hp, max) {
+  const n = flagsOf(side);
+  return `<span class="cst ${side}"></span><span class="lhp"><i style="width:${pct(hp, max)}%"></i><b class="num">${Math.max(0, hp)}/${max}</b></span><span class="cc ${n >= FLAG_NEED ? 'on' : ''}" title="Giữ từ ${FLAG_NEED} cầu: đầu lượt thành đối phương mất ${FLAG_DMG} máu">${Array.from({ length: SLOTS }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}<em>${n}/${FLAG_NEED} cầu</em></span>`;
+}
 function forecastHtml(f) {
   if (!f) return '';
   return `Nếu kết thúc lượt: lãnh chúa địch <b class="fe">−${f.eDmg}</b> · lãnh chúa ta <b class="fp">−${f.pDmg}</b> · địch mất ${f.eDie.size} tướng · ta mất ${f.pDie.size} tướng`;
@@ -3627,12 +3966,15 @@ function render() {
   fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && ATK_ART[u.name]) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
   liveAtk = liveAtk.filter(a => nowT - a.start < ATK_MS);
 
+  fitBoard();
   const p = state.p, e = state.e;
   const eOrb = document.getElementById('eOrb'), pOrb = document.getElementById('pOrb');
   eOrb.style.setProperty('--p', pct(e.hp, e.maxHp));
   pOrb.style.setProperty('--p', pct(p.hp, START_HP));
-  eOrb.innerHTML = `<span class="emo">🏯</span><span class="num">${Math.max(0, e.hp)}/${e.maxHp}</span>${cmdFx('e')}`;
-  pOrb.innerHTML = `<span class="emo">🎌</span><span class="num">${Math.max(0, p.hp)}/${START_HP}</span>${cmdFx('p')}`;
+  eOrb.innerHTML = castleHtml('e', e.hp, e.maxHp) + cmdFx('e');
+  pOrb.innerHTML = castleHtml('p', p.hp, START_HP) + cmdFx('p');
+  drawLanes();
+  drawTerrSlot();
   if (fxNow.some(f => f.i === -1)) shakeApp();
 
   document.getElementById('turnInfo').textContent = state.over ? 'Trận đấu kết thúc'
@@ -3652,11 +3994,10 @@ function render() {
     hint.style.display = 'none';
   }
 
-  document.getElementById('energy').textContent =
-    '◆'.repeat(p.energy) + '◇'.repeat(Math.max(0, p.maxEnergy - p.energy)) + '  ' + p.energy + '/' + p.maxEnergy;
-  document.getElementById('eInfo').textContent = `${e.hand.length} thẻ trên tay · ${e.deck.length} trong bộ bài`;
+  document.getElementById('energy').textContent = '◆'.repeat(p.energy) + '◇'.repeat(Math.max(0, p.maxEnergy - p.energy)) + ' ' + p.energy + '/' + p.maxEnergy;
+  document.getElementById('eInfo').textContent = `Địch ${e.deck.length}`;
   const qq = QUESTS.find(q => !(state.done || {})[q.unit] && p.field.some(x => x && x.name === q.unit));
-  document.getElementById('pInfo').textContent = `${p.hand.length} thẻ trên tay · ${p.deck.length} trong bộ bài · mộ ${p.grave.length}` + (qq ? ` · Nhiệm vụ ${qq.unit}: ${qq.goal} (${Math.min(qq.count(p.field.find(x => x && x.name === qq.unit)), qq.need)}/${qq.need})` : '');
+  document.getElementById('pInfo').textContent = (qq ? `★ ${qq.unit}: ${qq.goal} (${Math.min(qq.count(p.field.find(x => x && x.name === qq.unit)), qq.need)}/${qq.need})` : '');
 
   const placing = state.active === 'p' && state.selected !== null && !state.over;
   document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, placing && isLaneCard(p.hand[state.selected]) && p.hand[state.selected].spell === 'terr')).join('');
@@ -3673,11 +4014,14 @@ function render() {
   if (tip && state.moveFrom == null) document.getElementById('moveInfo').textContent = 'Mẹo: bấm tướng của bạn rồi bấm ô khác để dời (tốn 1 ◆), né đòn hoặc chặn địch';
   document.getElementById('pField').innerHTML = p.field.map((u, i) => slotHtml(u, 'p', i, (placing && (isLaneCard(p.hand[state.selected]) ? p.hand[state.selected].spell === 'terr' || !p.traps[i] : !u || p.field.every(Boolean))) || (state.equipPick != null && canEquip(u, state.p.hand[state.equipPick])))).join('');
   document.getElementById('hand').innerHTML = p.hand.map((c, i) => cardHtml(c, i)).join('');
+  document.querySelectorAll('#hand .card').forEach((el, i) => { const n = p.hand.length; el.style.setProperty('--i', i); el.style.setProperty('--n', n); el.style.setProperty('--d', Math.abs(i - (n - 1) / 2)); });
+  document.getElementById('hint').classList.toggle('an', !(state.turn === 1 || tutorialStep()));
   document.querySelectorAll('#hand .card .art').forEach(a => a.insertAdjacentHTML('beforeend', '<button type="button" class="ibtn" title="Xem chi tiết (hoặc bấm chuột phải vào lá)">i</button>'));
 
   document.getElementById('zDeckN').textContent = p.deck.length;
   document.getElementById('zDeckFx').innerHTML = Array.from({ length: Math.min(3, p.deck.length) }, (_, i) => `<i class="fd" style="--i:${i}"></i>`).join('');
-  document.getElementById('eHand').innerHTML = Array.from({ length: Math.min(8, e.hand.length) }, () => '<i class="fd mini"></i>').join('');
+  document.getElementById('eHand').innerHTML = Array.from({ length: Math.min(8, e.hand.length) }, (_, i) => `<i class="fd mini" style="--i:${i}"></i>`).join('');
+  document.getElementById('eHand').style.setProperty('--n', Math.min(8, e.hand.length));
   document.getElementById('zGraveN').textContent = p.grave.length;
   document.getElementById('tDeck').innerHTML = `Còn <b>${p.deck.length}</b> lá trong bộ bài.<br>Hết bài khi cần rút là thua.`;
   document.getElementById('tGrave').innerHTML = p.grave.length ? `<b>${p.grave.length}</b> lá trong mộ:<br>` + p.grave.map(c => c.name).join('<br>') : 'Mộ đang trống.';
@@ -3687,9 +4031,11 @@ function render() {
   cb.title = cm ? cm.desc : '';
   cb.disabled = !cm || !p.cmdReady || p.cmdUsed || state.active !== 'p' || state.over || p.energy < cm.cost;
   document.getElementById('endBtn').disabled = state.active !== 'p' || state.over;
+  document.getElementById('endBtn').innerHTML = `<small>Lượt ${state.turn}</small>${state.active === 'e' ? 'Địch đánh' : 'Kết thúc'}`;
   const sb = document.getElementById('swapBtn');
   const sp = state.p;
   sb.disabled = state.active !== 'p' || state.over || !!sp.swapUsed || state.turn !== 1 || sp.energy < 1 || !sp.deck.length || !sp.hand.length || state.pendingDiscard > 0;
+  sb.style.display = state.turn === 1 && !sp.swapUsed ? '' : 'none';
   sb.classList.toggle('on', !!state.swapMode);
   sb.textContent = state.swapMode ? 'Chọn lá để bỏ (bấm lại để hủy)' : sp.swapUsed ? 'Đã đổi bài' : state.turn !== 1 ? 'Đổi lá chỉ có ở lượt đầu' : 'Đổi 1 lá (lượt đầu, 1 lần cả trận)';
   document.getElementById('log').innerHTML = state.logs.map(l => `<div class="l ${l.c}">${l.m}</div>`).join('');
@@ -3766,6 +4112,10 @@ document.getElementById('stageList').addEventListener('click', ev => {
   hideAll();
   startStage(+b.dataset.n);
 });
+document.getElementById('diaThe').addEventListener('click', () => { if (state.terrCard) showUnitInfo(state.terrCard.card); });
+document.getElementById('logBtn').addEventListener('click', () => document.body.classList.toggle('xemlog'));
+document.getElementById('helpTip').addEventListener('click', () => { document.getElementById('luat').style.display = 'flex'; });
+document.getElementById('luat').addEventListener('click', ev => { if (ev.target.id === 'luat' || ev.target.closest('[data-dong]')) document.getElementById('luat').style.display = 'none'; });
 document.getElementById('unitInfo').addEventListener('click', ev => {
   if (ev.target.id === 'unitInfo' || ev.target.closest('[data-close-info]')) closeUnitInfo();
 });
@@ -4190,6 +4540,6 @@ applySkins();
 buildAch();
 
 </script>
-<div style="position:fixed;bottom:2px;left:0;right:0;text-align:center;font-size:11px;opacity:.55;color:#d8cfb8;pointer-events:none;z-index:99">Hiệu ứng pixel: pixelfx (MIT), dựa trên Sprite Fusion VFX của Hugo Duprez (MIT).</div>
+
 </body>
 </html>
