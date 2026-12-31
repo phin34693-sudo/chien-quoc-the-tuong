@@ -1174,6 +1174,27 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 .skanh{display:block;width:192px;max-width:100%;aspect-ratio:192/152;margin:0 auto;background-size:400% 100%;background-position:0 0;image-rendering:pixelated}
 .cho.sk:hover .skanh,.cho.sk:focus-within .skanh{animation:atkVe 1.3s step-end infinite}
 #shopList .cholist:has(.sk){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+
+body:is(.bf-dao,.bf-phong,.bf-sen) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 26s linear infinite}
+body.bf-phong .lanes::after{animation-duration:20s}
+body.bf-sen .lanes::after{animation:hoaRoi 60s linear infinite reverse,domDom 3.4s ease-in-out infinite alternate}
+body:is(.bf-dao,.bf-phong,.bf-sen) #troi{opacity:.38}
+body:is(.bf-dao,.bf-phong,.bf-sen) .arena #laneBg{filter:none!important}
+@keyframes hoaRoi{to{transform:translate3d(576px,576px,0)}}
+@keyframes domDom{from{opacity:.25}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){body:is(.bf-dao,.bf-phong,.bf-sen) .lanes::after{animation:none}}
+body.bf-dao,.sw.bf-dao{--dat:url('img/san-dat-dao.png');--hang:url('img/san-hang-dao.png');--suoi:url('img/san-suoi-dao.png')}
+body.bf-dao{--thong:url('img/san-cay-dao.png')}body.bf-dao #app{background:#15110e}body.bf-dao .lanes::after{background-image:url('img/san-roi-dao.png')}
+body.bf-phong,.sw.bf-phong{--dat:url('img/san-dat-phong.png');--hang:url('img/san-hang-phong.png');--suoi:url('img/san-suoi-phong.png')}
+body.bf-phong{--thong:url('img/san-cay-phong.png')}body.bf-phong #app{background:#15110e}body.bf-phong .lanes::after{background-image:url('img/san-roi-phong.png')}
+body.bf-sen,.sw.bf-sen{--dat:url('img/san-dat-sen.png');--hang:url('img/san-hang-sen.png');--suoi:url('img/san-suoi-sen.png')}
+body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#15110e}body.bf-sen .lanes::after{background-image:url('img/san-roi-sen.png')}
+:is(body.cb-hoadao .fd:not(.sw .fd),.sw.cb-hoadao .fd){background:url('img/lung-dao.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-hoadao .fd:not(.sw .fd),.sw.cb-hoadao .fd)::after{display:none}
+:is(body.cb-laphong .fd:not(.sw .fd),.sw.cb-laphong .fd){background:url('img/lung-phong.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-laphong .fd:not(.sw .fd),.sw.cb-laphong .fd)::after{display:none}
+:is(body.cb-hoasen .fd:not(.sw .fd),.sw.cb-hoasen .fd){background:url('img/lung-sen.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-hoasen .fd:not(.sw .fd),.sw.cb-hoasen .fd)::after{display:none}
+:is(body.cb-truc .fd:not(.sw .fd),.sw.cb-truc .fd){background:url('img/lung-truc.png') center/100% 100% no-repeat!important;border-color:#e8c86a;image-rendering:auto}:is(body.cb-truc .fd:not(.sw .fd),.sw.cb-truc .fd)::after{display:none}
+:is(body.cb-tudang .fd:not(.sw .fd),.sw.cb-tudang .fd){background:url('img/lung-dang.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-tudang .fd:not(.sw .fd),.sw.cb-tudang .fd)::after{display:none}
+:is(body.cb-cachep .fd:not(.sw .fd),.sw.cb-cachep .fd){background:url('img/lung-ca.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-cachep .fd:not(.sw .fd),.sw.cb-cachep .fd)::after{display:none}
 </style>
 </head>
 <body>
@@ -6255,10 +6276,19 @@ const SHOP_ITEMS = [
   { id: 'bf_night', kind: 'bf', cls: 'bf-night', name: 'Đêm Kyoto', cost: 40, desc: 'Sàn đấu xanh đêm' },
   { id: 'bf_snow', kind: 'bf', cls: 'bf-snow', name: 'Tuyết Echigo', cost: 60, desc: 'Sàn đấu phủ tuyết' },
   { id: 'bf_ember', kind: 'bf', cls: 'bf-ember', name: 'Lửa Honnō-ji', cost: 80, desc: 'Sàn đấu rực lửa' },
+  { id: 'bf_dao', kind: 'bf', cls: 'bf-dao', name: 'Vườn anh đào', cost: 100, desc: 'Cỏ non, cánh hoa rơi' },
+  { id: 'bf_phong', kind: 'bf', cls: 'bf-phong', name: 'Rừng lá phong', cost: 100, desc: 'Đất thu, lá đỏ bay' },
+  { id: 'bf_sen', kind: 'bf', cls: 'bf-sen', name: 'Đầm sen trúc', cost: 100, desc: 'Mặt nước, sen nở, đom đóm' },
   { id: 'cb_def', kind: 'cb', cls: null, name: 'Mặt sau gốc', cost: 0, desc: 'Sọc nâu viền vàng' },
   { id: 'cb_wave', kind: 'cb', cls: 'cb-wave', name: 'Sóng biển', cost: 40, desc: 'Vảy sóng xanh kiểu Nhật' },
   { id: 'cb_hemp', kind: 'cb', cls: 'cb-hemp', name: 'Lưới đỏ son', cost: 60, desc: 'Ô trám trên nền đỏ' },
   { id: 'cb_night', kind: 'cb', cls: 'cb-night', name: 'Trăng đêm', cost: 90, desc: 'Trăng vàng trên nền chàm' },
+  { id: 'cb_hoadao', kind: 'cb', cls: 'cb-hoadao', name: 'Anh đào dưới trăng', cost: 70, desc: 'Cành hoa vắt ngang trăng rằm' },
+  { id: 'cb_laphong', kind: 'cb', cls: 'cb-laphong', name: 'Lá phong đỏ', cost: 70, desc: 'Lá thu trên dòng vàng' },
+  { id: 'cb_hoasen', kind: 'cb', cls: 'cb-hoasen', name: 'Sen nở', cost: 80, desc: 'Đóa sen giữa đầm khuya' },
+  { id: 'cb_truc', kind: 'cb', cls: 'cb-truc', name: 'Rừng trúc', cost: 70, desc: 'Trúc xanh trong sương' },
+  { id: 'cb_tudang', kind: 'cb', cls: 'cb-tudang', name: 'Tử đằng', cost: 80, desc: 'Giàn hoa tím dưới trăng non' },
+  { id: 'cb_cachep', kind: 'cb', cls: 'cb-cachep', name: 'Đôi cá chép', cost: 90, desc: 'Hai con cá chép lượn vòng' },
   { id: 'cb_tokugawa', kind: 'cb', cls: 'cb-tokugawa', name: 'Ieyasu trấn thành', cost: 40, desc: 'Lam và bạc', who: 'Tokugawa Ieyasu', c: ['#24406e', '#0d1730', '#a9c8f5'] },
   { id: 'cb_takeda', kind: 'cb', cls: 'cb-takeda', name: 'Shingen cầm quạt', cost: 40, desc: 'Đỏ sơn mài', who: 'Takeda Shingen', c: ['#7a1f1c', '#2a0a0c', '#ffb36b'] },
   { id: 'cb_uesugi', kind: 'cb', cls: 'cb-uesugi', name: 'Kenshin giữa tuyết', cost: 40, desc: 'Trắng băng', who: 'Uesugi Kenshin', c: ['#6f8fb5', '#1c2a44', '#e8f4ff'] },
