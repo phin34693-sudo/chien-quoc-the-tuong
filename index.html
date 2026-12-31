@@ -551,6 +551,10 @@ button.stbtn:hover{background:#e0b35a;color:#1a1208}
 .dropwarn{display:inline-block;padding:4px 14px;border-radius:10px;background:#a3241c;color:#fff;font-size:15px}
 body.discarding #hand .card{border-color:#ff5a4a!important;animation:dropPulse 1s ease-in-out infinite alternate}
 @keyframes dropPulse{to{box-shadow:0 0 18px 3px #ff5a4a}}
+.card.star3{border-color:#ffd54a!important;animation:star3Glow 1.8s ease-in-out infinite alternate}
+.card.star3 .cname{color:#ffd54a}
+.unit.star3 .uname{color:#1a1208;background:linear-gradient(90deg,#ffd54a,#fff3b0,#ffd54a)}
+@keyframes star3Glow{from{box-shadow:0 0 4px #ffd54a}to{box-shadow:0 0 18px 2px #ffd54a}}
 .stbtn.wait{border-color:#9a93ad;background:#2b2640;color:#cfc8e6}
 body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-events:none}
 .card .art .terrart{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
@@ -834,7 +838,7 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
     <button class="ghost small closeX" id="closeUpBtn" aria-label="Đóng">✕</button>
     <h2>NÂNG CẤP THẺ</h2>
     <div id="upLine" style="text-align:left;font-size:20px;font-weight:700;margin:6px 0"></div>
-    <div class="note" style="margin-top:0">Cấp ★ thêm 1 HP (100 vàng), cấp ★★ thêm 1 công (250 vàng). Chỉ có tác dụng trong Chiến dịch.</div>
+    <div class="note" style="margin-top:0">Cấp ★ thêm 1 HP (100 vàng), cấp ★★ thêm 1 công (250 vàng). Một số tướng lên được ★★★ (500 vàng) để mạnh thêm kỹ năng. Chỉ có tác dụng trong Chiến dịch.</div>
     <div id="upList" style="max-height:55vh;overflow:auto;padding-right:4px"></div>
   </div>
 </div>
@@ -1969,8 +1973,20 @@ function fireCommander() {
 function bonusList() {
   try { return JSON.parse(localStorage.getItem('cq_bonus') || '[]') || []; } catch (e) { return []; }
 }
-const LV_COST = [100, 250];
-function cardLevel(name) { if (!wallet) loadWallet(); return Math.max(0, Math.min(2, Number((wallet.lv || {})[name]) || 0)); }
+const LV_COST = [100, 250, 500];
+// ★★★: nâng lần ba không cộng chỉ số mà cho kỹ năng thêm một nấc
+const STAR3 = {
+  'Tokugawa Ieyasu': { text: 'vào sân còn cho tướng ở ô cạnh Chắn', run: (s, i) => neighbours(s, i).forEach(x => { x.barrier = true; }) },
+  'Oda Nobunaga': { text: 'vào sân còn gây 2 sát thương cho lãnh chúa địch', run: s => faceHit(s, 2) },
+  'Takeda Shingen': { text: 'vào sân còn cho đồng minh khác +1 HP', run: (s, i, u) => buffAllies(s, u, true) },
+  'Hattori Hanzo': { text: 'đánh lãnh chúa địch thêm 1 sát thương khi vào sân', run: s => faceHit(s, 1) },
+  'Honda Tadakatsu': { text: 'vào sân có sẵn Chắn', run: (s, i, u) => { u.barrier = true; } },
+  'Thị vệ trung thành': { text: 'tướng ở ô cạnh còn được +1 công', run: (s, i) => neighbours(s, i).forEach(x => { x.atk += 1; }) },
+  'Đội tường thành': { text: 'lãnh chúa hồi thêm 2 HP', run: s => healLeader(s, 2) },
+  'Yamamoto Kansuke': { text: 'rút thêm 1 thẻ', run: s => draw(s) }
+};
+const upCost = name => (cardLevel(name) >= 2 && !STAR3[name]) ? undefined : LV_COST[cardLevel(name)];
+function cardLevel(name) { if (!wallet) loadWallet(); return Math.max(0, Math.min(STAR3[name] ? 3 : 2, Number((wallet.lv || {})[name]) || 0)); }
 function withLevel(c) {
   const lv = c.type === 'spell' || c.type === 'equip' ? 0 : cardLevel(c.name);
   return lv ? { ...c, lvl: lv, hp: c.hp + 1, atk: c.atk + (lv >= 2 ? 1 : 0) } : { ...c };
@@ -2700,6 +2716,11 @@ function onEnter(side, slot) {
       state.fx.push({ side: side === 'p' ? 'e' : 'p', i: -1, text: '-2', kind: 'dmg' });
       log(`${u.name}: ${u.skillName}, gây 2 sát thương cho lãnh chúa đối phương.`);
       break;
+  }
+  if (u.lvl >= 3 && STAR3[u.name]) {
+    STAR3[u.name].run(side, slot, u);
+    state.fx.push({ side, i: slot, kind: 'pow' });
+    log(`${u.name} ★★★: ${STAR3[u.name].text}.`);
   }
   cleanup();
 }
@@ -3481,7 +3502,7 @@ function slotHtml(u, side, i, target) {
     const wait = !k && side === 'p' && matesOf(u.name).find(m => state.p.hand.some(h => h.name === m.mate));
     const tag = k ? `<div class="bondtag ${k.near ? 'on' : ''}">⚭ ${k.name}</div>` : wait ? `<div class="bondtag wait">chờ ${wait.mate}</div>` : '';
     if (k && k.near) slotCls += ' linked';
-    inner = `<div class="unit ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
+    inner = `<div class="unit ${u.lvl >= 3 ? 'star3' : ''} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
       <div class="uname">${u.ascended ? '✦ ' + QUESTS.find(q => q.unit === u.name).title : u.name}${u.barrier ? ' 🛡' : ''}</div>${tag}
       <div class="uart">${atkArtHtml(u, side, i) || (u.img ? `<img src="${u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
@@ -3530,7 +3551,7 @@ function cardSides(c) {
     tasks.push({ label: 'Thăng thiên: ' + q.title, cond: q.goal[0].toUpperCase() + q.goal.slice(1), gain: q.gain, done: !!c.ascended, used, big: true,
       prog: mine && !c.ascended && !used ? [Math.min(q.count(c), q.need), q.need] : null });
   }
-  return { skill: (k < 0 ? d : d.slice(0, k)).trim(), tasks };
+  return { skill: (k < 0 ? d : d.slice(0, k)).trim() + (c.lvl >= 3 && STAR3[c.name] ? ' ★★★: ' + STAR3[c.name].text + '.' : ''), tasks };
 }
 function tasksHtml(tasks) {
   return tasks.map(t => `<div class="task ${t.big ? 'big' : ''} ${t.done ? 'done' : ''}">
@@ -3540,7 +3561,7 @@ function tasksHtml(tasks) {
 }
 function cardDescHtml(c) {
   const x = cardSides(c);
-  if (!x.tasks.length) return `<div class="cdesc">${c.desc}</div>`;
+  if (!x.tasks.length) return `<div class="cdesc">${x.skill}</div>`;
   return `<div class="cdesc two"><div class="side-skill"><h6>⚔ Kỹ năng</h6>${x.skill}</div><div class="side-task"><h6>★ Nhiệm vụ thăng quan</h6>${tasksHtml(x.tasks)}</div></div>`;
 }
 function cardHtml(c, i) {
@@ -3566,7 +3587,7 @@ function cardHtml(c, i) {
   const lineTag = c.line ? `<div class="kws line">Lối ${c.line}</div>` : '';
   const tribeTag = c.tribe ? `<div class="kws" style="color:#e0b35a">${c.tribe}${c.region ? ' · ' + c.region : ''}</div>` : '';
   const kws = (c.kw && c.kw.length) ? `<div class="kws">${c.kw.join(' · ')}</div>` : '';
-  return `<div class="card ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
+  return `<div class="card ${c.lvl >= 3 ? 'star3' : ''} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
     <div class="cost">${c.cost}</div>
     ${art}
     <div class="cname">${c.name}${c.lvl ? ' ' + '★'.repeat(c.lvl) : ''}</div>
@@ -4102,14 +4123,15 @@ function renderUp() {
   if (!wallet) loadWallet();
   document.getElementById('upLine').innerHTML = `Vàng: <b style="color:#e0b35a">${Number(wallet.gold) || 0}</b>`;
   const deck = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
-  const units = CARD_POOL.filter(c => c.type !== 'spell' && c.type !== 'equip').sort((a, b) => (deck[b.name] ? 1 : 0) - (deck[a.name] ? 1 : 0) || a.cost - b.cost);
+  const units = CARD_POOL.filter(c => c.type !== 'spell' && c.type !== 'equip').sort((a, b) => (STAR3[b.name] ? 1 : 0) - (STAR3[a.name] ? 1 : 0) || (deck[b.name] ? 1 : 0) - (deck[a.name] ? 1 : 0) || a.cost - b.cost);
   document.getElementById('upList').innerHTML = units.map(c => {
-    const lv = cardLevel(c.name), w = withLevel(c), cost = LV_COST[lv];
-    return `<div class="shop-row"><span style="flex:1"><b>${c.name}</b> <span style="color:#e0b35a">${'★'.repeat(lv)}</span><br><span class="note">Công ${w.atk} · HP ${w.hp}${deck[c.name] ? ' · trong bộ bài' : ''}</span></span><button class="ghost small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Tối đa' : 'Nâng · ' + cost + ' vàng'}</button></div>`;
+    const lv = cardLevel(c.name), w = withLevel(c), cost = upCost(c.name);
+    const s3 = STAR3[c.name] ? `<br><span class="note" style="color:${lv >= 3 ? '#ffd54a' : '#b9a878'}">★★★ ${STAR3[c.name].text}</span>` : '';
+    return `<div class="shop-row"><span style="flex:1"><b>${c.name}</b> <span style="color:#e0b35a">${'★'.repeat(lv)}</span><br><span class="note">Công ${w.atk} · HP ${w.hp}${deck[c.name] ? ' · trong bộ bài' : ''}</span>${s3}</span><button class="ghost small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Tối đa' : 'Nâng · ' + cost + ' vàng'}</button></div>`;
   }).join('');
 }
 function upClick(name) {
-  const lv = cardLevel(name), cost = LV_COST[lv];
+  const lv = cardLevel(name), cost = upCost(name);
   if (cost === undefined || wallet.gold < cost) return;
   wallet.gold -= cost; wallet.lv[name] = lv + 1;
   saveWallet(); SFX.equip(); renderUp();
