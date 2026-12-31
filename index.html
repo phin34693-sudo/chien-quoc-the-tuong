@@ -6219,7 +6219,8 @@ const SKIN = [
   { id: 'yuki-hoi', unit: 'Sanada Yukimura', name: 'Hỏa Tiết Ōsaka', desc: 'Áo hội mùa hè, khăn buộc trán', cost: 120, img: 'img/sk-yuki-hoi.png', atk: 'img/sk-yuki-hoi-atk.png' },
   { id: 'ken-tuyet', unit: 'Uesugi Kenshin', name: 'Tuyết Echigo', desc: 'Áo tuyết trắng, khăn choàng lông', cost: 120, img: 'img/sk-ken-tuyet.png', atk: 'img/sk-ken-tuyet-atk.png' },
   { id: 'masa-thuyen', unit: 'Date Masamune', name: 'Thuyền Trưởng Sendai', desc: 'Áo đi biển, mũ trăng vàng', cost: 120, img: 'img/sk-masa-thuyen.png', atk: 'img/sk-masa-thuyen-atk.png' },
-  { id: 'ake-dem', unit: 'Akechi Mitsuhide', name: 'Cát Cánh Dạ Hành', desc: 'Kimono tím hoa cát cánh, khăn che mặt', cost: 120, img: 'img/sk-ake-dem.png', atk: 'img/sk-ake-dem-atk.png' }
+  { id: 'ake-dem', unit: 'Akechi Mitsuhide', name: 'Cát Cánh Dạ Hành', desc: 'Kimono tím hoa cát cánh, khăn che mặt', cost: 120, img: 'img/sk-ake-dem.png', atk: 'img/sk-ake-dem-atk.png' },
+  { id: 'ieya-ung', unit: 'Tokugawa Ieyasu', name: 'Đại Ưng Săn Tuyết', desc: 'Áo lông đi săn, chim ưng trên tay', cost: 120, img: 'img/sk-ieya-ung.png', atk: 'img/sk-ieya-ung-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
