@@ -1101,6 +1101,7 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 #chuoi.on{animation:chuoiVao 1.5s both}
 @keyframes chuoiVao{0%{opacity:0;scale:2}12%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;translate:-50% -90%}}
 @media(prefers-reduced-motion:reduce){#chuoi.on{animation:none;opacity:1}}
+#noiCv{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none;image-rendering:pixelated;display:none}
 </style>
 </head>
 <body>
@@ -1200,6 +1201,7 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 <div id="banner" class="banner"></div>
 <div id="tin" aria-live="polite"></div>
 <div id="ratran" aria-hidden="true"></div>
+<canvas id="noiCv" aria-hidden="true"></canvas>
 <div id="chuoi" aria-hidden="true"></div>
 <div id="goiOv" class="ov"></div>
 <div id="pickOverlay" class="ov">
@@ -2310,7 +2312,7 @@ function goiLay(side, c, n, ten) {
   const goc = c;
   if (c) {
     s.deck.splice(s.deck.lastIndexOf(c), 1);
-    c = { ...c };
+    c = { ...c, nhomGoi: GOI[ten] ? GOI[ten][0] : '' };
     c.goi = Math.min(goiGiam(s), c.cost - 1); // luôn tốn ít nhất 1
     if (c.goi < 0) c.goi = 0;
     c.cost -= c.goi;
@@ -2324,16 +2326,159 @@ function goiLay(side, c, n, ten) {
   const con = xem.filter(x => x !== goc);
   if (con.length) { s.deck = s.deck.filter(x => !con.includes(x)); s.deck.unshift(...con); }
 }
-const goiHet = c => { if (c && c.goi !== undefined) { c.cost += c.goi; delete c.goi; } };
+const goiHet = c => { if (c && c.goi !== undefined) { c.cost += c.goi; delete c.goi; delete c.nhomGoi; } };
 // Đánh liền các lá vừa gọi: đếm chuỗi, từ lá nối thứ hai thì thành đối phương mất máu
 function noiChuoi(side, c) {
   if (c.goi === undefined) return;
-  const s = state[side];
+  const s = state[side], nhom = c.nhomGoi;
   s.energy += c.goi; // giá gốc bị trừ ngay sau đây
   goiHet(c);
   s.chuoi = (s.chuoi || 1) + 1;
   if (s.chuoi >= 3) { faceHit(side, 1); log(`${side === 'p' ? 'Bạn' : 'Địch'} nối chuỗi ${s.chuoi}: thành đối phương mất 1 máu.`); }
+  if (window.matchMedia) {
+    const n = s.chuoi, kieu = KIEU_NOI[nhom] || 'chem', dich = side === 'p' ? 'e' : 'p';
+    if (n >= 3) setTimeout(() => noiFx(kieu, document.querySelector('.cst.' + dich), Math.min(4, n - 1)), 260);
+    else if (!c.type) setTimeout(() => { const o = document.querySelectorAll('#' + side + 'Field .slot'), v = state[side].field.findIndex(x => x && x.name === c.name && x.sick); if (v >= 0) noiFx(kieu, o[v], 1); }, 60);
+  }
   if (side === 'p') hienChuoi(s.chuoi);
+}
+
+// ===== HIỆU ỨNG NỐI CHUỖI: vẽ pixel trên một tấm canvas nhỏ rồi phóng to =====
+const KIEU_NOI = { 'Đột kích': 'chem', 'Du kích': 'chem', 'Tử sĩ': 'chem', 'Danh tướng': 'chem', 'Lật kèo': 'chem', 'Đại quân': 'set', 'Mưu sĩ': 'set', 'Mai phục': 'set', 'Kế úp': 'set', 'Xạ thủ': 'no', 'Bào máu': 'no', 'Công trận': 'no', 'Sổ lương': 'an', 'Trấn thủ': 'an', 'Các vùng': 'an', 'Gánh hát': 'hoa' };
+// tối -> sáng
+const MAU_NOI = { chem: ['#5a0f1e', '#d8283c', '#ff9a5a', '#fff4d8'], set: ['#2a2380', '#4a7cff', '#9fe8ff', '#ffffff'], no: ['#3a1a16', '#d8401c', '#ffb02e', '#fff6c8'], an: ['#6b3a0c', '#e0952a', '#ffd95a', '#fffbe0'], hoa: ['#7a2450', '#e8659a', '#ffb3cf', '#fff0f6'] };
+const noiDs = [];
+let noiChay = 0;
+const bam = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+function noiFx(kieu, cho, cap) { // cho: phần tử bị đánh, cap: 1 nhỏ, 2 vừa, 3 lớn, 4 cực lớn
+  if (itChuyenDong() || !cho) return;
+  const r = cho.getBoundingClientRect(), k = innerWidth / 480;
+  if (!r.width) return;
+  noiDs.push({ kieu, cap, x: Math.round((r.left + r.width / 2) / k), y: Math.round((r.top + r.height * .55) / k), t0: performance.now(), dai: 620 + cap * 110, s: Math.random() * 99 });
+  if (kieu === 'chem') for (let i = 0; i < Math.min(3, cap); i++) { sfxNoise(.09, .09, 3200, i * .1); sfxSweep(1500, 260, .13, 'sawtooth', .035, i * .1); }
+  else if (kieu === 'set') { sfxNoise(.32 + cap * .06, .13, 1800); sfxSweep(1900, 70, .28, 'sawtooth', .05); }
+  else if (kieu === 'no') { sfxNoise(.4 + cap * .1, .15, 520); sfxSweep(150, 38, .45, 'sine', .11); }
+  else SFX.banner();
+  if (cap >= 3) document.getElementById('eField').parentElement.animate([{ translate: '0' }, { translate: `${cap * 2}px ${-cap}px` }, { translate: `${-cap * 2}px ${cap}px` }, { translate: `${cap}px 0` }, { translate: '0' }], { duration: 260, delay: 120 });
+  if (!noiChay) noiChay = requestAnimationFrame(noiVe);
+}
+function noiVe(bay) {
+  const cv = document.getElementById('noiCv'), W = 480, H = Math.round(480 * innerHeight / innerWidth);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext('2d');
+  g.clearRect(0, 0, W, H);
+  for (let i = noiDs.length - 1; i >= 0; i--) {
+    const f = noiDs[i], t = Math.max(0, (bay - f.t0) / f.dai);
+    if (t >= 1) { noiDs.splice(i, 1); continue; }
+    NOI_VE[f.kieu](g, f, t, MAU_NOI[f.kieu]);
+    tiaLua(g, f, t, MAU_NOI[f.kieu]);
+  }
+  cv.style.display = noiDs.length ? 'block' : 'none';
+  noiChay = noiDs.length ? requestAnimationFrame(noiVe) : 0;
+}
+const cham = (g, x, y, c, n = 1) => { g.fillStyle = c; g.fillRect(Math.round(x - n / 2), Math.round(y - n / 2), n, n); };
+function tiaLua(g, f, t, m) {
+  const n = 8 + f.cap * 9, bat = .16;
+  if (t < bat) return;
+  const q = (t - bat) / (1 - bat);
+  for (let i = 0; i < n; i++) {
+    const a = bam(i, f.s) * 6.283, v = (18 + bam(i, f.s + 3) * 34) * (.7 + f.cap * .3), doi = .45 + bam(i, f.s + 5) * .55;
+    if (q > doi) continue;
+    const e = 1 - (1 - q) * (1 - q), x = f.x + Math.cos(a) * v * e, y = f.y + Math.sin(a) * v * e * .8 + q * q * (f.kieu === 'hoa' ? 14 : 34);
+    cham(g, x + (f.kieu === 'hoa' ? Math.sin(q * 9 + i) * 4 : 0), y, m[q < doi * .35 ? 3 : q < doi * .7 ? 2 : 1], q < doi * .6 ? 2 : 1);
+  }
+}
+const NOI_VE = {
+  // nhát chém: lưỡi liềm quét từ đầu tới cuối, mép ngoài trắng nóng, đuôi mòn dần
+  chem(g, f, t, m) {
+    const nh = Math.min(5, f.cap + (f.cap > 2 ? 1 : 0)), R = 20 + f.cap * 9;
+    for (let k = 0; k < nh; k++) {
+      const p = t * (1 + nh * .22) - k * .16;
+      if (p <= 0 || p >= .8) continue;
+      const dau = Math.min(1, p / .16), duoi = Math.max(0, (p - .2) / .6), goc = [-.7, .75, -.05, 1.5, -1.25][k] + (bam(k, f.s) - .5) * .3, chieu = k % 2 ? -1 : 1;
+      for (let u = duoi; u < dau; u += .008) {
+        const day = Math.sin(Math.PI * u) * (3 + f.cap * 1.4) * (1 - duoi * .7), lx = (u - .5) * 2 * R * 1.35, ly = (1 - Math.pow((u - .5) * 2, 2)) * R * -.42 * chieu;
+        const cx = f.x + lx * Math.cos(goc) - ly * Math.sin(goc), cy = f.y + lx * Math.sin(goc) + ly * Math.cos(goc);
+        for (let d = 0; d < day; d++) {
+          const v = d / Math.max(1, day);
+          if (duoi > 0 && bam(Math.round(u * 60), d + k) < duoi * 1.1 * v + duoi * .2) continue;
+          cham(g, cx + Math.sin(goc) * d * -chieu, cy + Math.cos(goc) * d * chieu, m[v < .28 ? 3 : v < .55 ? 2 : v < .82 ? 1 : 0], 2);
+        }
+      }
+    }
+  },
+  // sét: đường gãy đổi dáng mỗi vài khung, có nhánh, chớp tròn ở chân
+  set(g, f, t, m) {
+    const tia = Math.min(4, f.cap);
+    for (let k = 0; k < tia; k++) {
+      const p = t * 1.35 - k * .13;
+      if (p < 0 || p > .62) continue;
+      if (p > .2 && Math.floor(p * 22) % 3 === 0) continue;
+      const hat = Math.floor(p * 16) + k * 40 + f.s, dx = k ? (bam(k, f.s) - .5) * 60 : 0, n = 12;
+      // đích ở sát mép trên thì sét phóng chéo từ phía sân, còn lại giáng thẳng từ trời
+      const gan = f.y < 80, x0 = f.x + dx - (gan ? 150 - k * 22 : (bam(k, 9) - .5) * 60), y0 = gan ? f.y + 70 - k * 46 : -6, X = f.x + dx, L = Math.hypot(X - x0, f.y - y0) || 1, px = -(f.y - y0) / L, py = (X - x0) / L;
+      let x = x0, y = y0;
+      for (let j = 1; j <= n; j++) {
+        const q = j / n, le = (bam(hat, j) - .5) * 20 * Math.sin(Math.PI * q), nx = x0 + (X - x0) * q + px * le, ny = y0 + (f.y - y0) * q + py * le;
+        duong(g, x, y, nx, ny, m, p < .3 ? 5 : 3);
+        if (bam(hat, j + 50) < .34) { const r = (bam(hat, j + 70) - .5) * 44; duong(g, nx, ny, nx + (X - x0) / n * 1.4 + px * r, ny + (f.y - y0) / n * 1.4 + py * r, m, 2); }
+        x = nx; y = ny;
+      }
+      dia(g, f.x + dx, f.y, (1 - p / .62) * (9 + f.cap * 4), m, .5, hat);
+    }
+  },
+  // nổ: quả cầu lửa sáng ra khói, viền rách theo nhiễu, vòng ép không khí
+  no(g, f, t, m) {
+    const n = [1, 2, 4, 6][f.cap - 1];
+    for (let k = 0; k < n; k++) {
+      const p = t * 1.5 - k * .11;
+      if (p <= 0 || p >= 1) continue;
+      const a = k * 2.4 + f.s, xa = k ? 12 + f.cap * 5 : 0, R = (k ? 9 : 14) + f.cap * 4;
+      quaNo(g, f.x + Math.cos(a) * xa, f.y + Math.sin(a) * xa * .7, R * (1 - Math.pow(1 - p, 3)), p, m, k + f.s);
+    }
+    vong(g, f.x, f.y, (22 + f.cap * 14) * (1 - Math.pow(1 - t, 2)), .5, m[2], t);
+  },
+  // gia huy: ba vòng vàng nở ra và cột sáng
+  an(g, f, t, m) {
+    const hc = Math.sin(Math.PI * Math.min(1, t * 1.15)), wc = Math.round((4 + f.cap * 3) * hc);
+    for (let y = 0; y < f.y + 8; y++) for (let x = -wc; x <= wc; x++) {
+      const v = Math.abs(x) / (wc + 1);
+      if (((x + y) & 1) && v > .35 || bam(Math.floor(y / 3 - t * 60), x) < v * .7) continue;
+      cham(g, f.x + x, y, m[v < .25 ? 3 : v < .6 ? 2 : 1]);
+    }
+    for (let k = 0; k < Math.min(4, f.cap + 1); k++) { const p = t * 1.4 - k * .16; if (p > 0 && p < 1) vong(g, f.x, f.y + 6, (14 + f.cap * 13) * (1 - Math.pow(1 - p, 2)), .42, m[p < .5 ? 3 : 2], p); }
+  },
+  // hoa: cánh hoa xoáy vào rồi bung ra
+  hoa(g, f, t, m) {
+    const n = 26 + f.cap * 22;
+    for (let i = 0; i < n; i++) {
+      const tr = bam(i, f.s) * .25, p = (t - tr) / (1 - tr);
+      if (p <= 0 || p >= 1) continue;
+      const R = (12 + f.cap * 11) * (p < .4 ? 1.5 - p * 2.6 : .46 + (p - .4) * 1.9) * (.5 + bam(i, 2) * .7), a = i * 2.4 + p * 7, x = f.x + Math.cos(a) * R, y = f.y + Math.sin(a) * R * .75, c = m[p > .75 ? 1 : 2 + (i % 3 === 0 ? 1 : 0)];
+      cham(g, x, y, c, 2); if (Math.sin(p * 20 + i) > 0) cham(g, x + 2, y - 1, m[1], 1);
+    }
+    if (t < .45) dia(g, f.x, f.y, t * (30 + f.cap * 12), m, .75, 3);
+  }
+};
+function duong(g, x0, y0, x1, y1, m, w) {
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) | 0;
+  for (const [c, r] of w > 3 ? [[m[1], w], [m[2], 3], [m[3], 1]] : [[m[1], w], [m[3], 1]]) for (let i = 0; i <= n; i++) cham(g, x0 + (x1 - x0) * i / (n || 1), y0 + (y1 - y0) * i / (n || 1), c, r);
+}
+function dia(g, cx, cy, R, m, det, h) {
+  for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const d = Math.hypot(x, y * 1.5) / R; if (d < 1 && !(d > .6 && ((x | 0) + (y | 0)) & 1)) cham(g, cx + x, cy + y, m[d < .4 ? 3 : d < .72 ? 2 : 1]); }
+}
+function vong(g, cx, cy, R, det, c, t) {
+  const n = Math.ceil(R * 6.3);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283; if (t > .55 && bam(i >> 1, 7) < (t - .55) * 2) continue; cham(g, cx + Math.cos(a) * R, cy + Math.sin(a) * R * det, c, t < .4 ? 2 : 1); }
+}
+function quaNo(g, cx, cy, R, p, m, h) {
+  const r = Math.ceil(R);
+  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+    const nh = bam(Math.floor((x + 40) / 3), Math.floor((y + 40) / 3) + h) * .34, d = Math.hypot(x, y) / R + nh;
+    if (d > 1.05 || (p > .45 && d < (p - .45) * 1.9 + nh)) continue;
+    const nong = 1 - p * 1.15 - d * .55 + .28;
+    cham(g, cx + x, cy + y, m[nong > .62 ? 3 : nong > .36 ? 2 : nong > .1 ? 1 : 0]);
+  }
 }
 let chuoiHen = null;
 function hienChuoi(n) {
