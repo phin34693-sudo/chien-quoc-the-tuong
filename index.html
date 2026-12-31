@@ -1814,7 +1814,10 @@ const QUESTS = [
     buff: u => { u.atk += 3; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Quét')) u.kw = [...(u.kw || []), 'Quét']; } },
   { unit: 'Date Masamune', need: 2, goal: 'hạ 2 tướng địch', count: () => state.kills || 0,
     title: 'Rồng Phương Bắc', color: '#4fb4ff', art: 'img/asc-masamune.png', morph: 'img/morph-masamune.png', atkArt: 'img/asc-atk-masamune.png', gain: '+2 công, +2 HP · sét đánh mọi tướng địch 2 sát thương',
-    buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; state.e.field.forEach((x, i) => { if (x) { dmgUnit(x, 2); state.fx.push({ side: 'e', i, kind: 'pow' }); } }); cleanup(); } }
+    buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; state.e.field.forEach((x, i) => { if (x) { dmgUnit(x, 2); state.fx.push({ side: 'e', i, kind: 'pow' }); } }); cleanup(); } },
+  { unit: 'Toyotomi Hideyoshi', need: 3, goal: 'trụ qua 1 lượt địch, rồi có 3 vùng khác nhau trên sân', count: u => { const n = new Set(state.p.field.filter(x => x && x.region).map(x => x.region)).size; return u.stood ? n : Math.min(2, n); },
+    title: 'Thái Các Hoàng Kim', canh: 'sakai', color: '#ffd24a', art: 'img/asc-hideyoshi.png', morph: 'img/morph-hideyoshi.png', atkArt: 'img/asc-atk-hideyoshi.png', gain: '+2 công, +2 HP · gọi 2 Dân binh',
+    buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; let n = 0; for (let j = 0; j < SLOTS && n < 2; j++) if (!state.p.field[j]) { state.p.field[j] = militia(); n++; } } }
 ];
 function checkUnlock() {
   if (state.over) return;
@@ -5765,6 +5768,7 @@ const SHOP_ITEMS = [
   { id: 'cb_ascakechi', kind: 'cb', cls: 'cb-ascakechi', name: 'Akechi mắt tím', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Akechi Mitsuhide', c: ['#54278a', '#12061f', '#c07aff'] },
   { id: 'cb_ascyuki', kind: 'cb', cls: 'cb-ascyuki', name: 'Quỷ Đỏ Yukimura', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Sanada Yukimura', c: ['#a02414', '#1e0504', '#ffa040'] },
   { id: 'cb_ascmasa', kind: 'cb', cls: 'cb-ascmasa', name: 'Rồng Masamune', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Date Masamune', c: ['#1d3f8f', '#060c22', '#6cc8ff'] },
+  { id: 'cb_aschide', kind: 'cb', cls: 'cb-aschide', name: 'Thái Các Hideyoshi', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Toyotomi Hideyoshi', c: ['#b07a14', '#2a1404', '#ffe28a'] },
   { id: 'cb_asctoku', kind: 'cb', cls: 'cb-asctoku', name: 'Đại Ngự Sở Ieyasu', cost: 90, desc: 'Hiếm · hình thăng thiên', asc: 'Tokugawa Ieyasu', c: ['#b08a1e', '#1c1404', '#ffd54a'] },
   { id: 'fr_def', kind: 'fr', cls: null, name: 'Khung gốc', cost: 0, desc: 'Viền thẻ mặc định' },
   { id: 'fr_gold', kind: 'fr', cls: 'fr-gold', name: 'Khung vàng', cost: 30, desc: 'Viền thẻ ánh vàng' },
