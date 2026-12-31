@@ -358,6 +358,8 @@ body.cb-night .fd::after,body.cb-wave .fd::after,.sw.cb-night .fd::after,.sw.cb-
 .unit{position:relative}
 .uart{position:relative}
 .atkart{position:absolute;bottom:0;left:50%;height:118.75%;aspect-ratio:192/152;transform:translateX(-50%);background-size:400% 100%;image-rendering:pixelated;animation:atkStrip .8s step-end forwards;pointer-events:none}
+.atkart.ve{animation-name:atkVe}
+@keyframes atkVe{0%{background-position:0 0}5%{background-position:33.333% 0}25%{background-position:66.667% 0}66%,100%{background-position:100% 0}}
 @keyframes atkStrip{0%{background-position:0 0}23%{background-position:33.333% 0}33%{background-position:66.667% 0}58%,100%{background-position:100% 0}}
 .slot.moving .unit{border-color:#7fd4ff;box-shadow:0 0 16px #7fd4ff;transform:translateY(-4px)}
 .slot.intent{border-style:dashed;border-color:#ff6b5a;cursor:pointer}
@@ -4946,13 +4948,14 @@ function slotClick(i) {
 
 let fcNow = null;
 // Dải 4 khung đánh riêng của tướng (khung 192x152, chân trùng với hình đứng yên 128x128).
-const ATK_ART = { 'Tokugawa Ieyasu': 'img/atk-tokugawa.png', 'Takeda Shingen': 'img/atk-takeda.png', 'Oda Nobunaga': 'img/atk-oda.png' };
+const ATK_VE = ['Sanada Yukimura']; // dải vẽ riêng 4 dáng: đứng, lấy đà, đâm, thu về
+const ATK_ART = { 'Sanada Yukimura': 'img/atk-yukimura.png', 'Tokugawa Ieyasu': 'img/atk-tokugawa.png', 'Takeda Shingen': 'img/atk-takeda.png', 'Oda Nobunaga': 'img/atk-oda.png' };
 const ATK_MS = 800;
 let liveAtk = [];
 function atkArtHtml(u, side, i) {
   const a = liveAtk.find(x => x.side === side && x.i === i && x.name === u.name);
   const asc = u.ascended && QUESTS.find(q => q.unit === u.name);
-  return a ? `<div class="atkart" style="background-image:url(${asc ? asc.atkArt : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
+  return a ? `<div class="atkart ${!asc && ATK_VE.includes(u.name) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
 }
 function slotHtml(u, side, i, target) {
   const fx = fxNow.filter(f => f.side === side && f.i === i);
@@ -5223,7 +5226,7 @@ function render() {
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
-  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && ATK_ART[u.name]) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
+  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
   liveAtk = liveAtk.filter(a => nowT - a.start < ATK_MS);
 
   fitBoard();
