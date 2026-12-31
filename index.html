@@ -6244,7 +6244,7 @@ const SKIN = [
   { id: 'ieya-ung', unit: 'Tokugawa Ieyasu', name: 'Đại Ưng Săn Tuyết', desc: 'Áo lông đi săn, chim ưng trên tay', cost: 120, img: 'img/sk-ieya-ung.png', atk: 'img/sk-ieya-ung-atk.png' },
   { id: 'hide-tra', unit: 'Toyotomi Hideyoshi', name: 'Trà Thất Hoàng Kim', desc: 'Áo trà sư dát vàng, quạt lớn', cost: 120, img: 'img/sk-hide-tra.png', atk: 'img/sk-hide-tra-atk.png' },
   { id: 'shin-tang', unit: 'Takeda Shingen', name: 'Cao Tăng Núi Kai', desc: 'Áo cà sa đỏ, tràng hạt gỗ, quạt sắt', cost: 120, img: 'img/sk-shin-tang.png', atk: 'img/sk-shin-tang-atk.png' },
-  { id: 'kiyo-ho', unit: 'Kato Kiyomasa', name: 'Bạch Hổ Kumamoto', desc: 'Áo lông hổ trắng, mũ bạc cao, thương chữ thập', cost: 120, img: 'img/sk-kiyo-ho.png', atk: 'img/sk-kiyo-ho-atk.png' }
+  { id: 'kiyo-ho', unit: 'Katō Kiyomasa', name: 'Bạch Hổ Kumamoto', desc: 'Áo lông hổ trắng, mũ bạc cao, thương chữ thập', cost: 120, img: 'img/sk-kiyo-ho.png', atk: 'img/sk-kiyo-ho-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
