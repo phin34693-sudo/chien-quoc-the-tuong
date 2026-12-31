@@ -1088,6 +1088,7 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 .asc-hero{animation:ascShake .35s 2.68s linear,ascTo .5s 1.16s cubic-bezier(.2,1.6,.4,1) both!important}
 @keyframes ascTo{from{scale:1}to{scale:1.26}}
 @media(prefers-reduced-motion:reduce){.unit.ascended .uart::before,.unit.ascended .uart::after,.asc-hero::before{animation-duration:0s,0s}}
+.dt-moi{position:absolute;left:6px;top:6px;z-index:2;padding:2px 7px;font-size:11px;font-weight:800;color:#1d1400;background:#ffd54a;border-radius:3px}
 </style>
 </head>
 <body>
@@ -1705,6 +1706,15 @@ const CARD_POOL = [
     desc:'Chọn 1 tướng của bạn: đưa về tay, giá giảm 1 năng lượng.', lore:'Lui một bước để ra trận lần nữa.' },
   { type:'spell', name:'Phân thân', cost:3, spell:'clone', line:'Cỗ máy', kw:[],
     desc:'Chọn 1 tướng của bạn: tạo bản sao 1 máu ở ô trống gần nhất, giữ nguyên công và kĩ năng.', lore:'Hai người giống hệt nhau, địch biết chém ai.' },
+  { name:'Xạ thủ Negoro', img:'img/bm-negoro.png', cost:2, atk:2, hp:2, skill:'snipe', skillName:'Ngắm kẻ yếu', arm:'C', region:'Kinai', kw:[],
+    desc:'Khi vào sân: gây 2 sát thương cho tướng địch ít máu nhất. Sân địch trống thì thành địch mất 1 máu.',
+    lore:'Tăng binh chùa Negoro nổi tiếng bắn súng chẳng kém gì tụng kinh.' },
+  { name:'Phu gánh lương', img:'img/bm-luong.png', cost:2, atk:2, hp:3, skill:'ration', skillName:'Chia lương', arm:'G', kw:[],
+    desc:'Khi vào sân: thành bạn hồi 1 máu cho mỗi quân bạn đang trên sân, tính cả quân này.',
+    lore:'Trận nào cũng thắng từ nồi cơm trước.' },
+  { name:'Võ sĩ thề máu', img:'img/bm-themau.png', cost:2, atk:3, hp:3, skill:'bloodoath', skillName:'Thề máu', arm:'G', region:'Kyūshū', kw:[],
+    desc:'Khi vào sân: thành bạn mất 1 máu, thành địch mất 2 máu.',
+    lore:'Cắt tay điểm chỉ rồi thì không còn đường lui.' },
   { name:'Lính ném đuốc', img:'img/bm-duoc.png', cost:1, atk:1, hp:2, skill:'torch', skillName:'Ném đuốc', arm:'C', line:'Bào máu', kw:[],
     desc:'Khi vào sân: thành địch Cháy 2. Đầu lượt của địch, thành mất máu bằng mức cháy, rồi lửa tắt bớt 1.',
     lore:'Một bó đuốc đủ làm cả kho rơm sáng rực.' },
@@ -2191,30 +2201,42 @@ const STARTER_DECKS = [
   { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
     cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Chūbu': 3, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 1, 'Yamamoto Kansuke': 2, 'Phục binh': 2, 'Dọn đồng': 1, 'Ashigaru tiên phong': 2, 'Lính Kyūshū': 2 } },
   { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
-    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 2, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Hattori Hanzo': 2, 'Phu mỏ Iwami': 2, 'Fūma Kotarō': 2, 'Thợ rèn Sakai': 2, 'Hố chông': 2, 'Khơi đầm': 2 } },
+    cards: { 'Sanada Yukimura': 2, 'Ashigaru tiên phong': 2, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Lính Kinai': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Phu mỏ Iwami': 2, 'Fūma Kotarō': 2, 'Thợ rèn Sakai': 2, 'Hố chông': 2, 'Khơi đầm': 2, 'Võ sĩ thề máu': 2 } },
   { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
-    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Lưới vây': 2, 'Khơi đầm': 2 } },
+    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Lưới vây': 2, 'Khơi đầm': 2, 'Xạ thủ Negoro': 3 } },
   { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
     cards: { 'Uesugi Kenshin': 2, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Miyamoto Musashi': 1, 'Honda Tadakatsu': 2, 'Hiệu lệnh': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2, 'Maeda Toshiie': 2, 'Mōri Motonari': 2, 'Không thành kế': 2, 'Trồng tre': 2, 'Gamō Ujisato': 2, 'Ukita Hideie': 1, 'Hachisuka Koroku': 1 } },
   { name: 'Du kích Iga', lead: 'Nhẫn giả Iga', plan: 'Dời quân · đánh bọc', cmd: 'charge', noEnemy: true, desc: 'Lối Du kích: dời quân để Khinh kỵ mạnh lên, Nhẫn giả tập hậu và Đội cờ lệnh bào máu lãnh chúa.',
     cards: { 'Khinh kỵ': 3, 'Nhẫn giả Iga': 3, 'Đội cờ lệnh': 3, 'Thần tốc': 2, 'Hattori Hanzo': 3, 'Kỵ binh xung phong': 3, 'Minamoto no Yoshitsune': 2, 'Shimazu Yoshihiro': 3, 'Ashigaru tiên phong': 2, 'Thám báo': 3, 'Date Masamune': 2, 'Dọn đồng': 1 } },
   { name: 'Công trận', lead: 'Sơn binh', plan: 'Địa thế · chiếm hàng', cmd: 'heal6', desc: 'Lối Công trận: biến hàng thành gò, đầm, tre rồi dùng lính quen địa hình ép địch.',
-    cards: { 'Sơn binh': 3, 'Thợ đắp lũy': 3, 'Thủy quân Murakami': 3, 'Đội công thành': 3, 'Kuki Yoshitaka': 3, 'Đắp gò': 3, 'Khơi đầm': 1, 'Kuroda Kanbei': 3, 'Honda Tadakatsu': 2, 'Đội tường thành': 2, 'Hattori Hanzo': 3, 'Katō Kiyomasa': 2 } },
+    cards: { 'Sơn binh': 3, 'Thợ đắp lũy': 3, 'Đội công thành': 3, 'Kuki Yoshitaka': 3, 'Đắp gò': 3, 'Khơi đầm': 1, 'Kuroda Kanbei': 3, 'Honda Tadakatsu': 2, 'Đội tường thành': 2, 'Katō Kiyomasa': 2, 'Phu gánh lương': 3, 'Tachibana Ginchiyo': 2, 'Kobayakawa Takakage': 1 } },
   { name: 'Thiên la địa võng', lead: 'Kunoichi', plan: 'Kế úp · phản đòn', cmd: 'draw2', desc: 'Lối Mai phục: giăng kế, mỗi kế sập thì Kunoichi mạnh lên và Quân sư đánh vào lãnh chúa.',
     cards: { 'Kunoichi': 3, 'Mật thám': 3, 'Quân sư mai phục': 3, 'Hố chông': 3, 'Phục binh': 3, 'Lưới vây': 2, 'Thám báo': 3, 'Hattori Hanzo': 3, 'Mochizuki Chiyome': 2, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Oda Nobunaga': 2 } },
   { name: 'Xạ thủ Saika', lead: 'Saika Magoichi', plan: 'Đánh xa · giữ gò cao', cmd: 'strike2', desc: 'Toàn quân đánh xa: chiếm Gò cao rồi bắn tỉa từ hàng khác. Mạnh trước Giáo, ngán Kỵ.',
-    cards: { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Oda Nobunaga': 2, 'Hattori Hanzo': 3, 'Takenaka Hanbei': 2, 'Mōri Motonari': 2, 'Thợ đắp lũy': 3, 'Đội tường thành': 2, 'Đắp gò': 2, 'Súng hỏa mai': 1, 'Hỏa thương': 1 } },
+    cards: { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Oda Nobunaga': 2, 'Takenaka Hanbei': 2, 'Mōri Motonari': 2, 'Thợ đắp lũy': 3, 'Đội tường thành': 2, 'Đắp gò': 2, 'Súng hỏa mai': 1, 'Hỏa thương': 1, 'Xạ thủ Negoro': 3 } },
   { name: 'Cùng đường tử chiến', lead: 'Yamanaka Shikanosuke', plan: 'Chờ thời · lật kèo', cmd: 'heal6', noEnemy: true, desc: 'Lối Lật kèo: thành còn nửa máu trở xuống thì cả đội mạnh hẳn lên. Biết lúc nào nên chịu đòn, lúc nào nên bung hết.',
-    cards: { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 2, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 2, 'Shimazu Yoshihiro': 3, 'Đội tường thành': 2, 'Kennyo': 2, 'Hattori Hanzo': 3 } },
+    cards: { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 2, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 2, 'Shimazu Yoshihiro': 3, 'Đội tường thành': 2, 'Kennyo': 2, 'Võ sĩ thề máu': 3 } },
   { name: 'Sổ lương Ishida', lead: 'Ishida Mitsunari', plan: 'Rút bài · trang bị rẻ', cmd: 'draw2', noEnemy: true, desc: 'Cỗ máy rút bài: Kōetsu đổi trang bị rẻ thành thẻ mới, mỗi lần rút là Mitsunari bào thành địch.',
-    cards: { 'Ishida Mitsunari': 3, 'Honami Kōetsu': 3, 'Đoản đao': 3, 'Kiếm báu': 1, 'Yêu đao': 1, 'Thám báo': 3, 'Mōri Motonari': 3, 'Takenaka Hanbei': 3, 'Yamamoto Kansuke': 3, 'Đội tường thành': 1, 'Hộ giá tử sĩ': 2, 'Hattori Hanzo': 3, 'Oda Nobunaga': 1 } },
+    cards: { 'Ishida Mitsunari': 3, 'Honami Kōetsu': 3, 'Đoản đao': 3, 'Kiếm báu': 1, 'Yêu đao': 1, 'Thám báo': 3, 'Mōri Motonari': 3, 'Takenaka Hanbei': 3, 'Yamamoto Kansuke': 3, 'Đội tường thành': 1, 'Hộ giá tử sĩ': 2, 'Oda Nobunaga': 1, 'Xạ thủ Negoro': 3 } },
   { name: 'Gánh hát Okuni', lead: 'Izumo no Okuni', plan: 'Diễn 2 lần · đông quân', cmd: 'strike2', noEnemy: true, desc: 'Okuni cho tướng vào sân dùng kĩ năng 2 lần, Nene nuôi cả đám Dân binh, Thu quân để diễn lại từ đầu.',
-    cards: { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 2 } },
+    cards: { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Minamoto no Yoshitsune': 2, 'Xạ thủ Negoro': 2, 'Phu gánh lương': 1 } },
   { name: 'Lửa âm ỉ', lead: 'Matsunaga Hisahide', plan: 'Bào máu · cầm cự', cmd: 'heal6', desc: 'Châm lửa lên thành, rải độc lên quân, rồi giữ sân cho tới khi địch cháy rụi.',
-    cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Phóng hỏa thành': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Hattori Hanzo': 2, 'Uesugi Kenshin': 2, 'Kennyo': 2 } },
+    cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Phóng hỏa thành': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Uesugi Kenshin': 2, 'Kennyo': 2, 'Phu gánh lương': 2 } },
 ];
+const BO_MOI = STARTER_DECKS.find(d => d.name === 'Hợp quân vùng'); // bộ mặc định cho người chưa từng xây bộ
+// Người đã chơi bằng bộ mặc định cũ thì giữ nguyên bộ đó
+function giuBoCu() {
+  try {
+    if (localStorage.getItem('cq_bomoi')) return;
+    localStorage.setItem('cq_bomoi', '1');
+    if (progress > 0 && !Object.keys(loadDeckMap()).length) {
+      saveDeckMap({ ...STARTER_DECKS[0].cards });
+      if (!localStorage.getItem('cq_cmd')) localStorage.setItem('cq_cmd', STARTER_DECKS[0].cmd);
+    }
+  } catch (e) {}
+}
 function playerDeck() {
-  const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
+  const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : BO_MOI.cards;
   const d = [];
   CARD_POOL.forEach(c => {
     const n = Math.min(COPY_MAX, m[c.name] || 0);
@@ -2274,7 +2296,7 @@ function renderDeck() {
   const cur = [1, 2, 3, 4, 5].map(k => mine.filter(c => c.cost === k).reduce((a, c) => a + deckDraft[c.name], 0)), top = Math.max(1, ...cur);
   document.getElementById('deckCurve').innerHTML = cur.map((n, i) => `<div><b>${n || ''}</b><i style="height:${Math.round(n / top * 32)}px"></i>${i + 1}◆</div>`).join('');
   document.getElementById('deckArms').innerHTML = ['G', 'K', 'C'].map(k => `<span title="${ARM_NAME[k]}"><i class="bc ${k}"></i> ${mine.filter(c => !c.type && armOf(c) === k).reduce((a, c) => a + deckDraft[c.name], 0)}</span>`).join('');
-  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span><span class="dt-cores">${coresOf(new Set(Object.keys(d.cards))).slice(0, 3).map(k => '⚭ ' + k.name).join('<br>')}</span></button>`; }).join('');
+  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}${d === BO_MOI ? '<span class="dt-moi">Nên thử trước</span>' : ''}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span><span class="dt-cores">${coresOf(new Set(Object.keys(d.cards))).slice(0, 3).map(k => '⚭ ' + k.name).join('<br>')}</span></button>`; }).join('');
   document.getElementById('regionBtns').innerHTML = ['Tất cả', ...REGIONS].map(r => `<option value="${r}" ${r === regionFilter ? 'selected' : ''}>${r === 'Tất cả' ? 'Mọi vùng' : r}</option>`).join('');
   document.getElementById('kindBtns').innerHTML = KINDS.map(([k, t]) => `<button type="button" class="${k === kindFilter ? '' : 'ghost'}" data-kind="${k}">${ARM_NAME[k] ? `<i class="bc ${k}"></i>` : ''}${t}</button>`).join('');
   document.getElementById('deckSave').disabled = total < DECK_MIN;
@@ -2641,7 +2663,7 @@ let rewardOpts = null;
 let rewardRoute = 'easy';
 function playerCmdId() {
   try { const saved = localStorage.getItem('cq_cmd'); if (saved) return saved; } catch (e) {}
-  return Object.keys(loadDeckMap()).length ? 'rally' : STARTER_DECKS[0].cmd;
+  return Object.keys(loadDeckMap()).length ? 'rally' : BO_MOI.cmd;
 }
 function fireCommander() {
   const s = state.p, e = state.e;
@@ -3469,6 +3491,22 @@ function onEnter(side, slot) {
   const twice = !!star && /^Khi vào sân/.test(u.desc || '');
   if (twice) { me.encoreUsed = true; engineLit(star); log(`${star.name}: ${u.name} diễn lại kĩ năng lần nữa.`); }
   for (let lan = 0; lan < (twice ? 2 : 1); lan++) switch (u.skill) {
+    case 'snipe': {
+      const t = opp.field.map((x, i) => ({ x, i })).filter(o => o.x && o.x.hp > 0).sort((a, b) => a.x.hp - b.x.hp || a.i - b.i)[0];
+      if (t) { dmgUnit(t.x, 2); hitFx(t.i); log(`${u.name}: ${u.skillName}, bắn ${t.x.name} mất 2 máu.`); } else faceHit(side, 1);
+      break;
+    }
+    case 'ration': {
+      const n = me.field.filter(Boolean).length;
+      healLeader(side, n);
+      log(`${u.name}: ${u.skillName}, thành hồi ${n} máu.`);
+      break;
+    }
+    case 'bloodoath':
+      if (me.hp > 1) faceHit(foeSide, 1);
+      faceHit(side, 2);
+      log(`${u.name}: ${u.skillName}, thành mình mất 1, thành địch mất 2 máu.`);
+      break;
     case 'torch':
       addBurn(foeSide, 2);
       break;
@@ -5196,6 +5234,7 @@ document.getElementById('pickList').addEventListener('click', ev => {
   if (el) pickCard(+el.dataset.hi);
 });
 loadProgress();
+giuBoCu();
 loadStars();
 startFree('easy');
 booted = true;
@@ -5318,7 +5357,7 @@ function statRow(d, i) { return i == null ? d.free : (d.st[i] = d.st[i] || { n: 
 // Bộ đang cầm gần với bộ mẫu nào nhất (trùng từ 70% số lá); khác hẳn thì tính là bộ tự xây
 const OWN_DECK = 'Bộ tự xây';
 function currentDeckName() {
-  const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
+  const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : BO_MOI.cards;
   let best = OWN_DECK, top = .7;
   STARTER_DECKS.forEach(d => {
     const same = Object.keys(d.cards).reduce((a, k) => a + Math.min(d.cards[k], m[k] || 0), 0) / deckTotal(d.cards);
@@ -5852,7 +5891,7 @@ function shopClick(id) {
 function renderUp() {
   if (!wallet) loadWallet();
   document.getElementById('upLine').innerHTML = `Vàng: <b style="color:#e0b35a">${Number(wallet.gold) || 0}</b>`;
-  const deck = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
+  const deck = Object.keys(loadDeckMap()).length ? loadDeckMap() : BO_MOI.cards;
   const units = CARD_POOL.filter(c => c.type !== 'spell' && c.type !== 'equip').sort((a, b) => (STAR3[b.name] ? 1 : 0) - (STAR3[a.name] ? 1 : 0) || (deck[b.name] ? 1 : 0) - (deck[a.name] ? 1 : 0) || a.cost - b.cost);
   document.getElementById('upList').innerHTML = units.map(c => {
     const lv = cardLevel(c.name), w = withLevel(c), cost = upCost(c.name), cap = STAR3[c.name] ? 3 : 2;
