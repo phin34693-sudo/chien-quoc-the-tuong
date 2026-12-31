@@ -548,6 +548,9 @@ button.stbtn:hover{background:#e0b35a;color:#1a1208}
 .stbtn.guard{border-color:#8fd0ff;background:#16395c;color:#dcefff}
 .stbtn.left,.stbtn.right{border-color:#ffb46a;background:#5c3214;color:#ffe6cc}
 .stbtn.still{cursor:default}
+.dropwarn{display:inline-block;padding:4px 14px;border-radius:10px;background:#a3241c;color:#fff;font-size:15px}
+body.discarding #hand .card{border-color:#ff5a4a!important;animation:dropPulse 1s ease-in-out infinite alternate}
+@keyframes dropPulse{to{box-shadow:0 0 18px 3px #ff5a4a}}
 .stbtn.wait{border-color:#9a93ad;background:#2b2640;color:#cfc8e6}
 body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-events:none}
 .card .art .terrart{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
@@ -621,8 +624,7 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
     <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
     <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
     <br><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.
-    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ.
-    <br><b>Thế trận</b> (từ ải 4): bấm nút trên tướng đã sẵn sàng để đổi ⚔ Công (đánh thẳng) · 🛡 Thủ (không đánh, chịu nửa sát thương) · Chéo (đánh hàng bên, -1 công). ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
     <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.
     <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
@@ -791,8 +793,7 @@ body.attacking #hand,body.attacking #pField,body.attacking .arena>.side{pointer-
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</li>
-        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ.
-    <br><b>Thế trận</b> (từ ải 4): bấm nút trên tướng đã sẵn sàng để đổi ⚔ Công (đánh thẳng) · 🛡 Thủ (không đánh, chịu nửa sát thương) · Chéo (đánh hàng bên, -1 công). ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
     <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.</li>
         <li><b>Dời quân:</b> mỗi lượt 1 lần, tốn 1 năng lượng. Bấm (hoặc kéo) tướng của bạn rồi bấm ô muốn tới; ô có tướng thì hai bên đổi chỗ. Tướng bị đóng băng đứng yên.</li>
@@ -2193,7 +2194,8 @@ function startStage(n, route = 'easy') {
   const chap = CHAPTERS.find(c => c.from === n);
   if (chap) showBanner(chap.title);
   // Ba ải đầu ngắn để làm quen, từ ải 4 lãnh chúa địch dày máu hơn hẳn.
-  const hp = (n < 3 ? 10 + n * 2 : Math.min(55, 28 + n)) + (route === 'hard' ? 4 : 0);
+  // Từ ải 4 máu lãnh chúa địch giảm 13% cho dễ thở hơn.
+  const hp = (n < 3 ? 10 + n * 2 : Math.round(Math.min(55, 28 + n) * .87)) + (route === 'hard' ? 4 : 0);
   const maxCost = Math.min(5, 2 + Math.floor(n / 4));
   newGame({
     stage: n,
@@ -2708,7 +2710,7 @@ const stanceOk = (s, i) => (s !== 'left' || i > 0) && (s !== 'right' || i < SLOT
 const stanceLane = (u, i) => (u.stance === 'left' && i > 0) ? i - 1 : (u.stance === 'right' && i < SLOTS - 1) ? i + 1 : i;
 const stancePen = (u, i) => stanceLane(u, i) === i ? 0 : 1;
 const guarded = (u, n) => u.stance === 'guard' ? Math.ceil(n / 2) : n;
-const stancesOn = () => state.stage === null || state.stage >= 3;
+const stancesOn = () => false; // tạm tắt: người chơi thấy khó biết nên đánh thế nào
 function cycleStance(i) {
   const u = state.p.field[i];
   if (!u || u.sick || state.active !== 'p' || state.over || !stancesOn()) return;
@@ -3638,7 +3640,9 @@ function render() {
   const placing = state.active === 'p' && state.selected !== null && !state.over;
   document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, placing && isLaneCard(p.hand[state.selected]) && p.hand[state.selected].spell === 'terr')).join('');
   document.getElementById('coreBar').innerHTML = coreBarHtml();
-  document.getElementById('forecast').innerHTML = forecastHtml(fcNow);
+  const mustDrop = state.pendingDiscard > 0 && !state.over;
+  document.body.classList.toggle('discarding', mustDrop);
+  document.getElementById('forecast').innerHTML = mustDrop ? `<b class="dropwarn">✋ Tay đang quá 8 lá: bấm ${state.pendingDiscard} lá bên dưới để bỏ, rồi mới ra quân được</b>` : forecastHtml(fcNow);
   // Mẹo dời quân: hiện cho tới khi người chơi dời lần đầu.
   let movedOnce = false;
   try { movedOnce = localStorage.getItem('cq_moved') === '1'; } catch (e) {}
