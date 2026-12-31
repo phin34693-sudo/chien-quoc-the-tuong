@@ -1683,7 +1683,7 @@ const CARD_POOL = [
   { name:'Đội cứu hỏa', img:'img/bm-cuuhoa.png', cost:2, atk:1, hp:4, skill:'douse', skillName:'Dập lửa', arm:'G', line:'Bào máu', kw:[],
     desc:'Khi vào sân: dập hết lửa trên thành bạn, giải độc cho quân bạn, thành hồi 2 máu.',
     lore:'Xô nước chuyền tay suốt đêm vây thành.' },
-  { type:'spell', name:'Hỏa công', cost:2, spell:'burn3', line:'Bào máu', kw:[],
+  { type:'spell', name:'Phóng hỏa thành', cost:2, spell:'burn3', line:'Bào máu', kw:[],
     desc:'Thành địch Cháy 4.', lore:'Đợi gió đổi chiều rồi hãy châm lửa.' },
   { type:'spell', name:'Khói độc', cost:2, spell:'miasma', line:'Bào máu', kw:[],
     desc:'Mọi tướng địch nhiễm Độc 2: mỗi đầu lượt của chúng mất 1 máu, độc giảm 1.', lore:'Khói vàng trườn qua khe cổng.' },
@@ -1726,7 +1726,7 @@ const CARD_POOL = [
   { name:'Kagemusha', cost:2, atk:1, hp:4, skill:'mirror', skillName:'Thế thân', kw:[], desc:'Khi vào sân: công bằng công của tướng đối diện nếu cao hơn.', lore:'Người đóng thế chủ tướng giữa trận tiền.', img:'img/v03.png' },
   { name:'Sarutobi Sasuke', cost:2, atk:2, hp:2, skill:'ambush', skillName:'Đột nhập', kw:[], desc:'Khi vào sân: nếu ô đối diện trống, gây 2 sát thương cho lãnh chúa địch.', lore:'Ninja trong truyện kể dân gian về Sanada Yukimura.', img:'img/v04.png' },
   { name:'Tachibana Dōsetsu', cost:3, atk:2, hp:4, skill:'veteran', skillName:'Lão tướng', kw:[], desc:'Khi vào sân: mỗi 2 lá trong mộ của bạn cho +1 công, tối đa +3.', lore:'Lão tướng Kyūshū, cả đời chinh chiến.', img:'img/v05.png' },
-  { name:'Matsunaga Hisahide', cost:5, atk:3, hp:5, skill:'drain', skillName:'Thu hồn', kw:[], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng địch, mỗi tướng trúng đòn hồi 1 HP cho lãnh chúa.', lore:'Daimyo xứ Yamato, khét tiếng mưu mô.', img:'img/v06.png' },
+  { name:'Miyoshi Nagayoshi', arm:'C', region:'Kinai', cost:5, atk:3, hp:5, skill:'drain', skillName:'Thu hồn', kw:[], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng địch, mỗi tướng trúng đòn hồi 1 HP cho lãnh chúa.', lore:'Chủ nhà Miyoshi, từng nắm cả vùng Kinai trước thời Nobunaga.', img:'img/v06.png' },
   { name:'Maeda Keiji', cost:4, atk:5, hp:3, skill:'duel', skillName:'Cuồng sĩ', kw:['Xuyên'], desc:'Khi vào sân: gây 3 sát thương cho tướng đối diện. Xuyên.', lore:'Võ sĩ phóng túng, tính khí không theo khuôn phép.', img:'img/v07.png' },
   { name:'Tachibana Ginchiyo', cost:3, atk:3, hp:3, skill:'arrow', skillName:'Thiết pháo', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Nữ tướng từng đứng đầu gia tộc Tachibana.', img:'img/v08.png' },
   { name:'Saika Magoichi', cost:4, atk:2, hp:4, skill:'fire', skillName:'Loạt đạn', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng đối phương. Xạ.', lore:'Thủ lĩnh đội súng hỏa mai Saika.', img:'img/v09.png' },
@@ -2159,7 +2159,7 @@ const STARTER_DECKS = [
   { name: 'Gánh hát Okuni', lead: 'Izumo no Okuni', plan: 'Diễn 2 lần · đông quân', cmd: 'strike2', noEnemy: true, desc: 'Okuni cho tướng vào sân dùng kĩ năng 2 lần, Nene nuôi cả đám Dân binh, Thu quân để diễn lại từ đầu.',
     cards: { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 2 } },
   { name: 'Lửa âm ỉ', lead: 'Matsunaga Hisahide', plan: 'Bào máu · cầm cự', cmd: 'heal6', desc: 'Châm lửa lên thành, rải độc lên quân, rồi giữ sân cho tới khi địch cháy rụi.',
-    cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Hỏa công': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Thầy thuốc độc': 2, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Thị vệ trung thành': 2, 'Hōjō Sōun': 2 } },
+    cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Phóng hỏa thành': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Thầy thuốc độc': 2, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Thị vệ trung thành': 2, 'Hōjō Sōun': 2 } },
 ];
 function playerDeck() {
   const m = Object.keys(loadDeckMap()).length ? loadDeckMap() : STARTER_DECKS[0].cards;
@@ -5267,7 +5267,7 @@ function currentDeckName() {
   return best;
 }
 // Máy tự đánh thử 300 trận mỗi bộ (30 ải, mỗi ải 10 trận)
-const BOT_WIN = {"Thành Tokugawa": 76, "Xung phong": 62, "Hiệu lệnh Takeda": 75, "Hợp quân vùng": 75, "Tế thần": 65, "Kiểm soát": 63, "Tích lũy": 79, "Du kích Iga": 53, "Công trận": 48, "Thiên la địa võng": 55, "Xạ thủ Saika": 75, "Cùng đường tử chiến": 55, "Sổ lương Ishida": 56, "Gánh hát Okuni": 61, "Lửa âm ỉ": 46};
+const BOT_WIN = {"Thành Tokugawa": 76, "Xung phong": 62, "Hiệu lệnh Takeda": 75, "Hợp quân vùng": 75, "Tế thần": 65, "Kiểm soát": 63, "Tích lũy": 79, "Du kích Iga": 53, "Công trận": 48, "Thiên la địa võng": 55, "Xạ thủ Saika": 75, "Cùng đường tử chiến": 55, "Sổ lương Ishida": 56, "Gánh hát Okuni": 61, "Lửa âm ỉ": 53};
 const DECK_COLOR = ['#a3341f', '#2f6b8f', '#6b7d2c', '#6d3f86', '#b07a1f', '#2c7a5c', '#5a5266'];
 let tkTab = 'me';
 function deckArt(name) {
@@ -5341,7 +5341,7 @@ const CP_TUONG = [
   { lord: 'Izumo no Okuni', ten: 'Diễn lại', cmd: 'strike2', mo: 'Kĩ năng vào sân được làm hai lần.', bo: { 'Izumo no Okuni': 1, 'Nene': 1, 'Lính Tōhoku': 2, 'Yagyū Munenori': 1, 'Date Masamune': 1, 'Thu quân': 1, 'Hachisuka Koroku': 1, 'Hattori Hanzo': 2, 'Kỵ binh xung phong': 2 } },
   { lord: 'Kunoichi', ten: 'Giăng kế', cmd: 'draw2', mo: 'Úp kế rồi chờ địch bước vào.', bo: { 'Kunoichi': 2, 'Quân sư mai phục': 1, 'Phục binh': 2, 'Hố chông': 1, 'Mật thám': 1, 'Thám báo': 1, 'Đội tường thành': 2, 'Lính Kinai': 2 } },
   { lord: 'Yamanaka Shikanosuke', ten: 'Tử chiến', cmd: 'heal6', mo: 'Thành còn nửa máu mới là lúc mạnh nhất.', bo: { 'Yamanaka Shikanosuke': 1, 'Lính tử thủ': 2, 'Quân y Kōzuki': 1, 'Phản công': 1, 'Torii Suneemon': 1, 'Kennyo': 1, 'Đội tường thành': 2, 'Ashigaru tiên phong': 2, 'Lính Kinai': 1 } },
-  { lord: 'Matsunaga Hisahide', ten: 'Âm ỉ', cmd: 'heal6', mo: 'Châm lửa rồi cầm cự, để thành địch tự cháy.', bo: { 'Matsunaga Hisahide': 1, 'Lính ném đuốc': 2, 'Pháo thủ hōroku': 2, 'Hỏa công': 1, 'Nhẫn giả Kōga': 1, 'Đội tường thành': 3, 'Hōjō Ujiyasu': 1, 'Ashigaru tiên phong': 1 } }
+  { lord: 'Matsunaga Hisahide', ten: 'Âm ỉ', cmd: 'heal6', mo: 'Châm lửa rồi cầm cự, để thành địch tự cháy.', bo: { 'Matsunaga Hisahide': 1, 'Lính ném đuốc': 2, 'Pháo thủ hōroku': 2, 'Phóng hỏa thành': 1, 'Nhẫn giả Kōga': 1, 'Đội tường thành': 3, 'Hōjō Ujiyasu': 1, 'Ashigaru tiên phong': 1 } }
 ];
 // Bảo vật giữ suốt chuyến. "la" sửa từng lá khi dựng bộ, "dau" chạy lúc khai trận.
 const CP_BAO = {
