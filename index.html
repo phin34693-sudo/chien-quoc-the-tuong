@@ -553,6 +553,11 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .terr-bg-hill{background-image:url('img/terr-hill.png')}
 .terr-bg-forest{background-image:url('img/terr-forest.png')}
 .terr-bg-swamp{background-image:url('img/terr-swamp.png')}
+.stbtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;font:700 11px/1.2 inherit;white-space:nowrap;padding:3px 9px;border-radius:10px;border:1px solid rgba(255,236,190,.75);background:rgba(12,9,20,.9);color:#ffe9b8;cursor:pointer}
+button.stbtn:hover{background:#e0b35a;color:#1a1208}
+.stbtn.guard{border-color:#8fd0ff;background:#16395c;color:#dcefff}
+.stbtn.left,.stbtn.right{border-color:#ffb46a;background:#5c3214;color:#ffe6cc}
+.stbtn.still{cursor:default}
 /* kế úp & thẻ địa thế */
 .trapmark{position:absolute;right:0;top:48px;z-index:4;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;background:repeating-linear-gradient(45deg,#3b1c5e 0 5px,#2a1346 5px 10px);border:2px solid #b98cff;color:#f0e2ff}
 .trapmark.e{border-color:#ff8a7a;background:repeating-linear-gradient(45deg,#5e1c1c 0 5px,#461313 5px 10px)}
@@ -620,7 +625,8 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
     <br><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.
     <br><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.
     <br><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.
-    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+    <br><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ.
+    <br><b>Thế trận</b> (từ ải 4): bấm nút trên tướng đã sẵn sàng để đổi ⚔ Công (đánh thẳng) · 🛡 Thủ (không đánh, chịu nửa sát thương) · Chéo (đánh hàng bên, -1 công). ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
     <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.
     <br><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.
@@ -789,7 +795,8 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
         <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
         <li><b>Thăng quan:</b> một số tướng mạnh lên khi sống sót qua một đòn hoặc khi đánh trúng lãnh chúa địch.</li>
         <li><b>Thăng thiên:</b> Nobunaga (hạ 3 tướng địch), Shingen (ra đòn 3 lần), Ieyasu (trụ qua 3 lượt địch) làm xong nhiệm vụ sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</li>
-        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
+        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ.
+    <br><b>Thế trận</b> (từ ải 4): bấm nút trên tướng đã sẵn sàng để đổi ⚔ Công (đánh thẳng) · 🛡 Thủ (không đánh, chịu nửa sát thương) · Chéo (đánh hàng bên, -1 công). ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −1 công, không dời đi được.
     <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
     <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.</li>
         <li><b>Dời quân:</b> mỗi lượt 1 lần, tốn 1 năng lượng. Bấm (hoặc kéo) tướng của bạn rồi bấm ô muốn tới; ô có tướng thì hai bên đổi chỗ. Tướng bị đóng băng đứng yên.</li>
@@ -2277,7 +2284,7 @@ function promote(u) {
   showBanner(`${u.name} thăng quan!`);
   log(`${u.name} thăng quan: ${up.text}.`);
 }
-function dmgUnit(u, amt) {
+function dmgUnit(u, amt, destroy) {
   if (u.barrier) {
     u.barrier = false;
     pushFx(u, 'Chắn', 'block');
@@ -2285,6 +2292,7 @@ function dmgUnit(u, amt) {
     log(`${u.name} chặn được đòn đánh, Chắn đã vỡ.`);
     return;
   }
+  if (!destroy) amt = guarded(u, amt);
   u.hp -= amt;
   SFX.hit();
   pushFx(u, '-' + amt, 'dmg');
@@ -2419,7 +2427,7 @@ function castSpellBase(side, hi, lane) {
     log(`${c.name}: thêm 2 năng lượng.`);
   } else if (c.spell === 'sacrifice') {
     const weakest = s.field.filter(Boolean).sort((a, b) => a.hp - b.hp)[0];
-    dmgUnit(weakest, weakest.hp);
+    dmgUnit(weakest, weakest.hp, true);
     draw(side); draw(side);
     log(`${c.name}: ${weakest.name} hy sinh, rút thêm 2 thẻ.`);
   } else if (c.spell === 'muster2') {
@@ -2544,7 +2552,7 @@ function onEnter(side, slot) {
     }
     case 'execute': {
       const t = opp.field[slot];
-      if (t && t.hp <= 3) { dmgUnit(t, t.hp); log(`${u.name}: ${u.skillName} ${t.name}.`); }
+      if (t && t.hp <= 3) { dmgUnit(t, t.hp, true); log(`${u.name}: ${u.skillName} ${t.name}.`); }
       else log(`${u.name}: không có tướng đối diện đủ yếu để trảm.`);
       break;
     }
@@ -2698,13 +2706,60 @@ function onEnter(side, slot) {
   cleanup();
 }
 
+// ----- Thế trận: Công (mặc định) · Thủ (không đánh, chịu nửa sát thương) · Chéo trái/phải (đánh hàng bên, -1 công)
+const STANCES = [null, 'guard', 'left', 'right'];
+const stanceOk = (s, i) => (s !== 'left' || i > 0) && (s !== 'right' || i < SLOTS - 1);
+const stanceLane = (u, i) => (u.stance === 'left' && i > 0) ? i - 1 : (u.stance === 'right' && i < SLOTS - 1) ? i + 1 : i;
+const stancePen = (u, i) => stanceLane(u, i) === i ? 0 : 1;
+const guarded = (u, n) => u.stance === 'guard' ? Math.ceil(n / 2) : n;
+const stancesOn = () => state.stage === null || state.stage >= 3;
+function cycleStance(i) {
+  const u = state.p.field[i];
+  if (!u || u.sick || state.active !== 'p' || state.over || !stancesOn()) return;
+  let k = STANCES.indexOf(u.stance || null);
+  do { k = (k + 1) % STANCES.length; } while (!stanceOk(STANCES[k], i));
+  u.stance = STANCES[k];
+  SFX.block();
+  render();
+}
+// Bot chọn thế cho từng quân. Không dùng ngẫu nhiên để dòng dự đoán tính lại được y hệt.
+function aiStance(mine, theirs, lordHp) {
+  if (!stancesOn()) return;
+  const power = (field, u, i) => Math.max(0, u.atk + (u.skill === 'pack' ? field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + terrAtk(i, u));
+  mine.forEach((u, i) => {
+    if (!u || u.sick || u.frozen || u.hp <= 0) return;
+    const front = theirs[i];
+    const threat = front ? power(theirs, front, i) : 0;
+    const score = s => {
+      if (s === 'guard') return !u.barrier && threat >= u.hp && Math.ceil(threat / 2) < u.hp ? 2 + u.atk : -1;
+      const j = s === 'left' ? i - 1 : s === 'right' ? i + 1 : i;
+      const a = Math.max(0, power(mine, u, i) - (j === i ? 0 : 1)), t = theirs[j];
+      if (!t) return a >= lordHp ? 100 : a;
+      const back = guarded(u, Math.max(0, t.atk + terrAtk(j, t)));
+      const kill = !t.barrier && guarded(t, a) >= t.hp;
+      return (kill ? 3 + t.atk : guarded(t, a) * .6) - (!u.barrier && back >= u.hp ? 2 + u.atk * .5 : back * .2);
+    };
+    let best = null, bs = score(null);
+    ['left', 'right', 'guard'].forEach(s => { if (stanceOk(s, i)) { const v = score(s); if (v > bs + .5) { bs = v; best = s; } } });
+    u.stance = best;
+  });
+}
+function stanceHtml(u, side, i) {
+  if (!stancesOn()) return '';
+  const s = u.stance && stanceOk(u.stance, i) ? u.stance : null;
+  const label = !s ? '⚔ Công' : s === 'guard' ? '🛡 Thủ' : side === 'p' ? (s === 'left' ? '↖ Chéo' : 'Chéo ↗') : (s === 'left' ? '↙ Chéo' : 'Chéo ↘');
+  if (side === 'p' && state.active === 'p' && !state.over && !u.sick) return `<button type="button" class="stbtn ${s || ''}" data-st="${i}" title="Bấm để đổi thế: Công (đánh thẳng) · Thủ (không đánh, chịu nửa sát thương) · Chéo (đánh hàng bên, -1 công)">${label}</button>`;
+  return s ? `<span class="stbtn still ${s}">${label}</span>` : '';
+}
 function attackPhase(side) {
   const me = state[side];
   const opp = state[side === 'p' ? 'e' : 'p'];
+  if (side === 'e') aiStance(me.field, opp.field, opp.hp);
   for (let i = 0; i < SLOTS; i++) {
     const u = me.field[i];
     if (u && u.frozen) { u.frozen = false; log(`${u.name} bị đóng băng, không tấn công lượt này.`); continue; }
-    if (!u || u.sick || u.hp <= 0) continue;
+    if (!u || u.sick || u.hp <= 0 || u.stance === 'guard') continue;
+    const j0 = stanceLane(u, i), pen = stancePen(u, i);
     state.fx.push({ side, i, kind: 'lunge' });
     const oside = side === 'p' ? 'e' : 'p', tr = opp.traps[i];
     if (tr && (tr.trap === 'ambush' || tr.trap === 'net')) {
@@ -2719,14 +2774,14 @@ function attackPhase(side) {
     }
     if (side === 'p') u.fights = (u.fights || 0) + 1;
     if (hasKw(u, 'Xạ')) {
-      const others = opp.field.filter((x, j) => x && j !== i).sort((a, b) => a.hp - b.hp);
+      const others = opp.field.filter((x, j) => x && j !== j0).sort((a, b) => a.hp - b.hp);
       if (others.length) { dmgUnit(others[0], 1); log(`${u.name} bắn ${others[0].name} (-1 HP).`); }
     }
-    const t = opp.field[i];
+    const t = opp.field[j0];
     if (t) {
-      const atkU = effAtk(u, side), atkT = Math.max(0, t.atk + terrAtk(i, t));
+      const atkU = guarded(t, Math.max(0, effAtk(u, side) - pen)), atkT = Math.max(0, t.atk + terrAtk(j0, t));
       const hpBefore = t.hp, hadBarrier = !!t.barrier;
-      dmgUnit(t, atkU);
+      dmgUnit(t, atkU, true);
       dmgUnit(u, atkT);
       const dealt = hadBarrier ? 0 : Math.min(atkU, hpBefore);
       if (hasKw(u, 'Hút máu') && dealt > 0) { healCmd(side, dealt); log(`${u.name} hút ${dealt} HP về lãnh chúa.`); }
@@ -2737,7 +2792,7 @@ function attackPhase(side) {
         log(`${u.name} xuyên thêm ${extra} sát thương vào lãnh chúa.`);
       }
       if (hasKw(u, 'Quét') && t.hp <= 0) {
-        [i - 1, i + 1].forEach(j => {
+        [j0 - 1, j0 + 1].forEach(j => {
           const x = opp.field[j];
           if (j >= 0 && j < SLOTS && x) { dmgUnit(x, 1); log(`${u.name} quét ${x.name} (-1 HP).`); }
         });
@@ -2746,11 +2801,11 @@ function attackPhase(side) {
       log(`${u.name} giao chiến với ${t.name}.`);
     } else if (state.rule === 'fog' && state.turn <= 2) {
       log(`${u.name}: sương mù che tầm nhìn, không đánh được lãnh chúa.`);
-    } else if (opp.traps[i] && opp.traps[i].trap === 'castle') {
-      takeTrap(side === 'p' ? 'e' : 'p', i);
+    } else if (opp.traps[j0] && opp.traps[j0].trap === 'castle') {
+      takeTrap(side === 'p' ? 'e' : 'p', j0);
       draw(side === 'p' ? 'e' : 'p');
     } else {
-      const dmgC = effAtk(u, side);
+      const dmgC = Math.max(0, effAtk(u, side) - pen);
       opp.hp -= dmgC;
       if (side === 'p') me.faceHits = (me.faceHits || 0) + 1;
       if (u.up && u.up.cond === 'face') promote(u);
@@ -3256,7 +3311,7 @@ function forecast() {
     if (u.skill === 'schemer') sim[owner === 'p' ? 'e' : 'p'].hp -= 3;
   });
   const up = (u, cond) => { const x = u.up; if (!x || u.upDone || x.cond !== cond) return; u.upDone = true; u.atk += x.dAtk; u.hp += x.dHp; u.maxHp += x.dHp; if (x.kw && x.kw.length) { u.kw.push(...x.kw); if (x.kw.includes('Chắn')) u.barrier = true; } };
-  const hit = (u, n) => { if (u.barrier) { u.barrier = false; return; } u.hp -= n; if (u.hp > 0) up(u, 'survive'); };
+  const hit = (u, n) => { if (u.barrier) { u.barrier = false; return; } u.hp -= guarded(u, n); if (u.hp > 0) up(u, 'survive'); };
   const heal = (s, n) => { sim[s].hp = Math.min(sim[s].max, sim[s].hp + n); };
   const clean = () => {
     let again = false;
@@ -3273,11 +3328,13 @@ function forecast() {
   const over = () => sim.p.hp <= 0 || sim.e.hp <= 0;
   const phase = side => {
     const me = sim[side], os = side === 'p' ? 'e' : 'p', opp = sim[os];
+    if (side === 'e') aiStance(me.field, opp.field, opp.hp);
     for (let i = 0; i < SLOTS && !over(); i++) {
       const u = me.field[i];
       if (!u) continue;
       if (u.frozen) { u.frozen = false; continue; }
-      if (u.sick || u.hp <= 0) continue;
+      if (u.sick || u.hp <= 0 || u.stance === 'guard') continue;
+      const j0 = stanceLane(u, i), pen = stancePen(u, i);
       const tr = opp.traps[i];
       if (tr && (tr.trap === 'ambush' || tr.trap === 'net')) {
         opp.traps[i] = null;
@@ -3289,20 +3346,20 @@ function forecast() {
         if (me.field[i] !== u) continue;
       }
       const atk = () => Math.max(0, u.atk + (u.skill === 'pack' ? me.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + terrAtk(i, u));
-      if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, j) => x && j !== i).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); }
-      const t = opp.field[i];
+      if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, j) => x && j !== j0).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); }
+      const t = opp.field[j0];
       if (t) {
-        const a = atk(), b = Math.max(0, t.atk + terrAtk(i, t)), before = t.hp, bar = !!t.barrier;
-        hit(t, a);
+        const a = guarded(t, Math.max(0, atk() - pen)), b = Math.max(0, t.atk + terrAtk(j0, t)), before = t.hp, bar = !!t.barrier;
+        if (t.barrier) t.barrier = false; else { t.hp -= a; if (t.hp > 0) up(t, 'survive'); }
         hit(u, b);
         const dealt = bar ? 0 : Math.min(a, before);
         if (hasKw(u, 'Hút máu') && dealt > 0) heal(side, dealt);
         if (hasKw(u, 'Xuyên') && !bar && a > before) opp.hp -= a - before;
-        if (hasKw(u, 'Quét') && t.hp <= 0) [i - 1, i + 1].forEach(j => { if (opp.field[j]) hit(opp.field[j], 1); });
+        if (hasKw(u, 'Quét') && t.hp <= 0) [j0 - 1, j0 + 1].forEach(j => { if (opp.field[j]) hit(opp.field[j], 1); });
         if (hasKw(u, 'Độc') && !bar) t.poison = true;
       } else if (!(state.rule === 'fog' && state.turn <= 2)) {
-        if (opp.traps[i] && opp.traps[i].trap === 'castle') { opp.traps[i] = null; trapFired(os); clean(); continue; }
-        const d = atk();
+        if (opp.traps[j0] && opp.traps[j0].trap === 'castle') { opp.traps[j0] = null; trapFired(os); clean(); continue; }
+        const d = Math.max(0, atk() - pen);
         opp.hp -= d;
         up(u, 'face');
         if (u.skill === 'assassin') { opp.hp -= 1; me.hp = Math.min(me.max, me.hp + 1); }
@@ -3410,6 +3467,7 @@ function slotHtml(u, side, i, target) {
       <div class="uart">${atkArtHtml(u, side, i) || (u.img ? `<img src="${u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
+      ${stanceHtml(u, side, i)}
       <div class="gear">${Object.values(u.gear || {}).map(g => g.name).join(' · ')}</div>
       ${doomed ? '<div class="doom" title="Dự đoán: sẽ gục nếu kết thúc lượt ngay">☠</div>' : ''}
     </div>`;
@@ -3649,6 +3707,8 @@ document.getElementById('hand').addEventListener('click', ev => {
   if (el) handClick(+el.dataset.hi);
 });
 document.getElementById('pField').addEventListener('click', ev => {
+  const st = ev.target.closest('button.stbtn');
+  if (st) { cycleStance(+st.dataset.st); return; }
   const el = ev.target.closest('.slot');
   if (el) slotClick(+el.dataset.i);
 });
