@@ -1104,6 +1104,11 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 @keyframes chuoiVao{0%{opacity:0;scale:2}12%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;translate:-50% -90%}}
 @media(prefers-reduced-motion:reduce){#chuoi.on{animation:none;opacity:1}}
 #noiCv{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none;image-rendering:pixelated;display:none}
+
+.skghi{text-align:left;margin:0 0 8px}
+.skanh{display:block;width:192px;max-width:100%;aspect-ratio:192/152;margin:0 auto;background-size:400% 100%;background-position:0 0;image-rendering:pixelated}
+.cho.sk:hover .skanh,.cho.sk:focus-within .skanh{animation:atkVe 1.3s step-end infinite}
+#shopList .cholist:has(.sk){grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 </style>
 </head>
 <body>
@@ -2565,7 +2570,7 @@ function engineHtml(mine) {
 }
 const kindOf = c => !c.type ? armOf(c) : c.type === 'equip' ? 'equip' : c.spell === 'terr' ? 'terr' : c.spell === 'trap' ? 'trap' : 'spell';
 const foldVi = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
-const artOf = c => c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type ? `<span class="glyph">${glyphOf(c, c.type === 'equip')}</span>` : `<img src="${c.img}" alt="">`;
+const artOf = c => c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type ? `<span class="glyph">${glyphOf(c, c.type === 'equip')}</span>` : `<img src="${anhMac(c)}" alt="">`;
 function miniTile(c, n, deckFull) {
   const w = withLevel(c), k = kindOf(c);
   const sub = c.type === 'equip' ? c.slot : c.type ? { terr: 'Địa thế', trap: 'Kế úp', spell: 'Thẻ lệnh' }[k] : c.skillName;
@@ -3216,7 +3221,7 @@ function raTran(side, c) {
   const el = document.getElementById('ratran');
   el.className = '';
   void el.offsetWidth;
-  el.innerHTML = `<div class="dai"></div><img src="${c.img}" alt=""><div class="chu"><b>${c.name}</b><span>${c.skillName}</span></div>`;
+  el.innerHTML = `<div class="dai"></div><img src="${side === 'p' ? anhMac(c) : c.img}" alt=""><div class="chu"><b>${c.name}</b><span>${c.skillName}</span></div>`;
   el.className = 'mo ' + side;
   clearTimeout(ratranHen);
   ratranHen = setTimeout(() => { el.className = ''; el.innerHTML = ''; }, 1250);
@@ -4954,8 +4959,8 @@ const ATK_MS = 800;
 let liveAtk = [];
 function atkArtHtml(u, side, i) {
   const a = liveAtk.find(x => x.side === side && x.i === i && x.name === u.name);
-  const asc = u.ascended && QUESTS.find(q => q.unit === u.name);
-  return a ? `<div class="atkart ${!asc && ATK_VE.includes(u.name) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
+  const asc = u.ascended && QUESTS.find(q => q.unit === u.name), sk = !asc && side === 'p' && skinCua(u.name);
+  return a ? `<div class="atkart ${sk || (!asc && ATK_VE.includes(u.name)) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : sk ? sk.atk : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
 }
 function slotHtml(u, side, i, target) {
   const fx = fxNow.filter(f => f.side === side && f.i === i);
@@ -4983,7 +4988,7 @@ function slotHtml(u, side, i, target) {
     if (k && k.near) slotCls += ' linked';
     inner = `<div class="unit ${effAtk(u, side) >= 8 ? 'khi' : ''} ${u.lvl >= 3 ? 'star3' : ''} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
       <div class="uname">${armHtml(u)}<span>${u.ascended ? '✦ ' + QUESTS.find(q => q.unit === u.name).title : u.name}${u.barrier ? ' 🛡' : ''}</span></div>${tag}
-      <div class="uart">${atkArtHtml(u, side, i) || (u.img ? `<img src="${u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
+      <div class="uart">${atkArtHtml(u, side, i) || (u.img ? `<img src="${side === 'p' ? anhMac(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       ${stanceHtml(u, side, i)}
@@ -5058,7 +5063,7 @@ function cardHtml(c, i) {
   const can = c.cost <= state.p.energy && !(c.spell === 'trap' && state.p.traps.filter(Boolean).length >= MAX_TRAPS) && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length);
   const initials = c.name.split(' ').map(w => w[0]).join('');
   const art = `<div class="art" style="background:linear-gradient(160deg,${isEquip ? '#2a5a3a' : COST_BG[c.cost]},${isEquip ? '#0c1e12' : '#100c08'})">${
-    c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${c.img}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
+    c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${anhMac(c)}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }${c.type !== 'spell' && (c.up || QUESTS.some(q => q.unit === c.name)) ? '<span class="qbadge" title="Có nhiệm vụ thăng quan">★</span>' : ''}</div>`;
   if (c.type === 'spell') {
     return `<div class="card ${c.goi !== undefined ? 'noi' : ''} ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
@@ -5226,7 +5231,7 @@ function render() {
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
-  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
+  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (f.side === 'p' && skinCua(u.name)) || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
   liveAtk = liveAtk.filter(a => nowT - a.start < ATK_MS);
 
   fitBoard();
@@ -6117,6 +6122,37 @@ function renderAch() {
 }
 function openAch() { hideAll(); renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
 const SHOP_KINDS = { cb: 'Mặt sau thẻ', bf: 'Sàn đấu', fr: 'Khung thẻ' };
+
+// ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
+const SKIN = [
+  { id: 'nobu-tay', unit: 'Oda Nobunaga', name: 'Nam Man Đại Tướng', desc: 'Áo choàng phương Tây, lông vũ đen', cost: 120, img: 'img/sk-nobu-tay.png', atk: 'img/sk-nobu-tay-atk.png' }
+];
+var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
+function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
+function anhMac(c) { const s = !c.type && !c.ascended && skinCua(c.name); return s ? s.img : c.img; };
+function skinShop() {
+  if (!SKIN.length) return '';
+  return '<h3>Trang phục tướng</h3><p class="note skghi">Chỉ đổi hình, không cộng chỉ số. Rê chuột vào để xem ra đòn.</p><div class="cholist">' + SKIN.map(s => {
+    const co = wallet.owned[s.id], mac = co && (wallet.skin || {})[s.unit] === s.id;
+    return `<div class="cho sk hiem ${mac ? 'on' : ''} ${co ? 'damua' : ''}"><span class="skanh" style="background-image:url('${s.atk}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button></div>`;
+  }).join('') + '</div>';
+}
+function skinClick(id) {
+  if (!wallet) loadWallet();
+  const s = SKIN.find(x => x.id === id);
+  if (!s) return;
+  wallet.skin = wallet.skin || {};
+  if (!wallet.owned[id]) {
+    if (wallet.diamonds < s.cost) { showBanner('Chưa đủ kim cương'); return; }
+    wallet.diamonds -= s.cost;
+    wallet.owned[id] = true;
+    wallet.skin[s.unit] = id;
+    SFX.reward();
+  } else if (wallet.skin[s.unit] === id) delete wallet.skin[s.unit];
+  else wallet.skin[s.unit] = id;
+  saveWallet();
+  renderShop();
+}
 const SHOP_ITEMS = [
   { id: 'bf_def', kind: 'bf', cls: null, name: 'Sàn gốc', cost: 0, desc: 'Giao diện sàn đấu mặc định' },
   { id: 'bf_night', kind: 'bf', cls: 'bf-night', name: 'Đêm Kyoto', cost: 40, desc: 'Sàn đấu xanh đêm' },
@@ -6168,7 +6204,7 @@ function applySkins() {
 function renderShop() {
   if (!wallet) loadWallet();
   document.getElementById('shopLine').innerHTML = `Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Vàng: <b style="color:#e0b35a">${wallet.gold}</b>`;
-  document.getElementById('shopList').innerHTML = Object.keys(SHOP_KINDS).map(k => {
+  document.getElementById('shopList').innerHTML = skinShop() + Object.keys(SHOP_KINDS).map(k => {
     const rows = SHOP_ITEMS.filter(x => x.kind === k).map(it => {
       const owned = it.cost === 0 || wallet.owned[it.id];
       const on = (wallet.equip[k] || null) === it.cls;
@@ -6269,7 +6305,7 @@ document.getElementById('bkLoad').addEventListener('click', () => {
   setTimeout(() => location.reload(), 600);
 });
 document.getElementById('closeShopBtn').addEventListener('click', () => { document.getElementById('shopOverlay').style.display = 'none'; showLobby(); });
-document.getElementById('shopList').addEventListener('click', ev => {
+document.getElementById('shopList').addEventListener('click', ev => { const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
   const b = ev.target.closest('[data-shop]');
   if (b && !b.disabled) shopClick(b.dataset.shop);
 });
