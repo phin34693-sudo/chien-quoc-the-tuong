@@ -456,10 +456,6 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .lane-label{background:none;text-shadow:0 1px 3px #000,0 0 6px #000;opacity:.8}
 
 /* địa thế */
-.slot.terr,body[class*="bf-"] .slot.terr{background-position:center bottom!important;background-size:contain!important;background-repeat:no-repeat!important}
-.slot.terr-hill{background-image:url('img/terr-hill.png')!important}
-.slot.terr-forest{background-image:url('img/terr-forest.png')!important}
-.slot.terr-swamp{background-image:url('img/terr-swamp.png')!important}
 .slot.terr::before{content:attr(data-terr);position:absolute;left:0;top:26px;z-index:4;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;background:rgba(8,6,16,.85);border:1px solid rgba(255,236,190,.5);color:#ffe9b8;white-space:nowrap;pointer-events:none}
 .slot.terr .uart::before{display:none}
 .ustats .atk.up{color:#9dff8a}
@@ -541,8 +537,6 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 @keyframes lfxCut{0%,16%{opacity:0;transform:rotate(var(--r,-28deg)) scaleX(0)}28%{opacity:1;transform:rotate(var(--r,-28deg)) scaleX(1)}55%,100%{opacity:0;transform:rotate(var(--r,-28deg)) scaleX(1.1) scaleY(.3)}}
 .lfx .gate{inset:8%;border:5px double #ffe9b8;border-radius:50%;box-shadow:0 0 22px #ffe9b8,inset 0 0 22px #ffe9b8;animation:lfxGate 1.4s ease-out}
 @keyframes lfxGate{0%,10%{transform:scale(0);opacity:0}30%{transform:scale(1.15);opacity:1}45%,75%{transform:scale(1)}100%{transform:scale(1.4);opacity:0}}
-.lfx .land{inset:0;background-position:center bottom;background-size:contain;background-repeat:no-repeat;transform-origin:50% 100%;animation:lfxLand 1.4s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes lfxLand{0%{transform:scaleY(0);filter:brightness(2.5)}35%{transform:scaleY(1.2);filter:brightness(1.6)}50%,100%{transform:none;filter:none}}
 .lfx .glow{inset:0;background:radial-gradient(ellipse at 50% 100%,var(--g),transparent 70%);animation:lfxGlow 1.4s ease-out}
 @keyframes lfxGlow{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
 .lfx .dust{bottom:6%;left:var(--x);width:9px;height:9px;background:var(--g);animation:lfxDust 1.4s ease-out}
@@ -550,14 +544,15 @@ body[class*="bf-"] #eField,body[class*="bf-"] #pField{background:none;border:0;p
 .lfx .lname{left:0;right:0;top:40%;text-align:center;font-weight:900;font-size:15px;color:#ffe9b8;text-shadow:0 2px 6px #000,0 0 3px #000;animation:lfxName 1.4s ease-out}
 @keyframes lfxName{0%,20%{opacity:0;transform:translateY(16px)}35%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
 .graveghost{position:fixed;z-index:60;width:74px;padding:14px 4px;text-align:center;font-weight:900;font-size:13px;color:#ffe9b8;background:#3a2a14;border:2px solid #e0b35a;border-radius:8px;box-shadow:0 0 16px #e0b35a;pointer-events:none}
-.terr-bg-hill{background-image:url('img/terr-hill.png')}
-.terr-bg-forest{background-image:url('img/terr-forest.png')}
-.terr-bg-swamp{background-image:url('img/terr-swamp.png')}
 .stbtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;font:700 11px/1.2 inherit;white-space:nowrap;padding:3px 9px;border-radius:10px;border:1px solid rgba(255,236,190,.75);background:rgba(12,9,20,.9);color:#ffe9b8;cursor:pointer}
 button.stbtn:hover{background:#e0b35a;color:#1a1208}
 .stbtn.guard{border-color:#8fd0ff;background:#16395c;color:#dcefff}
 .stbtn.left,.stbtn.right{border-color:#ffb46a;background:#5c3214;color:#ffe6cc}
 .stbtn.still{cursor:default}
+.card .art .terrart{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated}
+.terrart.t-hill{background-image:url('img/card-hill.png')}
+.terrart.t-forest{background-image:url('img/card-forest.png')}
+.terrart.t-swamp{background-image:url('img/card-swamp.png')}
 /* kế úp & thẻ địa thế */
 .trapmark{position:absolute;right:0;top:48px;z-index:4;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;background:repeating-linear-gradient(45deg,#3b1c5e 0 5px,#2a1346 5px 10px);border:2px solid #b98cff;color:#f0e2ff}
 .trapmark.e{border-color:#ff8a7a;background:repeating-linear-gradient(45deg,#5e1c1c 0 5px,#461313 5px 10px)}
@@ -1242,9 +1237,9 @@ function closeAscend() { const d = document.getElementById('ascendFx'); if (d) d
 
 // ----- Địa thế: đặt bằng thẻ, tác dụng lên cả hàng của hai bên
 const TERRAIN = {
-  hill: { name: 'Gò cao', chip: '⛰ +1⚔', atk: 1, text: 'tướng đứng ở hàng này được +1 công' },
-  forest: { name: 'Rừng tre', chip: '🎋 Chắn', atk: 0, text: 'tướng đứng vào đây lần đầu được 1 lớp Chắn' },
-  swamp: { name: 'Đầm lầy', chip: '≈ −1⚔', atk: -1, text: 'tướng ở đây bị −1 công và không dời đi được' }
+  hill: { name: 'Gò cao', chip: '⛰ Gò cao +1⚔', atk: 1, text: 'tướng đứng ở hàng này được +1 công' },
+  forest: { name: 'Rừng tre', chip: '🎋 Rừng tre · Chắn', atk: 0, text: 'tướng đứng vào đây lần đầu được 1 lớp Chắn' },
+  swamp: { name: 'Đầm lầy', chip: '≈ Đầm lầy −1⚔', atk: -1, text: 'tướng ở đây bị −1 công và không dời đi được' }
 };
 function terrAt(i) { return (state && state.terrain && state.terrain[i]) || null; }
 function terrAtk(i, u) {
@@ -1441,7 +1436,7 @@ function laneFxHtml(side, i) {
     let body = '';
     if (f.kind === 'terr') {
       const g = { hill: '#d9a55a', forest: '#7fd66a', swamp: '#57c7b0' }[f.terr];
-      body = `<div class="land terr-bg-${f.terr}"></div><div class="glow"></div>${[12, 30, 48, 66, 82].map(x => `<div class="dust" style="--x:${x}%"></div>`).join('')}<div class="lname">${TERRAIN[f.terr].name}</div>`;
+      body = `<div class="glow"></div>${[12, 30, 48, 66, 82].map(x => `<div class="dust" style="--x:${x}%"></div>`).join('')}<div class="lname">${TERRAIN[f.terr].name}</div>`;
       return `<div class="lfx" style="--g:${g};--d:-${((performance.now() - f.start) / 1000).toFixed(2)}s">${body}</div>`;
     }
     if (f.trap === 'pit') body = [4, 23, 42, 61, 80].map(x => `<div class="spike" style="left:${x}%"></div>`).join('');
@@ -3531,14 +3526,14 @@ function cardHtml(c, i) {
   const can = c.cost <= state.p.energy && !(c.spell === 'trap' && state.p.traps.filter(Boolean).length >= MAX_TRAPS) && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length);
   const initials = c.name.split(' ').map(w => w[0]).join('');
   const art = `<div class="art" style="background:linear-gradient(160deg,${isEquip ? '#2a5a3a' : COST_BG[c.cost]},${isEquip ? '#0c1e12' : '#100c08'})">${
-    c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${c.img}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
+    c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${c.img}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }${c.type !== 'spell' && (c.up || QUESTS.some(q => q.unit === c.name)) ? '<span class="qbadge" title="Có nhiệm vụ thăng quan">★</span>' : ''}</div>`;
   if (c.type === 'spell') {
     return `<div class="card ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
       <div class="cost">${c.cost}</div>
       ${art}
       <div class="cname">${c.name}</div>
-      <div class="kw">${isEquip ? 'Trang bị · ' + c.slot : c.spell === 'trap' ? 'Kế úp' : c.spell === 'terr' ? 'Địa thế' : c.line ? 'Lệnh · ' + c.line : 'Thẻ lệnh'}</div>
+      <div class="kw">${isEquip ? 'Trang bị · ' + c.slot : c.spell === 'trap' ? 'Kế úp' : c.spell === 'terr' ? 'Địa thế · ' + ({ hill: '+1 công', forest: 'Chắn', swamp: '−1 công' })[c.terr] : c.line ? 'Lệnh · ' + c.line : 'Thẻ lệnh'}</div>
       <div class="cdesc">${c.desc}</div>
       <div class="clore">${c.lore}</div>
       ${isEquip ? (c.bonusAtk ? `<div class="atkb">+${c.bonusAtk}</div>` : '') + (c.bonusHp ? `<div class="hpb">+${c.bonusHp}</div>` : '') : ''}
