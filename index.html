@@ -1581,6 +1581,26 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .hh .hdich{scale:-1 1}.hh em{width:36px;height:36px;background:#fff3b0;clip-path:polygon(50% 0,62% 34%,100% 30%,70% 55%,88% 96%,50% 72%,12% 96%,30% 55%,0 30%,38% 34%);animation:hcNo .8s steps(3) infinite}@keyframes hcNo{50%{scale:1.3;background:#ff9a3c}}.hh s{position:absolute;bottom:8px;left:50%;translate:-50% 0;padding:2px 16px;font-weight:900;font-size:15px;text-decoration:none;color:#fff;background:#b3261e;border:2px solid #2a0808}
 .hcn{display:flex;gap:12px;justify-content:center;margin:16px 0 6px}.hcn button{font-size:18px;padding:11px 26px}.hct{margin-top:8px}.hct summary{cursor:pointer;color:#ffd54a;font-weight:700;font-size:16px;text-align:center}.hct ul{margin:10px 0 0;padding-left:22px;font-size:16px;line-height:1.6}#luatBox .hcn{display:none}#luatBox{max-width:760px}.hct .bc{display:inline-block;width:26px;height:26px;vertical-align:-8px;position:static}#luatBox .hct{border:0;padding:0}
 @media(prefers-reduced-motion:reduce){.hh u,.hh em{animation:none}}
+/* cơ chế bộ bài */
+.cc-hop{margin:14px 0;padding:12px 16px 14px;background:linear-gradient(#3a2246,#22142e);border:2px solid #b58a3a}.cc-hop h3{margin:0 0 10px;font-size:20px;color:#ffd76a;text-align:center}.cc-day{display:flex;align-items:stretch;justify-content:center;gap:8px}.cc-o{flex:1 1 0;min-width:0;text-align:center}.cc-o b{display:block;margin-top:8px;font-size:17px;color:#ffe9b0;line-height:1.25}.cc-o p{margin:3px 0 0;font-size:15px;line-height:1.4;color:#eadfc4}
+.cc-day>u{flex:none;align-self:flex-start;margin-top:44px;width:30px;height:24px;background:#ffd76a;clip-path:polygon(0 34%,55% 34%,55% 0,100% 50%,55% 100%,55% 66%,0 66%)}.cc-hinh{position:relative;display:flex;align-items:center;justify-content:center;height:118px;background:radial-gradient(circle at 50% 60%,#6a5238,#33261e);border:2px solid #1a0e14;overflow:hidden}.cc-hinh img{height:108px;image-rendering:pixelated}.cc-hinh .cst{width:112px;height:98px;position:relative;margin:0;display:block;image-rendering:pixelated}
+.cc-hinh.nga img{transform:rotate(-76deg) translateX(-6px);opacity:.75;filter:grayscale(.6)}.cc-hinh.len img{filter:drop-shadow(0 0 7px #ffd76a) brightness(1.15)}.cc-hinh em{position:absolute;right:6px;bottom:5px;padding:2px 9px;font-style:normal;font-weight:900;font-size:16px;color:#fff;background:#b3261e;border:2px solid #2a0808}.cc-hinh.len em{background:#2f8a3a;border-color:#0c2a10}
+.cc-hinh.bia em,.cc-hinh.co em,.cc-hinh.lua em{position:static;padding:10px 16px;font:900 40px/1.1 'Noto Serif JP','Yu Mincho',serif;color:#ffd76a;background:linear-gradient(#5b5560,#37323e);border:3px solid #1a1620;box-shadow:inset 0 0 0 3px #7d7686}.cc-hinh.co em{background:#b3261e;color:#fff6e0;box-shadow:inset 0 0 0 3px #e0604a}.cc-hinh.lua em{background:#e2602a;color:#fff6c8;box-shadow:inset 0 0 0 3px #ffb04a}
+.cc-meo{margin:12px 0 0;text-align:center;font-size:16px;font-weight:700;color:#ffe9b0}#ccOv{z-index:70}#ccOv .panel{width:min(1000px,94vw);max-width:none}.dnb{cursor:help}
+/* giới thiệu trang phục */
+#gtSkin{display:none;position:fixed;inset:0;z-index:65;overflow:hidden;background:var(--t);color:#fff}
+.gt-nen{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.45) saturate(.7);animation:gtNen 9s ease-out both}.gt-nen.tranh{filter:none;background-position:70% 30%}@keyframes gtNen{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.gt-tia{position:absolute;inset:0;background:radial-gradient(circle at 68% 52%,var(--c),transparent 46%),repeating-linear-gradient(112deg,rgba(255,255,255,.07) 0 50px,transparent 50px 130px);mix-blend-mode:screen}
+.gt-lon{position:absolute;right:2vw;bottom:-4vh;height:104vh;aspect-ratio:192/152;background:0 0/400% 100% no-repeat;image-rendering:pixelated;animation:gtVao .7s cubic-bezier(.1,1,.3,1) both,atkVe 2.6s step-end .9s infinite}@keyframes gtVao{from{opacity:0;transform:translateX(18%) scale(1.1)}}
+.gt-phu{position:absolute;inset:0;background:linear-gradient(90deg,var(--t) 4%,color-mix(in srgb,var(--t) 82%,transparent) 27%,transparent 56%),linear-gradient(0deg,var(--t),transparent 30%)}#gtSkin .tt-lua i{background:var(--c);outline-color:var(--s)}
+.gt-chu{position:absolute;left:6vw;bottom:19vh;width:46vw;z-index:8}.gt-chu small{display:inline-block;padding:6px 18px;font-size:clamp(15px,1.3vw,21px);font-weight:800;color:#160c10;background:linear-gradient(90deg,var(--s),var(--c));clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);padding-right:34px}
+.gt-chu h2{margin:10px 0 8px;text-align:left;letter-spacing:0;line-height:1.16}.gt-chu h2 span{display:block;width:max-content;max-width:60vw;font-size:clamp(40px,5.6vw,98px);font-weight:900;background:linear-gradient(180deg,#fff 20%,var(--s) 48%,var(--c) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0c0610) drop-shadow(0 0 18px var(--c));animation:gtTen .5s cubic-bezier(.15,1.35,.4,1) both;padding:.04em .06em}@keyframes gtTen{from{opacity:0;transform:translateX(-50px) scale(1.25)}}
+.gt-chu p{margin:0 0 18px;max-width:36vw;font-size:clamp(17px,1.45vw,23px);line-height:1.45;color:#f6eee0;text-shadow:0 2px 5px #000}.gt-mua{font-size:clamp(20px,1.7vw,28px)!important;font-weight:900;padding:14px 40px!important;border-radius:0!important;color:#1a0c08!important;background:linear-gradient(#fff,var(--s) 30%,var(--c))!important;border:3px solid #0c0610!important;box-shadow:0 0 0 3px var(--s),0 0 30px var(--c)}.gt-mua:not(:disabled):hover{filter:brightness(1.12);transform:translateY(-2px)}.gt-mua:disabled{filter:grayscale(.7)}.gt-chu em{display:block;margin-top:14px;font-style:normal;font-size:15px;color:#d9cdbb}
+.gt-o{position:absolute;left:6vw;top:4vh;display:flex;gap:12px;z-index:7;transform:skewX(-10deg);animation:gtVao2 .6s .2s both}@keyframes gtVao2{from{opacity:0;transform:skewX(-10deg) translateY(-30px)}}.gt-o>div{width:clamp(150px,14vw,240px);height:min(12vw,21vh);overflow:hidden;border:3px solid var(--s);box-shadow:0 0 18px var(--c);background:radial-gradient(circle at 50% 60%,var(--c),var(--t) 74%)}.gt-o i{display:block;width:100%;height:100%;transform:skewX(10deg) scale(1.08);image-rendering:pixelated;background:0 0/400% 100% no-repeat}.gt-o>div:first-child i{animation:atkVe 1.5s step-end infinite}.gt-o>div:last-child i{background:50% 12%/250% auto no-repeat}
+.gt-nut{position:absolute;z-index:9;width:52px;height:52px;padding:0!important;font-size:20px;border-radius:0;color:#fff;background:rgba(10,6,14,.6);border:2px solid var(--s)}.gt-nut:hover{background:var(--c)}.gt-nut.dg{right:22px;top:20px}.gt-nut.tr{left:14px;top:50%}.gt-nut.sa{right:22px;top:50%}
+.gt-hang{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;gap:7px;padding:10px 20px 12px;overflow-x:auto;scrollbar-width:thin;background:linear-gradient(transparent,rgba(5,3,8,.9) 40%)}.gt-hang button{position:relative;flex:none;width:72px;height:72px;padding:0;border-radius:0;background:rgba(20,12,24,.85);border:2px solid #5a4a50;overflow:hidden}.gt-hang i{display:block;width:100%;height:100%;background:50% 18%/170% auto no-repeat;image-rendering:pixelated}.gt-hang .on{border-color:var(--s);box-shadow:0 0 14px var(--c)}.gt-hang .co::after{content:'✓';position:absolute;right:2px;bottom:0;font-size:15px;font-weight:900;color:#8affa0;text-shadow:0 0 3px #000,0 0 3px #000}
+.cho.sk .skanh{cursor:zoom-in}.gt-moi{position:relative;display:flex;align-items:center;gap:20px;width:100%;min-height:150px;margin:0 0 14px;padding:16px 24px;text-align:left;border:2px solid #ffd76a!important;border-radius:0!important;background:linear-gradient(90deg,#0e0c20 20%,rgba(14,12,32,.35) 62%,transparent),var(--a) 50% 30%/cover!important;color:#fff!important}.gt-moi b{display:block;font-size:30px;color:#ffe39a}.gt-moi span{display:block;font-size:16px;font-weight:500}.gt-moi small{font-size:14px;color:#ffd76a;font-weight:800}
+@media(prefers-reduced-motion:reduce){#gtSkin *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2224,25 +2244,25 @@ const CARD_POOL = [
   { name:'Matsuo Bashō', img:'', cost:1, atk:1, hp:2, skill:'haiku', skillName:'Vần thơ dọc đường', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Khi vào sân: thành địch mất 1 máu. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Thi hào sinh ở Iga, đi bộ lên miền Bắc rồi viết thành sách.' },
-  { name:'Murasaki Shikibu', img:'', cost:2, atk:2, hp:3, skill:'legacy', skillName:'Trang Genji', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Murasaki Shikibu', img:'', cost:2, atk:1, hp:3, skill:'legacy', skillName:'Trang Genji', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Khi bị hạ: rút 1 thẻ. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Nữ quan triều Heian, người viết Truyện Genji.' },
-  { name:'Ikkyū Sōjun', img:'', cost:2, atk:2, hp:4, skill:'khaingo', skillName:'Khai ngộ', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Ikkyū Sōjun', img:'', cost:2, atk:1, hp:4, skill:'khaingo', skillName:'Khai ngộ', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Khi vào sân: tướng địch đối diện −2 công. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Thiền sư ngông nhất Kyoto, tương truyền là con rơi của thiên hoàng.' },
-  { name:'Hiraga Gennai', img:'', cost:2, atk:2, hp:3, skill:'elekiter', skillName:'Máy Elekiter', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Hiraga Gennai', img:'', cost:2, atk:2, hp:2, skill:'elekiter', skillName:'Máy Elekiter', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Còn trên sân: mỗi khi một danh nhân của bạn ngã, tướng địch ít máu nhất mất 2 HP. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Sửa được chiếc máy phát điện Hà Lan hỏng, cả Edo kéo tới xem.' },
-  { name:'Sen no Rikyū', img:'', cost:3, atk:2, hp:5, skill:'trathat', skillName:'Một chén trà', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Sen no Rikyū', img:'', cost:3, atk:1, hp:5, skill:'trathat', skillName:'Một chén trà', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Còn trên sân: đầu lượt của bạn, mỗi tên đã lưu danh hồi 1 máu cho thành (tối đa 3). Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Trà sư đất Sakai, dâng trà cho cả Nobunaga lẫn Hideyoshi.' },
-  { name:'Katsushika Hokusai', img:'', cost:3, atk:3, hp:3, skill:'songlon', skillName:'Sóng lừng', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Katsushika Hokusai', img:'', cost:3, atk:2, hp:3, skill:'songlon', skillName:'Sóng lừng', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Khi vào sân: mọi tướng địch mất 1 HP. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Ngoài bảy mươi mới vẽ bức sóng lớn để đời.' },
-  { name:'Zeami Motokiyo', img:'', cost:3, atk:3, hp:3, skill:'matna', skillName:'Mặt nạ Nō', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Zeami Motokiyo', img:'', cost:3, atk:2, hp:3, skill:'matna', skillName:'Mặt nạ Nō', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Khi vào sân: đưa 1 danh nhân đã ngã từ mộ về tay. Tên đã lưu vẫn còn. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Người định hình kịch Nō, diễn cho tướng quân Ashikaga xem.' },
-  { name:'Abe no Seimei', img:'', cost:4, atk:3, hp:5, skill:'ngumang', skillName:'Bùa ngũ mang', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+  { name:'Abe no Seimei', img:'', cost:4, atk:2, hp:5, skill:'ngumang', skillName:'Bùa ngũ mang', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
     desc:'Khi vào sân: đóng băng tướng địch mạnh nhất. Đã lưu danh từ 3 người: đóng băng cả hàng địch. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
     lore:'Âm dương sư triều Heian, xem sao đoán việc thiên hạ.' },
   { type:'spell', name:'Gác bút', cost:0, spell:'gacbut', line:'Danh nhân', kw:[],
@@ -2994,8 +3014,8 @@ CARD_POOL.forEach(c => {
   else c.desc += ' Khi vào sân: ' + y;
 });
 // ===== THĂNG QUAN: [điều kiện, công, máu, từ khóa] =====
-const DK_QUAN = { survive: 'sống sót qua một đòn', face: 'đánh trúng lãnh chúa địch', kill: 'hạ tướng đối diện' };
-const THANG_QUAN = {"Minamoto no Yoshitsune": ["face", 1, 1, []], "Shimazu Yoshihiro": ["face", 1, 1, []], "Fūma Kotarō": ["face", 1, 1, []], "Ii Naomasa": ["kill", 1, 2, []], "Miyamoto Musashi": ["kill", 0, 3, []], "Gotō Matabei": ["kill", 1, 1, ["Quét"]], "Shimazu Toyohisa": ["kill", 1, 2, []], "Saika Magoichi": ["kill", 1, 2, []], "Naoe Kanetsugu": ["survive", 1, 1, []], "Mochizuki Chiyome": ["survive", 1, 1, []], "Kuroda Kanbei": ["survive", 1, 2, []], "Takenaka Hanbei": ["survive", 1, 1, []], "Tachibana Ginchiyo": ["survive", 1, 1, []], "Matsunaga Hisahide": ["survive", 0, 3, []], "Hōjō Ujiyasu": ["survive", 0, 2, ["Chắn"]], "Ishida Mitsunari": ["survive", 0, 2, ["Chắn"]], "Izumo no Okuni": ["survive", 0, 2, ["Chắn"]], "Nene": ["survive", 0, 3, []], "Kennyo": ["survive", 1, 2, []], "Maeda Toshiie": ["survive", 1, 2, []]};
+const DK_QUAN = { danh: 'một danh nhân khác của bạn lưu danh', survive: 'sống sót qua một đòn', face: 'đánh trúng lãnh chúa địch', kill: 'hạ tướng đối diện' };
+const THANG_QUAN = {"Matsuo Bashō": ["danh", 1, 0, []], "Murasaki Shikibu": ["danh", 1, 0, []], "Ikkyū Sōjun": ["danh", 0, 1, ["Chắn"]], "Hiraga Gennai": ["danh", 0, 1, []], "Sen no Rikyū": ["danh", 0, 2, []], "Katsushika Hokusai": ["danh", 1, 0, ["Xuyên"]], "Zeami Motokiyo": ["danh", 1, 0, []], "Abe no Seimei": ["danh", 1, 0, ["Chắn"]], "Minamoto no Yoshitsune": ["face", 1, 1, []], "Shimazu Yoshihiro": ["face", 1, 1, []], "Fūma Kotarō": ["face", 1, 1, []], "Ii Naomasa": ["kill", 1, 2, []], "Miyamoto Musashi": ["kill", 0, 3, []], "Gotō Matabei": ["kill", 1, 1, ["Quét"]], "Shimazu Toyohisa": ["kill", 1, 2, []], "Saika Magoichi": ["kill", 1, 2, []], "Naoe Kanetsugu": ["survive", 1, 1, []], "Mochizuki Chiyome": ["survive", 1, 1, []], "Kuroda Kanbei": ["survive", 1, 2, []], "Takenaka Hanbei": ["survive", 1, 1, []], "Tachibana Ginchiyo": ["survive", 1, 1, []], "Matsunaga Hisahide": ["survive", 0, 3, []], "Hōjō Ujiyasu": ["survive", 0, 2, ["Chắn"]], "Ishida Mitsunari": ["survive", 0, 2, ["Chắn"]], "Izumo no Okuni": ["survive", 0, 2, ["Chắn"]], "Nene": ["survive", 0, 3, []], "Kennyo": ["survive", 1, 2, []], "Maeda Toshiie": ["survive", 1, 2, []]};
 CARD_POOL.forEach(c => {
   const t = THANG_QUAN[c.name];
   if (!t || c.up) return;
@@ -3348,6 +3368,7 @@ function showLobby() {
   document.getElementById('overlay').style.display = 'none';
   document.getElementById('lobby').style.display = 'flex';
   renderLobby();
+  gtMoiRa();
 }
 function renderLobby() {
   const next = Math.min(progress, STAGE_COUNT - 1), done = progress >= STAGE_COUNT, moi = progress === 0 && !dayXongMay(), r = cpDoc(), so = cpSo();
@@ -3654,6 +3675,7 @@ function newGame(cfg) {
   for (let i = 0; i < 5; i++) { draw('p'); draw('e'); }
   log(cfg.intro, 'sys');
   if (cfg.run || cfg.tap || cfg.lesson !== undefined) { state.active = 'p'; document.getElementById('pickOverlay').style.display = 'none'; } else openPick();
+  coCheLanDau();
   if (window.matchMedia) state.pDraws = 0;
   render();
   dealOpening();
@@ -4158,6 +4180,7 @@ function luuDanh(side, u, i) {
     s.danhMoi = 1;
     log(`${u.name} lưu danh: thành mất 1 máu, và từ nay mỗi lượt thành ${foe === 'e' ? 'địch' : 'bạn'} mất ${soDanh(side)} máu.`, 'sys');
     danhFx(side, i, u);
+    s.field.forEach(x => { if (x && x !== u && x.hp > 0 && x.up && x.up.cond === 'danh') promote(x); });
     state[foe].hp -= 1;
     state.fx.push({ side: foe, i: -1, text: '-1', kind: 'dmg' });
   }
@@ -5754,7 +5777,7 @@ function forecast() {
     const luu = (s, u) => {
       if (!u.danhNhan) return;
       const f = s === 'p' ? 'e' : 'p';
-      if (!ten[s].includes(u.name)) { ten[s].push(u.name); sim[f].hp -= 1; }
+      if (!ten[s].includes(u.name)) { ten[s].push(u.name); sim[f].hp -= 1; sim[s].field.forEach(x => { if (x && x.hp > 0) up(x, 'danh'); }); }
       sim[s].field.forEach(x => { if (!x || x.skill !== 'elekiter' || x.hp <= 0) return; const t = sim[f].field.filter(y => y && y.hp > 0).sort((a, b) => a.hp - b.hp)[0]; if (t) { hit(t, 2); again = true; } });
     };
     ['p', 'e'].forEach(s => sim[s].field.forEach((u, i) => {
@@ -6630,7 +6653,7 @@ function moHuong(ten, xemThoi) {
   huongTen = ten;
   document.getElementById('huongBox').innerHTML = `<button class="ghost small closeX" data-dong aria-label="Đóng">✕</button>
     <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}<span class="hg-kieu ${kieuCua(ten).id}"><i>${kieuCua(ten).chu}</i>${kieuCua(ten).ten}</span></h2><p>${h.y}</p></div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>Dùng bộ này</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
-    <div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
+    ${coCheHtml(ten)}<div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
     <ol class="hg-buoc"><li><b>Giữ trên tay</b>${h.giu}</li><li><b>Đầu trận</b>${h.dau}</li><li><b>Giữa trận</b>${h.giua}</li><li><b>Dứt điểm</b>${h.ket}</li></ol>
     <p class="hg-sai"><b>Dễ sai</b>${h.sai}</p>
     <p class="hg-nho">Quân gọi xem vài lá đầu bộ rồi cho bạn chọn, nên không phải lần nào cũng trúng đủ xích. Nối từ lá thứ 3, mỗi lá trừ thêm 1 máu thành địch.</p>`;
@@ -6664,6 +6687,7 @@ const huongCuaToi = () => { const n = currentDeckName(); return HUONG[n] ? n : n
 document.getElementById('helpTip').addEventListener('click', () => { const b = document.getElementById('luatHuong'), n = huongCuaToi(); b.hidden = !n; b.textContent = n ? `🔗 Cách đánh bộ ${n}` : ''; });
 { const a = n => `url('${CARD_POOL.find(c => c.name === n).img}')`; document.querySelectorAll('.hthe').forEach(e => { e.style.backgroundImage = a('Oda Nobunaga'); }); document.querySelectorAll('.hta').forEach(e => { e.style.backgroundImage = a('Sanada Yukimura'); }); document.querySelectorAll('.hdich').forEach(e => { e.style.backgroundImage = a('Takeda Shingen'); }); }
 document.addEventListener('click', ev => { const b = ev.target.closest('[data-hc]'); if (!b) return; document.getElementById('luat').style.display = 'none'; hideAll(); if (b.dataset.hc === 'wiki') openWiki(); else vdMo(); });
+document.addEventListener('click', ev => { if (ev.target.closest('.dnb')) coCheMo('Lưu danh thiên cổ'); });
 document.getElementById('luatHuong').addEventListener('click', () => { document.getElementById('luat').style.display = 'none'; moHuong(huongCuaToi(), true); });
 document.getElementById('deckSave').addEventListener('click', saveDeck);
 document.getElementById('deckClear').addEventListener('click', () => { deckDraft = {}; deckMsg(''); renderDeck(); });
@@ -6749,6 +6773,7 @@ function loadWallet() {
   Object.keys(defaults).forEach(k => { if (wallet[k] === undefined) wallet[k] = defaults[k]; });
   rollPeriods();
   // Quà thử nghiệm: tặng một lần để test cửa hàng và nâng cấp. Đặt TEST_GIFT = 0 khi phát hành thật.
+  if (TEST_GIFT && !wallet.testVang) { wallet.testVang = 1; wallet.gold += 1000000; saveWallet(); }
   if (TEST_GIFT && !wallet.testGift) { wallet.testGift = 1; wallet.gold += TEST_GIFT; wallet.diamonds += TEST_GIFT; saveWallet(); }
 }
 function addGold(n) { wallet.gold += n; wallet.goldEarned = (wallet.goldEarned || 0) + n; }
@@ -7351,6 +7376,98 @@ if (window.matchMedia) {
   document.addEventListener('keydown', ev => { const o = document.getElementById('moDau'); if (o.style.display !== 'block' || o.classList.contains('mora') || o.classList.contains('tatdan')) return; if (ev.key === 'Escape') { ev.preventDefault(); mdXong(); } else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (!MD.chay) mdChay(); else mdSang(MD.i + 1); } });
   document.getElementById('ttMoDau').addEventListener('click', () => mdMo(true));
 }
+// ===== CƠ CHẾ BỘ BÀI: kể bằng hình, mỗi ô một bước =====
+const CO_CHE = {
+  'Lưu danh thiên cổ': { ten: 'Cơ chế: Lưu danh', o: [
+    ['tuong nga', 'Matsuo Bashō', '', 'Danh nhân ngã', 'Bị hạ, hoặc dùng lệnh Gác bút cho lui về.'],
+    ['bia', '', '名1', 'Khắc tên lên bia', 'Thành địch mất 1 máu ngay. Mỗi tên tính một lần, tối đa 5 tên.'],
+    ['thanh', '', '−1 mỗi lượt', 'Rút máu tới hết trận', '3 tên là 3 máu mỗi lượt, địch không gỡ được.'],
+    ['tuong len', 'Abe no Seimei', '▲', 'Người còn lại thăng quan', 'Ai đang đứng trên sân lúc đó đều mạnh lên một lần.']],
+    meo: 'Cách thắng: ra quân khác tên nhau, cứ để họ ngã. Đủ 3, 4 tên thì tung Truyền đời.' },
+  'Cướp cầu Yahagi': { ten: 'Cơ chế: Cướp cầu', o: [
+    ['tuong', 'Toán cướp cầu', '', 'Ra hàng trống', 'Hàng không có địch chặn thì cắm cờ ngay.'],
+    ['co', '', '旗', 'Giữ nhiều cầu', 'Cầu giữ nguyên là của bạn tới khi địch đánh qua.'],
+    ['tuong len', 'Hachisuka Koroku', '', 'Koroku đứng sân', 'Không cần đủ 3 cầu như luật thường.'],
+    ['thanh', '', '−1 mỗi cầu', 'Thành địch chảy máu', 'Đầu lượt của bạn, giữ mấy cầu mất bấy nhiêu.']],
+    meo: 'Cách thắng: né quân địch, lao vào hàng trống. Giữ Koroku ở hàng an toàn.' },
+  'Lửa âm ỉ': { ten: 'Cơ chế: Đốt thành', o: [
+    ['tuong', 'Lính ném đuốc', '', 'Châm lửa', 'Quân ném đuốc và lệnh Phóng hỏa làm thành địch cháy.'],
+    ['lua', '', '火', 'Lửa cộng dồn', 'Châm thêm thì mức lửa tăng, tối đa 8.'],
+    ['thanh', '', '− mức lửa', 'Cháy mỗi lượt', 'Thành mất máu bằng mức lửa, rồi lửa tắt bớt 1.'],
+    ['tuong len', 'Matsunaga Hisahide', '', 'Hisahide giữ lửa', 'Còn ông trên sân thì lửa không tắt.']],
+    meo: 'Cách thắng: châm lửa sớm, giữ Hisahide sống, rồi cứ thủ cho thành cháy.' }
+};
+function coCheHtml(ten) {
+  const c = CO_CHE[ten];
+  if (!c) return '';
+  return `<div class="cc-hop"><h3>${c.ten}</h3><div class="cc-day">${c.o.map(([k, n, kh, t, mo], i) => `${i ? '<u></u>' : ''}<div class="cc-o"><span class="cc-hinh ${k}">${n ? `<img src="${theTen(n).img}" alt="">` : k === 'thanh' ? '<i class="cst e"></i>' : ''}${kh ? `<em>${kh}</em>` : ''}</span><b>${i + 1}. ${t}</b><p>${mo}</p></div>`).join('')}</div><p class="cc-meo">${c.meo}</p></div>`;
+}
+function coCheMo(ten) {
+  if (!CO_CHE[ten]) return;
+  let d = document.getElementById('ccOv');
+  if (!d) { d = document.createElement('div'); d.id = 'ccOv'; d.className = 'ov'; document.body.appendChild(d); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('button')) d.style.display = 'none'; }); }
+  d.innerHTML = `<div class="panel"><h2>${ten.toUpperCase()}</h2>${coCheHtml(ten)}<div class="modes"><button type="button">Hiểu rồi, vào trận</button></div></div>`;
+  d.style.display = 'flex';
+}
+// vào trận lần đầu với bộ có luật riêng thì giải thích một lần
+function coCheLanDau() {
+  if (!window.matchMedia || state.lesson != null || state.run) return;
+  const la = [...state.p.deck, ...state.p.hand], co = n => la.filter(c => c.name === n).length;
+  const ten = la.filter(c => c.danhNhan).length >= 8 ? 'Lưu danh thiên cổ' : co('Hachisuka Koroku') && co('Toán cướp cầu') ? 'Cướp cầu Yahagi' : co('Matsunaga Hisahide') && co('Lính ném đuốc') ? 'Lửa âm ỉ' : '';
+  if (!ten) return;
+  let xem = {};
+  try { xem = JSON.parse(localStorage.getItem('cq_coche') || '{}'); } catch (e) {}
+  if (xem[ten]) return;
+  xem[ten] = 1;
+  try { localStorage.setItem('cq_coche', JSON.stringify(xem)); } catch (e) {}
+  coCheMo(ten);
+}
+// ===== GIỚI THIỆU TRANG PHỤC: màn hình lớn, mỗi bộ một màu, một cảnh =====
+const GT_TRANH = {'seim-ho':'img/gt-seim-ho.webp'};
+const GT = { // id: [sáng, chính, tối, cảnh nền khi chưa có tranh lớn]
+  'nobu-tay': ['#ffe0a0', '#e0503a', '#2a0a12', 'sakai'], 'yuki-hoi': ['#ffd0a0', '#ff5a3a', '#2c0a0a', 'hoa'], 'ken-tuyet': ['#ffffff', '#7fc4ff', '#0c1c38', 'ronin'], 'masa-thuyen': ['#fff0b0', '#4a90e8', '#0a1534', 'cau'],
+  'ake-dem': ['#f0d8ff', '#9a5ae8', '#1a0a30', 'mo'], 'ieya-ung': ['#fff3d0', '#c8a050', '#1c1a14', 'lang'], 'hide-tra': ['#fff6c8', '#ffc040', '#2c1a06', 'tra'], 'shin-tang': ['#ffe0b0', '#f0602a', '#2a0c06', 'den'], 'kiyo-ho': ['#ffffff', '#e8b060', '#1e1610', 'lang'],
+  'sasu-anime': ['#ffffff', '#e84a5a', '#1c0c1c', 'mo'], 'naga-ruou': ['#f0dcff', '#a050f0', '#1c0828', 'quan'], 'doset-ghe': ['#ffffff', '#ffd040', '#10142c', 'cau'], 'tada-loc': ['#ffe8b0', '#ff9a30', '#161008', 'mo'], 'musa-nguyet': ['#ffffff', '#60c8ff', '#081a34', 'ronin'],
+  'ginc-loi': ['#f4e0ff', '#a868ff', '#180c34', 'cau'], 'hanz-hong': ['#ffd8d0', '#f02a3a', '#1c060a', 'quan'], 'yosh-hai': ['#e8ffff', '#38b8f0', '#061c30', 'cau'], 'chiy-diep': ['#ffe8f4', '#ff5aa0', '#2a0818', 'hoa'],
+  'seim-ho': ['#fffbe0', '#ffc840', '#0e0c20', 'guong'], 'mura-nguyet': ['#ffffff', '#70b0ff', '#0a1030', 'hoa'], 'hoku-long': ['#e8fbff', '#38a8ff', '#06142c', 'cau'], 'riky-kim': ['#fff0c0', '#ff9a30', '#180c08', 'tra']
+};
+let gtId = null;
+function gtMo(id) {
+  if (!wallet) loadWallet();
+  const s = SKIN.find(x => x.id === id);
+  if (!s) return;
+  gtId = id;
+  const m = GT[id] || ['#fff0c0', '#e0a030', '#1a1020', 'mo'], tr = GT_TRANH[id], co = wallet.owned[id], mac = co && (wallet.skin || {})[s.unit] === id, thieu = !co && wallet.diamonds < s.cost;
+  let d = document.getElementById('gtSkin');
+  if (!d) {
+    d = document.createElement('div'); d.id = 'gtSkin'; document.body.appendChild(d);
+    d.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-gt]'); if (!b) return;
+      const v = b.dataset.gt, i = SKIN.findIndex(x => x.id === gtId);
+      if (v === 'dong') gtDong(); else if (v === 'mua') { skinClick(gtId); gtMo(gtId); } else if (v === 'truoc' || v === 'sau') gtMo(SKIN[(i + (v === 'sau' ? 1 : SKIN.length - 1)) % SKIN.length].id); else gtMo(v);
+    });
+  }
+  ['--s', '--c', '--t'].forEach((k, i) => d.style.setProperty(k, m[i]));
+  const ten = s.name.split(' '), nua = Math.ceil(ten.length / 2), dong = ten.length > 3 ? [ten.slice(0, nua).join(' '), ten.slice(nua).join(' ')] : [s.name];
+  d.innerHTML = `<div class="gt-nen ${tr ? 'tranh' : ''}" style="background-image:url('${tr || SU_CANH[m[3]]}')"></div>${tr ? '' : `<div class="gt-tia"></div><div class="gt-lon" style="background-image:url('${s.atk}')"></div>`}<div class="gt-phu"></div>${tanLua(26)}
+    <div class="gt-o"><div><i style="background-image:url('${s.atk}')"></i></div><div><i style="background-image:url('${s.img}')"></i></div></div>
+    <div class="gt-chu"><small>Trang phục · ${s.unit}</small><h2>${dong.map((x, k) => `<span style="animation-delay:${.25 + k * .14}s">${x}</span>`).join('')}</h2><p>${s.desc}.</p>
+      <button type="button" class="gt-mua" data-gt="mua" ${thieu ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : thieu ? `Cần ${s.cost} 💎` : `Sở hữu ngay · ${s.cost} 💎`}</button><em>Bạn đang có ${wallet.diamonds} 💎. Chỉ đổi hình, không cộng chỉ số.</em></div>
+    <button type="button" class="gt-nut tr" data-gt="truoc" aria-label="Bộ trước">◀</button><button type="button" class="gt-nut sa" data-gt="sau" aria-label="Bộ sau">▶</button><button type="button" class="gt-nut dg" data-gt="dong" aria-label="Đóng">✕</button>
+    <div class="gt-hang">${SKIN.map(x => `<button type="button" data-gt="${x.id}" class="${x.id === id ? 'on' : ''} ${wallet.owned[x.id] ? 'co' : ''}" title="${x.name}"><i style="background-image:url('${x.img}')"></i></button>`).join('')}</div>`;
+  d.style.display = 'block';
+  const on = d.querySelector('.gt-hang .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.clientWidth / 2;
+  sfxNoise(.5, .08, 1400); sfxSweep(200, 900, .4, 'triangle', .05);
+}
+function gtDong() { const d = document.getElementById('gtSkin'); if (d) { d.style.display = 'none'; d.innerHTML = ''; } if (getComputedStyle(document.getElementById('shopOverlay')).display !== 'none') renderShop(); }
+if (window.matchMedia) document.addEventListener('keydown', ev => { const d = document.getElementById('gtSkin'); if (!d || d.style.display !== 'block') return; if (ev.key === 'Escape') gtDong(); else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') d.querySelector(`[data-gt=${ev.key === 'ArrowRight' ? 'sau' : 'truoc'}]`).click(); });
+// skin mới: về sảnh thì giới thiệu đúng một lần
+function gtMoiRa() {
+  const id = 'seim-ho';
+  if (!window.matchMedia || progress < 1 || !wallet || wallet.owned[id]) return;
+  try { if (localStorage.getItem('cq_gt') === id) return; localStorage.setItem('cq_gt', id); } catch (e) { return; }
+  setTimeout(() => { if (document.getElementById('lobby').style.display === 'flex') gtMo(id); }, 900);
+}
 // ----- CHINH PHẠT -----
 const CP_TRAN = 9;
 const CP_TUONG = [
@@ -7672,9 +7789,9 @@ function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.s
 function anhMac(c) { const s = !c.type && !c.ascended && skinCua(c.name); return s ? s.img : c.img; };
 function skinShop() {
   if (!SKIN.length) return '';
-  return '<h3>Trang phục tướng</h3><p class="note skghi">Chỉ đổi hình, không cộng chỉ số. Rê chuột vào để xem ra đòn.</p><div class="cholist">' + SKIN.map(s => {
+  return '<h3>Trang phục tướng</h3><p class="note skghi">Chỉ đổi hình, không cộng chỉ số. Bấm vào hình để xem lớn.</p>' + (() => { const m = SKIN.find(x => x.id === 'seim-ho'); return `<button type="button" class="gt-moi" data-gtmo="${m.id}" style="--a:url('${GT_TRANH[m.id] || SU_CANH.guong}')"><span><small>Trang phục mới</small><b>${m.name}</b><span>${m.unit} · bấm để xem</span></span></button>`; })() + '<div class="cholist">' + SKIN.map(s => {
     const co = wallet.owned[s.id], mac = co && (wallet.skin || {})[s.unit] === s.id;
-    return `<div class="cho sk hiem ${mac ? 'on' : ''} ${co ? 'damua' : ''}"><span class="skanh${s.atk ? '' : ' mot'}" style="background-image:url('${s.atk || s.img}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button></div>`;
+    return `<div class="cho sk hiem ${mac ? 'on' : ''} ${co ? 'damua' : ''}"><span data-gtmo="${s.id}" class="skanh${s.atk ? '' : ' mot'}" style="background-image:url('${s.atk || s.img}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button></div>`;
   }).join('') + '</div>';
 }
 function skinClick(id) {
@@ -8004,7 +8121,7 @@ function upClick(name) {
   vetSang(r.left + r.width / 2, r.bottom - 12, CANH_TT[lv + 1 === 5 ? 'Tokugawa Ieyasu' : 'Date Masamune'].mau, 1, 110);
 }
 function openUp() { hideAll(); renderUp(); document.getElementById('upOverlay').style.display = 'flex'; }
-const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs', 'cq_bai', 'cq_day', 'cq_modau'];
+const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs', 'cq_bai', 'cq_day', 'cq_modau', 'cq_coche', 'cq_gt'];
 function makeBackup() {
   const d = {};
   BK_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
@@ -8049,7 +8166,7 @@ document.getElementById('bkLoad').addEventListener('click', () => {
   setTimeout(() => location.reload(), 600);
 });
 document.getElementById('closeShopBtn').addEventListener('click', () => { document.getElementById('shopOverlay').style.display = 'none'; showLobby(); });
-document.getElementById('shopList').addEventListener('click', ev => { const bo = ev.target.closest('[data-bo]'); if (bo) { if (!bo.disabled) boClick(+bo.dataset.bo); return; } const tb = ev.target.closest('[data-tab]'); if (tb) { shopTab = tb.dataset.tab; renderShop(); return; } const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
+document.getElementById('shopList').addEventListener('click', ev => { const xg = ev.target.closest('[data-gtmo]'); if (xg) { gtMo(xg.dataset.gtmo); return; } const bo = ev.target.closest('[data-bo]'); if (bo) { if (!bo.disabled) boClick(+bo.dataset.bo); return; } const tb = ev.target.closest('[data-tab]'); if (tb) { shopTab = tb.dataset.tab; renderShop(); return; } const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
   const b = ev.target.closest('[data-shop]');
   if (b && !b.disabled) shopClick(b.dataset.shop);
 });
