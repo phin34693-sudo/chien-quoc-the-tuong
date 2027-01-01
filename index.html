@@ -1237,7 +1237,36 @@ body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma) .cst.p.chay{animation
 #shopTab button.on{background:#e0b35a;color:#241606;border-color:#fff0c0}
 @media(prefers-reduced-motion:reduce){.lv,.cst.p,.sw.thanh,.sw.linhvat,.sw.hx{animation:none!important}}
 .fxnum,.cmdfx{z-index:12!important}
-@keyframes hxXem{0.00%{background-position:0.000% 0,0 0}5.50%{background-position:9.091% 0,0 0}11.00%{background-position:18.182% 0,0 0}16.50%{background-position:27.273% 0,0 0}22.00%{background-position:36.364% 0,0 0}27.50%{background-position:45.455% 0,0 0}33.00%{background-position:54.545% 0,0 0}38.50%{background-position:63.636% 0,0 0}44.00%{background-position:72.727% 0,0 0}49.50%{background-position:81.818% 0,0 0}55.00%{background-position:90.909% 0,0 0}60.50%{background-position:100.000% 0,0 0}66%,100%{background-position:100% 0,0 0}}
+/* tướng không dính vào viền khung */
+#shopOverlay .sw.khung i{display:flex;align-items:flex-end;justify-content:center}
+#shopOverlay .sw.khung img{width:64px;height:64px;margin:0 0 15px}
+#shopOverlay .sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang).khung img{width:60px;height:60px;margin-bottom:17px}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art img{transform:scale(.82);transform-origin:50% 94%}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translate:0 7px}
+/* lớp phủ thẻ */
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
+.ph-vang{--phm:linear-gradient(115deg,transparent 42%,rgba(255,226,120,.5) 48%,rgba(255,250,214,.75) 50%,rgba(255,226,120,.5) 52%,transparent 58%);--ph1:128px 0;--pht:4.5s}
+.ph-cau{--phm:linear-gradient(115deg,rgba(255,70,120,.34),rgba(255,190,60,.34) 14%,rgba(90,255,140,.32) 28%,rgba(70,200,255,.36) 42%,rgba(180,90,255,.36) 56%,rgba(255,70,120,.34) 70%,rgba(255,190,60,.34) 84%,rgba(90,255,140,.32));--ph1:0 0;--pht:6s}
+.ph-sao{--phm:radial-gradient(circle at 30% 30%,rgba(120,70,255,.5),transparent 40%),radial-gradient(circle at 70% 75%,rgba(40,130,255,.45),transparent 42%);--ph1:128px 128px;--pht:14s}
+.ph-tuyet{--phm:linear-gradient(rgba(190,230,255,.3),rgba(190,230,255,.12));--ph1:128px 256px;--pht:9s}
+.ph-than{--phm:linear-gradient(0deg,rgba(255,80,20,.25),rgba(255,120,30,.3));--ph1:0 -256px;--pht:8s}
+.ph-hoa{--phm:linear-gradient(rgba(255,160,200,.2),rgba(255,160,200,.14));--ph1:128px 256px;--pht:10s}
+@keyframes phChay{from{background-position:0 0,100% 100%,100% 100%}to{background-position:var(--ph1),0 0,0 0}}
+.sw.phu,.sw.rv{display:block;margin:0 auto;border-radius:6px;overflow:hidden;image-rendering:pixelated}
+.sw.phu .art{display:block;position:relative;width:100px;height:112px;background:linear-gradient(160deg,#6a4a22,#100c08);border:3px solid #c9a24a;border-radius:6px;overflow:hidden}
+#shopOverlay .sw.phu img{width:84px;height:84px;margin:20px auto 0;display:block;image-rendering:pixelated}
+.sw.rv{width:min(128px,100%);height:auto!important;aspect-ratio:1;background:var(--rvp) 0 0/1400% 100%,#5a4634;animation:rvXem 1.4s step-end infinite}
+.sw.rv.rv-base{background:#2b2530;animation:none;display:grid;place-items:center;font:700 34px/1 serif;color:#8a8090}.sw.rv.rv-base::after{content:'出'}
+.slot .fxsprite.rvs{top:auto!important;bottom:-34px;translate:0 0;transform:translateX(-50%)}
+/* bộ đồng màu */
+.bohop{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bohop .cho{align-items:stretch;text-align:left}
+.bohop .hang{display:flex;gap:8px;align-items:flex-end;justify-content:center;background:#241c30;border-radius:6px;padding:8px;min-height:112px;overflow:hidden}
+.bohop .hang .sw{margin:0!important;flex:none}
+#shopOverlay .bohop .sw.thanh{width:110px;height:96px!important}#shopOverlay .bohop .sw:is(.hx,.rv,.linhvat){width:74px;height:74px!important;aspect-ratio:auto}
+.bohop s{opacity:.55;font-weight:400;margin-right:5px}
+@media(prefers-reduced-motion:reduce){.art::after,.sw.rv{animation:none!important}}
+@keyframes hxXem{0.00%{background-position:0.000% 0,0 0}5.50%{background-position:9.091% 0,0 0}11.00%{background-position:18.182% 0,0 0}16.50%{background-position:27.273% 0,0 0}22.00%{background-position:36.364% 0,0 0}27.50%{background-position:45.455% 0,0 0}33.00%{background-position:54.545% 0,0 0}38.50%{background-position:63.636% 0,0 0}44.00%{background-position:72.727% 0,0 0}49.50%{background-position:81.818% 0,0 0}55.00%{background-position:90.909% 0,0 0}60.50%{background-position:100.000% 0,0 0}66%,100%{background-position:100% 0,0 0}}@keyframes rvXem{0.00%{background-position:0.000% 0,0 0}5.20%{background-position:7.692% 0,0 0}10.40%{background-position:15.385% 0,0 0}15.60%{background-position:23.077% 0,0 0}20.80%{background-position:30.769% 0,0 0}26.00%{background-position:38.462% 0,0 0}31.20%{background-position:46.154% 0,0 0}36.40%{background-position:53.846% 0,0 0}41.60%{background-position:61.538% 0,0 0}46.80%{background-position:69.231% 0,0 0}52.00%{background-position:76.923% 0,0 0}57.20%{background-position:84.615% 0,0 0}62.40%{background-position:92.308% 0,0 0}67.60%{background-position:100.000% 0,0 0}73%,100%{background-position:100% 0,0 0}}
 .th-kim{--thp:url('img/pk-th-kim.png')}
 .th-qua{--thp:url('img/pk-th-qua.png')}
 .th-tuyet{--thp:url('img/pk-th-tuyet.png')}
@@ -1256,6 +1285,18 @@ body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma) .cst.p.chay{animation
 .lv-hac{--lvp:url('img/pk-lv-hac.png')}
 .lv-daruma{--lvp:url('img/pk-lv-daruma.png')}
 .lv-cho{--lvp:url('img/pk-lv-cho.png')}
+.rv-hoa{--rvp:url('img/pk-rv-hoa.png')}
+.rv-nuoc{--rvp:url('img/pk-rv-nuoc.png')}
+.rv-tuyet{--rvp:url('img/pk-rv-tuyet.png')}
+.rv-lua{--rvp:url('img/pk-rv-lua.png')}
+.rv-khoi{--rvp:url('img/pk-rv-khoi.png')}
+.rv-an{--rvp:url('img/pk-rv-an.png')}
+.ph-vang{--php:url('img/pk-ph-vang.png')}
+.ph-cau{--php:url('img/pk-ph-cau.png')}
+.ph-sao{--php:url('img/pk-ph-sao.png')}
+.ph-tuyet{--php:url('img/pk-ph-tuyet.png')}
+.ph-than{--php:url('img/pk-ph-than.png')}
+.ph-hoa{--php:url('img/pk-ph-hoa.png')}
 /* cách đánh từng bộ */
 #huong{z-index:24}
 #unitInfo{z-index:30}
@@ -2351,8 +2392,15 @@ const SPRITES = {
   'hx-hoal': { url: 'img/pk-hx-hoal.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
   'hx-muc': { url: 'img/pk-hx-muc.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
   'hx-bang': { url: 'img/pk-hx-bang.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
-  'hx-vuot': { url: 'img/pk-hx-vuot.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 }
+  'hx-vuot': { url: 'img/pk-hx-vuot.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'rv-hoa': { url: 'img/pk-rv-hoa.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'rv-nuoc': { url: 'img/pk-rv-nuoc.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'rv-tuyet': { url: 'img/pk-rv-tuyet.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'rv-lua': { url: 'img/pk-rv-lua.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'rv-khoi': { url: 'img/pk-rv-khoi.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'rv-an': { url: 'img/pk-rv-an.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 }
 };
+let quanCu = new WeakSet(); // tướng ta đã có mặt trên sân, để biết ai vừa ra
 const hxCua = () => skinSan && wallet && wallet.equip && SPRITES[wallet.equip.hx] ? wallet.equip.hx : null; // hiệu ứng chém đang trang bị, chỉ đổi hình
 const SPRITE_FOR = { dmg: 'hit-spark', block: 'shield-block', death: 'poof', heal: 'heal', flame: 'flame-pillar', pow: 'cartoon-pow', bond: 'bond-ring', dash: 'move-dash' };
 
@@ -2375,7 +2423,7 @@ function spriteHtml(name, elapsed, inline) {
   ensureKf(name);
   const s = SPRITES[name];
   const W = s.fw * S, H = s.fh * S, rows = Math.ceil(s.n / s.cols), dur = s.n / s.fps;
-  return `<div class="fxsprite${inline ? ' inl' : ''}" style="width:${W}px;height:${H}px;background-image:url(${s.url});background-size:${s.cols * W}px ${rows * H}px;animation:fx-${name} ${dur}s steps(1,end) ${-elapsed}s forwards"></div>`;
+  return `<div class="fxsprite${inline ? ' inl' : ''}${name.startsWith('rv-') ? ' rvs' : ''}" style="width:${W}px;height:${H}px;background-image:url(${s.url});background-size:${s.cols * W}px ${rows * H}px;animation:fx-${name} ${dur}s steps(1,end) ${-elapsed}s forwards"></div>`;
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -5473,6 +5521,7 @@ function render() {
   state.fx = [];
   const nowT = performance.now();
   fxNow.forEach(f => { if (SPRITE_FOR[f.kind]) liveFx.push({ name: (f.kind === 'dmg' && f.side === 'e' && hxCua()) || SPRITE_FOR[f.kind], side: f.side, i: f.i, start: nowT }); });
+  if (window.matchMedia && skinSan && wallet && wallet.equip) state.p.field.forEach((u, i) => { if (!u || quanCu.has(u)) return; quanCu.add(u); if (SPRITES[wallet.equip.rv]) liveFx.push({ name: wallet.equip.rv, side: 'p', i, start: nowT }); });
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
@@ -6521,8 +6570,8 @@ function renderAch() {
   }).join('');
 }
 function openAch() { hideAll(); renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
-const SHOP_KINDS = { th: 'Thành', hx: 'Hiệu ứng chém', lv: 'Linh vật', fr: 'Khung thẻ', cb: 'Mặt sau thẻ', bf: 'Sàn đấu' };
-let shopTab = 'sk';
+const SHOP_KINDS = { th: 'Thành', hx: 'Hiệu ứng chém', rv: 'Ra quân', lv: 'Linh vật', ph: 'Phủ thẻ', fr: 'Khung thẻ', cb: 'Mặt sau thẻ', bf: 'Sàn đấu' };
+let shopTab = 'bo';
 
 // ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
 const SKIN = [
@@ -6610,6 +6659,8 @@ const SHOP_ITEMS = [
   { id: 'th_base', kind: 'th', cls: null, name: 'Thành gốc', cost: 0, desc: 'Tường trắng mái xanh' },
   { id: 'hx_base', kind: 'hx', cls: null, name: 'Nhát chém gốc', cost: 0, desc: 'Tia lửa vàng' },
   { id: 'lv_base', kind: 'lv', cls: null, name: 'Không có', cost: 0, desc: 'Thành đứng một mình' },
+  { id: 'rv_base', kind: 'rv', cls: null, name: 'Ra quân gốc', cost: 0, desc: 'Bước thẳng vào trận' },
+  { id: 'ph_base', kind: 'ph', cls: null, name: 'Không phủ', cost: 0, desc: 'Hình thẻ nguyên bản' },
   { id: 'th_kim', kind: 'th', cls: 'th-kim', name: 'Kim Các', cost: 220, desc: 'Điện dát vàng soi bóng trên hồ' },
   { id: 'th_qua', kind: 'th', cls: 'th-qua', name: 'Hắc Ô Thành', cost: 220, desc: 'Thành đen cửa đỏ, quạ bay quanh nóc' },
   { id: 'th_tuyet', kind: 'th', cls: 'th-tuyet', name: 'Bạch Tuyết Thành', cost: 200, desc: 'Mái phủ tuyết, đèn ấm trong cửa sổ' },
@@ -6628,6 +6679,18 @@ const SHOP_ITEMS = [
   { id: 'lv_hac', kind: 'lv', cls: 'lv-hac', name: 'Hạc Đỉnh Đỏ', cost: 130, desc: 'Đứng một chân trên đá' },
   { id: 'lv_daruma', kind: 'lv', cls: 'lv-daruma', name: 'Daruma', cost: 110, desc: 'Lắc mãi không ngã' },
   { id: 'lv_cho', kind: 'lv', cls: 'lv-cho', name: 'Shiba Đội Giáp', cost: 150, desc: 'Đội mũ giáp, lúc nào cũng hớn hở' },
+  { id: 'rv_hoa', kind: 'rv', cls: 'rv-hoa', name: 'Hoa Khai', cost: 120, desc: 'Cánh hoa xoáy quanh tướng vừa ra' },
+  { id: 'rv_nuoc', kind: 'rv', cls: 'rv-nuoc', name: 'Thủy Triều', cost: 130, desc: 'Sóng dựng lên rồi rút' },
+  { id: 'rv_tuyet', kind: 'rv', cls: 'rv-tuyet', name: 'Tuyết Ấn', cost: 120, desc: 'Ấn băng hiện dưới chân' },
+  { id: 'rv_lua', kind: 'rv', cls: 'rv-lua', name: 'Vòng Lửa', cost: 140, desc: 'Lửa bùng quanh chỗ đứng' },
+  { id: 'rv_khoi', kind: 'rv', cls: 'rv-khoi', name: 'Khói Nhẫn Giả', cost: 130, desc: 'Hiện ra từ khói tím, ma trơi vờn quanh' },
+  { id: 'rv_an', kind: 'rv', cls: 'rv-an', name: 'Gia Huy Vàng', cost: 150, desc: 'Gia huy sáng trên đất, cột sáng dựng lên' },
+  { id: 'ph_vang', kind: 'ph', cls: 'ph-vang', name: 'Nhũ Vàng', cost: 100, desc: 'Bụi vàng, ánh sáng lướt qua' },
+  { id: 'ph_cau', kind: 'ph', cls: 'ph-cau', name: 'Thất Sắc', cost: 140, desc: 'Bảy màu óng ánh' },
+  { id: 'ph_sao', kind: 'ph', cls: 'ph-sao', name: 'Tinh Hà', cost: 130, desc: 'Dải sao trôi chậm' },
+  { id: 'ph_tuyet', kind: 'ph', cls: 'ph-tuyet', name: 'Sương Giá', cost: 100, desc: 'Tuyết rơi trong thẻ' },
+  { id: 'ph_than', kind: 'ph', cls: 'ph-than', name: 'Tàn Lửa', cost: 100, desc: 'Than hồng bay lên' },
+  { id: 'ph_hoa', kind: 'ph', cls: 'ph-hoa', name: 'Hoa Rơi', cost: 100, desc: 'Cánh hoa bay qua' },
 ];
 // Mặt sau có hình tướng: dựng kiểu từ chính ảnh tướng trong bộ thẻ
 (function () {
@@ -6647,20 +6710,49 @@ function applySkins() {
 function renderShop() {
   if (!wallet) loadWallet();
   document.getElementById('shopLine').innerHTML = `Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Vàng: <b style="color:#e0b35a">${wallet.gold}</b>`;
-  document.getElementById('shopList').innerHTML = `<div id="shopTab">${[['sk', 'Trang phục'], ...Object.entries(SHOP_KINDS)].map(([k, t]) => `<button type="button" data-tab="${k}" class="${k === shopTab ? 'on' : ''}">${t}</button>`).join('')}</div>` + (shopTab === 'sk' ? skinShop() : '') + Object.keys(SHOP_KINDS).filter(k => k === shopTab).map(k => {
+  document.getElementById('shopList').innerHTML = `<div id="shopTab">${[['bo', 'Trọn bộ'], ['sk', 'Trang phục'], ...Object.entries(SHOP_KINDS)].map(([k, t]) => `<button type="button" data-tab="${k}" class="${k === shopTab ? 'on' : ''}">${t}</button>`).join('')}</div>` + (shopTab === 'bo' ? boShop() : shopTab === 'sk' ? skinShop() : '') + Object.keys(SHOP_KINDS).filter(k => k === shopTab).map(k => {
     const rows = SHOP_ITEMS.filter(x => x.kind === k).map(it => {
       const owned = it.cost === 0 || wallet.owned[it.id];
       const on = (wallet.equip[k] || null) === it.cls;
       const label = on ? 'Đang dùng' : (owned ? 'Trang bị' : `Mua · ${it.cost} 💎`);
       const cls = it.cls || k + '-base';
       const swatch = k === 'cb' ? `<span class="${cls} sw"><i class="fd"></i></span>`
-        : k === 'th' || k === 'hx' || k === 'lv' ? `<span class="${cls} sw ${{ th: 'thanh', hx: 'hx', lv: 'linhvat' }[k]}"></span>`
+        : k === 'ph' ? `<span class="${cls} sw phu"><span class="art">${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</span></span>`
+        : SW_LOP[k] ? `<span class="${cls} sw ${SW_LOP[k]}"></span>`
         : k === 'bf' ? `<span class="${cls} sw san"><i></i><b></b></span>`
         : `<span class="${cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`;
       return `<div class="cho ${on ? 'on' : ''} ${owned ? 'damua' : ''} ${it.asc ? 'hiem' : ''}">${swatch}<b>${it.name}</b><span class="note">${it.desc}</span><button class="small ${owned ? 'ghost' : ''}" data-shop="${it.id}" ${on || (!owned && wallet.diamonds < it.cost) ? 'disabled' : ''}>${label}</button></div>`;
     }).join('');
     return `<h3>${SHOP_KINDS[k]}</h3><div class="cholist">${rows}</div>`;
   }).join('');
+}
+const SW_LOP = { th: 'thanh', hx: 'hx', lv: 'linhvat', rv: 'rv' };
+// Bộ đồng màu: mua món còn thiếu rẻ hơn 30%, mặc hết bằng một nút
+const BO = [
+  { name: 'Anh Đào', mon: ['th_dao', 'hx_hoa', 'rv_hoa', 'lv_cho', 'ph_hoa', 'fr_crimson', 'cb_hoadao', 'bf_dao'] },
+  { name: 'Long Cung', mon: ['th_rong', 'hx_loi', 'rv_nuoc', 'lv_rong', 'ph_cau', 'fr_jade', 'cb_hoasen', 'bf_sen'] },
+  { name: 'Hàn Tuyết', mon: ['th_tuyet', 'hx_bang', 'rv_tuyet', 'lv_hac', 'ph_tuyet', 'fr_trang', 'cb_night', 'bf_snow'] },
+  { name: 'Hỏa Ngục', mon: ['th_qua', 'hx_hoal', 'rv_lua', 'lv_daruma', 'ph_than', 'fr_lua', 'cb_hemp', 'bf_ember'] },
+  { name: 'U Linh', mon: ['th_ma', 'hx_vuot', 'rv_khoi', 'lv_cao', 'ph_sao', 'fr_rong', 'cb_tudang', 'bf_night'] },
+  { name: 'Hoàng Kim', mon: ['th_kim', 'hx_muc', 'rv_an', 'lv_meo', 'ph_vang', 'fr_kin', 'cb_laphong', 'bf_phong'] },
+];
+const monCua = b => b.mon.map(id => SHOP_ITEMS.find(x => x.id === id)).filter(Boolean);
+const giaBo = b => { const g = monCua(b).filter(x => !wallet.owned[x.id]).reduce((n, x) => n + x.cost, 0); return [g, Math.ceil(g * .07) * 10]; };
+function boShop() {
+  return '<h3>Trọn bộ</h3><p class="note skghi">Mua cả bộ rẻ hơn 30%. Món đã có thì không tính tiền lại. Chỉ đổi hình, không cộng chỉ số.</p><div class="bohop">' + BO.map((b, i) => {
+    const m = monCua(b), [g, gia] = giaBo(b), on = m.every(x => wallet.equip[x.kind] === x.cls);
+    return `<div class="cho hiem ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${m.filter(x => SW_LOP[x.kind]).map(x => `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>`).join('')}</div><b>${b.name}</b><span class="note">${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
+  }).join('') + '</div>';
+}
+function boClick(i) {
+  if (!wallet) loadWallet();
+  const b = BO[i], [g, gia] = giaBo(b);
+  if (g && wallet.diamonds < gia) { showBanner('Chưa đủ kim cương'); return; }
+  if (g) { wallet.diamonds -= gia; SFX.reward(); }
+  monCua(b).forEach(x => { wallet.owned[x.id] = true; wallet.equip[x.kind] = x.cls; });
+  saveWallet();
+  applySkins();
+  renderShop();
 }
 function shopClick(id) {
   if (!wallet) loadWallet();
@@ -6749,7 +6841,7 @@ document.getElementById('bkLoad').addEventListener('click', () => {
   setTimeout(() => location.reload(), 600);
 });
 document.getElementById('closeShopBtn').addEventListener('click', () => { document.getElementById('shopOverlay').style.display = 'none'; showLobby(); });
-document.getElementById('shopList').addEventListener('click', ev => { const tb = ev.target.closest('[data-tab]'); if (tb) { shopTab = tb.dataset.tab; renderShop(); return; } const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
+document.getElementById('shopList').addEventListener('click', ev => { const bo = ev.target.closest('[data-bo]'); if (bo) { if (!bo.disabled) boClick(+bo.dataset.bo); return; } const tb = ev.target.closest('[data-tab]'); if (tb) { shopTab = tb.dataset.tab; renderShop(); return; } const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
   const b = ev.target.closest('[data-shop]');
   if (b && !b.disabled) shopClick(b.dataset.shop);
 });
