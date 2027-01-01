@@ -1178,6 +1178,16 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 @keyframes kdlua{0%{border-image-source:url('img/kd-lua0.png')}25%{border-image-source:url('img/kd-lua1.png')}50%{border-image-source:url('img/kd-lua2.png')}75%{border-image-source:url('img/kd-lua3.png')}}
 .fr-trang{--kd0:url('img/kd-trang0.png');--hu2:url('img/kd-trang-huy.png');--an:kdtrang}
 @keyframes kdtrang{0%{border-image-source:url('img/kd-trang0.png')}25%{border-image-source:url('img/kd-trang1.png')}50%{border-image-source:url('img/kd-trang2.png')}75%{border-image-source:url('img/kd-trang3.png')}}
+.fr-muc{--kd0:url('img/kd-muc0.png');--hu2:url('img/kd-muc-huy.png');--an:kdmuc}
+@keyframes kdmuc{0%{border-image-source:url('img/kd-muc0.png')}25%{border-image-source:url('img/kd-muc1.png')}50%{border-image-source:url('img/kd-muc2.png')}75%{border-image-source:url('img/kd-muc3.png')}}
+.fr-dao{--kd0:url('img/kd-dao0.png');--hu2:url('img/kd-dao-huy.png');--an:kddao}
+@keyframes kddao{0%{border-image-source:url('img/kd-dao0.png')}25%{border-image-source:url('img/kd-dao1.png')}50%{border-image-source:url('img/kd-dao2.png')}75%{border-image-source:url('img/kd-dao3.png')}}
+.fr-bang{--kd0:url('img/kd-bang0.png');--hu2:url('img/kd-bang-huy.png');--an:kdbang}
+@keyframes kdbang{0%{border-image-source:url('img/kd-bang0.png')}25%{border-image-source:url('img/kd-bang1.png')}50%{border-image-source:url('img/kd-bang2.png')}75%{border-image-source:url('img/kd-bang3.png')}}
+.fr-loi{--kd0:url('img/kd-loi0.png');--hu2:url('img/kd-loi-huy.png');--an:kdloi}
+@keyframes kdloi{0%{border-image-source:url('img/kd-loi0.png')}25%{border-image-source:url('img/kd-loi1.png')}50%{border-image-source:url('img/kd-loi2.png')}75%{border-image-source:url('img/kd-loi3.png')}}
+.fr-thien{--kd0:url('img/kd-thien0.png');--hu2:url('img/kd-thien-huy.png');--an:kdthien}
+@keyframes kdthien{0%{border-image-source:url('img/kd-thien0.png')}25%{border-image-source:url('img/kd-thien1.png')}50%{border-image-source:url('img/kd-thien2.png')}75%{border-image-source:url('img/kd-thien3.png')}}
 /* khung thẻ pixel */
 .card{--kh:var(--k-tuong);border-color:transparent!important;border-radius:8px;background-clip:padding-box}
 .card::before{content:'';position:absolute;inset:-7px;border:32px solid transparent;border-image:var(--kh) 16/32px round;image-rendering:pixelated;pointer-events:none;z-index:1}
@@ -1200,21 +1210,21 @@ body.fr-jade .card::after{display:none}
 body.discarding #hand .card{box-shadow:0 0 0 6px rgba(255,90,74,.75),0 0 18px 4px #ff5a4a!important}
 #hand .card.noi{box-shadow:0 0 0 7px rgba(125,255,154,.55),0 0 22px 5px rgba(90,255,140,.7)!important}
 /* 4 khung độc nhất */
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .mt .ten{padding:2px 12px}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .mt .ten{padding:2px 12px}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
 @keyframes huyChay{from{background-position:0 0}to{background-position:100% 0}}
 .fr-rong{--ct:-21px;--cw2:60px;--ch2:43px;--sa:rgba(217,60,40,.38)}.fr-kin{--ct:-20px;--cw2:65px;--ch2:40px;--sa:rgba(240,190,70,.45)}.fr-lua{--ct:-22px;--cw2:65px;--ch2:44px;--sa:rgba(255,110,30,.55)}.fr-trang{--ct:-23px;--cw2:65px;--ch2:45px;--sa:rgba(150,190,255,.5)}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
-@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::after,.sw i::before,.sw i::after{animation:none!important}}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) #tacBar{translate:0 -7px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i{overflow:visible!important}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::after{top:-12px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang){margin-bottom:7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
+@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::after,.sw i::before,.sw i::after{animation:none!important}}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) #tacBar{translate:0 -7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i{overflow:visible!important}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i::after{top:-12px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien){margin-bottom:7px}
 #tacBar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;justify-content:safe center}#tacBar>*{flex:none}
 /* phụ kiện */
 .cst.p{animation-timing-function:step-end}
@@ -1363,6 +1373,16 @@ body.bf-phong,.sw.bf-phong{--dat:url('img/san-dat-phong.png');--hang:url('img/sa
 body.bf-phong{--thong:url('img/san-cay-phong.png')}body.bf-phong #app{background:#15110e}body.bf-phong .lanes::after{background-image:url('img/san-roi-phong.png')}
 body.bf-sen,.sw.bf-sen{--dat:url('img/san-dat-sen.png');--hang:url('img/san-hang-sen.png');--suoi:url('img/san-suoi-sen.png')}
 body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#15110e}body.bf-sen .lanes::after{background-image:url('img/san-roi-sen.png')}
+body.bf-lua,.sw.bf-lua{--dat:url('img/san-dat-lua.png');--hang:url('img/san-hang-lua.png');--suoi:url('img/san-suoi-lua.png')}
+body.bf-lua{--thong:url('img/san-cay-lua.png')}body.bf-lua #app{background:#15110e}body.bf-lua .lanes::after{background-image:url('img/san-roi-lua.png')}
+body.bf-bien,.sw.bf-bien{--dat:url('img/san-dat-bien.png');--hang:url('img/san-hang-bien.png');--suoi:url('img/san-suoi-bien.png')}
+body.bf-bien{--thong:url('img/san-cay-bien.png')}body.bf-bien #app{background:#15110e}body.bf-bien .lanes::after{background-image:url('img/san-roi-bien.png')}
+body.bf-ma,.sw.bf-ma{--dat:url('img/san-dat-ma.png');--hang:url('img/san-hang-ma.png');--suoi:url('img/san-suoi-ma.png')}
+body.bf-ma{--thong:url('img/san-cay-ma.png')}body.bf-ma #app{background:#15110e}body.bf-ma .lanes::after{background-image:url('img/san-roi-ma.png')}
+body.bf-cuc,.sw.bf-cuc{--dat:url('img/san-dat-cuc.png');--hang:url('img/san-hang-cuc.png');--suoi:url('img/san-suoi-cuc.png')}
+body.bf-cuc{--thong:url('img/san-cay-cuc.png')}body.bf-cuc #app{background:#15110e}body.bf-cuc .lanes::after{background-image:url('img/san-roi-cuc.png')}
+body.bf-thien,.sw.bf-thien{--dat:url('img/san-dat-thien.png');--hang:url('img/san-hang-thien.png');--suoi:url('img/san-suoi-thien.png')}
+body.bf-thien{--thong:url('img/san-cay-thien.png')}body.bf-thien #app{background:#15110e}body.bf-thien .lanes::after{background-image:url('img/san-roi-thien.png')}
 :is(body.cb-hoadao .fd:not(.sw .fd),.sw.cb-hoadao .fd){background:url('img/lung-dao.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-hoadao .fd:not(.sw .fd),.sw.cb-hoadao .fd)::after{display:none}
 :is(body.cb-laphong .fd:not(.sw .fd),.sw.cb-laphong .fd){background:url('img/lung-phong.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-laphong .fd:not(.sw .fd),.sw.cb-laphong .fd)::after{display:none}
 :is(body.cb-hoasen .fd:not(.sw .fd),.sw.cb-hoasen .fd){background:url('img/lung-sen.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-hoasen .fd:not(.sw .fd),.sw.cb-hoasen .fd)::after{display:none}
@@ -1405,6 +1425,35 @@ body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#1511
 .unit.sao5 .uname{background:linear-gradient(90deg,#ff9f3c,#ffe0a8,#ff9f3c)!important;color:#241000!important}
 .unit.sao10 .uname{background:linear-gradient(90deg,#4fc8ff,#e6fbff,#4fc8ff)!important;color:#04202c!important}
 .unit.sao10:not(.ascended) .uart{filter:drop-shadow(0 0 6px rgba(110,220,255,.85))}
+/* sàn mới */
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
+body.bf-lua .lanes::after{animation:hatNgang 24s linear infinite}body.bf-bien .lanes::after{animation:hatNgang 44s linear infinite}
+body.bf-ma .lanes::after{animation:hatLen 34s linear infinite,domDom 2.6s ease-in-out infinite alternate}body.bf-thien .lanes::after{animation:hatLen 40s linear infinite,domDom 1.8s ease-in-out infinite alternate}
+@keyframes hatNgang{to{transform:translate3d(576px,0,0)}}@keyframes hatLen{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-576px,0)}}
+body:is(.bf-ma,.bf-thien) .lanes::after{inset:-200px -320px -760px -920px}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) .arena #laneBg{filter:none!important}
+#thienFx{position:absolute;z-index:1;pointer-events:none;image-rendering:pixelated}
+#thienTruoc{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) .lanes::after{animation:none}}
+/* khung mới */
+.fr-muc{--ct:-19px;--cw2:60px;--ch2:39px;--sa:rgba(240,230,210,.3)}.fr-dao{--ct:-21px;--cw2:68px;--ch2:43px;--sa:rgba(255,150,190,.5)}.fr-bang{--ct:-22px;--cw2:64px;--ch2:44px;--sa:rgba(120,210,255,.55)}.fr-loi{--ct:-22px;--cw2:70px;--ch2:44px;--sa:rgba(90,140,255,.55)}
+.fr-thien{--ct:-33px;--cw2:88px;--ch2:58px;--sa:rgba(255,205,80,.65)}
+/* khung tối thượng: hào quang thở, hai đốm sáng chạy vòng, tia nắng khi rê chuột */
+.khx{display:none}
+body.fr-thien .card .khx{display:block;position:absolute;inset:-5px;z-index:3;pointer-events:none}
+.sw.fr-thien i .khx{display:none}
+body.fr-thien .card .khx::before,body.fr-thien .card .khx::after{content:'';position:absolute;left:0;top:0;width:12px;height:12px;offset-path:inset(0 round 9px);offset-rotate:0deg;background:radial-gradient(circle,#fff 0 22%,#ffe17a 23% 45%,rgba(255,170,40,.55) 46% 68%,transparent 70%);box-shadow:0 0 10px 4px rgba(255,210,90,.75);border-radius:50%;animation:khChay 3.4s linear infinite var(--t,0s)}
+body.fr-thien .card .khx::after{background:radial-gradient(circle,#fff 0 22%,#9ee8ff 23% 45%,rgba(70,130,255,.55) 46% 68%,transparent 70%);box-shadow:0 0 10px 4px rgba(110,190,255,.75);animation-delay:calc(var(--t,0s) - 1.7s)}
+@keyframes khChay{from{offset-distance:0%}to{offset-distance:100%}}
+body.fr-thien .card:not(.sel):not(.noi){box-shadow:0 0 18px 5px var(--sa),0 0 44px 6px rgba(70,120,255,.28),0 7px 14px rgba(0,0,0,.5)!important}
+body.fr-thien #hand .card:hover{box-shadow:0 0 26px 8px rgba(255,225,120,.9),0 0 70px 16px rgba(90,150,255,.55)!important}
+body.fr-thien .card .art::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,225,130,.2) 0 9deg,transparent 9deg 24deg)}
+.sw.fr-thien i{box-shadow:0 0 22px 6px var(--sa),0 0 40px 6px rgba(70,120,255,.4)!important}
+@media(prefers-reduced-motion:reduce){body.fr-thien .card .khx::before,body.fr-thien .card .khx::after{animation:none}}
+.cho.toi{border-color:#ffd65e!important;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508)!important;box-shadow:0 0 18px rgba(255,205,80,.45)}
+.cho.toi b{color:#ffe17a}
+body.fr-thien #tacBar{translate:0 -22px!important}body:is(.fr-muc,.fr-dao,.fr-bang,.fr-loi) #tacBar{translate:0 -11px!important}
 </style>
 </head>
 <body>
@@ -1662,7 +1711,7 @@ body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#1511
     <button class="ghost small closeX" id="closeUpBtn" aria-label="Đóng">✕</button>
     <h2>NÂNG CẤP THẺ</h2>
     <div id="upLine" style="text-align:left;font-size:20px;font-weight:700;margin:6px 0"></div>
-    <div class="note" style="margin-top:0">Mỗi thẻ lên tối đa <b>10 sao</b>, sao càng cao càng tốn vàng. Chỉ số tăng ở ★1, ★2, rồi mốc <b>★5</b> và <b>★10</b>. Tám tướng có kĩ năng mạnh thêm ở ★3. Chỉ có tác dụng trong Chiến dịch.</div>
+    <div class="note" style="margin-top:0">Mỗi thẻ lên tối đa <b>10 sao</b>, sao càng cao càng tốn vàng. Chỉ số tăng ở ★1, ★2, rồi mốc <b>★5</b> và <b>★10</b>. Tám tướng có kĩ năng mạnh thêm ở ★3. Chỉ có tác dụng trong Chiến dịch. Địch cũng mạnh lên theo sao của bộ bài, nhưng luôn chậm hơn bạn.</div>
     <div id="upList" style="max-height:55vh;overflow:auto;padding-right:4px"></div>
   </div>
 </div>
@@ -3833,6 +3882,25 @@ function placeBoss(n) {
   log(`Trùm chương: ${c.name} đứng giữa hàng địch${kw.includes('Bền') ? ', có Bền' : ''}${n === 9 || n === 19 ? ', lượt đầu còn quan sát chưa đánh' : ''}.`, 'sys');
   render();
 }
+// Sức sao của bộ bài: trung bình số điểm (công + máu) mỗi tướng được cộng nhờ sao, từ 0 tới 5
+function sucSao() {
+  let tong = 0, so = 0;
+  Object.entries(loadDeckMap()).forEach(([ten, k]) => { const c = CARD_POOL.find(x => x.name === ten); if (c && !c.type) { const [a, h] = saoThem(cardLevel(ten)); tong += (a + h) * k; so += k; } });
+  return so ? tong / so : 0;
+}
+const DICH_THEO = 0.6; // địch được cộng bằng chừng này phần sức sao của bạn
+function dichLenSao() {
+  const suc = sucSao() * DICH_THEO;
+  if (suc < .1) return;
+  [state.e.deck, state.e.hand, state.e.field].forEach(ds => ds.forEach((c, i) => {
+    if (!c || c.type) return;
+    const n = Math.floor(suc + Math.random()), h = Math.ceil(n / 2), a = n - h;
+    if (!n) return;
+    const m = { ...c, hp: c.hp + h, atk: c.atk + a }; if (c.maxHp) m.maxHp = c.maxHp + h;
+    ds[i] = m;
+  }));
+  log('Địch cũng mạnh lên theo sao của bộ bài bạn, nhưng chậm hơn.', 'sys');
+}
 function startStage(n, route = 'easy') {
   const chap = CHAPTERS.find(c => c.from === n);
   if (chap) showBanner(chap.title);
@@ -3848,6 +3916,7 @@ function startStage(n, route = 'easy') {
     intro: `Bắt đầu ải ${n + 1}${route === 'hard' ? ' (đường hiểm)' : ''}.${STAGE_RULE[n] ? ' Luật ải: ' + RULES[STAGE_RULE[n]].name + ' — ' + RULES[STAGE_RULE[n]].desc : ''}`
   });
   placeBoss(n);
+  dichLenSao();
   // Từ ải 9 địch đi trước một bậc năng lượng.
   if (n >= 8) { state.e.maxEnergy += 1; state.e.energy += 1; }
 }
@@ -5701,7 +5770,7 @@ function cardDescHtml(c) {
 const LINH = /^(Lính|Thị vệ|Võ sĩ|Đội|Thống lĩnh|Kỵ binh|Trống trận|Trinh sát|Sōhei|Khinh kỵ|Nhẫn giả|Sơn binh|Thợ|Thủy quân|Kunoichi|Mật thám|Quân sư|Quân y|Xạ thủ|Phu |Pháo|Thầy|Ashigaru|Hộ giá|Thân binh|Thám báo|Dân binh)/;
 const khungCua = c => c.type === 'equip' ? 'k-bi' : c.type ? (c.spell === 'trap' ? 'k-ke' : c.spell === 'terr' ? 'k-dia' : 'k-lenh') : QUESTS.some(q => q.unit === c.name) ? 'k-danh' : LINH.test(c.name) ? 'k-linh' : 'k-tuong';
 function cardHtml(c, i) {
-  const khung = khungCua(c);
+  const khung = khungCua(c), khx = `<i class="khx" style="--t:-${(performance.now() / 1000 % 3.4).toFixed(2)}s"></i>`;
   const isEquip = c.type === 'equip';
   if (isEquip) c = Object.assign({}, c, { type: 'spell' });
   const sel = state.selected === i;
@@ -5711,7 +5780,7 @@ function cardHtml(c, i) {
     c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${anhMac(c)}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }${c.type !== 'spell' && (c.up || QUESTS.some(q => q.unit === c.name)) ? '<span class="qbadge" title="Có nhiệm vụ thăng quan">★</span>' : ''}</div>`;
   if (c.type === 'spell') {
-    return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
+    return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">${khx}
       <div class="cost">${c.cost}</div>
       ${art}
       <div class="cname">${c.name}</div>
@@ -5725,7 +5794,7 @@ function cardHtml(c, i) {
   const lineTag = c.line ? `<div class="kws line">Lối ${c.line}</div>` : '';
   const tribeTag = c.tribe ? `<div class="kws" style="color:#e0b35a">${c.tribe}${c.region ? ' · ' + c.region : ''}</div>` : '';
   const kws = (c.kw && c.kw.length) ? `<div class="kws">${c.kw.join(' · ')}</div>` : '';
-  return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${c.lvl >= 3 ? 'star3' : ''} ${bacSao(c.lvl)} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
+  return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${c.lvl >= 3 ? 'star3' : ''} ${bacSao(c.lvl)} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">${khx}
     <div class="cost">${c.cost}</div>
     ${art.replace(/<\/div>$/, armTag + '</div>')}
     <div class="cname">${c.name}${c.lvl ? ' ' + chuSao(c.lvl) : ''}</div>
@@ -6980,6 +7049,11 @@ const SHOP_ITEMS = [
   { id: 'bf_dao', kind: 'bf', cls: 'bf-dao', name: 'Vườn anh đào', cost: 100, desc: 'Cỏ non, cánh hoa rơi' },
   { id: 'bf_phong', kind: 'bf', cls: 'bf-phong', name: 'Rừng lá phong', cost: 100, desc: 'Đất thu, lá đỏ bay' },
   { id: 'bf_sen', kind: 'bf', cls: 'bf-sen', name: 'Đầm sen trúc', cost: 100, desc: 'Mặt nước, sen nở, đom đóm' },
+  { id: 'bf_lua', kind: 'bf', cls: 'bf-lua', name: 'Đồng lúa chín', cost: 100, desc: 'Lúa vàng trĩu, bù nhìn, chuồn chuồn' },
+  { id: 'bf_bien', kind: 'bf', cls: 'bf-bien', name: 'Bờ biển torii', cost: 120, desc: 'Sóng vỗ, cổng đỏ, hải âu' },
+  { id: 'bf_ma', kind: 'bf', cls: 'bf-ma', name: 'Bãi tha ma', cost: 120, desc: 'Bia đá, cây khô, ma trơi bay lên' },
+  { id: 'bf_cuc', kind: 'bf', cls: 'bf-cuc', name: 'Băng nguyên cực quang', cost: 140, desc: 'Băng nứt, tinh thể, cực quang' },
+  { id: 'bf_thien', kind: 'bf', cls: 'bf-thien', name: 'Kim Long Cửu Thiên', cost: 600, desc: 'Tối thượng · Rồng vàng bay giữa biển mây, sét đánh xuống thành' },
   { id: 'cb_def', kind: 'cb', cls: null, name: 'Mặt sau gốc', cost: 0, desc: 'Sọc nâu viền vàng' },
   { id: 'cb_wave', kind: 'cb', cls: 'cb-wave', name: 'Sóng biển', cost: 40, desc: 'Vảy sóng xanh kiểu Nhật' },
   { id: 'cb_hemp', kind: 'cb', cls: 'cb-hemp', name: 'Lưới đỏ son', cost: 60, desc: 'Ô trám trên nền đỏ' },
@@ -7052,6 +7126,11 @@ const SHOP_ITEMS = [
   { id: 'ph_tuyet', kind: 'ph', cls: 'ph-tuyet', name: 'Sương Giá', cost: 100, desc: 'Tuyết rơi trong thẻ' },
   { id: 'ph_than', kind: 'ph', cls: 'ph-than', name: 'Tàn Lửa', cost: 100, desc: 'Than hồng bay lên' },
   { id: 'ph_hoa', kind: 'ph', cls: 'ph-hoa', name: 'Hoa Rơi', cost: 100, desc: 'Cánh hoa bay qua' },
+  { id: 'fr_muc', kind: 'fr', cls: 'fr-muc', name: 'Thủy Mặc', cost: 160, desc: 'Giấy dó, nét cọ mực, ấn son đỏ' },
+  { id: 'fr_dao', kind: 'fr', cls: 'fr-dao', name: 'Cành Anh Đào', cost: 180, desc: 'Hoa nở rồi rung quanh thẻ' },
+  { id: 'fr_bang', kind: 'fr', cls: 'fr-bang', name: 'Băng Tinh', cost: 180, desc: 'Gai băng mọc quanh viền' },
+  { id: 'fr_loi', kind: 'fr', cls: 'fr-loi', name: 'Lôi Thần', cost: 200, desc: 'Sét nhảy trong khung thép, trống sấm trên đỉnh' },
+  { id: 'fr_thien', kind: 'fr', cls: 'fr-thien', name: 'Kim Long Cửu Thiên', cost: 600, desc: 'Tối thượng · Đầu rồng vàng, mây trôi trong viền, đốm sáng chạy vòng' },
 ];
 // Mặt sau có hình tướng: dựng kiểu từ chính ảnh tướng trong bộ thẻ
 (function () {
@@ -7063,6 +7142,94 @@ const SHOP_ITEMS = [
   el.textContent = css;
   document.head.appendChild(el);
 })();
+// ===== SÀN KIM LONG CỬU THIÊN: rồng vàng bay giữa biển mây, sét đánh xuống thành khi trúng đòn nặng =====
+const THIEN = { o: 3, set: [], hat: [], vet: [], gen: -1, tam: null };
+function thienRong(g, P, k, dam) { // P: các điểm từ đầu tới đuôi
+  const n = P.length, be = i => (i < 4 ? 5.5 + i * .5 : 7.6 * Math.pow(1 - (i - 4) / (n - 4), .62) + .8) * k;
+  const dia = (x, y, r, c) => { g.fillStyle = c; for (let j = -Math.ceil(r); j <= r; j++) { const w = Math.sqrt(Math.max(0, r * r - j * j)); g.fillRect(Math.round(x - w), Math.round(y + j), Math.round(w * 2), 1); } };
+  for (let i = n - 1; i >= 0; i--) dia(P[i][0], P[i][1], be(i) + 1.3, '#1c0a04');
+  for (let i = n - 1; i >= 0; i--) {
+    const [x, y] = P[i], q = P[Math.max(0, i - 1)], s = P[Math.min(n - 1, i + 1)], dx = q[0] - s[0], dy = q[1] - s[1], l = Math.hypot(dx, dy) || 1, r = be(i), nx = -dy / l, ny = dx / l, len = ny < 0 ? 1 : -1;
+    dia(x, y, r, i % 3 ? '#d9952a' : '#b06f18');
+    dia(x + nx * len * r * .35, y + ny * len * r * .35, r * .55, i % 3 ? '#ffd65e' : '#eeb23a');
+    dia(x - nx * len * r * .55, y - ny * len * r * .55, r * .32, '#fff0c0');
+    g.fillStyle = '#9a5c12'; for (let b = -1; b <= 1; b++) { const q = b * .42 + (i % 2 ? .2 : 0), w = Math.max(1, Math.round(r * .28)); if (r > 3) g.fillRect(Math.round(x + nx * r * q), Math.round(y + ny * r * q), w, Math.max(1, Math.round(w * .6))); } // vảy
+    if (i % 2 === 0 && i > 3 && i < n - 2) { g.fillStyle = i % 4 ? '#ff5a3c' : '#c21f2c'; for (let j = 0; j < 4 * k; j++) { const a = r + j * .9; g.fillRect(Math.round(x + nx * len * a - dx / l * j * .8), Math.round(y + ny * len * a - dy / l * j * .8), Math.max(1, Math.round((3 - j * .6) * k)), Math.max(1, Math.round(1.6 * k))); } }
+    if (i === 9 || i === 22) [1, -1].forEach(b => { // chân và vuốt
+      const ax = x + nx * b * (r + 4 * k) - dx / l * 3, ay = y + ny * b * (r + 4 * k) - dy / l * 3; dia((x + ax) / 2 + nx * b * 2, (y + ay) / 2 + ny * b * 2, 2.4 * k, '#d9952a'); dia(ax, ay, 2 * k, '#ffd65e');
+      g.fillStyle = '#fff6d8'; [-.7, 0, .7].forEach(t => g.fillRect(Math.round(ax + (nx * b + dx / l * t) * 3.4 * k), Math.round(ay + (ny * b + dy / l * t) * 3.4 * k), Math.ceil(k), Math.ceil(k * 1.4)));
+    });
+  }
+  // đuôi lửa
+  const d = P[n - 1], c = P[n - 4], e = Math.atan2(d[1] - c[1], d[0] - c[0]);
+  ['#c21f2c', '#ff7a3c', '#ffe17a'].forEach((m, h) => { for (let b = -2; b <= 2; b++) for (let j = 0; j < (11 - h * 3) * k; j += 1) dia(d[0] + Math.cos(e + b * .34) * j, d[1] + Math.sin(e + b * .34) * j, Math.max(.6, (2.4 - h * .6) * k * (1 - j / (12 * k))), m); });
+  // đầu: vẽ theo hướng bay
+  const a = Math.atan2(P[0][1] - P[3][1], P[0][0] - P[3][0]), lat = Math.cos(a) < 0 ? -1 : 1, C = Math.cos(a), S = Math.sin(a), X = (u, v) => [P[0][0] + (u * C - v * lat * S) * k, P[0][1] + (u * S + v * lat * C) * k];
+  const net = (u0, v0, u1, v1, r0, r1, m) => { const N = Math.ceil(Math.hypot(u1 - u0, v1 - v0) * k) + 1; for (let j = 0; j <= N; j++) { const t = j / N, z = X(u0 + (u1 - u0) * t, v0 + (v1 - v0) * t); dia(z[0], z[1], (r0 + (r1 - r0) * t) * k, m); } };
+  const r = Math.sin(dam * 3);
+  net(-5, -2, -17, -9 + r, 4, .8, '#8f1420'); net(-5, 2, -18, 5 - r, 4, .8, '#8f1420'); net(-5, 0, -20, -2, 3.6, .8, '#c21f2c'); net(-5, -1, -15, -6 + r, 2, .6, '#ff7a3c'); // bờm
+  net(0, 0, 15, 2, 7.6, 4.6, '#1c0a04'); net(2, 5, 14, 8, 3.6, 2.4, '#1c0a04');
+  net(2, 5, 13, 7.6, 2.6, 1.6, '#b06f18'); net(4, 4.6, 13, 6, 1.4, 1, '#c21f2c'); // hàm dưới, lưỡi
+  net(0, 0, 14, 1.6, 6.4, 3.6, '#d9952a'); net(1, -2, 13, 0, 3.8, 2, '#ffd65e'); net(13, -1, 15, 0, 2.2, 1.8, '#ffe89a');
+  [6, 9, 12].forEach(u => net(u, 4.4, u + .4, 6, .9, .4, '#ffffff'));
+  net(-1, -5, -9, -13, 1.6, .8, '#fff0c0'); net(-5, -9, -6, -15, 1.1, .6, '#fff0c0'); net(2, -5, -4, -12, 1.2, .7, '#ffd65e'); // sừng
+  net(5, -2, 7.6, -1.6, 1.8, 1.4, '#06243a'); net(6, -2, 7, -1.8, 1.1, .9, dam % 5 < .15 ? '#d9952a' : '#8ff4ff'); net(3.4, -4.4, 8.4, -3.6, .9, .7, '#c21f2c');
+  net(14, 2, 21, 8 + r * 2, .8, .5, '#fff0c0'); net(21, 8 + r * 2, 17, 15 + r * 3, .5, .5, '#fff0c0'); net(13, 0, 22, -6 - r * 2, .7, .5, '#fff0c0'); // râu
+}
+// quỹ đạo lượn: số 8 nằm, uốn sóng
+const thienDuong = (t, W, H) => [W / 2 + Math.sin(t * .55) * W * .47 + Math.sin(t * 2.3) * 7, H * .37 + Math.sin(t * 1.1 + .6) * H * .27 + Math.cos(t * 2.9) * 5];
+function thienSet(x, y, H) { // một tia sét từ trời xuống (x,y)
+  const P = [[x + (Math.random() - .5) * 60, -4]]; let [a, b] = P[0];
+  while (b < y) { b += 7 + Math.random() * 8; a += (x - a) * .22 + (Math.random() - .5) * 20; P.push([a, Math.min(b, y)]); }
+  P[P.length - 1][0] = x;
+  const re = P.filter((_, i) => i && i % 3 === 0).map(([u, v]) => { const q = [[u, v]]; for (let i = 0; i < 4; i++) q.push([q[i][0] + (Math.random() - .3) * 16, q[i][1] + 6]); return q; });
+  THIEN.set.push({ P, re, x, y, t: performance.now() });
+  for (let i = 0; i < 26; i++) THIEN.hat.push({ x, y, vx: (Math.random() - .5) * 3.4, vy: -Math.random() * 3.4, t: performance.now(), m: ['#ffffff', '#ffe17a', '#8fd8ff'][i % 3] });
+}
+function thienBuoc() {
+  requestAnimationFrame(thienBuoc);
+  const bat = document.body.classList.contains('bf-thien') && state && !itChuyenDong(), ar = document.querySelector('.arena');
+  let cv = document.getElementById('thienFx');
+  if (!bat || !ar || !ar.getClientRects().length || document.hidden) { if (cv && !bat) { cv.remove(); document.getElementById('thienTruoc').remove(); } return; }
+  const now = performance.now(); if (now - (THIEN.luc || 0) < 40) return; THIEN.luc = now;
+  if (!cv) { ['thienFx', 'thienTruoc'].forEach(id => { const c = document.createElement('canvas'); c.id = id; c.setAttribute('aria-hidden', 'true'); (id === 'thienFx' ? document.querySelector('.lanes') : ar).appendChild(c); }); cv = document.getElementById('thienFx'); }
+  const tr = document.getElementById('thienTruoc'), R = ar.getBoundingClientRect(), L = cv.parentNode.getBoundingClientRect(), W = Math.ceil(R.width / THIEN.o), H = Math.ceil(R.height / THIEN.o);
+  if (cv.width !== W || cv.height !== H) { cv.width = tr.width = W; cv.height = tr.height = H; }
+  const vt = [R.left - L.left, R.top - L.top, R.width, R.height].map(Math.round).join();
+  if (THIEN.vt !== vt) { THIEN.vt = vt; const v = vt.split(','); Object.assign(cv.style, { left: v[0] + 'px', top: v[1] + 'px', width: v[2] + 'px', height: v[3] + 'px' }); }
+  const g = cv.getContext('2d'), f = tr.getContext('2d'), s = now / 1000; g.clearRect(0, 0, W, H); f.clearRect(0, 0, W, H);
+  // trận mới: rồng lướt ngang trước mặt
+  if (THIEN.gen !== state.gen) { THIEN.gen = state.gen; THIEN.vao = now + 500; THIEN.hp = null; THIEN.set = []; THIEN.hat = []; }
+  // thành trúng đòn nặng (từ 4 máu) thì sét đánh xuống
+  const hp = [state.p.hp, state.e.hp];
+  if (THIEN.hp) hp.forEach((h, i) => { const mat = THIEN.hp[i] - h; if (mat >= 4) { const t = document.querySelector('.cst.' + 'pe'[i]); if (t) { const q = t.getBoundingClientRect(); thienSet((q.left + q.width / 2 - R.left) / THIEN.o, (q.top + q.height * .45 - R.top) / THIEN.o, H); } } });
+  THIEN.hp = hp;
+  // chớp xa trong mây
+  const ch = (s * .31) % 1; if (ch < .035 || ch > .06 && ch < .075) { g.fillStyle = 'rgba(150,180,255,.16)'; g.fillRect(0, 0, W, H); }
+  const vao = THIEN.vao && now >= THIEN.vao ? (now - THIEN.vao) / 2600 : -1;
+  if (vao >= 0 && vao <= 1.25) {
+    const P = []; for (let i = 0; i < 54; i++) { const t = vao * 1.5 - .12 - i * .0135; P.push([W * 1.15 - t * W * 1.3, H * .52 + Math.sin(t * 9) * H * .2]); }
+    f.globalAlpha = 1; thienRong(f, P, 1.9, s);
+    for (let i = 0; i < 3; i++) THIEN.hat.push({ x: P[20][0] + (Math.random() - .5) * 50, y: P[20][1] + (Math.random() - .5) * 30, vx: 1, vy: .4, t: now, m: ['#ffe17a', '#ffffff', '#ff9f4a'][i] });
+  } else {
+    const P = []; for (let i = 0; i < 44; i++) P.push(thienDuong(s * .8 - i * .032, W, H));
+    g.globalAlpha = .92; thienRong(g, P, 1, s); g.globalAlpha = 1;
+    if (Math.random() < .5) THIEN.hat.push({ x: P[30][0], y: P[30][1], vx: (Math.random() - .5) * .5, vy: .25, t: now, m: Math.random() < .5 ? '#ffe17a' : '#8fd8ff' });
+  }
+  THIEN.hat = THIEN.hat.filter(h => now - h.t < 900).slice(-160);
+  THIEN.hat.forEach(h => { h.x += h.vx; h.y += h.vy; h.vy += .1; f.globalAlpha = 1 - (now - h.t) / 900; f.fillStyle = h.m; f.fillRect(Math.round(h.x), Math.round(h.y), 2, 2); });
+  f.globalAlpha = 1;
+  THIEN.set = THIEN.set.filter(z => now - z.t < 620);
+  THIEN.set.forEach(z => {
+    const t = (now - z.t) / 620; if (t > .18 && t < .28) return;
+    if (t < .14) { f.fillStyle = 'rgba(225,238,255,.34)'; f.fillRect(0, 0, W, H); }
+    f.globalAlpha = Math.max(0, 1 - Math.max(0, t - .35) * 1.6);
+    const ve = (Q, w, m) => { f.strokeStyle = m; f.lineWidth = w; f.beginPath(); Q.forEach(([x, y], i) => i ? f.lineTo(Math.round(x) + .5, Math.round(y)) : f.moveTo(Math.round(x) + .5, y)); f.stroke(); };
+    [[7, 'rgba(70,120,255,.5)'], [4, '#8fd8ff'], [2, '#ffffff']].forEach(([w, m]) => { ve(z.P, w, m); if (w < 7) z.re.forEach(q => ve(q, Math.max(1, w / 2), m)); });
+    f.strokeStyle = '#ffe17a'; f.lineWidth = 2; f.beginPath(); f.ellipse(z.x, z.y + 4, 8 + t * 34, 3 + t * 12, 0, 0, 6.3); f.stroke(); f.globalAlpha = 1;
+  });
+}
+if (window.matchMedia) requestAnimationFrame(thienBuoc);
 function applySkins() {
   if (!wallet) loadWallet();
   SHOP_ITEMS.forEach(it => { if (it.cls) document.body.classList.remove(it.cls); });
@@ -7090,19 +7257,24 @@ function renderShop() {
 const SW_LOP = { th: 'thanh', hx: 'hx', lv: 'linhvat', rv: 'rv' };
 // Bộ đồng màu: mua món còn thiếu rẻ hơn 30%, mặc hết bằng một nút
 const BO = [
+  { name: 'Kim Long Cửu Thiên', toi: true, mon: ['fr_thien', 'bf_thien'] },
   { name: 'Anh Đào', mon: ['th_dao', 'hx_hoa', 'rv_hoa', 'lv_cho', 'ph_hoa', 'fr_crimson', 'cb_hoadao', 'bf_dao'] },
   { name: 'Long Cung', mon: ['th_rong', 'hx_loi', 'rv_nuoc', 'lv_rong', 'ph_cau', 'fr_jade', 'cb_hoasen', 'bf_sen'] },
   { name: 'Hàn Tuyết', mon: ['th_tuyet', 'hx_bang', 'rv_tuyet', 'lv_hac', 'ph_tuyet', 'fr_trang', 'cb_night', 'bf_snow'] },
   { name: 'Hỏa Ngục', mon: ['th_qua', 'hx_hoal', 'rv_lua', 'lv_daruma', 'ph_than', 'fr_lua', 'cb_hemp', 'bf_ember'] },
   { name: 'U Linh', mon: ['th_ma', 'hx_vuot', 'rv_khoi', 'lv_cao', 'ph_sao', 'fr_rong', 'cb_tudang', 'bf_night'] },
   { name: 'Hoàng Kim', mon: ['th_kim', 'hx_muc', 'rv_an', 'lv_meo', 'ph_vang', 'fr_kin', 'cb_laphong', 'bf_phong'] },
+  { name: 'Lôi Vũ', mon: ['fr_loi', 'bf_bien', 'hx_loi'] },
+  { name: 'Cực Bắc', mon: ['fr_bang', 'bf_cuc', 'hx_bang'] },
+  { name: 'Mặc Khách', mon: ['fr_muc', 'bf_lua', 'hx_muc'] },
+  { name: 'Dạ Quỷ', mon: ['fr_dao', 'bf_ma', 'hx_vuot'] },
 ];
 const monCua = b => b.mon.map(id => SHOP_ITEMS.find(x => x.id === id)).filter(Boolean);
 const giaBo = b => { const g = monCua(b).filter(x => !wallet.owned[x.id]).reduce((n, x) => n + x.cost, 0); return [g, Math.ceil(g * .07) * 10]; };
 function boShop() {
   return '<h3>Trọn bộ</h3><p class="note skghi">Mua cả bộ rẻ hơn 30%. Món đã có thì không tính tiền lại. Chỉ đổi hình, không cộng chỉ số.</p><div class="bohop">' + BO.map((b, i) => {
     const m = monCua(b), [g, gia] = giaBo(b), on = m.every(x => wallet.equip[x.kind] === x.cls);
-    return `<div class="cho hiem ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${m.filter(x => SW_LOP[x.kind]).map(x => `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>`).join('')}</div><b>${b.name}</b><span class="note">${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
+    return `<div class="cho hiem ${b.toi ? 'toi' : ''} ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${(m.length > 3 ? m.filter(x => SW_LOP[x.kind]) : m).map(x => SW_LOP[x.kind] ? `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>` : x.kind === 'bf' ? `<span class="${x.cls} sw san"><i></i><b></b></span>` : `<span class="${x.cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`).join('')}</div><b>${b.name}</b><span class="note">${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
   }).join('') + '</div>';
 }
 function boClick(i) {
