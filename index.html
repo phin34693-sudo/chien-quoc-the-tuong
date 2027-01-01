@@ -1169,6 +1169,37 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 .lobby .sn-day .lb-nav:hover{translate:0 -3px;border-color:#ffd54a;background:linear-gradient(#5a3040,#2c1626);color:#fff}.lobby .sn-day .nutcho i{background:#1f6a7a}
 @media(max-height:690px){.sn-the.lon h3{font-size:32px}.sn-the.lon{padding:12px 18px}.sn-the .sn-chu p{font-size:13px}.sn-the:not(.lon) .sn-chu p{display:none}.sn-the.lon .sn-bam{padding:8px 24px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.tt-tia,.tt-lua i,.sn-roi i,.tt-hero img,.sn-tuong img,.tt-start{animation:none}.tt-lua,.sn-roi{display:none}}
+/* cách đánh từng bộ */
+#huong{z-index:24}
+#unitInfo{z-index:30}
+#huongBox{width:min(1330px,96vw);max-width:none!important;max-height:94vh;overflow-y:auto;text-align:left;padding:18px 24px}
+.hg-dau{display:flex;gap:16px;align-items:center;margin-right:50px}
+.hg-anh{width:84px;height:84px;flex:none;border:2px solid #c9a24a;border-radius:8px;background:radial-gradient(circle at 50% 35%,#4a3550,#171224);overflow:hidden;display:grid;place-items:center}
+.hg-anh img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#huongBox h2{margin:0;text-align:left}.hg-dau p{margin:4px 0 0;font-size:16px;line-height:1.45;color:#f3e6c4}
+.hg-xich{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.hx{flex:1 1 auto;background:rgba(0,0,0,.28);border:1px solid #5a4422;border-radius:8px;padding:10px 14px 12px}
+.hx h3{width:0;min-width:100%;margin:0 0 9px;font-size:16px;color:#ffd54a;display:flex;gap:2px 10px;align-items:baseline;flex-wrap:wrap}.hx h3 small{font-size:13px;font-weight:500;color:#cdbf9e}
+.hx-day{display:flex;align-items:flex-start;justify-content:flex-start}
+.hx-the{width:128px;flex:none;padding:0;background:none;border:0;box-shadow:none;color:#f3e6c4;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-align:center;font-weight:400;white-space:normal}
+.hx-hinh{position:relative;width:88px;height:88px;border:2px solid #c9a24a;border-radius:8px;background:radial-gradient(circle at 50% 35%,#3d3350,#14101f);display:grid;place-items:center;overflow:visible}
+.hx-the:hover .hx-hinh,.hx-the:focus-visible .hx-hinh{border-color:#fff3c4;box-shadow:0 0 12px rgba(255,213,74,.55)}
+.hx-hinh img{width:84px;height:84px;object-fit:contain;image-rendering:pixelated}
+.hx-hinh .glyph{font-size:42px;position:static}.hx-hinh .terrart{position:absolute;inset:0;border-radius:6px}
+.hx-hinh .gia{position:absolute;left:-10px;top:-8px;width:auto;height:auto;min-width:28px;padding:3px 7px;border-radius:14px;background:#1f5fb8;border:2px solid #bfe0ff;color:#fff;font-size:15px;line-height:1.1;display:flex;gap:4px;justify-content:center}
+.hx-hinh .gia s{opacity:.65;font-weight:500}
+.hx-ten{font-weight:800;font-size:14px;line-height:1.25;margin-top:3px}.hx-lam{font-size:13px;line-height:1.35;color:#d9ccab}
+.hx-moc{width:54px;flex:none;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#b9ab8a}
+.hx-moc i{display:block;width:54px;height:16px;background:radial-gradient(ellipse 9px 6px at 10px 8px,transparent 55%,currentColor 57% 96%,transparent 100%),radial-gradient(ellipse 9px 6px at 27px 8px,transparent 55%,currentColor 57% 96%,transparent 100%),radial-gradient(ellipse 9px 6px at 44px 8px,transparent 55%,currentColor 57% 96%,transparent 100%)}
+.hx-moc.goi{color:#ffd54a;font-weight:800}
+.hg-buoc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hg-buoc li{background:rgba(255,236,190,.07);border-radius:6px;padding:9px 12px;font-size:14.5px;line-height:1.45}
+.hg-buoc b,.hg-sai b{display:block;color:#ffd54a;font-size:14px;margin-bottom:2px}
+.hg-sai{margin:10px 0 0;padding:9px 12px;border-radius:6px;background:rgba(200,50,44,.2);font-size:14.5px;line-height:1.45}.hg-sai b{color:#ff9d8a}
+.hg-nho{margin:10px 0 0;font-size:13px;line-height:1.45;color:#b9ab8a}
+.hg-nut{margin-left:auto;display:flex;gap:8px;flex:none}
+#luatHuong{width:100%;margin:0 0 10px;padding:11px;font-size:16px}#luatBox .closeX{width:auto;left:auto;right:12px;top:12px}#luatHuong[hidden]{display:none}
+@media(max-width:900px){.hg-buoc{grid-template-columns:1fr 1fr}}
 
 .skghi{text-align:left;margin:0 0 8px}
 .skanh{display:block;width:192px;max-width:100%;aspect-ratio:192/152;margin:0 auto;background-size:400% 100%;background-position:0 0;image-rendering:pixelated}
@@ -1245,7 +1276,8 @@ body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#1511
 
 </div>
 
-<div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><ol>
+<div id="huong" class="ov"><div class="panel" id="huongBox"></div></div>
+<div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><button type="button" id="luatHuong" hidden></button><ol>
 <li><span>🃏</span><span>Kéo tướng xuống ô trống, xong bấm <b>Kết thúc lượt</b>.</span></li>
 <li><span>⚔</span><span>Tướng tự đánh quân <b>đối diện</b>. Hàng trống thì đánh thẳng vào thành.</span></li>
 <li><span>🚩</span><span>Đánh qua hàng trống là chiếm cầu. Giữ <b>3 cầu</b>: mỗi lượt thành địch mất 2 máu.</span></li>
@@ -2298,8 +2330,8 @@ const STARTER_DECKS = [
     cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Võ sĩ tuẫn tiết': 1, 'Hố chông': 2, 'Đắp gò': 2 } },
   { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
     cards: { 'Takeda Shingen': 3, 'Toyotomi Hideyoshi': 3, 'Yamamoto Kansuke': 3, 'Trống trận': 2, 'Saigō Takamori': 2, 'Imagawa Yoshimoto': 2, 'Mochizuki Chiyome': 2, 'Tsukahara Bokuden': 1, 'Hiệu lệnh': 2, 'Lính Chūbu': 1, 'Ō-yoroi': 1, 'Uesugi Kenshin': 2, 'Naoe Kanetsugu': 2, 'Phục binh': 2, 'Dọn đồng': 2 } },
-  { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Cùng vùng · hỗ trợ nhau', cmd: 'strike2', desc: 'Tướng cùng vùng hỗ trợ nhau: Cận vệ, Trấn thủ và Trinh sát.',
-    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Chūbu': 3, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Chōsokabe Motochika': 2, 'Asai Nagamasa': 2, 'Date Masamune': 1, 'Yamamoto Kansuke': 2, 'Phục binh': 2, 'Dọn đồng': 1, 'Ashigaru tiên phong': 2, 'Lính Kyūshū': 2 } },
+  { name: 'Hợp quân vùng', lead: 'Oda Nobunaga', plan: 'Gọi quân · đủ 3 vùng', cmd: 'strike2', desc: 'Trinh sát gọi quân các vùng ra liên tiếp, đủ 3 vùng thì Hideyoshi tăng sức cả đội.',
+    cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Chūbu': 3, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Toyotomi Hideyoshi': 2, 'Uesugi Kenshin': 2, 'Asai Nagamasa': 2, 'Date Masamune': 1, 'Yamamoto Kansuke': 2, 'Phục binh': 2, 'Dọn đồng': 1, 'Ashigaru tiên phong': 2 } },
   { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
     cards: { 'Sanada Yukimura': 3, 'Ashigaru tiên phong': 3, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Phu mỏ Iwami': 2, 'Thợ rèn Sakai': 2, 'Võ sĩ thề máu': 3, 'Date Masamune': 2, 'Katō Kiyomasa': 1, 'Kennyo': 2 } },
   { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
@@ -5524,7 +5556,6 @@ document.getElementById('eField').addEventListener('click', ev => {
 });
 document.getElementById('routeList').addEventListener('click', ev => { const b = ev.target.closest('[data-route]'); if (b) chooseRoute(b.dataset.route); });
 document.getElementById('rewardList').addEventListener('click', ev => { const el = ev.target.closest('.card'); if (el) pickReward(+el.dataset.hi); });
-document.getElementById('starterBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-starter]'); if (b) deckCmdId = STARTER_DECKS[+b.dataset.starter].cmd; });
 document.addEventListener('click', ev => { if (ev.target.closest('button')) SFX.click(); });
 document.getElementById('hint').addEventListener('click', ev => { if (ev.target.id === 'tutSkip') { try { localStorage.setItem('cq_tut', '1'); } catch (e) {} render(); } });
 document.getElementById('hand').addEventListener('dragstart', ev => { const el = ev.target.closest('.card'); if (!el) return; dragIdx = +el.dataset.hi; ev.dataTransfer.setData('text/plain', String(dragIdx)); ev.dataTransfer.effectAllowed = 'move'; });
@@ -5616,15 +5647,157 @@ document.getElementById('wikiRegions').addEventListener('click', ev => {
   wikiRegion = b.dataset.wregion;
   renderWiki();
 });
-document.getElementById('starterBtns').addEventListener('click', ev => {
-  const b = ev.target.closest('[data-starter]');
-  if (!b) return;
-  const d = STARTER_DECKS[+b.dataset.starter];
+document.getElementById('starterBtns').addEventListener('click', ev => { const b = ev.target.closest('[data-starter]'); if (b) moHuong(STARTER_DECKS[+b.dataset.starter].name); });
+// ===== CÁCH ĐÁNH TỪNG BỘ MẪU: dây xích mồi -> nối -> kết =====
+// xich: mỗi lá [tên, lá này làm gì]. Hai lá liền nhau: lá trước gọi được lá sau thì mũi tên ghi "gọi", còn lại là "hợp sức".
+const HUONG = {
+  'Thành Tokugawa': {
+    y: 'Dựng tường Chắn trước, Naomasa ra sau cùng để ăn công từ cả bức tường.',
+    xich: [['Xích gọi', [['Thị vệ trung thành', 'Mồi. Hai ô cạnh +1 máu'], ['Ii Naomasa', 'Mỗi đồng minh có Chắn cho +1 công'], ['Thống lĩnh Edo', 'Kết. Cả đội +1 máu']]],
+      ['Xích tường', [['Tokugawa Ieyasu', 'Có Chắn, thành +2 máu'], ['Đội tường thành', 'Có Chắn, 4 máu'], ['Ii Naomasa', 'Vào sân là 4 công']]]],
+    giu: 'Ieyasu, Đội tường thành, Thị vệ', dau: 'Mỗi lượt đặt 1 quân Chắn chặn trước quân địch.', giua: 'Sân có từ 2 Chắn thì ra Naomasa, gọi tiếp Trấn thủ.', ket: 'Quân đông và trâu hơn: giữ 3 cầu, mỗi lượt thành địch mất 2 máu.',
+    sai: 'Ra Naomasa khi sân chưa có Chắn: chỉ còn 2 công.' },
+  'Xung phong': {
+    y: 'Quân Xung trận đánh ngay lượt vào sân. Nhắm hàng trống mà lao thẳng vào thành.',
+    xich: [['Xích gọi', [['Fūma Kotarō', 'Mồi. Đánh thẳng thành thêm 1 máu'], ['Minamoto no Yoshitsune', 'Xung trận, mở đường 2 sát thương'], ['Hattori Hanzo', 'Kết. Thành địch mất 2 máu, Xung trận']]],
+      ['Xích giảm giá', [['Sakamoto Ryōma', 'Lá đắt nhất trên tay rẻ hơn 2'], ['Katō Kiyomasa', 'Ra sớm từ lượt 3. Xung trận, Xuyên']]]],
+    giu: 'Fūma, Hanzo, Shimazu Yoshihiro', dau: 'Đặt Fūma vào hàng trống để đánh thẳng thành.', giua: 'Nối Yoshitsune rồi Hanzo trong cùng một lượt.', ket: 'Thành địch còn thấp: Hỏa thương, Hanzo, Xung phong dứt điểm.',
+    sai: 'Đem quân máu thấp đi đổi với tướng trâu. Né sang hàng trống mới đúng.' },
+  'Hiệu lệnh Takeda': {
+    y: 'Có quân đứng sân trước, rồi mới ra tướng tăng công cho cả đội.',
+    xich: [['Xích gọi', [['Yamamoto Kansuke', 'Mồi. Xem 5 lá, dễ trúng nhất bộ'], ['Naoe Kanetsugu', 'Cả đội hồi 2 máu, gọi tiếp'], ['Toyotomi Hideyoshi', 'Kết. Cả đội +1 công']]],
+      ['Xích liên kết', [['Yamamoto Kansuke', 'Đặt cạnh ô định ra Shingen'], ['Takeda Shingen', 'Cả đội +1 công, có Liên kết với Kansuke']]]],
+    giu: 'Kansuke, Shingen, Chiyome', dau: 'Kansuke ra đầu tiên, gọi Shingen cho lượt 3.', giua: 'Từ 2 quân trên sân trở lên mới đánh lá tăng công.', ket: 'Sân 4 quân: Hiệu lệnh hoặc Takamori rồi đánh tràn.',
+    sai: 'Ra Hideyoshi, Takamori khi sân trống: phí hết phần tăng công.' },
+  'Hợp quân vùng': {
+    y: 'Gọi nối nhau để mỗi lượt ra 2 đến 3 quân, lấp sân nhanh hơn địch.',
+    xich: [['Xích chính', [['Trinh sát Kinai', 'Mồi. Giữ bằng được lá này'], ['Asai Nagamasa', 'Gây sát thương, gọi tiếp'], ['Oda Nobunaga', 'Kết. 1 sát thương cho mọi tướng địch']]],
+      ['Xích đủ 3 vùng', [['Yamamoto Kansuke', 'Mồi. Xem 5 lá'], ['Toyotomi Hideyoshi', 'Sân có 3 vùng: cả đội +1 công, +2 máu']]],
+      ['Xích rẻ, lượt 2', [['Trinh sát Kinai', 'Mồi'], ['Lính Kinai', 'Trinh sát +1 công mãi mãi']]]],
+    giu: 'Trinh sát Kinai, Kansuke, Lính Kinai', dau: 'Lượt 1 ra Trinh sát. Lượt 2 ra thêm mồi, gọi lá rẻ đánh luôn.', giua: 'Lượt 4 đủ 5 năng lượng: đánh trọn xích chính trong một lượt.', ket: 'Lính Chūbu ra sau cùng: mỗi tướng Chūbu trên sân cho nó +1 công (Nobunaga, Shingen, Nagamasa, Kansuke, Kenshin).',
+    sai: 'Ra Lính Kinai trước. Nó chỉ tăng công cho tướng vùng Kinai đã đứng sẵn.' },
+  'Tế thần': {
+    y: 'Quân gục là có lời: rút bài, nổ sát thương và bào máu thành.',
+    xich: [['Xích gọi', [['Lính Chūgoku-Shikoku', 'Mồi 1 năng lượng'], ['Thân binh tuẫn tiết', 'Gục thì nổ 2 cả sân địch'], ['Kennyo', 'Kết. Mỗi quân bạn gục, thành địch −1']]],
+      ['Xích hiến tế', [['Kennyo', 'Ra trước'], ['Ashigaru tiên phong', 'Gục thì rút 1 thẻ'], ['Hiến tế', 'Cho nó gục: rút tổng 3 thẻ, thành địch −1']]]],
+    giu: 'Lính Chūgoku-Shikoku, Ashigaru, Kennyo', dau: 'Thả quân rẻ ra chặn, gục cũng không tiếc.', giua: 'Kennyo đứng ở hàng ít bị đánh nhất.', ket: 'Thành địch dưới 10 máu: Yukimura vào sân gây 3 máu rồi đánh ngay.',
+    sai: 'Ra Yukimura khi thành địch còn từ 10 máu: mất phần 3 sát thương.' },
+  'Kiểm soát': {
+    y: 'Làm yếu quân địch trước, dọn sân sau, thắng ở cuối trận.',
+    xich: [['Xích gọi', [['Nanbu Toshinao', 'Mồi. Hàng thành Đồng trống'], ['Mochizuki Chiyome', 'Tướng địch mạnh nhất −2 công'], ['Akechi Mitsuhide', 'Kết. Bắt địch chém lẫn nhau']]],
+      ['Xích khóa sân', [['Băng giá', 'Địch đứng im một lượt'], ['Oda Nobunaga', '1 sát thương cho cả sân địch']]]],
+    giu: 'Nanbu, Thám báo, Xạ thủ Negoro', dau: 'Negoro bắn quân ít máu, Thám báo tìm bài.', giua: 'Để dành Chiyome cho tướng công to nhất.', ket: 'Địch đông: Băng giá, rồi đánh thoải mái một lượt.',
+    sai: 'Dùng Băng giá, Suy yếu lúc địch mới có 1 quân.' },
+  'Tích lũy': {
+    y: 'Đào năng lượng đầu trận để ra tướng to sớm hơn địch.',
+    xich: [['Xích gọi', [['Thợ rèn Sakai', 'Mồi. Lượt sau thêm 1 năng lượng'], ['Maeda Toshiie', 'Cho ô cạnh Chắn, gọi tiếp'], ['Uesugi Kenshin', 'Kết. Đánh bao nhiêu hồi bấy nhiêu']]],
+      ['Xích đào mỏ', [['Phu mỏ Iwami', 'Lượt 1. Thêm năng lượng'], ['Thợ rèn Sakai', 'Lượt 2. Thêm năng lượng'], ['Saigō Takamori', 'Ra sớm. 5 công, cả đội +1 công']]]],
+    giu: 'Phu mỏ, Thợ rèn, Honda Tadakatsu', dau: 'Phu mỏ và Thợ rèn ra càng sớm càng tốt.', giua: 'Tadakatsu, Motonari chắn giữ thành.', ket: 'Kenshin được ô cạnh che Chắn thì rất khó hạ.',
+    sai: 'Ra Phu mỏ ở cuối trận: lúc đó cần quân đánh, không cần năng lượng.' },
+  'Du kích Iga': {
+    y: 'Dời quân mỗi lượt. Cờ lệnh đứng sân thì mỗi lần dời là thành địch mất 2 máu.',
+    xich: [['Xích gọi', [['Nhẫn giả Iga', 'Mồi. Dời tới đâu gây 2 sát thương tới đó'], ['Đội cờ lệnh', 'Mỗi lần dời, thành địch −2'], ['Khinh kỵ', 'Kết. Mỗi lần dời +1 công, +1 máu']]],
+      ['Xích dời quân', [['Đội cờ lệnh', 'Đang đứng sân'], ['Thần tốc', 'Thêm 1 lần dời miễn phí, rút 1 thẻ'], ['Khinh kỵ', 'Dời 2 lần: thành địch −4, Khinh kỵ +2/+2']]]],
+    giu: 'Nhẫn giả Iga, Khinh kỵ, Cờ lệnh', dau: 'Khinh kỵ ra sớm để được dời nhiều lần.', giua: 'Chừa 1 năng lượng mỗi lượt để dời quân.', ket: 'Dời sang hàng trống rồi đánh thẳng thành.',
+    sai: 'Tiêu sạch năng lượng ra quân, không còn để dời.' },
+  'Công trận': {
+    y: 'Đổi địa thế liên tục. Mỗi lần đổi là Yoshitaka lớn thêm.',
+    xich: [['Xích gọi', [['Thợ đắp lũy', 'Mồi. Hàng thành Gò cao'], ['Kuki Yoshitaka', 'Địa thế đổi: +2 công, +1 máu'], ['Đắp gò', 'Đổi gò sang hàng khác, Yoshitaka lớn']]],
+      ['Xích lên gò', [['Sơn binh', 'Đặt vào hàng thoáng'], ['Đắp gò', 'Gò ngay dưới chân nó: +3 công']]],
+      ['Xích phá thành', [['Đội công thành', 'Đang đứng sân'], ['Đắp gò', '3 sát thương cho tướng đối diện hàng đó']]]],
+    giu: 'Sơn binh, Thợ đắp lũy, Đắp gò', dau: 'Sơn binh lượt 1, Đắp gò lượt 2.', giua: 'Yoshitaka ra trước, các lá địa thế đánh sau.', ket: 'Tướng địch to: Kanbei biến hàng đó thành Đầm lầy.',
+    sai: 'Cả sân chỉ có 1 địa thế. Đắp gò mới là mất gò cũ dưới chân Sơn binh.' },
+  'Thiên la địa võng': {
+    y: 'Giăng kế trước mặt địch. Kế sập thì Kunoichi lớn, thành địch mất máu.',
+    xich: [['Xích gọi', [['Kunoichi', 'Mồi. Kế sập: +2 công, +1 máu'], ['Mật thám', 'Tìm kế úp trong cả bộ'], ['Phục binh', 'Kết. Địch đánh ở hàng này chịu 3']]],
+      ['Xích sập bẫy', [['Quân sư mai phục', 'Ra trước. Mỗi kế sập, thành địch −3'], ['Hố chông', 'Đặt ở hàng trống địch sắp ra quân']]]],
+    giu: 'Kunoichi, Mật thám, 1 lá kế', dau: 'Mật thám gọi kế, úp ngay trước quân địch.', giua: 'Luôn giữ đủ 2 kế trên sân.', ket: 'Có Quân sư: mỗi kế sập là 3 máu thành.',
+    sai: 'Úp Phục binh ở hàng không có địch. Hàng trống thì dùng Hố chông.' },
+  'Xạ thủ Saika': {
+    y: 'Xạ bắn thêm vào tướng yếu nhất ở hàng khác. Càng đông Xạ càng mau dọn sân.',
+    xich: [['Xích gọi', [['Mori Ranmaru', 'Mồi. Bắn 1, có Xạ'], ['Tachibana Ginchiyo', 'Bắn 1, gọi tiếp'], ['Saika Magoichi', 'Kết. Bắn cả sân địch']]],
+      ['Xích lên gò', [['Saika Magoichi', 'Đang đứng sân'], ['Đắp gò', 'Cung trên gò +2 công']]]],
+    giu: 'Ranmaru, Takakage, Negoro', dau: 'Bắn chết quân ít máu trước.', giua: 'Nối Ranmaru, Ginchiyo để sân đầy Xạ.', ket: 'Giữ gò cho cung thủ khỏe nhất.',
+    sai: 'Để cung thủ đứng trước Kỵ. Dời đi hoặc cho Đội tường thành ra chặn.' },
+  'Cùng đường tử chiến': {
+    y: 'Thành còn nửa máu thì cả đội mạnh hẳn. Giữ bài mạnh chờ lúc đó.',
+    xich: [['Xích gọi', [['Torii Suneemon', 'Mồi. Cùng đường thì gọi 2 lá'], ['Quân y Kōzuki', 'Cùng đường: hồi 5 máu'], ['Shimazu Toyohisa', 'Kết. Cùng đường: đánh ngay, Xuyên']]],
+      ['Xích lật kèo', [['Lính tử thủ', 'Cùng đường: 3 công giá 1'], ['Phản công', 'Cùng đường: 3 sát thương cả sân địch']]]],
+    giu: 'Shikanosuke, Lính tử thủ, Suneemon', dau: 'Shikanosuke ra lượt 1: thành mất máu là nó lớn.', giua: 'Không cần đỡ hết, để thành xuống quanh 15 máu.', ket: 'Đã Cùng đường: Phản công quét sân, Toyohisa đánh ngay.',
+    sai: 'Dùng Quân y khi thành còn hơn 10 máu: hồi 5 là hết Cùng đường, Toyohisa không đánh ngay được.' },
+  'Sổ lương Ishida': {
+    y: 'Mitsunari ra trước. Sau đó mỗi lá rút thêm là thành địch mất 1 máu.',
+    xich: [['Xích gọi', [['Ishida Mitsunari', 'Mồi. Mỗi lá rút thêm: thành địch −1'], ['Honami Kōetsu', 'Mỗi trang bị gắn: rút 1 thẻ'], ['Đoản đao', 'Kết. +1 công, rút 1, thành địch −1']]],
+      ['Xích rút bài', [['Ishida Mitsunari', 'Đang đứng sân'], ['Takenaka Hanbei', 'Rút 1, bắn 1'], ['Thám báo', 'Rút 1 nữa']]]],
+    giu: 'Mitsunari, Kōetsu, Thám báo', dau: 'Thám báo, Hộ giá tử sĩ giữ sân chờ Mitsunari.', giua: 'Che cho Mitsunari, mất nó là mất cỗ máy.', ket: 'Dồn Đoản đao và lá rút vào cùng một lượt.',
+    sai: 'Rút hết bài khi chưa có Mitsunari. Hết bộ mà phải rút là thua.' },
+  'Gánh hát Okuni': {
+    y: 'Okuni đứng sân thì lá đầu tiên mỗi lượt làm kĩ năng 2 lần.',
+    xich: [['Xích gọi', [['Lính Tōhoku', 'Mồi. Đóng băng tướng đối diện'], ['Nene', 'Quân ra sau được +1/+1'], ['Kuroda Kanbei', 'Kết. Tướng đối diện mất 3 máu']]],
+      ['Xích diễn 2 lần', [['Izumo no Okuni', 'Ra từ lượt trước'], ['Oda Nobunaga', 'Lá đầu lượt: 2 sát thương cả sân địch']]]],
+    giu: 'Lính Tōhoku, Nene, Negoro', dau: 'Tōhoku đóng băng quân mạnh, gọi Nene.', giua: 'Lượt 4 ra Okuni ở hàng an toàn.', ket: 'Mỗi lượt ra lá mạnh nhất trước tiên để được làm 2 lần.',
+    sai: 'Có Okuni mà ra lính lẻ trước, lá mạnh sau: mất lượt diễn đôi.' },
+  'Lửa âm ỉ': {
+    y: 'Châm lửa sớm, Hisahide giữ lửa không tắt, rồi chỉ việc thủ.',
+    xich: [['Xích gọi', [['Nhẫn giả Kōga', 'Mồi. Độc 3 tướng địch'], ['Hōjō Ujiyasu', 'Địch cháy: thành bạn hồi 2 mỗi lượt'], ['Matsunaga Hisahide', 'Kết. Lửa không tắt nữa']]],
+      ['Xích bùng cháy', [['Phóng hỏa thành', 'Cháy 4'], ['Thổi bễ', 'Gấp đôi thành 8, rút 1 thẻ']]]],
+    giu: 'Lính ném đuốc, Pháo thủ, Kōga', dau: 'Ném đuốc lượt 1, Pháo thủ lượt 2.', giua: 'Hisahide ra khi lửa đang cao.', ket: 'Ujiyasu, Tadakatsu chặn, chờ thành địch cháy rụi.',
+    sai: 'Thổi bễ khi lửa mới 1, 2. Chờ từ 3 trở lên hãy thổi.' }
+};
+const theTen = n => CARD_POOL.find(c => c.name === n);
+const goiDuoc = (a, b) => !!GOI[a] && trongNhom(theTen(b), GOI[a][0]);
+// Giá thật khi đánh liền cả xích trong 1 lượt, theo đúng luật giảm giá lúc gọi
+function giaXich(ten) {
+  let noi = 0;
+  return ten.map((n, i) => {
+    const c = theTen(n);
+    if (!i || !goiDuoc(ten[i - 1], n)) { noi = 0; return i && ten[i - 1] === 'Sakamoto Ryōma' ? Math.max(0, c.cost - 2) : c.cost; }
+    noi++;
+    return c.cost - Math.min(noi >= 2 ? 2 : 1, c.cost - 1);
+  });
+}
+function xichHtml([ten, ds]) {
+  const la = ds.map(x => x[0]), gia = giaXich(la), tong = gia.reduce((a, b) => a + b, 0), lienGoi = la.every((n, i) => !i || goiDuoc(la[i - 1], n));
+  return `<section class="hx"><h3>${ten}<small>${lienGoi ? `Trọn xích ${tong}◆, đánh được trong lượt ${Math.max(1, tong - 1)}` : `Tổng ${tong}◆, chia ra nhiều lượt cũng được`}</small></h3><div class="hx-day">` +
+    ds.map(([n, lam], i) => {
+      const c = theTen(n), goi = i && goiDuoc(la[i - 1], n);
+      return (i ? `<div class="hx-moc${goi ? ' goi' : ''}"><i></i><span>${goi ? 'gọi' : 'hợp sức'}</span></div>` : '') +
+        `<button type="button" class="hx-the" data-xem="${n}"><span class="hx-hinh">${artOf(c)}<b class="gia">${gia[i] < c.cost ? `<s>${c.cost}</s>` : ''}${gia[i]}</b></span><span class="hx-ten">${n}</span><span class="hx-lam">${lam}</span></button>`;
+    }).join('') + '</div></section>';
+}
+let huongTen = null;
+function moHuong(ten, xemThoi) {
+  const d = STARTER_DECKS.find(x => x.name === ten), h = HUONG[ten];
+  if (!d || !h) return;
+  huongTen = ten;
+  document.getElementById('huongBox').innerHTML = `<button class="ghost small closeX" data-dong aria-label="Đóng">✕</button>
+    <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}</h2><p>${h.y}</p></div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>Dùng bộ này</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
+    <div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
+    <ol class="hg-buoc"><li><b>Giữ trên tay</b>${h.giu}</li><li><b>Đầu trận</b>${h.dau}</li><li><b>Giữa trận</b>${h.giua}</li><li><b>Dứt điểm</b>${h.ket}</li></ol>
+    <p class="hg-sai"><b>Dễ sai</b>${h.sai}</p>
+    <p class="hg-nho">Quân gọi xem vài lá đầu bộ rồi cho bạn chọn, nên không phải lần nào cũng trúng đủ xích. Nối từ lá thứ 3, mỗi lá trừ thêm 1 máu thành địch.</p>`;
+  document.getElementById('huong').style.display = 'flex';
+  document.getElementById('huongBox').scrollTop = 0;
+}
+function dungMau() {
+  const d = STARTER_DECKS.find(x => x.name === huongTen);
   deckDraft = { ...d.cards };
+  deckCmdId = d.cmd;
+  document.getElementById('huong').style.display = 'none';
   document.getElementById('mauHop').classList.remove('mo');
-  deckMsg(`Đã nạp "${d.name}": ${d.desc}`);
+  deckMsg(`Đã nạp "${d.name}". Bấm Lưu bộ bài để dùng.`);
   renderDeck();
+}
+document.getElementById('huong').addEventListener('click', ev => {
+  const x = ev.target.closest('[data-xem]');
+  if (x) { showUnitInfo(withLevel(theTen(x.dataset.xem))); return; }
+  if (ev.target.closest('[data-dung]')) { dungMau(); return; }
+  if (ev.target.id === 'huong' || ev.target.closest('[data-dong]')) document.getElementById('huong').style.display = 'none';
 });
+// Mở cách đánh của bộ đang dùng (từ bảng Cách chơi trong trận và từ màn Bộ bài)
+const huongCuaToi = () => { const n = currentDeckName(); return HUONG[n] ? n : null; };
+document.getElementById('helpTip').addEventListener('click', () => { const b = document.getElementById('luatHuong'), n = huongCuaToi(); b.hidden = !n; b.textContent = n ? `🔗 Cách đánh bộ ${n}` : ''; });
+document.getElementById('luatHuong').addEventListener('click', () => { document.getElementById('luat').style.display = 'none'; moHuong(huongCuaToi(), true); });
 document.getElementById('deckSave').addEventListener('click', saveDeck);
 document.getElementById('deckClear').addEventListener('click', () => { deckDraft = {}; deckMsg(''); renderDeck(); });
 document.getElementById('deckCollection').addEventListener('click', ev => {
@@ -5791,7 +5964,7 @@ function currentDeckName() {
   return best;
 }
 // Máy tự đánh thử 1200 trận mỗi bộ (30 ải, mỗi ải 40 trận)
-const BOT_WIN = {"Thành Tokugawa": 68, "Xung phong": 68, "Hiệu lệnh Takeda": 64, "Hợp quân vùng": 74, "Tế thần": 59, "Kiểm soát": 55, "Tích lũy": 66, "Du kích Iga": 64, "Công trận": 57, "Thiên la địa võng": 63, "Xạ thủ Saika": 67, "Cùng đường tử chiến": 56, "Sổ lương Ishida": 61, "Gánh hát Okuni": 55, "Lửa âm ỉ": 57};
+const BOT_WIN = {"Thành Tokugawa": 68, "Xung phong": 68, "Hiệu lệnh Takeda": 64, "Hợp quân vùng": 77, "Tế thần": 59, "Kiểm soát": 55, "Tích lũy": 66, "Du kích Iga": 64, "Công trận": 57, "Thiên la địa võng": 63, "Xạ thủ Saika": 67, "Cùng đường tử chiến": 56, "Sổ lương Ishida": 61, "Gánh hát Okuni": 55, "Lửa âm ỉ": 57};
 const DECK_COLOR = ['#a3341f', '#2f6b8f', '#6b7d2c', '#6d3f86', '#b07a1f', '#2c7a5c', '#5a5266'];
 let tkTab = 'me';
 function deckArt(name) {
