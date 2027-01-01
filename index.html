@@ -1516,6 +1516,30 @@ body.tap :is(#hint,#swapBtn,.corewrap,#eHand,#cmdInfo){display:none!important}bo
 .vd-bo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vd-bo button{display:flex;gap:12px;align-items:center;padding:8px 12px 8px 8px;min-height:92px}.vd-anh{flex:none;width:78px;height:78px;overflow:hidden;background:radial-gradient(#6a3a34,#241018)}.vd-anh img{width:112px;height:112px;margin:-3px 0 0 -17px;object-fit:contain;image-rendering:pixelated}.vd-chu{display:block;min-width:0}.vd-chu b{font-size:16.5px;color:#fff0cc}.vd-chu em{font-style:normal;font-size:12px;font-weight:800;margin-left:8px;padding:1px 7px;background:#2f6a3a;color:#e0ffe0;white-space:nowrap}.vd-chu .k2{background:#7a5a1c;color:#fff0c0}.vd-chu .k3{background:#8a2a24;color:#ffe0d8}.vd-chu>span{display:block;margin-top:3px;font-size:13.5px;line-height:1.36;color:#cdbb9c}
 .vd-co{display:flex;flex-wrap:wrap;gap:8px}.vd-co button{padding:8px 15px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#coachVong,#coachVong::after{animation:none}}
+/* ===== PHIM MỞ ĐẦU ===== */
+#moDau{display:none;position:fixed;inset:0;z-index:60;overflow:hidden;background:#05030a;color:#fff;user-select:none;cursor:pointer}
+#moDau.tatdan{animation:mdTat .35s both}@keyframes mdTat{to{opacity:0}}#moDau.mora{background:#fff6dc;animation:mdMora .9s both}#moDau.mora>*{display:none}@keyframes mdMora{0%,18%{opacity:1}to{opacity:0}}
+#mdCanh,#mdFx,#mdLoe{position:absolute;inset:0;width:100%;height:100%}#mdFx{image-rendering:pixelated;pointer-events:none;z-index:3}
+.md-anh{position:absolute;inset:0;background:center/cover no-repeat;transform-origin:8% 42%;animation:mdZoom 5s linear both,mdVao .7s both}.md-anh.lui{animation-name:mdLui,mdVao}.md-anh.tan{opacity:0;transition:opacity .6s}
+@keyframes mdZoom{from{transform:scale(1.17)}to{transform:scale(1.32)}}@keyframes mdLui{from{transform:scale(1.34)}to{transform:scale(1.18)}}@keyframes mdVao{from{opacity:0}}
+.md-anh.rung{margin:-6px;animation:mdZoom 5s linear both,mdVao .7s both,mdRung .22s steps(2) infinite}@keyframes mdRung{0%{translate:-2px 1px}50%{translate:2px -2px}to{translate:-1px 2px}}#moDau.lac #mdCanh,#moDau.lac #mdFx{animation:mdLac .12s steps(2) infinite}@keyframes mdLac{0%{translate:-9px 5px}50%{translate:8px -7px}to{translate:-5px 8px}}
+.md-vien{position:absolute;left:0;right:0;height:12vh;background:#05030a;z-index:5;transition:height .25s}.md-vien.tren{top:0}.md-vien.duoi{bottom:0}#moDau.tuong .md-vien,#moDau.rong .md-vien{height:6vh}
+#mdChu{position:absolute;left:6vw;right:6vw;bottom:15.5vh;z-index:6;text-align:center;pointer-events:none}#mdChu p{margin:2px 0;font-size:clamp(25px,3.1vw,50px);font-weight:900;line-height:1.28;color:#fff3cf;-webkit-text-stroke:7px #12060c;paint-order:stroke fill;text-shadow:0 4px 0 #12060c,0 0 30px rgba(0,0,0,.9);animation:mdCau .7s both}@keyframes mdCau{from{opacity:0;transform:translateY(14px);letter-spacing:.06em}}
+#mdLoe{z-index:7;background:#fff8e4;opacity:0;pointer-events:none}#mdLoe.on{animation:mdLoe .34s both}@keyframes mdLoe{from{opacity:.92}to{opacity:0}}#mdLoe.set{background:#dbe8ff;animation:mdSet .6s both}@keyframes mdSet{0%{opacity:.75}12%{opacity:.1}22%{opacity:.6}to{opacity:0}}
+.md-tuong{position:absolute;inset:0;background:radial-gradient(circle at 42% 52%,var(--b),var(--a) 58%,#0a0410)}.md-tuong.trai{background:radial-gradient(circle at 58% 52%,var(--b),var(--a) 58%,#0a0410)}
+.md-soc{position:absolute;inset:-20%;background:repeating-linear-gradient(112deg,rgba(0,0,0,.2) 0 42px,transparent 42px 110px);animation:mdSoc 1.5s linear both}.trai .md-soc{scale:-1 1}@keyframes mdSoc{to{transform:translateX(9%)}}
+.md-kanji{position:absolute;right:7vw;top:50%;translate:0 -54%;font:900 min(46vh,23vw)/1 'Noto Serif JP','Yu Mincho','MS Mincho',serif;white-space:nowrap;letter-spacing:-.04em;color:rgba(255,255,255,.13);animation:mdKanji 1.5s linear both}.trai .md-kanji{right:auto;left:7vw}@keyframes mdKanji{from{transform:scale(1.12)}}
+.md-dai{position:absolute;left:31%;bottom:3vh;height:82vh;aspect-ratio:192/152;translate:-50% 0;background-size:400% 100%;image-rendering:pixelated;filter:drop-shadow(0 0 4px rgba(255,240,200,.9)) drop-shadow(0 18px 18px rgba(0,0,0,.6));animation:mdTuong 1.45s cubic-bezier(.1,1,.3,1) both}.trai .md-dai{left:69%;scale:-1 1}
+@keyframes mdTuong{from{transform:translateX(-34%) scale(1.12)}to{transform:translateX(4%) scale(1)}}
+.md-ten{position:absolute;right:5vw;bottom:17vh;text-align:right;z-index:4;animation:mdTen .4s .1s cubic-bezier(.1,1.3,.4,1) both}.trai .md-ten{right:auto;left:5vw;text-align:left;animation-name:mdTenT}.md-ten span{display:inline-block;padding:5px 18px;font-size:clamp(17px,1.9vw,30px);font-weight:800;color:#1a0a0c;background:#ffe08a}.md-ten b{display:block;margin-top:6px;font-size:clamp(36px,5.3vw,88px);font-weight:900;line-height:1.02;color:#fff;-webkit-text-stroke:9px #12060c;paint-order:stroke fill;text-shadow:0 6px 0 #12060c}
+@keyframes mdTen{from{transform:translateX(70%);opacity:0}}@keyframes mdTenT{from{transform:translateX(-70%);opacity:0}}
+.md-anh:has(.md-bai)::before{content:'';position:absolute;inset:0;background:rgba(8,4,14,.32)}
+.md-bai{position:absolute;left:9%;width:70%;top:23%;z-index:1;display:flex;justify-content:center;perspective:900px}.md-la{position:relative;flex:none;width:min(12.5vw,23vh);aspect-ratio:5/7;margin:0 -.5vw;padding:6px;background:linear-gradient(#ffe08a,#9a5f1e);box-shadow:0 0 0 4px #1a0a10,0 14px 24px rgba(0,0,0,.7);transform:translateY(var(--y)) rotate(var(--r));animation:mdBai .62s calc(.15s + var(--k)*.18s) cubic-bezier(.15,1.25,.4,1) both}.md-la img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;background:radial-gradient(circle at 50% 55%,#8a3a3a,#2a1230 75%);padding-bottom:14%;box-sizing:border-box}.md-bai{filter:brightness(1.25)}.md-la b{position:absolute;left:6px;right:6px;bottom:6px;padding:5px 2px;text-align:center;font-size:clamp(11px,1.05vw,17px);line-height:1.1;color:#ffeec0;background:#1a0a14}.md-la i{position:absolute;left:-10px;top:-10px;z-index:1;width:36px;height:36px;font-size:21px;font-style:normal;font-weight:900;line-height:36px;text-align:center;color:#fff;background:#2c6fc4;border:3px solid #1a0a10;border-radius:50%}@keyframes mdBai{from{opacity:0;transform:translate(-46vw,42vh) rotateY(170deg) rotate(-50deg)}}
+#mdBo{position:absolute;right:22px;bottom:3.1vh;z-index:9;padding:9px 20px;font-size:15px;font-weight:800;border-radius:0;color:#f6e9cc;background:rgba(20,8,20,.75);border:2px solid #8a6238}#mdBo:hover{border-color:#ffd54a;color:#fff}
+#mdCua{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#3a0f16,#0c0410 58%,#05030a)}#mdCua b{font:900 min(34vh,24vw)/1 'Noto Serif JP','Yu Mincho','MS Mincho',serif;color:#c8322c;text-shadow:0 0 60px rgba(255,80,50,.55);animation:mdTho 2.4s ease-in-out infinite alternate}@keyframes mdTho{from{opacity:.72}to{opacity:1;transform:scale(1.025)}}#mdCua span{font-size:30px;font-weight:900;color:#ffe6b0;animation:mdTho 1s ease-in-out infinite alternate}#mdCua small{font-size:15px;color:#b9a68a}
+#moDau:not(.chay) :is(.md-vien,#mdChu){display:none}
+#moDau.nhe :is(.md-anh,.md-soc,.md-kanji,.md-dai,.md-ten,#mdCua b,#mdCua span){animation:mdVao .6s both!important}#moDau.nhe .md-anh{transform:scale(1.17)}#moDau.nhe .md-la{animation:mdVao .6s both!important}
+#moDau.chutren #mdChu{bottom:auto;top:17vh}
 </style>
 </head>
 <body>
@@ -1599,6 +1623,7 @@ body.tap :is(#hint,#swapBtn,.corewrap,#eHand,#cmdInfo){display:none!important}bo
   <div class="tt-scene" id="ttScene"></div>
   <div class="tt-shade"></div>
   <div class="tt-top">
+    <button class="tt-btn" id="ttMoDau">Xem mở đầu</button>
     <button class="tt-btn" id="ttInfo">Thông tin</button>
     <button class="tt-btn" id="ttSound">Âm thanh</button>
   </div>
@@ -1818,6 +1843,7 @@ body.tap :is(#hint,#swapBtn,.corewrap,#eHand,#cmdInfo){display:none!important}bo
 <div id="baiKet" class="ov"></div>
 <div id="coachVong" hidden aria-hidden="true"></div>
 <div id="coach" role="status" hidden></div>
+<div id="moDau"></div>
 <div id="vd" class="ov"></div>
 <div id="tkOverlay" class="ov" style="z-index:22"><div class="panel"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>THỐNG KÊ BỘ BÀI</h2><div class="modes" id="tkTabs"><button type="button" data-tk="me">Bạn hay dùng</button><button type="button" data-tk="bot">Máy đánh thử</button></div><div id="tkNoiDung"></div></div></div>
 <div id="wikiOverlay" class="ov">
@@ -3381,6 +3407,7 @@ function mHat(t) {
 function musicTick() {
   if (!music.on || muted) return;
   const a = sfxCtx();
+  if (music.mode === 'im') { music.next = a.currentTime + .1; music.step = 0; return; } // phim mở đầu có nhạc riêng
   const spb = (music.mode === 'battle' ? 60 / 104 : 60 / 76) / 2;
   while (music.next < a.currentTime + 0.2) {
     const s = music.step % 32, t = music.next;
@@ -3791,7 +3818,7 @@ function startFree(mode) {
 }
 
 const INTRO_LINES = [
-  'Năm 1467. Nhật Bản chìm trong loạn lạc đã hơn trăm năm.',
+  'Năm 1467, chiến tranh Ōnin nổ ra. Nhật Bản chìm trong loạn lạc hơn một trăm năm.',
   'Các daimyo tranh giành đất đai, mỗi lá cờ là một đội quân.',
   'Bạn là một chủ tướng trẻ, cần triệu hồi những danh tướng để đứng vững.',
   'Hãy bắt đầu từ những trận đầu, rồi đi đến ngày thiên hạ thống nhất.'
@@ -6500,6 +6527,7 @@ loadStars();
 startFree('easy');
 booted = true;
 showIntro();
+if (window.matchMedia) { let xem = false; try { xem = localStorage.getItem('cq_modau') === '1'; } catch (e) {} if (!xem) queueMicrotask(() => mdMo()); }
 
 // ví, thành tựu và nhiệm vụ: lưu trong trình duyệt. Kim cương chỉ nhận từ thành tựu và nhiệm vụ, không bán bằng tiền thật.
 const WALLET_KEY = 'cq_wallet';
@@ -7043,6 +7071,106 @@ function ketFx(won, gen, cuoi) {
 }
 // bấm vào khoảng trống để bỏ qua phần chạy chữ
 document.getElementById('overlay').addEventListener('click', ev => { if (!ev.target.closest('button')) ev.currentTarget.classList.add('nhanh'); });
+// ===== PHIM MỞ ĐẦU: chạy lần đầu vào game, xem lại được từ màn tựa =====
+const MD_TUONG = [
+  ['Oda Nobunaga', '信長', 'Ma Vương xứ Owari', '#5a1420', '#c8452c'], ['Uesugi Kenshin', '謙信', 'Rồng xứ Echigo', '#0f2f52', '#5fb4e0'], ['Takeda Shingen', '信玄', 'Mãnh hổ xứ Kai', '#6a1a0c', '#f0a02c'],
+  ['Date Masamune', '政宗', 'Độc Nhãn Long', '#101c48', '#e8c04a'], ['Sanada Yukimura', '幸村', 'Ngọn giáo đỏ Ōsaka', '#6a0d12', '#ff6a3a'], ['Tokugawa Ieyasu', '家康', 'Kẻ biết chờ thời', '#173a2a', '#d8b04a']
+];
+const MD = { chay: false, hat: [] };
+// âm thanh: trống lớn, sáo, gió
+function mdTrong(v = .5, tre = 0) { if (muted) return; try { const a = sfxCtx(), t = a.currentTime + tre, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(36, t + .32); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .75); o.connect(g); g.connect(sfxOut()); o.start(t); o.stop(t + .8); } catch (e) {} }
+function mdSao(ds) { if (muted) return; try { const a = sfxCtx(); ds.forEach(([tre, n, d, v]) => mVoice(a.currentTime + tre, mNote(n), d, 'triangle', v || .11, 2200)); } catch (e) {} }
+function mdNen(n, d) { if (muted) return; try { const a = sfxCtx(); [.994, 1.006].forEach(k => mVoice(a.currentTime, mNote(n) * k, d, 'sawtooth', .03, 420)); mVoice(a.currentTime, mNote(n - 12), d, 'sine', .16, 300); } catch (e) {} }
+const mdEm = u => 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3);
+function mdHat(x, y, vx, vy, d, m, s, nang) { MD.hat.push({ x, y, vx, vy, d, t: 0, m, s, n: nang || 0 }); }
+function mdMua(g, W, H, t, n, c) { g.fillStyle = c; for (let i = 0; i < n; i++) { const v = 190 + i * 37 % 120, x = ((i * 71.3 - t * v * .35) % (W + 30) + W + 30) % (W + 30), y = (i * 53.7 + t * v) % (H + 12) - 8; g.fillRect(x | 0, y | 0, 1, 5 + i % 4); } }
+function mdNo(g, x, y, R, p) { if (p >= 0 && p <= 1) quaNo(g, x | 0, y | 0, R, p, ['#3a1416', '#c8401c', '#ff9a2a', '#fff3b8'], 7); }
+const MD_CANH = [
+  { d: 4700, anh: 'lang', chu: ['Năm 1467, chiến tranh nổ ra ở kinh đô.', 'Lửa loạn lan khắp đất Nhật.'], am: () => { mdNen(-12, 5); mdTrong(.5); mdTrong(.3, 2.3); mdSao([[.6, 7, .9], [1.5, 8, .5], [2, 7, .8], [2.9, 3, 1.5]]); },
+    ve: (g, W, H, u, t) => { for (let i = 0; i < 46; i++) { const x = ((i * 47.1 + t * (16 + i % 5 * 9)) % (W + 20)) - 10, y = H * .45 + (i * 31 % (H * .5)) + Math.sin(t * 2 + i) * 4; g.fillStyle = i % 3 ? 'rgba(214,200,176,.5)' : 'rgba(120,108,96,.7)'; g.fillRect(x | 0, y | 0, i % 4 ? 2 : 3, 1); } } },
+  { d: 4300, anh: 'den', rung: 1, chu: ['Chùa cháy, thành sập.', 'Hơn một trăm năm không ngày yên.'], am: () => { mdNen(-14, 4.5); mdTrong(.7); [.9, 1.8, 2.3, 2.7, 3, 3.3].forEach(x => mdTrong(.35, x)); sfxNoise(.9, .07, 700); mdSao([[.5, 12, .7], [1.3, 8, .7], [2.1, 7, 1.6]]); },
+    ve: (g, W, H, u, t) => { for (let i = 0; i < 3; i++) mdHat(W * (.25 + Math.random() * .5), H * (.45 + Math.random() * .4), (Math.random() - .35) * 1.3, -1 - Math.random() * 1.9, 1.7, ['#fff3b8', '#ff9a2a', '#e2452a'][i], i ? 1 : 2, -.008); } },
+  { d: 4000, anh: 'mo', chu: ['Chủ cũ ngã xuống,', 'kẻ khác lại phất cờ.'], am: () => { mdNen(-9, 4.4); mdTrong(.4); mdSao([[.3, 3, 1], [1.4, 2, .6], [2, 0, 1.8]]); [1.1, 1.4, 2.6].forEach(x => setTimeout(() => MD.chay && sfxSweep(620, 380, .13, 'sawtooth', .018), x * 1000)); },
+    ve: (g, W, H, u, t) => { for (let i = 0; i < 9; i++) { const k = t * .9 - i * .13; if (k < .5) continue; const x = W * .36 + (k - .5) * W * (.24 + i * .025), y = H * (.5 - i * .018) - (k - .5) * H * (.1 + i % 3 * .05) + Math.sin(k * 6 + i) * 3, c = Math.sin(t * 16 + i * 2) > 0; g.fillStyle = '#0c0814'; g.fillRect(x - 1 | 0, y | 0, 4, 2); [-1, 1].forEach(s => { g.fillRect(x + s * 3 | 0, y + (c ? -2 : 1) | 0, 3, 1); g.fillRect(x + s * 5 | 0, y + (c ? -3 : 2) | 0, 2, 1); }); } } },
+  { d: 3900, anh: 'ronin', set: 1, chu: ['Trong loạn thế,', 'anh hùng đứng dậy.'], am: () => { mdNen(-12, 4); mdTrong(.8, .5); mdTrong(.8, 2.1); setTimeout(() => MD.chay && sfxNoise(1.2, .12, 420), 500); setTimeout(() => MD.chay && sfxNoise(1.2, .12, 420), 2100); [2.6, 2.85, 3.05, 3.2, 3.35, 3.48, 3.6, 3.7].forEach((x, i) => mdTrong(.25 + i * .06, x)); mdSao([[.8, 7, .6], [1.5, 12, 1.6]]); },
+    ve: (g, W, H, u, t) => { mdMua(g, W, H, t, 130, 'rgba(170,200,240,.5)'); } },
+  ...MD_TUONG.map((m, i) => ({ d: 1420, tuong: i, am: () => { mdTrong(.85); mdTrong(.4, .36); sfxSweep(900, 120, .22, 'sawtooth', .05, .3); mdNen([-12, -9, -7, -5, -4, 0][i], 1.5); mdSao([[.02, [0, 3, 5, 7, 8, 12][i], .4, .14], [.36, [3, 7, 8, 12, 12, 15][i], .9, .14]]); },
+    ve: (g, W, H, u, t) => { const trai = i % 2; g.fillStyle = 'rgba(255,255,255,.2)'; for (let k = 0; k < 30; k++) { const v = 520 + k * 41 % 300, x = ((k * 83 + t * v) % (W + 120)) - 110; g.fillRect((trai ? W - x - 90 : x) | 0, (k * 37.7 % H) | 0, 40 + k * 17 % 60, 1); } if (t > .44 && t < .5) for (let k = 0; k < 14; k++) mdHat(W * (trai ? .5 : .5) + (Math.random() - .5) * 30, H * .55, (trai ? -1 : 1) * (1 + Math.random() * 5), (Math.random() - .6) * 4, .6, ['#ffffff', '#ffe17a', m[4]][k % 3], 2, .1); } })),
+  { d: 4300, anh: 'cau', bai: ['Honda Tadakatsu', 'Saika Magoichi', 'Oda Nobunaga', 'Hattori Hanzo', 'Miyamoto Musashi'], chu: ['Mỗi lá bài là một đội quân.', 'Đi nước nào là ở bạn.'], am: () => { mdNen(-12, 4.5); [.15, .33, .51, .69, .87].forEach(x => { mdTrong(.3, x); setTimeout(() => MD.chay && SFX.draw(), x * 1000); }); mdSao([[.2, 0, .5], [.7, 3, .5], [1.2, 7, .5], [1.7, 8, .4], [2.1, 7, 1.8]]); } },
+  { d: 4200, anh: 'sakai', quan: 1, chu: ['Ai sẽ thống nhất thiên hạ?'], am: () => { mdNen(-14, 4.2); for (let x = 0; x < 1.8; x += .15) mdTrong(.22 + x * .2, x); mdTrong(1, 1.9); setTimeout(() => MD.chay && sfxNoise(1, .16, 900), 1900); [2.2, 2.5, 2.9].forEach(x => mdTrong(.6, x)); mdSao([[2, 12, .5], [2.6, 15, 1.5]]); },
+    ve: (g, W, H, u, t) => { // hai đạo quân lao vào nhau
+      const k = 1.9, toi = Math.min(1, t / k), ease = toi * toi * .55 + toi * .45, san = H * .865; if (!MD.linh) return;
+      for (let b = 2; b >= 0; b--) for (let i = 0; i < 8; i++) [1, -1].forEach(s => {
+        const im = MD.linh[(i + b) % MD.linh.length]; if (!im.width) return; const h = Math.round(H * .3) - b * 9, lui = t > k ? Math.min(1, (t - k) * 2.2) * (6 + i * 5) : 0, dich = W / 2 - s * (20 + i * 27 + b * 12 + lui), x = dich - s * (1 - ease) * W * .62, nhay = t < k ? Math.abs(Math.sin(t * 13 + i * 1.7 + b)) * 3 : Math.abs(Math.sin(t * 20 + i)) * 2;
+        g.save(); g.translate(x | 0, san - b * 12 - nhay | 0); if (s < 0) g.scale(-1, 1); g.rotate(t < k ? .07 : Math.sin(t * 18 + i) * .07); g.globalAlpha = 1; if (b) g.filter = `brightness(${1 - b * .24})`; g.drawImage(im, -h / 2, -h, h, h); g.restore();
+      });
+      if (t < k && Math.random() < .8) mdHat(W / 2 + (Math.random() < .5 ? -1 : 1) * (W * .62 * (1 - ease) + Math.random() * 120), san, (Math.random() - .5), -.6 - Math.random(), .7, '#c89a6a', 2, .02);
+      if (t > k) { mdNo(g, W / 2, san - 20, 70, (t - k) / .7); [[-76, .25], [82, .45], [-26, .8], [50, 1.15]].forEach(([x, d]) => mdNo(g, W / 2 + x, san - 26 - Math.abs(x) * .3, 36, (t - k - d) / .55)); if (t < k + 1.7) for (let i = 0; i < 4; i++) mdHat(W / 2 + (Math.random() - .5) * 90, san - 22, (Math.random() - .5) * 6, -Math.random() * 4.4, .8, ['#ffffff', '#ffe17a', '#ff8a3c', '#c8322c'][i], 2, .14); } } },
+  { d: 3300, rong: 1, am: () => { mdNen(-12, 3.4); mdTrong(.9); mdTrong(.5, .8); sfxSweep(70, 210, 1.3, 'sawtooth', .07, .5); mdSao([[.2, 0, .3, .14], [.5, 3, .3, .14], [.8, 7, .3, .14], [1.1, 8, .3, .14], [1.4, 12, 1.9, .16]]); for (let x = 2; x < 3.1; x += .11) mdTrong(.2 + (x - 2) * .5, x); },
+    ve: (g, W, H, u, t) => { // mặt trời đỏ và rồng vàng
+      const c = g.createLinearGradient(0, 0, 0, H); [['#0b0820', 0], ['#3a1338', .45], ['#a8342c', .8], ['#f0803c', 1]].forEach(([m, p]) => c.addColorStop(p, m)); g.fillStyle = c; g.fillRect(0, 0, W, H);
+      const r = H * (.2 + .1 * mdEm(t / 2)), y = H * (.72 - .22 * mdEm(t / 2.4)); [[1.3, 'rgba(255,90,60,.18)'], [1.14, 'rgba(255,110,70,.3)'], [1, '#f2452e']].forEach(([k, m]) => { g.fillStyle = m; for (let j = -r * k; j <= r * k; j++) { const w = Math.sqrt(r * k * r * k - j * j); g.fillRect(W / 2 - w | 0, y + j | 0, w * 2 | 0, 1); } });
+      g.fillStyle = '#1a0a1e'; for (let x = 0; x < W; x++) { const h = H * .16 + Math.sin(x / 41) * 9 + Math.sin(x / 17 + 2) * 5; g.fillRect(x, H - h | 0, 1, h + 1 | 0); }
+      const P = [], q = t / 3.1; for (let i = 0; i < 60; i++) { const v = q * 1.62 - .1 - i * .0125; P.push([-W * .12 + v * W * 1.2, H * .5 + Math.sin(v * 8.5) * H * .24]); } thienRong(g, P, H / 130, t);
+      for (let i = 0; i < 3; i++) mdHat(P[18][0] + (Math.random() - .5) * 50, P[18][1] + (Math.random() - .5) * 36, -1, .3, 1, ['#ffe17a', '#ffffff', '#ff9a2a'][i], 2, .03); } }
+];
+function mdMo(xemLai) {
+  const o = document.getElementById('moDau'); if (MD.chay) return;
+  Object.assign(MD, { chay: false, hat: [], i: -1, xemLai });
+  o.innerHTML = '<div id="mdCanh"></div><canvas id="mdFx" aria-hidden="true"></canvas><div id="mdLoe"></div><div class="md-vien tren"></div><div class="md-vien duoi"></div><div id="mdChu" aria-live="polite"></div><button type="button" id="mdBo">Bỏ qua ▸</button><div id="mdCua"><b>戦国</b><span>Bấm để bắt đầu</span><small>Bật loa nghe cho đã</small></div>';
+  o.style.display = 'block'; o.classList.toggle('nhe', itChuyenDong());
+  MD_CANH.forEach(c => { if (c.anh) { const i = new Image(); i.src = SU_CANH[c.anh]; } });
+  MD.linh = ['Ashigaru tiên phong', 'Lính Kantō', 'Khinh kỵ', 'Lính Kinai'].map(n => { const i = new Image(); i.src = CARD_POOL.find(c => c.name === n).img; return i; });
+  if (xemLai) mdChay();
+}
+function mdChay() {
+  if (MD.chay) return; MD.chay = true; MD.cu = performance.now(); music.mode = 'im'; startMusic();
+  const c = document.getElementById('mdCua'); if (c) c.remove(); document.getElementById('moDau').classList.add('chay');
+  mdSang(0); requestAnimationFrame(mdKhung);
+}
+function mdSang(i) {
+  if (i >= MD_CANH.length) { mdXong(); return; }
+  const c = MD_CANH[i], o = document.getElementById('moDau'), s = document.getElementById('mdCanh'), nhe = o.classList.contains('nhe'); MD.i = i; MD.t = 0; MD.hat = [];
+  o.classList.toggle('rong', !!c.rong); o.classList.toggle('chutren', !!c.quan); o.classList.toggle('tuong', c.tuong !== undefined);
+  if (c.tuong !== undefined) {
+    const [n, kj, bh, m1, m2] = MD_TUONG[c.tuong];
+    s.innerHTML = `<div class="md-tuong ${c.tuong % 2 ? 'trai' : ''}" style="--a:${m1};--b:${m2}"><div class="md-soc"></div><div class="md-kanji">${kj}</div><i class="md-dai" style="background-image:url(${ATK_ART[n]})"></i><div class="md-ten"><span>${bh}</span><b>${n}</b></div></div>`;
+  } else {
+    const d = document.createElement('div'); d.className = 'md-anh' + (c.rung ? ' rung' : '') + (i % 2 ? ' lui' : ''); if (c.anh) d.style.backgroundImage = `url(${SU_CANH[c.anh]})`; d.style.animationDuration = (c.d + 900) / 1000 + 's';
+    if (c.anh || c.rong) { [...s.children].forEach(x => { x.classList.add('tan'); setTimeout(() => x.remove(), 700); }); s.appendChild(d); }
+    if (c.bai) { const b = document.createElement('div'); b.className = 'md-bai'; b.innerHTML = c.bai.map(n => { const q = CARD_POOL.find(x => x.name === n); return `<div class="md-la"><i>${q.cost}</i><img src="${q.img}" alt=""><b>${n}</b></div>`; }).join(''); [...b.children].forEach((x, k) => { x.style.setProperty('--k', k); x.style.setProperty('--r', (k - 2) * 7 + 'deg'); x.style.setProperty('--y', Math.abs(k - 2) * 15 + 'px'); }); d.appendChild(b); }
+  }
+  document.getElementById('mdChu').innerHTML = (c.chu || []).map((x, k) => `<p style="animation-delay:${.35 + k * 1.25}s">${x}</p>`).join('');
+  const l = document.getElementById('mdLoe'); l.className = ''; void l.offsetWidth; if (!nhe && (c.tuong !== undefined || c.rong)) l.className = 'on'; MD.daSet = 0;
+  if (c.am) c.am();
+}
+function mdKhung() {
+  if (!MD.chay) return; requestAnimationFrame(mdKhung);
+  const now = performance.now(), dt = Math.min(80, now - MD.cu); if (dt < 30) return; MD.cu = now; MD.t += dt;
+  const c = MD_CANH[MD.i], t = MD.t / 1000, cv = document.getElementById('mdFx'), W = Math.ceil(innerWidth / 3), H = Math.ceil(innerHeight / 3), nhe = document.getElementById('moDau').classList.contains('nhe');
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext('2d'); g.clearRect(0, 0, W, H);
+  if (c.ve && !(nhe && c.tuong !== undefined)) c.ve(g, W, H, MD.t / c.d, t);
+  MD.hat = MD.hat.filter(h => (h.t += dt / 1000) < h.d); MD.hat.forEach(h => { h.x += h.vx; h.y += h.vy; h.vy += h.n; g.globalAlpha = Math.min(1, (1 - h.t / h.d) * 2); g.fillStyle = h.m; g.fillRect(h.x | 0, h.y | 0, h.s, h.s); }); g.globalAlpha = 1;
+  const dai = document.querySelector('.md-dai'); if (dai) dai.style.backgroundPosition = (t < .2 ? 0 : t < .42 ? 33.333 : t < 1.12 ? 66.667 : 100) + '% 0';
+  if (c.set && !nhe) [.5, 2.1].forEach((x, k) => { if (t >= x && MD.daSet === k) { MD.daSet++; const l = document.getElementById('mdLoe'); l.className = ''; void l.offsetWidth; l.className = 'set'; } });
+  if (c.quan && !nhe) document.getElementById('moDau').classList.toggle('lac', t > 1.9 && t < 2.6);
+  if (MD.t >= c.d) mdSang(MD.i + 1);
+}
+function mdXong() {
+  if (!MD.chay && !document.getElementById('mdCanh')) return;
+  MD.chay = false; try { localStorage.setItem('cq_modau', '1'); } catch (e) {}
+  const o = document.getElementById('moDau'), het = MD.i >= MD_CANH.length - 1 && !o.classList.contains('nhe');
+  music.mode = 'calm'; showIntro();
+  if (het) { mdTrong(1); sfxNoise(.8, .12, 1200); }
+  o.classList.remove('chay', 'lac', 'tuong', 'rong'); o.classList.add(het ? 'mora' : 'tatdan');
+  setTimeout(() => { o.style.display = 'none'; o.innerHTML = ''; o.classList.remove('mora', 'tatdan'); }, het ? 900 : 350);
+}
+if (window.matchMedia) {
+  document.getElementById('moDau').addEventListener('click', ev => { ev.stopPropagation(); if (ev.target.closest('#mdBo')) { mdXong(); return; } if (!MD.chay) { if (document.getElementById('mdCua')) mdChay(); return; } if (MD.t > 350) mdSang(MD.i + 1); });
+  document.addEventListener('keydown', ev => { const o = document.getElementById('moDau'); if (o.style.display !== 'block' || o.classList.contains('mora') || o.classList.contains('tatdan')) return; if (ev.key === 'Escape') { ev.preventDefault(); mdXong(); } else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (!MD.chay) mdChay(); else mdSang(MD.i + 1); } });
+  document.getElementById('ttMoDau').addEventListener('click', () => mdMo(true));
+}
 // ----- CHINH PHẠT -----
 const CP_TRAN = 9;
 const CP_TUONG = [
@@ -7677,7 +7805,7 @@ function upClick(name) {
   vetSang(r.left + r.width / 2, r.bottom - 12, CANH_TT[lv + 1 === 5 ? 'Tokugawa Ieyasu' : 'Date Masamune'].mau, 1, 110);
 }
 function openUp() { hideAll(); renderUp(); document.getElementById('upOverlay').style.display = 'flex'; }
-const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs', 'cq_bai', 'cq_day'];
+const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs', 'cq_bai', 'cq_day', 'cq_modau'];
 function makeBackup() {
   const d = {};
   BK_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) d[k] = v; } catch (e) {} });
