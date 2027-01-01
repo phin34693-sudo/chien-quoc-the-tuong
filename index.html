@@ -1486,7 +1486,7 @@ body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#1511
       <li><b>Đặt tướng:</b> bấm một ô trống trên sân của bạn. Tướng chỉ đặt được khi đủ năng lượng (số ◆ phía trên tay bài).</li>
       <li><b>Kết thúc lượt:</b> tướng của bạn tự đánh tướng đối diện cùng ô. Nếu ô đó trống, tướng đánh thẳng vào lãnh chúa địch.</li>
       <li><b>Chờ lượt:</b> tướng vừa vào sân phải chờ một lượt mới tấn công được, trừ tướng có Xung trận.</li>
-      <li><b>Từ khóa:</b> Chắn chặn một đòn đầu tiên. Bền sống lại với 1 HP một lần khi bị hạ. Xung trận đánh được ngay khi vào sân. Hút máu hồi máu bằng sát thương gây ra. Xuyên gây phần công dư cho lãnh chúa khi hạ tướng địch. Độc: tướng bị gây sát thương sẽ mất thêm 1 HP vào đầu lượt chủ. Quét: khi hạ tướng, gây 1 sát thương cho ô cạnh. Xạ: khi tấn công, bắn 1 sát thương vào tướng địch yếu nhất khác ô. Tuẫn tiết: khi bị hạ, gây 2 sát thương cho mọi tướng đối phương. Hộ tống: khi vào sân, tướng cùng phe ở ô cạnh được +1 HP.</li>
+      <li><b>Từ khóa:</b> Chắn chặn một đòn đầu tiên. Bền sống lại với 1 HP một lần khi bị hạ. Xung trận đánh được ngay khi vào sân. Hút máu hồi máu bằng sát thương gây ra. Xuyên gây phần công dư cho lãnh chúa khi hạ tướng địch. Độc: tướng bị gây sát thương sẽ mất thêm 1 HP vào đầu lượt chủ. Quét: khi hạ tướng, gây 1 sát thương cho ô cạnh. Xạ: khi tấn công, bắn 1 sát thương vào tướng địch yếu nhất khác ô và 1 vào thành địch. Tuẫn tiết: khi bị hạ, gây 2 sát thương cho mọi tướng đối phương. Hộ tống: khi vào sân, tướng cùng phe ở ô cạnh được +1 HP.</li>
       <li><b>Thẻ lệnh (viền xanh dương):</b> không cần đặt lên sân, bấm là dùng ngay khi đủ năng lượng.</li>
       <li><b>Trang bị (viền xanh lá):</b> bấm thẻ, rồi bấm một tướng của bạn để gắn. Mỗi tướng chỉ mang một món mỗi loại: Vũ khí, Giáp, Ngựa.</li>
       <li><b>Đầu trận:</b> chọn một trong ba thẻ để thêm vào tay.</li>
@@ -1832,7 +1832,7 @@ const CARD_POOL = [
   { name:'Takenaka Hanbei', cost:3, atk:2, hp:4, skill:'plot', skillName:'Mưu kế', kw:['Quét'],
     desc:'Khi vào sân: rút 1 thẻ và gây 1 sát thương cho tướng đối diện. Quét.',
     lore:'Quân sư tài giỏi phục vụ Toyotomi Hideyoshi.', img:'img/c3ce5e270ab093ac8f1b0b565a2fbf36.png' },
-  { name:'Kobayakawa Takakage', cost:2, atk:2, hp:2, skill:'arrow', skillName:'Cung thủ', kw:['Xạ'],
+  { name:'Kobayakawa Takakage', cost:2, atk:1, hp:4, skill:'arrow', skillName:'Cung thủ', kw:['Xạ'],
     desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.',
     lore:'Tướng xứ Chūgoku, nổi tiếng với cung tên.', img:'img/9039689f9be3c63926e83103727d979d.png' },
   { name:'Hōjō Sōun', cost:3, atk:3, hp:3, skill:'poison', skillName:'Đầu độc', kw:['Độc'],
@@ -1991,7 +1991,7 @@ const CARD_POOL = [
   { name:'Lính ném đuốc', img:'img/bm-duoc.png', cost:1, atk:1, hp:2, skill:'torch', skillName:'Ném đuốc', arm:'C', line:'Bào máu', kw:[],
     desc:'Khi vào sân: thành địch Cháy 2. Đầu lượt của địch, thành mất máu bằng mức cháy, rồi lửa tắt bớt 1.',
     lore:'Một bó đuốc đủ làm cả kho rơm sáng rực.' },
-  { name:'Pháo thủ hōroku', img:'img/bm-horoku.png', cost:2, atk:1, hp:3, skill:'horoku', skillName:'Lựu đạn đất nung', arm:'C', region:'Chūgoku-Shikoku', line:'Bào máu', kw:[],
+  { name:'Pháo thủ hōroku', img:'img/bm-horoku.png', cost:2, atk:2, hp:3, skill:'horoku', skillName:'Lựu đạn đất nung', arm:'C', region:'Chūgoku-Shikoku', line:'Bào máu', kw:[],
     desc:'Khi vào sân: thành địch Cháy 3.',
     lore:'Quả cầu gốm nhồi thuốc nổ của thủy quân nội hải.' },
   { name:'Nhẫn giả Kōga', img:'img/bm-koga.png', cost:2, atk:2, hp:3, skill:'venom', skillName:'Rắc bột độc', arm:'C', region:'Kinai', line:'Bào máu', kw:[],
@@ -2027,7 +2027,7 @@ const CARD_POOL = [
   { name:'Sen no Rikyū', cost:2, atk:1, hp:3, skill:'tea', skillName:'Trà đạo', kw:[], desc:'Khi vào sân, hồi 2 HP cho đồng minh bị thương yếu nhất.', lore:'Bậc thầy trà đạo phục vụ Nobunaga và Hideyoshi.', img:'img/nv-rikyu.png' },
   { name:'Sasaki Kojirō', cost:2, atk:2, hp:2, skill:'ronin', skillName:'Lãng nhân', pair:['Miyamoto Musashi'], kw:['Xung trận'], desc:'Khi vào sân mà không có đồng minh nào khác thì rút 1 thẻ. Xung trận.', lore:'Kiếm khách nổi tiếng với trận đấu trên đảo Ganryū.', img:'img/nv-kojiro.png' },
   { name:'Hōjō Ujimasa', cost:3, atk:3, hp:4, skill:'siege', skillName:'Cố thủ Odawara', kw:['Bền'], desc:'Khi vào sân: +1 máu cho mỗi tướng địch trên sân.', lore:'Chủ nhà Hậu Hōjō ở Odawara.', img:'img/v16.png' },
-  { name:'Mori Ranmaru', cost:2, atk:2, hp:2, skill:'arrow', skillName:'Cung thủ', pair:['Oda Nobunaga'], kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Cận thần trẻ của Nobunaga, ngã xuống ở Honnō-ji.', img:'img/nv-ranmaru.png' },
+  { name:'Mori Ranmaru', cost:2, atk:1, hp:4, skill:'arrow', skillName:'Cung thủ', pair:['Oda Nobunaga'], kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Cận thần trẻ của Nobunaga, ngã xuống ở Honnō-ji.', img:'img/nv-ranmaru.png' },
   { name:'Nabeshima Naoshige', cost:3, atk:3, hp:3, skill:'scoutRegion', skillName:'Dò đường', kw:[], desc:'Khi vào sân: rút 1 thẻ nếu có tướng cùng vùng trên sân.', lore:'Trụ cột của xứ Hizen.', img:'img/v18.png' },
   { name:'Ukita Hideie', cost:4, atk:4, hp:5, skill:'levy', skillName:'Gom quân', kw:['Chắn'], desc:'Khi vào sân: nếu bạn ít tướng hơn địch thì gọi 2 Dân binh 1/1.', lore:'Đại lão trẻ nhất dưới thời Hideyoshi.', img:'img/v19.png' },
   { name:'Sakakibara Yasumasa', cost:2, atk:1, hp:4, skill:'regionGuard', skillName:'Trấn thủ', kw:[], desc:'Khi vào sân: nếu có tướng cùng vùng trên sân thì có Chắn.', lore:'Một trong bốn đại tướng của Tokugawa.', img:'img/v20.png' },
@@ -2054,8 +2054,8 @@ const CARD_POOL = [
   { name:'Tachibana Dōsetsu', cost:3, atk:2, hp:4, skill:'veteran', skillName:'Lão tướng', kw:[], desc:'Khi vào sân: mỗi 2 lá trong mộ của bạn cho +1 công, tối đa +3.', lore:'Lão tướng Kyūshū, cả đời chinh chiến.', img:'img/v05.png' },
   { name:'Miyoshi Nagayoshi', arm:'C', region:'Kinai', cost:5, atk:3, hp:5, skill:'drain', skillName:'Thu hồn', kw:[], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng địch, mỗi tướng trúng đòn hồi 1 HP cho lãnh chúa.', lore:'Chủ nhà Miyoshi, từng nắm cả vùng Kinai trước thời Nobunaga.', img:'img/v06.png' },
   { name:'Maeda Keiji', cost:4, atk:5, hp:3, skill:'duel', skillName:'Cuồng sĩ', kw:['Xuyên'], desc:'Khi vào sân: gây 3 sát thương cho tướng đối diện. Xuyên.', lore:'Võ sĩ phóng túng, tính khí không theo khuôn phép.', img:'img/nv-keiji.png' },
-  { name:'Tachibana Ginchiyo', cost:3, atk:3, hp:3, skill:'arrow', skillName:'Thiết pháo', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Nữ tướng từng đứng đầu gia tộc Tachibana.', img:'img/nv-ginchiyo.png' },
-  { name:'Saika Magoichi', cost:4, atk:2, hp:4, skill:'fire', skillName:'Loạt đạn', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng đối phương. Xạ.', lore:'Thủ lĩnh đội súng hỏa mai Saika.', img:'img/v09.png' },
+  { name:'Tachibana Ginchiyo', cost:3, atk:2, hp:4, skill:'arrow', skillName:'Thiết pháo', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện. Xạ.', lore:'Nữ tướng từng đứng đầu gia tộc Tachibana.', img:'img/nv-ginchiyo.png' },
+  { name:'Saika Magoichi', cost:4, atk:2, hp:5, xaThanh:true, skill:'fire', skillName:'Loạt đạn', kw:['Xạ'], desc:'Khi vào sân: gây 1 sát thương cho mọi tướng đối phương. Xạ. Còn trên sân: quân Xạ của bạn bắn thành 2 máu thay vì 1.', lore:'Thủ lĩnh đội súng hỏa mai Saika.', img:'img/v09.png' },
   { name:'Gamō Ujisato', cost:2, atk:2, hp:3, skill:'oath', skillName:'Đồng lòng', kw:[], desc:'Khi vào sân: tướng cùng phe ở ô cạnh +1 công.', lore:'Tướng trẻ tài năng, được giao trấn giữ Aizu.', img:'img/v10.png' },
   { name:'Tōdō Takatora', cost:3, atk:2, hp:5, skill:'fortify', skillName:'Xây thành', kw:[], desc:'Khi vào sân: tướng cùng phe ở ô cạnh nhận Chắn.', lore:'Bậc thầy dựng thành thời Sengoku.', img:'img/v11.png' },
   { name:'Ōtani Yoshitsugu', cost:3, atk:2, hp:3, skill:'poison', skillName:'Kế độc', kw:['Độc'], desc:'Khi vào sân: tướng đối diện nhiễm Độc 2 (mỗi đầu lượt mất 1 máu, độc giảm 1). Đòn đánh cộng thêm Độc 1.', lore:'Tướng mưu lược, giữ trọn nghĩa bạn bè.', img:'img/nv-otani.png' },
@@ -2476,7 +2476,8 @@ function log(m, c = '') {
 
 const DECK_MAX = 40, DECK_MIN = 30, COPY_MAX = 3;
 let deckNho = null; // bộ vừa chọn, phòng khi trình duyệt không cho lưu
-function loadDeckMap() { if (deckNho) return { ...deckNho }; try { return JSON.parse(localStorage.getItem('cq_deck') || '{}') || {}; } catch (e) { return {}; } }
+const BO_CU = {'Cùng đường tử chiến': { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 2, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 1, 'Shimazu Yoshihiro': 2, 'Đội tường thành': 2, 'Kennyo': 2, 'Võ sĩ thề máu': 3, 'Katō Kiyomasa': 2 }, 'Gánh hát Okuni': { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Minamoto no Yoshitsune': 2, 'Xạ thủ Negoro': 2, 'Phu gánh lương': 1 }, 'Kiểm soát': { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Xạ thủ Negoro': 3, 'Date Masamune': 2, 'Kuroda Kanbei': 2 }, 'Xạ thủ Saika': { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Oda Nobunaga': 2, 'Takenaka Hanbei': 2, 'Mōri Motonari': 2, 'Thợ đắp lũy': 3, 'Đội tường thành': 2, 'Đắp gò': 2, 'Súng hỏa mai': 1, 'Hỏa thương': 1, 'Xạ thủ Negoro': 3 }}; // bài mẫu trước 1/1/2027: ai đang dùng y nguyên thì tự đổi sang bản mới
+function loadDeckMap() { if (deckNho) return { ...deckNho }; try { const m = JSON.parse(localStorage.getItem('cq_deck') || '{}') || {}, ten = Object.keys(BO_CU).find(n => Object.keys({ ...m, ...BO_CU[n] }).every(k => m[k] === BO_CU[n][k])); return ten ? { ...STARTER_DECKS.find(d => d.name === ten).cards } : m; } catch (e) { return {}; } }
 function saveDeckMap(m) { deckNho = { ...m }; try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
 const HINH_MOI = {'Xạ thủ Negoro':'img/q-bm-negoro.png','Phu gánh lương':'img/q-bm-luong.png','Võ sĩ thề máu':'img/q-bm-themau.png','Lính ném đuốc':'img/q-bm-duoc.png','Ashigaru tiên phong':'img/q-v21.png','Hộ giá tử sĩ':'img/q-v22.png','Thân binh tuẫn tiết':'img/q-v23.png','Thám báo':'img/q-v24.png','Pháo thủ hōroku':'img/q-bm-horoku.png','Nhẫn giả Kōga':'img/q-bm-koga.png','Thầy thuốc độc':'img/q-bm-thuoc.png','Đội cứu hỏa':'img/q-bm-cuuhoa.png','Khinh kỵ':'img/q-ln-khinhky.png','Đội cờ lệnh':'img/q-ln-coleh.png','Sơn binh':'img/q-ln-sonbinh.png','Thợ đắp lũy':'img/q-ln-luy.png','Thủy quân Murakami':'img/q-ln-thuyquan.png','Đội công thành':'img/q-ln-congthanh.png','Kunoichi':'img/q-ln-kunoichi.png','Mật thám':'img/q-ln-mattham.png','Quân sư mai phục':'img/q-ln-quansu.png','Thợ rèn Sakai':'img/q-v25.png','Phu mỏ Iwami':'img/q-v26.png','Hachisuka Koroku':'img/q-v01.png','Hōjō Ujimasa':'img/q-v16.png','Nabeshima Naoshige':'img/q-v18.png','Sakakibara Yasumasa':'img/q-v20.png','Naoe Kanetsugu':'img/q-v00.png'};
@@ -2492,8 +2493,8 @@ const STARTER_DECKS = [
     cards: { 'Lính Kinai': 3, 'Lính Kantō': 3, 'Lính Chūbu': 3, 'Trinh sát Kinai': 3, 'Oda Nobunaga': 2, 'Takeda Shingen': 2, 'Toyotomi Hideyoshi': 2, 'Uesugi Kenshin': 2, 'Asai Nagamasa': 2, 'Date Masamune': 1, 'Yamamoto Kansuke': 2, 'Phục binh': 2, 'Dọn đồng': 1, 'Ashigaru tiên phong': 2 } },
   { name: 'Tế thần', lead: 'Sanada Yukimura', plan: 'Hy sinh · rút bài', cmd: 'draw2', desc: 'Hy sinh tướng để đổi lấy thẻ mới. Tướng có Di sản rút thẻ khi bị hạ.',
     cards: { 'Sanada Yukimura': 3, 'Ashigaru tiên phong': 3, 'Hộ giá tử sĩ': 2, 'Thân binh tuẫn tiết': 2, 'Võ sĩ tuẫn tiết': 2, 'Hiến tế': 2, 'Lính Chūgoku-Shikoku': 2, 'Shima Sakon': 2, 'Phu mỏ Iwami': 2, 'Thợ rèn Sakai': 2, 'Võ sĩ thề máu': 3, 'Date Masamune': 2, 'Katō Kiyomasa': 1, 'Kennyo': 2 } },
-  { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Làm chậm · làm yếu', cmd: 'charge', desc: 'Băng giá và Suy yếu làm chậm và làm yếu tướng địch. Thám báo tìm thêm bài.',
-    cards: { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Xạ thủ Negoro': 3, 'Date Masamune': 2, 'Kuroda Kanbei': 2 } },
+  { name: 'Kiểm soát', lead: 'Mochizuki Chiyome', plan: 'Khóa sân · thắng muộn', cmd: 'strike2', desc: 'Đóng băng, cướp công, dựng tường giữ thành. Địch hết bài hay thì mình mới bung tướng lớn.',
+    cards: { 'Mochizuki Chiyome': 3, 'Mōri Motonari': 2, 'Lính Tōhoku': 3, 'Băng giá': 2, 'Akechi Mitsuhide': 3, 'Oda Nobunaga': 3, 'Date Masamune': 2, 'Kuroda Kanbei': 3, 'Đội tường thành': 3, 'Uesugi Kenshin': 3, 'Honda Tadakatsu': 1, 'Nanbu Toshinao': 2 } },
   { name: 'Tích lũy', lead: 'Uesugi Kenshin', plan: 'Tích lũy · đòn lớn', cmd: 'heal6', desc: 'Tích lũy năng lượng qua các tướng Tích trữ rồi tung đòn lớn về cuối trận.',
     cards: { 'Uesugi Kenshin': 2, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Miyamoto Musashi': 1, 'Honda Tadakatsu': 2, 'Hiệu lệnh': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2, 'Maeda Toshiie': 2, 'Mōri Motonari': 2, 'Không thành kế': 2, 'Trồng tre': 2, 'Gamō Ujisato': 2, 'Ukita Hideie': 1, 'Hachisuka Koroku': 1 } },
   { name: 'Du kích Iga', lead: 'Nhẫn giả Iga', plan: 'Dời quân · đánh bọc', cmd: 'charge', noEnemy: true, desc: 'Lối Du kích: dời quân để Khinh kỵ mạnh lên, Nhẫn giả tập hậu và Đội cờ lệnh bào máu lãnh chúa.',
@@ -2502,14 +2503,14 @@ const STARTER_DECKS = [
     cards: { 'Sơn binh': 3, 'Thợ đắp lũy': 3, 'Đội công thành': 3, 'Kuki Yoshitaka': 3, 'Đắp gò': 3, 'Khơi đầm': 1, 'Kuroda Kanbei': 3, 'Honda Tadakatsu': 2, 'Đội tường thành': 2, 'Katō Kiyomasa': 2, 'Phu gánh lương': 3, 'Tachibana Ginchiyo': 2, 'Kobayakawa Takakage': 1 } },
   { name: 'Thiên la địa võng', lead: 'Kunoichi', plan: 'Kế úp · phản đòn', cmd: 'draw2', desc: 'Lối Mai phục: giăng kế, mỗi kế sập thì Kunoichi mạnh lên và Quân sư đánh vào lãnh chúa.',
     cards: { 'Kunoichi': 3, 'Mật thám': 3, 'Quân sư mai phục': 3, 'Hố chông': 3, 'Phục binh': 3, 'Lưới vây': 2, 'Thám báo': 3, 'Hattori Hanzo': 3, 'Mochizuki Chiyome': 2, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Oda Nobunaga': 2 } },
-  { name: 'Xạ thủ Saika', lead: 'Saika Magoichi', plan: 'Đánh xa · giữ gò cao', cmd: 'strike2', desc: 'Toàn quân đánh xa: chiếm Gò cao rồi bắn tỉa từ hàng khác. Mạnh trước Giáo, ngán Kỵ.',
-    cards: { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Oda Nobunaga': 2, 'Takenaka Hanbei': 2, 'Mōri Motonari': 2, 'Thợ đắp lũy': 3, 'Đội tường thành': 2, 'Đắp gò': 2, 'Súng hỏa mai': 1, 'Hỏa thương': 1, 'Xạ thủ Negoro': 3 } },
+  { name: 'Xạ thủ Saika', lead: 'Saika Magoichi', plan: 'Bắn tỉa · rỉa thành', cmd: 'strike2', desc: 'Xạ thủ nấp sau tường, mỗi lượt đều rỉa thành và quân yếu. Magoichi ra sân thì đạn vào thành mạnh gấp đôi.',
+    cards: { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Cung dài': 3, 'Súng hỏa mai': 1, 'Đội tường thành': 3, 'Mōri Motonari': 3, 'Thị vệ trung thành': 2, 'Xạ thủ Negoro': 3, 'Honda Tadakatsu': 2, 'Đắp gò': 1 } },
   { name: 'Cùng đường tử chiến', lead: 'Yamanaka Shikanosuke', plan: 'Chờ thời · lật kèo', cmd: 'heal6', noEnemy: true, desc: 'Lối Lật kèo: thành còn nửa máu trở xuống thì cả đội mạnh hẳn lên. Biết lúc nào nên chịu đòn, lúc nào nên bung hết.',
-    cards: { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 2, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 1, 'Shimazu Yoshihiro': 2, 'Đội tường thành': 2, 'Kennyo': 2, 'Võ sĩ thề máu': 3, 'Katō Kiyomasa': 2 } },
+    cards: { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 3, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 2, 'Shimazu Yoshihiro': 2, 'Kennyo': 2, 'Võ sĩ thề máu': 3, 'Katō Kiyomasa': 2 } },
   { name: 'Sổ lương Ishida', lead: 'Ishida Mitsunari', plan: 'Rút bài · trang bị rẻ', cmd: 'draw2', noEnemy: true, desc: 'Cỗ máy rút bài: Kōetsu đổi trang bị rẻ thành thẻ mới, mỗi lần rút là Mitsunari bào thành địch.',
     cards: { 'Ishida Mitsunari': 3, 'Honami Kōetsu': 3, 'Đoản đao': 3, 'Kiếm báu': 1, 'Yêu đao': 1, 'Thám báo': 3, 'Mōri Motonari': 3, 'Takenaka Hanbei': 3, 'Đội tường thành': 1, 'Hộ giá tử sĩ': 3, 'Oda Nobunaga': 2, 'Xạ thủ Negoro': 3, 'Date Masamune': 1 } },
   { name: 'Gánh hát Okuni', lead: 'Izumo no Okuni', plan: 'Diễn 2 lần · đông quân', cmd: 'strike2', noEnemy: true, desc: 'Okuni cho tướng vào sân dùng kĩ năng 2 lần, Nene nuôi cả đám Dân binh, Thu quân để diễn lại từ đầu.',
-    cards: { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Minamoto no Yoshitsune': 2, 'Xạ thủ Negoro': 2, 'Phu gánh lương': 1 } },
+    cards: { 'Izumo no Okuni': 3, 'Nene': 3, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Đội tường thành': 2, 'Minamoto no Yoshitsune': 3, 'Xạ thủ Negoro': 2, 'Mōri Motonari': 2 } },
   { name: 'Lửa âm ỉ', lead: 'Matsunaga Hisahide', plan: 'Bào máu · cầm cự', cmd: 'heal6', desc: 'Châm lửa lên thành, rải độc lên quân, rồi giữ sân cho tới khi địch cháy rụi.',
     cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Phóng hỏa thành': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Đội tường thành': 2, 'Honda Tadakatsu': 2, 'Uesugi Kenshin': 2, 'Kennyo': 2, 'Phu gánh lương': 2, 'Oda Nobunaga': 1 } },
 ];
@@ -3586,8 +3587,8 @@ function placeBoss(n) {
   const c = name && CARD_POOL.find(x => x.name === name);
   if (!c) return;
   const kw = n === 19 ? (c.kw || []).filter(k => k !== 'Bền') : ((c.kw || []).includes('Bền') ? [...c.kw] : [...(c.kw || []), 'Bền']);
-  state.e.field[2] = { ...c, img: hinhTrum(c), hp: c.hp + (n === 9 || n === 19 ? 0 : 2), maxHp: c.hp + (n === 9 || n === 19 ? 0 : 2), atk: c.atk - (n === 9 || n === 19 ? 1 : 0), kw, sick: false, gear: {}, barrier: false, boss: true };
-  log(`Trùm chương: ${c.name} đứng giữa hàng địch${kw.includes('Bền') ? ', có Bền' : ''}.`, 'sys');
+  state.e.field[2] = { ...c, img: hinhTrum(c), hp: c.hp + (n === 9 || n === 19 ? 0 : 2), maxHp: c.hp + (n === 9 || n === 19 ? 0 : 2), atk: c.atk - (n === 9 || n === 19 ? 1 : 0), kw, sick: false, gear: {}, barrier: false, boss: true, frozen: n === 9 || n === 19 };
+  log(`Trùm chương: ${c.name} đứng giữa hàng địch${kw.includes('Bền') ? ', có Bền' : ''}${n === 9 || n === 19 ? ', lượt đầu còn quan sát chưa đánh' : ''}.`, 'sys');
   render();
 }
 function startStage(n, route = 'easy') {
@@ -3595,7 +3596,7 @@ function startStage(n, route = 'easy') {
   if (chap) showBanner(chap.title);
   // Ba ải đầu ngắn để làm quen, từ ải 4 lãnh chúa địch dày máu hơn hẳn.
   // Từ ải 4 máu lãnh chúa địch giảm 13% cho dễ thở hơn.
-  const hp = (n < 3 ? 10 + n * 2 : Math.round(Math.min(55, 28 + n) * (n === 9 ? .58 : .87))) + (route === 'hard' ? 4 : 0);
+  const hp = (n < 3 ? 10 + n * 2 : Math.round(Math.min(55, 28 + n) * (n === 9 ? .5 : n === 19 ? .68 : .87))) + (route === 'hard' ? 4 : 0);
   const maxCost = Math.min(5, 2 + Math.floor(n / 4));
   newGame({
     stage: n,
@@ -4498,6 +4499,10 @@ function* attackSteps(side) {
     if (hasKw(u, 'Xạ')) {
       const others = opp.field.filter((x, j) => x && j !== j0).sort((a, b) => a.hp - b.hp);
       if (others.length) { dmgUnit(others[0], 1); log(`${u.name} bắn ${others[0].name} (-1 HP).`); }
+      const dan = me.field.some(x => x && x.xaThanh) ? 2 : 1; // Magoichi đứng sân: đạn vào thành gấp đôi
+      opp.hp -= dan;
+      if (opp.field[j0]) state.fx.push({ side: oside, i: -1, text: '-' + dan, kind: 'dmg' });
+      log(`${u.name} bắn tỉa vào thành (-${dan}).`);
     }
     const t = opp.field[j0];
     if (t) {
@@ -5173,7 +5178,7 @@ function forecast() {
         if (me.field[i] !== u) continue;
       }
       const atk = () => Math.max(0, u.atk + (u.skill === 'pack' ? me.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + terrAtk(i, u) + lastAtk(u, me.hp, me.max));
-      if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, j) => x && j !== j0).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); }
+      if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, j) => x && j !== j0).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); opp.hp -= me.field.some(x => x && x.xaThanh) ? 2 : 1; }
       const t = opp.field[j0];
       if (t) {
         const a = guarded(t, Math.max(0, atk() - pen + armBonus(u, t))), b = Math.max(0, t.atk + terrAtk(j0, t) + armBonus(t, u) + lastAtk(t, opp.hp, opp.max)), before = t.hp, bar = !!t.barrier;
@@ -5863,11 +5868,11 @@ const HUONG = {
     giu: 'Lính Chūgoku-Shikoku, Ashigaru, Kennyo', dau: 'Thả quân rẻ ra chặn, gục cũng không tiếc.', giua: 'Kennyo đứng ở hàng ít bị đánh nhất.', ket: 'Thành địch dưới 10 máu: Yukimura vào sân gây 3 máu rồi đánh ngay.',
     sai: 'Ra Yukimura khi thành địch còn từ 10 máu: mất phần 3 sát thương.' },
   'Kiểm soát': {
-    y: 'Làm yếu quân địch trước, dọn sân sau, thắng ở cuối trận.',
+    y: 'Khóa từng tướng mạnh của địch, giữ thành thật lì. Địch cạn bài rồi mình mới đánh.',
     xich: [['Xích gọi', [['Nanbu Toshinao', 'Mồi. Hàng thành Đồng trống'], ['Mochizuki Chiyome', 'Tướng địch mạnh nhất −2 công'], ['Akechi Mitsuhide', 'Kết. Bắt địch chém lẫn nhau']]],
-      ['Xích khóa sân', [['Băng giá', 'Địch đứng im một lượt'], ['Oda Nobunaga', '1 sát thương cho cả sân địch']]]],
-    giu: 'Nanbu, Thám báo, Xạ thủ Negoro', dau: 'Negoro bắn quân ít máu, Thám báo tìm bài.', giua: 'Để dành Chiyome cho tướng công to nhất.', ket: 'Địch đông: Băng giá, rồi đánh thoải mái một lượt.',
-    sai: 'Dùng Băng giá, Suy yếu lúc địch mới có 1 quân.' },
+      ['Xích khóa sân', [['Lính Tōhoku', 'Đóng băng tướng đối diện'], ['Băng giá', 'Cả sân địch đứng im một lượt'], ['Oda Nobunaga', '1 sát thương cho cả sân địch']]]],
+    giu: 'Lính Tōhoku, Đội tường thành, Chiyome', dau: 'Dựng tường, Tōhoku đóng băng quân ra sớm.', giua: 'Để dành Chiyome cho tướng công to nhất.', ket: 'Từ lượt 7, 8: Kenshin, Masamune ra sau khi Băng giá khóa sân.',
+    sai: 'Nôn nóng đánh sớm. Bộ này càng về sau càng có lợi.' },
   'Tích lũy': {
     y: 'Đào năng lượng đầu trận để ra tướng to sớm hơn địch.',
     xich: [['Xích gọi', [['Thợ rèn Sakai', 'Mồi. Lượt sau thêm 1 năng lượng'], ['Maeda Toshiie', 'Cho ô cạnh Chắn, gọi tiếp'], ['Uesugi Kenshin', 'Kết. Đánh bao nhiêu hồi bấy nhiêu']]],
@@ -5894,10 +5899,10 @@ const HUONG = {
     giu: 'Kunoichi, Mật thám, 1 lá kế', dau: 'Mật thám gọi kế, úp ngay trước quân địch.', giua: 'Luôn giữ đủ 2 kế trên sân.', ket: 'Có Quân sư: mỗi kế sập là 3 máu thành.',
     sai: 'Úp Phục binh ở hàng không có địch. Hàng trống thì dùng Hố chông.' },
   'Xạ thủ Saika': {
-    y: 'Xạ bắn thêm vào tướng yếu nhất ở hàng khác. Càng đông Xạ càng mau dọn sân.',
-    xich: [['Xích gọi', [['Mori Ranmaru', 'Mồi. Bắn 1, có Xạ'], ['Tachibana Ginchiyo', 'Bắn 1, gọi tiếp'], ['Saika Magoichi', 'Kết. Bắn cả sân địch']]],
-      ['Xích lên gò', [['Saika Magoichi', 'Đang đứng sân'], ['Đắp gò', 'Cung trên gò +2 công']]]],
-    giu: 'Ranmaru, Takakage, Negoro', dau: 'Bắn chết quân ít máu trước.', giua: 'Nối Ranmaru, Ginchiyo để sân đầy Xạ.', ket: 'Giữ gò cho cung thủ khỏe nhất.',
+    y: 'Mỗi quân Xạ đánh là thành địch mất thêm 1 máu, kể cả khi bị chặn. Giữ Xạ sống càng lâu càng lời.',
+    xich: [['Xích gọi', [['Mori Ranmaru', 'Mồi. Bắn 1, có Xạ'], ['Tachibana Ginchiyo', 'Bắn 1, gọi tiếp'], ['Saika Magoichi', 'Kết. Đạn vào thành gấp đôi']]],
+      ['Xích tường bắn', [['Đội tường thành', 'Chắn, 4 máu, rất lì'], ['Cung dài', 'Gắn vào: tường cũng biết bắn thành']]]],
+    giu: 'Ranmaru, Takakage, Cung dài', dau: 'Ra Xạ sớm, lượt nào cũng rỉa 1 máu.', giua: 'Nối Ranmaru, Ginchiyo để sân đầy Xạ.', ket: 'Magoichi đứng cùng 3 Xạ: mỗi lượt thành địch mất ít nhất 8 máu.',
     sai: 'Để cung thủ đứng trước Kỵ. Dời đi hoặc cho Đội tường thành ra chặn.' },
   'Cùng đường tử chiến': {
     y: 'Thành còn nửa máu thì cả đội mạnh hẳn. Giữ bài mạnh chờ lúc đó.',
@@ -6150,8 +6155,8 @@ function currentDeckName() {
   });
   return best;
 }
-// Máy tự đánh thử 1200 trận mỗi bộ (30 ải, mỗi ải 40 trận)
-const BOT_WIN = {"Thành Tokugawa": 68, "Xung phong": 68, "Hiệu lệnh Takeda": 64, "Hợp quân vùng": 77, "Tế thần": 59, "Kiểm soát": 55, "Tích lũy": 66, "Du kích Iga": 64, "Công trận": 57, "Thiên la địa võng": 63, "Xạ thủ Saika": 67, "Cùng đường tử chiến": 56, "Sổ lương Ishida": 61, "Gánh hát Okuni": 55, "Lửa âm ỉ": 57};
+// Máy tự đánh thử 2010 trận mỗi bộ (30 ải, mỗi ải 67 trận)
+const BOT_WIN = {"Thành Tokugawa": 64, "Xung phong": 70, "Hiệu lệnh Takeda": 67, "Hợp quân vùng": 77, "Tế thần": 58, "Kiểm soát": 62, "Tích lũy": 66, "Du kích Iga": 62, "Công trận": 59, "Thiên la địa võng": 62, "Xạ thủ Saika": 66, "Cùng đường tử chiến": 57, "Sổ lương Ishida": 61, "Gánh hát Okuni": 61, "Lửa âm ỉ": 57};
 const DECK_COLOR = ['#a3341f', '#2f6b8f', '#6b7d2c', '#6d3f86', '#b07a1f', '#2c7a5c', '#5a5266'];
 let tkTab = 'me';
 function deckArt(name) {
@@ -6191,7 +6196,7 @@ function renderDeckStats() {
   const bar = (name, pc, right) => `<div class="tkr"><span class="anh">${deckArt(name) ? `<img src="${deckArt(name)}" alt="">` : '<span class="glyph">陣</span>'}</span><span class="t">${name}</span><span class="b"><i style="width:${pc}%"></i></span><b>${pc}%</b><span class="n">${right}</span></div>`;
   if (tkTab === 'bot') {
     const rows = Object.entries(BOT_WIN).sort((a, b) => b[1] - a[1]);
-    box.innerHTML = `<p class="note">Tỉ lệ thắng khi máy tự cầm từng bộ đánh hết 30 ải, 1.200 trận mỗi bộ. Máy đánh khá đơn giản, nên bộ cần tính toán nhiều thì người chơi giỏi sẽ thắng cao hơn số này.</p>` + rows.map(([n, w]) => bar(n, w, '')).join('');
+    box.innerHTML = `<p class="note">Tỉ lệ thắng khi máy tự cầm từng bộ đánh hết 30 ải, 2.010 trận mỗi bộ. Máy đánh khá đơn giản, nên bộ cần tính toán nhiều thì người chơi giỏi sẽ thắng cao hơn số này.</p>` + rows.map(([n, w]) => bar(n, w, '')).join('');
     return;
   }
   const all = Object.entries(loadStats().deck || {}).map(([name, r]) => ({ name, ...r })).sort((a, b) => b.n - a.n), total = all.reduce((a, r) => a + r.n, 0);
