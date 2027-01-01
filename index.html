@@ -2342,8 +2342,9 @@ function log(m, c = '') {
 }
 
 const DECK_MAX = 40, DECK_MIN = 30, COPY_MAX = 3;
-function loadDeckMap() { try { return JSON.parse(localStorage.getItem('cq_deck') || '{}') || {}; } catch (e) { return {}; } }
-function saveDeckMap(m) { try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
+let deckNho = null; // bộ vừa chọn, phòng khi trình duyệt không cho lưu
+function loadDeckMap() { if (deckNho) return { ...deckNho }; try { return JSON.parse(localStorage.getItem('cq_deck') || '{}') || {}; } catch (e) { return {}; } }
+function saveDeckMap(m) { deckNho = { ...m }; try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
 const HINH_MOI = {'Xạ thủ Negoro':'img/q-bm-negoro.png','Phu gánh lương':'img/q-bm-luong.png','Võ sĩ thề máu':'img/q-bm-themau.png','Lính ném đuốc':'img/q-bm-duoc.png','Ashigaru tiên phong':'img/q-v21.png','Hộ giá tử sĩ':'img/q-v22.png','Thân binh tuẫn tiết':'img/q-v23.png','Thám báo':'img/q-v24.png','Pháo thủ hōroku':'img/q-bm-horoku.png','Nhẫn giả Kōga':'img/q-bm-koga.png','Thầy thuốc độc':'img/q-bm-thuoc.png','Đội cứu hỏa':'img/q-bm-cuuhoa.png','Khinh kỵ':'img/q-ln-khinhky.png','Đội cờ lệnh':'img/q-ln-coleh.png','Sơn binh':'img/q-ln-sonbinh.png','Thợ đắp lũy':'img/q-ln-luy.png','Thủy quân Murakami':'img/q-ln-thuyquan.png','Đội công thành':'img/q-ln-congthanh.png','Kunoichi':'img/q-ln-kunoichi.png','Mật thám':'img/q-ln-mattham.png','Quân sư mai phục':'img/q-ln-quansu.png','Thợ rèn Sakai':'img/q-v25.png','Phu mỏ Iwami':'img/q-v26.png','Hachisuka Koroku':'img/q-v01.png','Hōjō Ujimasa':'img/q-v16.png','Nabeshima Naoshige':'img/q-v18.png','Sakakibara Yasumasa':'img/q-v20.png','Naoe Kanetsugu':'img/q-v00.png'};
 CARD_POOL.forEach(c => { if (HINH_MOI[c.name]) c.img = HINH_MOI[c.name]; });
@@ -2750,6 +2751,7 @@ function closeDeck() {
 function saveDeck() {
   if (deckTotal(deckDraft) < DECK_MIN) { deckMsg(`Cần ít nhất ${DECK_MIN} lá.`); return; }
   saveDeckMap(deckDraft);
+  cmdNho = deckCmdId || 'rally';
   try { localStorage.setItem('cq_cmd', deckCmdId || 'rally'); } catch (e) {}
   closeDeck();
 }
@@ -3095,7 +3097,9 @@ let deckCmdId = null;
 let pendingStage = null;
 let rewardOpts = null;
 let rewardRoute = 'easy';
+let cmdNho = null;
 function playerCmdId() {
+  if (cmdNho) return cmdNho;
   try { const saved = localStorage.getItem('cq_cmd'); if (saved) return saved; } catch (e) {}
   return Object.keys(loadDeckMap()).length ? 'rally' : BO_MOI.cmd;
 }
@@ -5652,7 +5656,13 @@ document.getElementById('menuOverlay').addEventListener('click', ev => {
 });
 document.getElementById('deckBtn').addEventListener('click', openDeck);
 document.getElementById('wikiBtn').addEventListener('click', openWiki);
-document.getElementById('closeDeckBtn').addEventListener('click', closeDeck);
+let boLuu = 0;
+const deckKhac = () => { const a = deckDraft, b = Object.keys(loadDeckMap()).length ? loadDeckMap() : {}; return Object.keys({ ...a, ...b }).some(k => (a[k] || 0) !== (b[k] || 0)); };
+document.getElementById('closeDeckBtn').addEventListener('click', () => {
+  if (deckTotal(deckDraft) && deckKhac() && Date.now() - boLuu > 4000) { boLuu = Date.now(); deckMsg('Bộ này chưa lưu. Bấm Lưu bộ bài để dùng, hoặc bấm ✕ lần nữa để bỏ.'); return; }
+  boLuu = 0;
+  closeDeck();
+});
 document.getElementById('closeWikiBtn').addEventListener('click', closeWiki);
 document.getElementById('wikiBackBtn').addEventListener('click', closeWiki);
 document.getElementById('regionBtns').addEventListener('change', ev => { regionFilter = ev.target.value; renderDeck(); });
@@ -5806,19 +5816,26 @@ function moHuong(ten, xemThoi) {
   document.getElementById('huong').style.display = 'flex';
   document.getElementById('huongBox').scrollTop = 0;
 }
-function dungMau() {
+// Bấm là đổi bộ ngay, không cần Lưu. Đang có bộ tự xây thì hỏi lại 1 lần cho khỏi mất
+function dungMau(nut) {
   const d = STARTER_DECKS.find(x => x.name === huongTen);
+  if (Object.keys(loadDeckMap()).length && currentDeckName() === OWN_DECK && !nut.dataset.chac) {
+    nut.dataset.chac = 1;
+    nut.textContent = 'Thay bộ tự xây của bạn? Bấm lần nữa';
+    return;
+  }
   deckDraft = { ...d.cards };
   deckCmdId = d.cmd;
   document.getElementById('huong').style.display = 'none';
   document.getElementById('mauHop').classList.remove('mo');
-  deckMsg(`Đã nạp "${d.name}". Bấm Lưu bộ bài để dùng.`);
-  renderDeck();
+  saveDeck();
+  tinNho('Đã đổi bộ bài', d.name);
 }
 document.getElementById('huong').addEventListener('click', ev => {
   const x = ev.target.closest('[data-xem]');
   if (x) { showUnitInfo(withLevel(theTen(x.dataset.xem))); return; }
-  if (ev.target.closest('[data-dung]')) { dungMau(); return; }
+  const dg = ev.target.closest('[data-dung]');
+  if (dg) { dungMau(dg); return; }
   if (ev.target.id === 'huong' || ev.target.closest('[data-dong]')) document.getElementById('huong').style.display = 'none';
 });
 // Mở cách đánh của bộ đang dùng (từ bảng Cách chơi trong trận và từ màn Bộ bài)
