@@ -1170,6 +1170,14 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 @media(max-height:690px){.sn-the.lon h3{font-size:32px}.sn-the.lon{padding:12px 18px}.sn-the .sn-chu p{font-size:13px}.sn-the:not(.lon) .sn-chu p{display:none}.sn-the.lon .sn-bam{padding:8px 24px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.tt-tia,.tt-lua i,.sn-roi i,.tt-hero img,.sn-tuong img,.tt-start{animation:none}.tt-lua,.sn-roi{display:none}}
 :root{--k-linh:url('img/khung-linh.png');--k-tuong:url('img/khung-tuong.png');--k-danh:url('img/khung-danh.png');--k-lenh:url('img/khung-lenh.png');--k-ke:url('img/khung-ke.png');--k-dia:url('img/khung-dia.png');--k-bi:url('img/khung-bi.png');--k-vang:url('img/khung-vang.png');--k-ngoc:url('img/khung-ngoc.png');--k-do:url('img/khung-do.png');--h-tuong:url('img/huy-tuong.png');--h-danh:url('img/huy-danh.png');--h-vang:url('img/huy-vang.png');--h-do:url('img/huy-do.png');}
+.fr-rong{--kd0:url('img/kd-rong0.png');--hu2:url('img/kd-rong-huy.png');--an:kdrong}
+@keyframes kdrong{0%{border-image-source:url('img/kd-rong0.png')}25%{border-image-source:url('img/kd-rong1.png')}50%{border-image-source:url('img/kd-rong2.png')}75%{border-image-source:url('img/kd-rong3.png')}}
+.fr-kin{--kd0:url('img/kd-kin0.png');--hu2:url('img/kd-kin-huy.png');--an:kdkin}
+@keyframes kdkin{0%{border-image-source:url('img/kd-kin0.png')}25%{border-image-source:url('img/kd-kin1.png')}50%{border-image-source:url('img/kd-kin2.png')}75%{border-image-source:url('img/kd-kin3.png')}}
+.fr-lua{--kd0:url('img/kd-lua0.png');--hu2:url('img/kd-lua-huy.png');--an:kdlua}
+@keyframes kdlua{0%{border-image-source:url('img/kd-lua0.png')}25%{border-image-source:url('img/kd-lua1.png')}50%{border-image-source:url('img/kd-lua2.png')}75%{border-image-source:url('img/kd-lua3.png')}}
+.fr-trang{--kd0:url('img/kd-trang0.png');--hu2:url('img/kd-trang-huy.png');--an:kdtrang}
+@keyframes kdtrang{0%{border-image-source:url('img/kd-trang0.png')}25%{border-image-source:url('img/kd-trang1.png')}50%{border-image-source:url('img/kd-trang2.png')}75%{border-image-source:url('img/kd-trang3.png')}}
 /* khung thẻ pixel */
 .card{--kh:var(--k-tuong);border-color:transparent!important;border-radius:8px;background-clip:padding-box}
 .card::before{content:'';position:absolute;inset:-7px;border:32px solid transparent;border-image:var(--kh) 16/32px round;image-rendering:pixelated;pointer-events:none;z-index:1}
@@ -1191,6 +1199,23 @@ body.fr-jade .card::after{display:none}
 .sw:is(.fr-gold,.fr-jade,.fr-crimson) i::before{content:'';position:absolute;inset:-4px;border:24px solid transparent;border-image:var(--kh) 16/24px round;image-rendering:pixelated}
 body.discarding #hand .card{box-shadow:0 0 0 6px rgba(255,90,74,.75),0 0 18px 4px #ff5a4a!important}
 #hand .card.noi{box-shadow:0 0 0 7px rgba(125,255,154,.55),0 0 22px 5px rgba(90,255,140,.7)!important}
+/* 4 khung độc nhất */
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .mt .ten{padding:2px 12px}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
+@keyframes huyChay{from{background-position:0 0}to{background-position:100% 0}}
+.fr-rong{--ct:-21px;--cw2:60px;--ch2:43px;--sa:rgba(217,60,40,.38)}.fr-kin{--ct:-20px;--cw2:65px;--ch2:40px;--sa:rgba(240,190,70,.45)}.fr-lua{--ct:-22px;--cw2:65px;--ch2:44px;--sa:rgba(255,110,30,.55)}.fr-trang{--ct:-23px;--cw2:65px;--ch2:45px;--sa:rgba(150,190,255,.5)}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
+@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card::after,.sw i::before,.sw i::after{animation:none!important}}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) #tacBar{translate:0 -7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i{overflow:visible!important}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::after{top:-12px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang){margin-bottom:7px}
+#tacBar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;justify-content:safe center}#tacBar>*{flex:none}
 /* cách đánh từng bộ */
 #huong{z-index:24}
 #unitInfo{z-index:30}
@@ -6530,6 +6555,10 @@ const SHOP_ITEMS = [
   { id: 'fr_gold', kind: 'fr', cls: 'fr-gold', name: 'Khung vàng', cost: 30, desc: 'Viền thẻ ánh vàng' },
   { id: 'fr_jade', kind: 'fr', cls: 'fr-jade', name: 'Khung ngọc', cost: 50, desc: 'Viền thẻ xanh ngọc' },
   { id: 'fr_crimson', kind: 'fr', cls: 'fr-crimson', name: 'Khung đỏ thẫm', cost: 70, desc: 'Viền thẻ đỏ thẫm' },
+  { id: 'fr_rong', kind: 'fr', cls: 'fr-rong', name: 'Hắc Long', cost: 200, desc: 'Thân rồng vảy đen cuốn quanh thẻ, mắt đỏ rực' },
+  { id: 'fr_kin', kind: 'fr', cls: 'fr-kin', name: 'Sơn Mài Vá Vàng', cost: 180, desc: 'Sơn mài đen nứt, hàn lại bằng vàng ròng' },
+  { id: 'fr_lua', kind: 'fr', cls: 'fr-lua', name: 'Phượng Hoàng Lửa', cost: 200, desc: 'Viền cháy không tắt, phượng hoàng dang cánh' },
+  { id: 'fr_trang', kind: 'fr', cls: 'fr-trang', name: 'Nguyệt Ảnh', cost: 180, desc: 'Bạc ánh trăng, sao nhấp nháy' },
 ];
 // Mặt sau có hình tướng: dựng kiểu từ chính ảnh tướng trong bộ thẻ
 (function () {
