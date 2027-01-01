@@ -1570,6 +1570,17 @@ body.dangphim #introOverlay,body.dangphim #app{visibility:hidden}body.dangphim #
 /* thẻ bài: nhịp 10 hình một giây cho lớp phủ, tách lớp để không vẽ lại cả lá */
 :is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after{will-change:transform}
+.dnb{position:absolute;left:0;bottom:46px;width:52px;padding:5px 3px 4px;text-align:center;background:linear-gradient(#5b5560,#37323e);border:2px solid #1a1620;box-shadow:inset 0 0 0 2px #7d7686,0 4px 8px rgba(0,0,0,.5);color:#ffe6ae;line-height:1.05;z-index:3}
+.dnb b{display:block;font:900 23px/1 'Noto Serif JP','Yu Mincho',serif;color:#ffd76a}.dnb em{display:block;font-style:normal;font-size:12px;font-weight:800}.dnb.moi{animation:dnSang 1.1s both}@keyframes dnSang{0%{filter:brightness(3);transform:scale(1.35)}to{filter:none;transform:none}}
+#dnFx{position:fixed;z-index:42;pointer-events:none;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;animation:dnBay 1.7s both}#dnFx i{width:118px;height:150px;image-rendering:pixelated;background:center bottom/contain no-repeat;filter:sepia(1) hue-rotate(5deg) saturate(2.6) brightness(1.25) drop-shadow(0 0 10px #ffd76a)}#dnFx b{padding:4px 14px;font-size:19px;font-weight:900;color:#2a1408;background:#ffe3a0;border:2px solid #8a5a1e;white-space:nowrap}#dnFx b::before{content:'名';margin-right:8px;color:#b3261e}
+@keyframes dnBay{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}18%{opacity:1;transform:translate(-50%,-50%)}65%{opacity:1}100%{opacity:0;transform:translate(-50%,-150%)}}
+@media(prefers-reduced-motion:reduce){#dnFx,.dnb.moi{animation:none}}
+.hc{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hc>div{background:#241a30;border:2px solid #5a4422;padding:0 0 12px;text-align:center}.hc b{display:block;margin-top:10px;font-size:20px;color:#ffd76a}.hc p{margin:3px 14px 0;font-size:16px;line-height:1.35;color:#f1e9d2}
+.hh{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:124px;background:linear-gradient(#7c9a4e,#5d7c3c);border-bottom:2px solid #5a4422;overflow:hidden}.hh i:not(.cst){display:block;flex:none;width:92px;height:96px;background:center bottom/contain no-repeat;image-rendering:pixelated}.hh .cst{flex:none;display:block;width:118px;height:103px;image-rendering:pixelated;position:relative;margin:0}
+.hh .hthe{width:74px;height:104px;background-color:#1a1226;border:3px solid #e0b35a}.hh .ho{width:84px;height:84px;border:4px dashed #ffe27a;background:rgba(0,0,0,.22)}.hh u{width:34px;height:26px;background:#ffe27a;clip-path:polygon(0 34%,58% 34%,58% 0,100% 50%,58% 100%,58% 66%,0 66%);animation:hcDi 1s ease-in-out infinite alternate}@keyframes hcDi{to{transform:translateX(7px)}}
+.hh .hdich{scale:-1 1}.hh em{width:36px;height:36px;background:#fff3b0;clip-path:polygon(50% 0,62% 34%,100% 30%,70% 55%,88% 96%,50% 72%,12% 96%,30% 55%,0 30%,38% 34%);animation:hcNo .8s steps(3) infinite}@keyframes hcNo{50%{scale:1.3;background:#ff9a3c}}.hh s{position:absolute;bottom:8px;left:50%;translate:-50% 0;padding:2px 16px;font-weight:900;font-size:15px;text-decoration:none;color:#fff;background:#b3261e;border:2px solid #2a0808}
+.hcn{display:flex;gap:12px;justify-content:center;margin:16px 0 6px}.hcn button{font-size:18px;padding:11px 26px}.hct{margin-top:8px}.hct summary{cursor:pointer;color:#ffd54a;font-weight:700;font-size:16px;text-align:center}.hct ul{margin:10px 0 0;padding-left:22px;font-size:16px;line-height:1.6}#luatBox .hcn{display:none}#luatBox{max-width:760px}.hct .bc{display:inline-block;width:26px;height:26px;vertical-align:-8px;position:static}#luatBox .hct{border:0;padding:0}
+@media(prefers-reduced-motion:reduce){.hh u,.hh em{animation:none}}
 </style>
 </head>
 <body>
@@ -1629,16 +1640,12 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 </div>
 
 <div id="huong" class="ov"><div class="panel" id="huongBox"></div></div>
-<div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><button type="button" id="luatHuong" hidden></button><ol>
-<li><span>🃏</span><span>Kéo tướng xuống ô trống, xong bấm <b>Kết thúc lượt</b>.</span></li>
-<li><span>⚔</span><span>Tướng tự đánh quân <b>đối diện</b>. Hàng trống thì đánh thẳng vào thành.</span></li>
-<li><span>🚩</span><span>Đánh qua hàng trống là chiếm cầu. Giữ <b>3 cầu</b>: mỗi lượt thành địch mất 2 máu.</span></li>
-<li><span>⚖</span><span><i class="bc G"></i> <b>Giáo</b> thắng <i class="bc K"></i> <b>Kỵ</b> thắng <i class="bc C"></i> <b>Cung</b> thắng Giáo. Gặp quân mình khắc thì +1 công.</span></li>
-<li><span>👣</span><span>Bấm tướng rồi bấm ô khác để <b>dời quân</b>, tốn 1 năng lượng.</span></li>
-<li><span>🔗</span><span>Thẻ có chữ <b>gọi</b>: vào sân là chọn thêm 1 lá cùng nhóm, rẻ hơn trong lượt đó. Gọi nối nhau từ 3 lá trở lên, mỗi lá trừ thêm 1 máu thành địch.</span></li>
-<li><span>🏯</span><span>Thành địch hết máu là <b>thắng</b>. Hết bài mà phải rút là thua.</span></li>
-<li><span>🔥</span><span>Thành còn <b>nửa máu trở xuống</b> là <b>Cùng đường</b>: thẻ lối Lật kèo mạnh hẳn lên.</span></li>
-</ol><details><summary>Xem luật chi tiết</summary><div class="ct"><p><b>Cơ bản:</b> Mỗi lượt bạn có năng lượng, tăng dần đến tối đa 10. Chọn một tướng trên tay rồi chọn ô trống trên sân để đặt xuống, hoặc kéo thẻ thả vào ô đó. Thẻ lệnh (viền xanh dương) dùng ngay khi bấm. Trang bị (viền xanh lá) bấm rồi chọn tướng cần gắn.</p><p><b>Mục tiêu:</b> đưa máu lãnh chúa địch về 0 trước khi họ làm điều đó với bạn. Mỗi ải còn có mục tiêu sao riêng.</p><p><b>Năm cây cầu:</b> tướng đánh thẳng qua hàng trống thì cắm cờ lên cầu hàng đó, cờ đứng yên tới khi đối phương chiếm lại. Đầu lượt giữ từ 3 cầu trở lên thì thành đối phương mất 2 máu.</p><p><b>Tấn công:</b> tướng trên sân tự động tấn công vào cuối lượt. Tướng vừa vào sân phải chờ một lượt mới đánh, trừ khi có Xung trận.</p><p><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</p><p><b>Thăng quan:</b> 25 tướng mạnh lên một lần trong trận khi làm được việc ghi trên thẻ: sống sót qua một đòn, đánh trúng lãnh chúa địch hoặc hạ tướng đối diện.</p><p><b>Thăng thiên:</b> chín danh tướng (Nobunaga, Shingen, Ieyasu, Kenshin, Kiyomasa, Akechi, Yukimura, Masamune, Hideyoshi) làm xong nhiệm vụ của mình khi còn trên sân sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</p><p><b>Địa thế:</b> đánh thẻ địa thế rồi bấm một hàng, hai bên cùng chịu. Cả sân chỉ có 1 địa thế, dùng lá mới thì lá cũ xuống mộ. ⛰ Gò cao: +1 công, Cung +2. 🎋 Rừng tre: Chắn khi mới vào, Giáo +1 công. 🌾 Đồng trống: đánh được ngay không chờ lượt, Kỵ +1 công. ≈ Đầm lầy: −2 công và không dời được, Kỵ −3.</p><p><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.</p><p><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.</p><p><b>Hợp lực:</b> hai tướng cùng cặp (ví dụ Tokugawa Ieyasu và Honda Tadakatsu) cùng vào sân thì cả hai +1 công và +1 HP.</p><p><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</p><p><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</p><p><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.</p><p><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.</p><p><b>Mẹo:</b> xây bộ bài quanh một tướng chốt và các cặp của tướng đó, rồi thêm lệnh khi sân đã có tướng để lệnh phát huy tác dụng.</p><p>Hiệu ứng pixel: pixelfx (MIT), dựa trên Sprite Fusion VFX của Hugo Duprez (MIT).</p></div></details></div></div>
+<div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><button type="button" id="luatHuong" hidden></button><div class="hc"><div><span class="hh h1"><i class="hthe"></i><u></u><i class="ho"></i></span><b>1. Ra quân</b><p>Bấm một thẻ trên tay, rồi bấm ô trống.</p></div>
+<div><span class="hh h2"><i class="hta"></i><em></em><i class="hdich"></i></span><b>2. Kết thúc lượt</b><p>Quân hai bên tự đánh quân đứng đối diện.</p></div>
+<div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Hàng trống</b><p>Trước mặt không có ai thì đánh thẳng vào thành.</p></div>
+<div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
+<div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt dời được 1 quân sang ô khác, tốn 1 năng lượng.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
 <div id="unitInfo" class="ov"><div class="panel" id="unitInfoBox" style="max-width:360px"></div></div>
 <div id="routeOverlay" class="ov"><div class="panel"><h2>BẢN ĐỒ</h2><div class="note" id="routeNote" style="margin-top:0"></div><div class="modes" id="routeList"></div></div></div>
 <div id="rewardOverlay" class="ov"><div class="panel"><h2>PHẦN THƯỞNG</h2><div class="note" id="rewardNote" style="margin-top:0"></div><div class="pick-row" id="rewardList"></div></div></div>
@@ -1781,33 +1788,12 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
       </div>
     </div>
     <div class="pane" id="paneHelp" style="display:none">
-      <ol class="steps">
-        <li><b>Đặt tướng:</b> bấm thẻ trên tay, rồi bấm ô trống trên sân của bạn.</li>
-        <li><b>Kết thúc lượt:</b> tướng đánh tướng đối diện cùng ô; ô trống thì đánh thẳng lãnh chúa.</li>
-        <li><b>Chờ lượt:</b> tướng vừa vào sân phải chờ một lượt, trừ tướng có Xung trận.</li>
-        <li><b>Thẻ lệnh (xanh dương):</b> dùng ngay. <b>Trang bị (xanh lá):</b> gắn vào tướng của bạn.</li>
-        <li><b>Thắng:</b> hạ máu lãnh chúa địch về 0. <b>Thua:</b> máu bạn về 0, hoặc hết bài.</li>
-        <li><b>Chủ tướng:</b> làm xong nhiệm vụ dưới cột năng lượng là chiêu tự kích hoạt, mỗi trận một lần.</li>
-        <li>Mỗi lượt được thêm 1 năng lượng, tối đa 10. Chi tiết từ khóa và tướng xem trong <b>Thư viện thẻ</b>.</li>
-        <li><b>Đổi 1 lá:</b> chỉ dùng được ở lượt đầu của trận, mỗi trận một lần.</li>
-        <li><b>Thăng quan:</b> 25 tướng mạnh lên một lần trong trận khi làm được việc ghi trên thẻ: sống sót qua một đòn, đánh trúng lãnh chúa địch hoặc hạ tướng đối diện.</li>
-        <li><b>Thăng thiên:</b> chín danh tướng (Nobunaga, Shingen, Ieyasu, Kenshin, Kiyomasa, Akechi, Yukimura, Masamune, Hideyoshi) làm xong nhiệm vụ của mình khi còn trên sân sẽ đổi hình, đổi danh hiệu và mạnh hẳn lên.</li>
-        <li><b>Địa thế:</b> đánh thẻ Đắp gò, Trồng tre hoặc Khơi đầm rồi bấm một hàng; hai bên cùng chịu. Cả sân chỉ có 1 địa thế: dùng lá mới thì lá cũ xuống mộ. ⛰ +1 công. 🎋 Chắn lần đầu đứng vào. ≈ −2 công, không dời đi được.
-    <br><b>Kế úp:</b> đặt bí mật vào một hàng (tối đa 2), địch đụng vào mới lật. Quân do thám vào sân sẽ nhìn thấy kế của đối phương.
-    <br><b>Lối đánh:</b> thẻ ghi "Lối Du kích" (dời quân), "Lối Công trận" (địa thế), "Lối Mai phục" (kế úp) phối với nhau mà không cần chủ tướng.</li>
-        <li><b>Dời quân:</b> mỗi lượt 1 lần, tốn 1 năng lượng. Bấm (hoặc kéo) tướng của bạn rồi bấm ô muốn tới; ô có tướng thì hai bên đổi chỗ. Tướng bị đóng băng đứng yên.</li>
-        <li><b>Ý đồ địch:</b> ô viền đỏ đứt cho biết lượt tới địch sẽ ra tướng nào, đứng ô nào. Dòng dự báo và dấu ☠ cho biết ai sẽ gục nếu bạn kết thúc lượt ngay (chưa tính bài mới của địch).</li>
-        <li><b>Liên kết:</b> hai tướng cùng cặp cùng ở trên sân thì cả hai +1 công, +1 HP. Đặt <b>sát nhau</b> còn bung hiệu ứng riêng (Chắn, rút bài, đánh, hồi máu...). Ô nên đặt sẽ sáng vàng.</li>
-        <li><b>Đòn kết:</b> đánh ba tướng trong cùng một lượt thì tướng thứ ba +1 công và +1 HP.</li>
-        <li><b>Chuỗi lệnh:</b> lệnh đánh sau khi đã đánh một tướng trong cùng lượt sẽ rút thêm 1 thẻ.</li>
-        <li><b>Liên đòn vùng:</b> nếu trước đó trong lượt bạn đã đánh một tướng cùng vùng, tướng này +1 công. Hãy đánh các tướng cùng vùng trong cùng một lượt.</li>
-        <li><b>Chuỗi cổ vũ:</b> khi Takeda Shingen hoặc Yamamoto Kansuke vào sân, các tướng cùng vùng trên sân +1 công.</li>
-        <li><b>Trống trận:</b> lệnh đầu tiên mỗi lượt, khi Trống trận đang trên sân, sẽ cộng +1 công cho các tướng đồng minh khác.</li>
-      </ol>
-      <div class="combo-guide">
-        <h3>Mỗi bộ có 3 lõi</h3>
-        <ul><li>Không cần chờ chủ tướng: ghép được cặp nào thì đánh theo lối của cặp đó.</li><li>Thanh ⚭ dưới sân ghi các cặp trong bộ. Tên sáng vàng là đang trên sân, tên trắng là đang trên tay.</li></ul>
-      </div>
+<div class="hc"><div><span class="hh h1"><i class="hthe"></i><u></u><i class="ho"></i></span><b>1. Ra quân</b><p>Bấm một thẻ trên tay, rồi bấm ô trống.</p></div>
+<div><span class="hh h2"><i class="hta"></i><em></em><i class="hdich"></i></span><b>2. Kết thúc lượt</b><p>Quân hai bên tự đánh quân đứng đối diện.</p></div>
+<div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Hàng trống</b><p>Trước mặt không có ai thì đánh thẳng vào thành.</p></div>
+<div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
+<div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt dời được 1 quân sang ô khác, tốn 1 năng lượng.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
     </div>
   </div>
 </div>
@@ -2235,6 +2221,34 @@ const CARD_POOL = [
     desc:'Chiếm mọi cây cầu có quân bạn mà ô đối diện trống. Rút 1 thẻ.', lore:'Cờ cắm trước, người tới sau.' },
   { type:'spell', name:'Rút ván cầu', cost:2, spell:'rutvan', line:'Cướp cầu', kw:[],
     desc:'Mỗi cây cầu bạn đang giữ: thành địch mất 1 máu.', lore:'Qua xong rồi thì đừng chừa đường về.' },
+  { name:'Matsuo Bashō', img:'', cost:1, atk:1, hp:2, skill:'haiku', skillName:'Vần thơ dọc đường', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Khi vào sân: thành địch mất 1 máu. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Thi hào sinh ở Iga, đi bộ lên miền Bắc rồi viết thành sách.' },
+  { name:'Murasaki Shikibu', img:'', cost:2, atk:2, hp:3, skill:'legacy', skillName:'Trang Genji', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Khi bị hạ: rút 1 thẻ. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Nữ quan triều Heian, người viết Truyện Genji.' },
+  { name:'Ikkyū Sōjun', img:'', cost:2, atk:2, hp:4, skill:'khaingo', skillName:'Khai ngộ', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Khi vào sân: tướng địch đối diện −2 công. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Thiền sư ngông nhất Kyoto, tương truyền là con rơi của thiên hoàng.' },
+  { name:'Hiraga Gennai', img:'', cost:2, atk:2, hp:3, skill:'elekiter', skillName:'Máy Elekiter', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Còn trên sân: mỗi khi một danh nhân của bạn ngã, tướng địch ít máu nhất mất 2 HP. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Sửa được chiếc máy phát điện Hà Lan hỏng, cả Edo kéo tới xem.' },
+  { name:'Sen no Rikyū', img:'', cost:3, atk:2, hp:5, skill:'trathat', skillName:'Một chén trà', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Còn trên sân: đầu lượt của bạn, mỗi tên đã lưu danh hồi 1 máu cho thành (tối đa 3). Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Trà sư đất Sakai, dâng trà cho cả Nobunaga lẫn Hideyoshi.' },
+  { name:'Katsushika Hokusai', img:'', cost:3, atk:3, hp:3, skill:'songlon', skillName:'Sóng lừng', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Khi vào sân: mọi tướng địch mất 1 HP. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Ngoài bảy mươi mới vẽ bức sóng lớn để đời.' },
+  { name:'Zeami Motokiyo', img:'', cost:3, atk:3, hp:3, skill:'matna', skillName:'Mặt nạ Nō', arm:'G', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Khi vào sân: đưa 1 danh nhân đã ngã từ mộ về tay. Tên đã lưu vẫn còn. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Người định hình kịch Nō, diễn cho tướng quân Ashikaga xem.' },
+  { name:'Abe no Seimei', img:'', cost:4, atk:3, hp:5, skill:'ngumang', skillName:'Bùa ngũ mang', arm:'C', line:'Danh nhân', danhNhan:true, kw:[],
+    desc:'Khi vào sân: đóng băng tướng địch mạnh nhất. Đã lưu danh từ 3 người: đóng băng cả hàng địch. Ngã xuống thì lưu danh: thành địch −1 máu ngay và mỗi lượt.',
+    lore:'Âm dương sư triều Heian, xem sao đoán việc thiên hạ.' },
+  { type:'spell', name:'Gác bút', cost:0, spell:'gacbut', line:'Danh nhân', kw:[],
+    desc:'Danh nhân ít máu nhất của bạn lui về, lưu danh ngay. Rút 1 thẻ.', lore:'Viết xong nét cuối thì đặt bút xuống.' },
+  { type:'spell', name:'Truyền đời', cost:2, spell:'truyendoi', line:'Danh nhân', kw:[],
+    desc:'Thành địch mất máu bằng số tên đã lưu danh. Thành bạn hồi bấy nhiêu.', lore:'Người đi rồi, chữ vẫn ở lại.' },
   { type:'spell', name:'Phóng hỏa thành', cost:2, spell:'burn3', line:'Bào máu', kw:[],
     desc:'Thành địch Cháy 4.', lore:'Đợi gió đổi chiều rồi hãy châm lửa.' },
   { type:'spell', name:'Khói độc', cost:2, spell:'miasma', line:'Bào máu', kw:[],
@@ -2628,6 +2642,7 @@ const TRIBE = {
 CARD_POOL.forEach(c => { if (TRIBE[c.name]) c.tribe = TRIBE[c.name]; });
 const REGIONS = ['Kinai', 'Kantō', 'Tōhoku', 'Chūbu', 'Chūgoku-Shikoku', 'Kyūshū'];
 const REGION_OF = {
+  'Matsuo Bashō': 'Kinai', 'Murasaki Shikibu': 'Kinai', 'Ikkyū Sōjun': 'Kinai', 'Hiraga Gennai': 'Chūgoku-Shikoku', 'Sen no Rikyū': 'Kinai', 'Katsushika Hokusai': 'Kantō', 'Zeami Motokiyo': 'Kinai', 'Abe no Seimei': 'Kinai',
   'Naoe Kanetsugu': 'Chūbu', 'Hachisuka Koroku': 'Chūbu', 'Shima Sakon': 'Kinai', 'Kagemusha': 'Chūbu', 'Sarutobi Sasuke': 'Kinai', 'Tachibana Dōsetsu': 'Kyūshū', 'Matsunaga Hisahide': 'Kinai', 'Maeda Keiji': 'Chūbu', 'Tachibana Ginchiyo': 'Kyūshū', 'Saika Magoichi': 'Kinai', 'Gamō Ujisato': 'Tōhoku', 'Tōdō Takatora': 'Kinai', 'Ōtani Yoshitsugu': 'Chūbu', 'Kai-hime': 'Kantō',
   'Sen no Rikyū': 'Kinai', 'Sasaki Kojirō': 'Kinai', 'Hōjō Ujimasa': 'Kantō', 'Mori Ranmaru': 'Kinai', 'Nabeshima Naoshige': 'Kyūshū', 'Ukita Hideie': 'Chūgoku-Shikoku', 'Sakakibara Yasumasa': 'Kantō',
   'Chōsokabe Motochika': 'Chūgoku-Shikoku', 'Asai Nagamasa': 'Chūbu', 'Yamamoto Kansuke': 'Chūbu', 'Trinh sát Kinai': 'Kinai',
@@ -2880,7 +2895,8 @@ const BO_CU = {'Cùng đường tử chiến': { 'Yamanaka Shikanosuke': 3, 'Lí
 function loadDeckMap() { if (deckNho) return { ...deckNho }; try { const m = JSON.parse(localStorage.getItem('cq_deck') || '{}') || {}, ten = Object.keys(BO_CU).find(n => Object.keys({ ...m, ...BO_CU[n] }).every(k => m[k] === BO_CU[n][k])); return ten ? { ...STARTER_DECKS.find(d => d.name === ten).cards } : m; } catch (e) { return {}; } }
 function saveDeckMap(m) { deckNho = { ...m }; try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
-const HINH_MOI = {'Xạ thủ Negoro':'img/q-bm-negoro.png','Phu gánh lương':'img/q-bm-luong.png','Võ sĩ thề máu':'img/q-ph-vosithemau.png','Lính ném đuốc':'img/q-ph-linhnemduoc.png','Ashigaru tiên phong':'img/q-v21.png','Hộ giá tử sĩ':'img/q-v22.png','Thân binh tuẫn tiết':'img/q-v23.png','Thám báo':'img/q-ph-thambao.png','Pháo thủ hōroku':'img/q-ph-phaothuhoroku.png','Nhẫn giả Kōga':'img/q-ph-nhangiakoga.png','Thầy thuốc độc':'img/q-ph-thaythuocdoc.png','Đội cứu hỏa':'img/q-bm-cuuhoa.png','Khinh kỵ':'img/q-ln-khinhky.png','Đội cờ lệnh':'img/q-ph-doicolenh.png','Sơn binh':'img/q-ln-sonbinh.png','Thợ đắp lũy':'img/q-ln-luy.png','Thủy quân Murakami':'img/q-ln-thuyquan.png','Đội công thành':'img/q-ln-congthanh.png','Kunoichi':'img/q-ph-kunoichi.png','Mật thám':'img/q-ln-mattham.png','Quân sư mai phục':'img/q-ph-quansumaiphuc.png','Thợ rèn Sakai':'img/q-ph-thorensakai.png','Phu mỏ Iwami':'img/q-v26.png','Hachisuka Koroku':'img/q-koroku.png','Hōjō Ujimasa':'img/q-v16.png','Nabeshima Naoshige':'img/q-v18.png','Sakakibara Yasumasa':'img/q-v20.png','Naoe Kanetsugu':'img/q-kanetsugu.png','Shima Sakon':'img/q-ph-shimasakon.png','Sarutobi Sasuke':'img/q-ph-sarutobisasuke.png','Tachibana Dōsetsu':'img/q-ph-tachibanadosetsu.png','Miyoshi Nagayoshi':'img/q-ph-miyoshinagayoshi.png','Saika Magoichi':'img/q-magoichi.png','Gamō Ujisato':'img/q-ph-gamoujisato.png','Tōdō Takatora':'img/q-ph-todotakatora.png','Lính tử thủ':'img/q-ph-linhtuthu.png','Kai-hime':'img/q-ph-kaihime.png','Yamanaka Shikanosuke':'img/q-ph-yamanakashikanosuke.png','Minamoto no Yoshitsune':'img/q-yoshitsune.png','Shimazu Yoshihiro':'img/q-yoshihiro.png','Fūma Kotarō':'img/q-kotaro.png','Ii Naomasa':'img/q-naomasa.png','Miyamoto Musashi':'img/q-musashi.png','Gotō Matabei':'img/q-matabei.png','Shimazu Toyohisa':'img/q-toyohisa.png','Mochizuki Chiyome':'img/q-chiyome.png','Kuroda Kanbei':'img/q-kanbei.png','Takenaka Hanbei':'img/q-hanbei.png','Tachibana Ginchiyo':'img/q-ginchiyo.png','Matsunaga Hisahide':'img/q-hisahide.png','Hōjō Ujiyasu':'img/q-ujiyasu.png','Ishida Mitsunari':'img/q-mitsunari.png','Izumo no Okuni':'img/q-okuni.png','Nene':'img/q-nene.png','Kennyo':'img/q-kennyo.png','Maeda Toshiie':'img/q-toshiie.png','Hattori Hanzo':'img/q-hanzo.png','Honda Tadakatsu':'img/q-tadakatsu.png','Toán cướp cầu':'img/q-cuopcau.png','Đội giữ cầu':'img/q-giucau.png','Kỵ binh vượt sông':'img/q-vuotsong.png'};
+const HINH_MOI = {'Xạ thủ Negoro':'img/q-bm-negoro.png','Phu gánh lương':'img/q-bm-luong.png','Võ sĩ thề máu':'img/q-ph-vosithemau.png','Lính ném đuốc':'img/q-ph-linhnemduoc.png','Ashigaru tiên phong':'img/q-v21.png','Hộ giá tử sĩ':'img/q-v22.png','Thân binh tuẫn tiết':'img/q-v23.png','Thám báo':'img/q-ph-thambao.png','Pháo thủ hōroku':'img/q-ph-phaothuhoroku.png','Nhẫn giả Kōga':'img/q-ph-nhangiakoga.png','Thầy thuốc độc':'img/q-ph-thaythuocdoc.png','Đội cứu hỏa':'img/q-bm-cuuhoa.png','Khinh kỵ':'img/q-ln-khinhky.png','Đội cờ lệnh':'img/q-ph-doicolenh.png','Sơn binh':'img/q-ln-sonbinh.png','Thợ đắp lũy':'img/q-ln-luy.png','Thủy quân Murakami':'img/q-ln-thuyquan.png','Đội công thành':'img/q-ln-congthanh.png','Kunoichi':'img/q-ph-kunoichi.png','Mật thám':'img/q-ln-mattham.png','Quân sư mai phục':'img/q-ph-quansumaiphuc.png','Thợ rèn Sakai':'img/q-ph-thorensakai.png','Phu mỏ Iwami':'img/q-v26.png','Hachisuka Koroku':'img/q-koroku.png','Hōjō Ujimasa':'img/q-v16.png','Nabeshima Naoshige':'img/q-v18.png','Sakakibara Yasumasa':'img/q-v20.png','Naoe Kanetsugu':'img/q-kanetsugu.png','Shima Sakon':'img/q-ph-shimasakon.png','Sarutobi Sasuke':'img/q-ph-sarutobisasuke.png','Tachibana Dōsetsu':'img/q-ph-tachibanadosetsu.png','Miyoshi Nagayoshi':'img/q-ph-miyoshinagayoshi.png','Saika Magoichi':'img/q-magoichi.png','Gamō Ujisato':'img/q-ph-gamoujisato.png','Tōdō Takatora':'img/q-ph-todotakatora.png','Lính tử thủ':'img/q-ph-linhtuthu.png','Kai-hime':'img/q-ph-kaihime.png','Yamanaka Shikanosuke':'img/q-ph-yamanakashikanosuke.png','Minamoto no Yoshitsune':'img/q-yoshitsune.png','Shimazu Yoshihiro':'img/q-yoshihiro.png','Fūma Kotarō':'img/q-kotaro.png','Ii Naomasa':'img/q-naomasa.png','Miyamoto Musashi':'img/q-musashi.png','Gotō Matabei':'img/q-matabei.png','Shimazu Toyohisa':'img/q-toyohisa.png','Mochizuki Chiyome':'img/q-chiyome.png','Kuroda Kanbei':'img/q-kanbei.png','Takenaka Hanbei':'img/q-hanbei.png','Tachibana Ginchiyo':'img/q-ginchiyo.png','Matsunaga Hisahide':'img/q-hisahide.png','Hōjō Ujiyasu':'img/q-ujiyasu.png','Ishida Mitsunari':'img/q-mitsunari.png','Izumo no Okuni':'img/q-okuni.png','Nene':'img/q-nene.png','Kennyo':'img/q-kennyo.png','Maeda Toshiie':'img/q-toshiie.png','Hattori Hanzo':'img/q-hanzo.png','Honda Tadakatsu':'img/q-tadakatsu.png','Toán cướp cầu':'img/q-cuopcau.png','Đội giữ cầu':'img/q-giucau.png','Kỵ binh vượt sông':'img/q-vuotsong.png','Matsuo Bashō':'img/q-basho.png','Murasaki Shikibu':'img/q-murasaki.png','Ikkyū Sōjun':'img/q-ikkyu.png','Hiraga Gennai':'img/q-gennai.png','Sen no Rikyū':'img/q-rikyu.png','Katsushika Hokusai':'img/q-hokusai.png','Zeami Motokiyo':'img/q-zeami.png','Abe no Seimei':'img/q-seimei.png'};
+Object.assign(HINH_MOI, {'Matsuo Bashō':'img/q-basho.png','Murasaki Shikibu':'img/q-murasaki.png','Ikkyū Sōjun':'img/q-ikkyu.png','Hiraga Gennai':'img/q-gennai.png','Sen no Rikyū':'img/q-rikyu.png','Katsushika Hokusai':'img/q-hokusai.png','Zeami Motokiyo':'img/q-zeami.png','Abe no Seimei':'img/q-seimei.png'});
 CARD_POOL.forEach(c => { if (HINH_MOI[c.name]) c.img = HINH_MOI[c.name]; });
 const STARTER_DECKS = [
   { name: 'Thành Tokugawa', lead: 'Tokugawa Ieyasu', plan: 'Phòng thủ · hồi máu', cmd: 'heal6', desc: 'Phòng thủ: nhiều Chắn, hồi máu cho lãnh chúa và Hộ tống.',
@@ -2915,12 +2931,14 @@ const STARTER_DECKS = [
     cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Phóng hỏa thành': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Đội tường thành': 2, 'Honda Tadakatsu': 2, 'Uesugi Kenshin': 2, 'Kennyo': 2, 'Phu gánh lương': 2, 'Oda Nobunaga': 1 } },
   { name: 'Cướp cầu Yahagi', lead: 'Hachisuka Koroku', plan: 'Cắm cờ · giữ cầu', cmd: 'charge', noEnemy: true, desc: 'Nhánh của lối Đánh nhanh: lao vào hàng trống cắm cờ thật sớm, càng nhiều cầu thành địch càng chảy máu.',
     cards: { 'Hachisuka Koroku': 3, 'Toán cướp cầu': 3, 'Đội giữ cầu': 3, 'Kỵ binh vượt sông': 3, 'Chiếm cầu': 2, 'Rút ván cầu': 2, 'Fūma Kotarō': 3, 'Minamoto no Yoshitsune': 2, 'Hattori Hanzo': 2, 'Kỵ binh xung phong': 3, 'Shimazu Yoshihiro': 2, 'Oda Nobunaga': 2 } },
+  { name: 'Lưu danh thiên cổ', lead: 'Sen no Rikyū', plan: 'Ngã xuống · tên còn mãi', cmd: 'heal6', noEnemy: true, docQuyen: true, desc: 'Nhánh của lối Bào mòn: toàn danh nhân văn hóa Nhật. Đánh yếu, nhưng mỗi người ngã xuống là một cái tên rút cạn thành địch tới hết trận.',
+    cards: { 'Matsuo Bashō': 3, 'Murasaki Shikibu': 3, 'Ikkyū Sōjun': 3, 'Hiraga Gennai': 3, 'Sen no Rikyū': 3, 'Katsushika Hokusai': 3, 'Zeami Motokiyo': 3, 'Abe no Seimei': 3, 'Gác bút': 3, 'Truyền đời': 3 } },
 ];
 
 // ===== 3 KIỂU CHƠI GỐC: mọi bộ bài và thẻ mới đều phải thuộc về một trong ba =====
 const KIEU = [
   { id: 'kn', chu: '速', ten: 'Đánh nhanh', noi: 'Ra quân dồn dập, lao qua hàng trống, hạ thành trước khi địch kịp dựng sân.', bo: ['Xung phong', 'Du kích Iga', 'Tế thần', 'Hợp quân vùng', 'Hiệu lệnh Takeda', 'Cướp cầu Yahagi'] },
-  { id: 'kb', chu: '蝕', ten: 'Bào mòn', noi: 'Đốt thành, rút máu, rỉa quân từng chút. Không cần đánh tràn mà địch vẫn cạn dần.', bo: ['Lửa âm ỉ', 'Sổ lương Ishida', 'Thiên la địa võng', 'Xạ thủ Saika'] },
+  { id: 'kb', chu: '蝕', ten: 'Bào mòn', noi: 'Đốt thành, rút máu, rỉa quân từng chút. Không cần đánh tràn mà địch vẫn cạn dần.', bo: ['Lửa âm ỉ', 'Sổ lương Ishida', 'Thiên la địa võng', 'Xạ thủ Saika', 'Lưu danh thiên cổ'] },
   { id: 'kh', chu: '待', ten: 'Chờ thời', noi: 'Giữ thành, khóa sân, để dành. Đúng lúc thì bung hết và lật ngược trận.', bo: ['Thành Tokugawa', 'Tích lũy', 'Cùng đường tử chiến', 'Công trận', 'Kiểm soát', 'Gánh hát Okuni'] },
 ];
 const kieuCua = ten => KIEU.find(k => k.bo.includes(ten));
@@ -2943,7 +2961,8 @@ const NHOM = {
   'Sổ lương': c => c.type === 'equip' || ['Ishida Mitsunari', 'Honami Kōetsu', 'Takenaka Hanbei', 'Mōri Motonari', 'Thám báo'].includes(c.name),
   'Gánh hát': ['Izumo no Okuni', 'Nene', 'Date Masamune', 'Akechi Mitsuhide', 'Kuroda Kanbei', 'Yagyū Munenori', 'Thu quân', 'Phân thân', 'Kennyo', 'Xạ thủ Negoro', 'Phu gánh lương', 'Hachisuka Koroku'],
   'Bào máu': c => c.line === 'Bào máu' || c.name === 'Kennyo',
-  'Cướp cầu': c => c.line === 'Cướp cầu'
+  'Cướp cầu': c => c.line === 'Cướp cầu',
+  'Danh nhân': c => c.line === 'Danh nhân'
 };
 const trongNhom = (c, n) => typeof NHOM[n] === 'function' ? NHOM[n](c) : NHOM[n].includes(c.name);
 // tên quân gọi: [nhóm, số lá được xem, có thay hẳn kĩ năng cũ không]
@@ -2963,7 +2982,8 @@ const GOI = {
   'Honami Kōetsu': ['Sổ lương', 5], 'Ishida Mitsunari': ['Sổ lương', 5],
   'Lính Tōhoku': ['Gánh hát', 4], 'Nene': ['Gánh hát', 5],
   'Nhẫn giả Kōga': ['Bào máu', 5], 'Hōjō Ujiyasu': ['Bào máu', 5],
-  'Kỵ binh vượt sông': ['Cướp cầu', 5], 'Đội giữ cầu': ['Cướp cầu', 5]
+  'Kỵ binh vượt sông': ['Cướp cầu', 5], 'Đội giữ cầu': ['Cướp cầu', 5],
+  'Matsuo Bashō': ['Danh nhân', 5], 'Hiraga Gennai': ['Danh nhân', 5]
 };
 CARD_POOL.forEach(c => {
   const g = GOI[c.name];
@@ -3009,7 +3029,7 @@ function goiLay(side, c, n, ten) {
   if (c) {
     s.deck.splice(s.deck.lastIndexOf(c), 1);
     c = { ...c, nhomGoi: GOI[ten] ? GOI[ten][0] : '' };
-    c.goi = Math.min(goiGiam(s), c.cost - 1); // luôn tốn ít nhất 1
+    c.goi = Math.min(goiGiam(s), Math.max(0, c.cost - 1)); // luôn tốn ít nhất 1
     if (c.goi < 0) c.goi = 0;
     c.cost -= c.goi;
     s.hand.push(c);
@@ -3040,7 +3060,7 @@ function noiChuoi(side, c) {
 }
 
 // ===== HIỆU ỨNG NỐI CHUỖI: vẽ pixel trên một tấm canvas nhỏ rồi phóng to =====
-const KIEU_NOI = { 'Cướp cầu': 'chem', 'Đột kích': 'chem', 'Du kích': 'chem', 'Tử sĩ': 'chem', 'Danh tướng': 'chem', 'Lật kèo': 'chem', 'Đại quân': 'set', 'Mưu sĩ': 'set', 'Mai phục': 'set', 'Kế úp': 'set', 'Xạ thủ': 'no', 'Bào máu': 'no', 'Công trận': 'no', 'Sổ lương': 'an', 'Trấn thủ': 'an', 'Các vùng': 'an', 'Gánh hát': 'hoa' };
+const KIEU_NOI = { 'Danh nhân': 'an', 'Cướp cầu': 'chem', 'Đột kích': 'chem', 'Du kích': 'chem', 'Tử sĩ': 'chem', 'Danh tướng': 'chem', 'Lật kèo': 'chem', 'Đại quân': 'set', 'Mưu sĩ': 'set', 'Mai phục': 'set', 'Kế úp': 'set', 'Xạ thủ': 'no', 'Bào máu': 'no', 'Công trận': 'no', 'Sổ lương': 'an', 'Trấn thủ': 'an', 'Các vùng': 'an', 'Gánh hát': 'hoa' };
 // tối -> sáng
 const MAU_NOI = { chem: ['#5a0f1e', '#d8283c', '#ff9a5a', '#fff4d8'], set: ['#2a2380', '#4a7cff', '#9fe8ff', '#ffffff'], no: ['#3a1a16', '#d8401c', '#ffb02e', '#fff6c8'], an: ['#6b3a0c', '#e0952a', '#ffd95a', '#fffbe0'], hoa: ['#7a2450', '#e8659a', '#ffb3cf', '#fff0f6'] };
 const noiDs = [];
@@ -3337,7 +3357,7 @@ function renderLobby() {
   document.getElementById('lbNext').style.setProperty('--tien', (progress / STAGE_COUNT * 100) + '%');
   const xa = Object.values(so).reduce((a, s) => a + (s.thang || 0), 0);
   the('lbRun', SU_CANH.ronin, r ? `Đang đi dở · thành còn ${r.hp} máu` : xa ? `Đã thống nhất ${xa} lần` : 'Mỗi chuyến một bộ bài khác', 'Chinh phạt', r ? `${r.lord}, trận ${r.k + 1}/${CP_TRAN}.` : 'Đi với 12 lá, thắng trận nào nhặt thêm thẻ trận đó.', r ? 'Đi tiếp' : 'Lên đường');
-  the('snBai', SU_CANH.tra, `Nhập môn ${dayXongMay()}/${DAY.length} · Thử bộ ${Object.keys(tapDoc()).filter(k => k[0] === 'b').length}/${STARTER_DECKS.length}`, 'Võ đường', 'Học chơi từng bước, đánh thử cả 16 bộ bài.', dayXongMay() ? 'Vào tập' : 'Học chơi');
+  the('snBai', SU_CANH.tra, `Nhập môn ${dayXongMay()}/${DAY.length} · Thử bộ ${Object.keys(tapDoc()).filter(k => k[0] === 'b').length}/${STARTER_DECKS.length}`, 'Võ đường', 'Học chơi từng bước, đánh thử cả 17 bộ bài.', dayXongMay() ? 'Vào tập' : 'Học chơi');
   the('snTuDo', SU_CANH.sakai, 'Dễ · Vừa · Khó', 'Đấu tự do', 'Chọn độ khó rồi đánh ngay.', 'Chọn trận');
   document.getElementById('snVi').innerHTML = `<span title="Kim cương">💎 <b>${wallet.diamonds}</b></span><span title="Vàng"><em></em><b>${wallet.gold}</b></span><span title="Sao chiến dịch">★ <b>${Object.keys(stars).length}</b></span>`;
   document.getElementById('lbSound').textContent = muted ? 'Âm thanh: tắt' : 'Âm thanh: bật';
@@ -3641,8 +3661,8 @@ function newGame(cfg) {
 
 // Máy chơi một trong các bộ bài mẫu, lọc theo mức cost của ải rồi bổ sung bằng lá ngẫu nhiên.
 function enemyDeckFor(pool, foe) {
-  pool = pool.filter(c => c.spell !== 'hold' && c.spell !== 'burnboat'); // máy không biết dùng hai lá này
-  const enemyDecks = STARTER_DECKS.filter(x => !x.noEnemy || aiStage() >= 6); // bộ khó xài chỉ xuất hiện từ ải 7
+  pool = pool.filter(c => c.spell !== 'hold' && c.spell !== 'burnboat' && c.line !== 'Danh nhân'); // máy không biết dùng hai lá này
+  const enemyDecks = STARTER_DECKS.filter(x => !x.docQuyen && (!x.noEnemy || aiStage() >= 6)); // bộ khó xài chỉ xuất hiện từ ải 7
   const base = (foe || enemyDecks[Math.floor(Math.random() * enemyDecks.length)]).cards;
   const d = [];
   Object.entries(base).forEach(([name, n]) => {
@@ -3744,7 +3764,7 @@ function openReward(route) {
   rewardRoute = route;
   const count = route === 'hard' ? 3 : 2;
   const maxCost = route === 'hard' ? 5 : 3;
-  rewardOpts = shuffle(CARD_POOL.filter(c => c.cost <= maxCost && c.type !== 'equip')).slice(0, count).map(c => ({ ...c }));
+  rewardOpts = shuffle(CARD_POOL.filter(c => c.cost <= maxCost && c.type !== 'equip' && c.line !== 'Danh nhân')).slice(0, count).map(c => ({ ...c }));
   document.getElementById('rewardNote').textContent = 'Chọn 1 thẻ để thêm vào bộ bài cho các ải sau.';
   document.getElementById('rewardList').innerHTML = rewardOpts.map((c, i) => cardHtml(c, i)).join('');
   document.getElementById('rewardOverlay').style.display = 'flex';
@@ -4126,6 +4146,52 @@ function chiemCau(side, i, ten) {
   state[side].field.forEach((x, j) => { if (x && x.skill === 'vuotsong' && x.hp > 0) { x.atk += 1; x.hp += 1; x.maxHp += 1; state.fx.push({ side, i: j, kind: 'pow' }); } });
   return true;
 }
+// ----- LƯU DANH: danh nhân ngã xuống thì tên ở lại, mỗi tên khác nhau rút thành đối phương 1 máu mỗi lượt -----
+const DANH_MAX = 5;
+const soDanh = side => Math.min(DANH_MAX, (state[side].danh || []).length);
+function luuDanh(side, u, i) {
+  if (!u || !u.danhNhan) return;
+  const s = state[side], foe = side === 'p' ? 'e' : 'p';
+  s.danh = s.danh || [];
+  if (!s.danh.includes(u.name)) {
+    s.danh.push(u.name);
+    s.danhMoi = 1;
+    log(`${u.name} lưu danh: thành mất 1 máu, và từ nay mỗi lượt thành ${foe === 'e' ? 'địch' : 'bạn'} mất ${soDanh(side)} máu.`, 'sys');
+    danhFx(side, i, u);
+    state[foe].hp -= 1;
+    state.fx.push({ side: foe, i: -1, text: '-1', kind: 'dmg' });
+  }
+  s.field.forEach(x => {
+    if (!x || x === u || x.skill !== 'elekiter' || x.hp <= 0) return;
+    const t = state[foe].field.filter(y => y && y.hp > 0).sort((a, b) => a.hp - b.hp)[0];
+    if (!t) return;
+    engineLit(x);
+    log(`${x.name}: ${x.skillName}, ${t.name} mất 2 HP.`);
+    dmgUnit(t, 2);
+  });
+}
+function danhFx(side, i, u) {
+  if (!window.matchMedia) return;
+  const o = document.querySelectorAll(side === 'p' ? '#pField .slot' : '#eField .slot')[i], r = o && o.getBoundingClientRect();
+  if (!r || !r.width) return;
+  const cu = document.getElementById('dnFx'), d = document.createElement('div');
+  if (cu) cu.remove();
+  d.id = 'dnFx'; d.style.left = r.left + r.width / 2 + 'px'; d.style.top = r.top + r.height / 2 + 'px';
+  d.innerHTML = `<i style="background-image:url('${anhMac(u)}')"></i><b>${u.name}</b>`;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1700);
+  [523, 659, 880].forEach((f, k) => sfxSweep(f, f, .5, 'triangle', .05, k * .11));
+}
+function danhTick(side) {
+  const n = soDanh(side), s = state[side];
+  if (!n) return;
+  const foe = side === 'p' ? 'e' : 'p';
+  state[foe].hp -= n;
+  state.fx.push({ side: foe, i: -1, text: '-' + n, kind: 'dmg' });
+  log(`Danh tiếng ${n} người còn đó: thành ${foe === 'e' ? 'địch' : 'bạn'} mất ${n} máu.`, 'sys');
+  const tra = s.field.find(x => x && x.skill === 'trathat');
+  if (tra) { healLeader(side, Math.min(3, n)); engineLit(tra); log(`${tra.name}: ${tra.skillName}, thành hồi ${Math.min(3, n)} máu.`); }
+}
 function flagTick(side) {
   const mau = mauCau(flagsOf(side), state[side].field);
   if (!mau) return;
@@ -4228,6 +4294,7 @@ function startTurn(side) {
   if (state.rule === 'supply') { s.hp = Math.min(side === 'p' ? START_HP : s.maxHp, s.hp + 1); }
   burnTick(side);
   flagTick(side);
+  danhTick(side);
   s.field.forEach(u => { if (u && u.poison) { u.hp -= 1; u.poison -= 1; pushFx(u, '-1', 'dmg'); log(`${u.name} trúng độc, mất 1 HP.`); engineFace(side === 'p' ? 'e' : 'p', 'toxin'); } });
   cleanup();
   s.field.forEach(u => { if (u) u.sick = false; });
@@ -4304,6 +4371,7 @@ function sacrifice(side, slot) {
   s.grave = s.grave || [];
   s.grave.push(banGoc(u) || { ...base });
   s.field[slot] = null;
+  luuDanh(side, u, slot);
   state.gravePulse = 1;
   log(`${side === 'p' ? 'Bạn' : 'Địch'} hy sinh ${u.name} để nhường ô.`);
 }
@@ -4395,6 +4463,8 @@ function castSpellBase(side, hi, lane) {
   if (c.spell === 'sacrifice' && !s.field.some(Boolean)) { log('Không có tướng để hiến tế.'); return false; }
   if (c.spell === 'burnboat' && s.hp <= 5) { log('Thành còn quá ít máu để đốt thuyền.'); return false; }
   if (c.spell === 'recall' && !recallable(side).length) { log('Không có tướng hoặc thẻ lệnh nào trong mộ.'); return false; }
+  if (c.spell === 'gacbut' && !s.field.some(x => x && x.danhNhan)) { log('Chưa có danh nhân nào trên sân.'); return false; }
+  if (c.spell === 'truyendoi' && !soDanh(side)) { log('Chưa có ai lưu danh.'); return false; }
   if (c.spell === 'rutvan' && !flagsOf(side)) { log('Bạn chưa giữ cây cầu nào.'); return false; }
   if (c.requires && !s.field.some(x => x && x.name === c.requires)) { log(`${c.name} cần ${c.requires} còn trên sân.`); return false; }
   s.hand.splice(hi, 1);
@@ -4421,6 +4491,16 @@ function castSpellBase(side, hi, lane) {
     const all = opp.field.filter(Boolean).sort((a, b) => b.atk - a.atk), hit = cornered(side) ? all : all.slice(0, 1);
     hit.forEach(x => { state.fx.push({ side: side === 'p' ? 'e' : 'p', i: opp.field.indexOf(x), kind: 'pow' }); dmgUnit(x, Math.max(0, 3 - rainPen())); });
     log(hit.length ? `${c.name}: đánh trúng ${hit.map(x => x.name).join(', ')}.` : `${c.name}: không có tướng địch để đánh.`);
+  } else if (c.spell === 'gacbut') {
+    const da = s.danh || [], ds = s.field.map((x, i) => ({ x, i })).filter(o => o.x && o.x.danhNhan).sort((a, b) => da.includes(a.x.name) - da.includes(b.x.name) || a.x.hp - b.x.hp);
+    sacrifice(side, ds[0].i);
+    draw(side);
+  } else if (c.spell === 'truyendoi') {
+    const n = soDanh(side);
+    opp.hp -= n;
+    state.fx.push({ side: side === 'p' ? 'e' : 'p', i: -1, text: '-' + n, kind: 'dmg' });
+    healLeader(side, n);
+    log(`${c.name}: ${n} tên đã lưu, thành địch mất ${n} máu, thành ta hồi ${n}.`);
   } else if (c.spell === 'chiemcau') {
     for (let i = 0; i < SLOTS; i++) if (s.field[i] && !opp.field[i]) chiemCau(side, i, s.field[i].name);
     draw(side);
@@ -4709,6 +4789,30 @@ function onEnter(side, slot) {
       me.field.forEach((x, i) => { if (x && x !== u && x.hp < x.maxHp) { x.hp = Math.min(x.maxHp, x.hp + 2); state.fx.push({ side, i, kind: 'heal' }); } });
       log(`${u.name}: ${u.skillName}, đồng minh hồi 2 HP.`);
       break;
+    case 'haiku':
+      faceHit(side, 1);
+      log(`${u.name}: ${u.skillName}, thành mất 1 máu.`);
+      break;
+    case 'khaingo': {
+      const t = opp.field[slot];
+      if (t) { t.atk = Math.max(0, t.atk - 2); state.fx.push({ side: side === 'p' ? 'e' : 'p', i: slot, kind: 'pow' }); log(`${u.name}: ${u.skillName}, ${t.name} −2 công.`); }
+      break;
+    }
+    case 'songlon':
+      opp.field.forEach(x => { if (x) dmgUnit(x, 1); });
+      log(`${u.name}: ${u.skillName}, mọi tướng đối phương mất 1 HP.`);
+      break;
+    case 'matna': {
+      const mo = (me.grave || []).filter(x => x.danhNhan && x.name !== u.name).sort((a, b) => b.cost - a.cost)[0];
+      if (mo && me.hand.length < MAX_HAND) { me.grave.splice(me.grave.indexOf(mo), 1); me.hand.push({ ...mo }); log(`${u.name}: ${u.skillName}, đưa ${mo.name} về tay.`); }
+      break;
+    }
+    case 'ngumang': {
+      const ds = opp.field.map((x, i) => ({ x, i })).filter(o => o.x).sort((a, b) => b.x.atk - a.x.atk), trung = soDanh(side) >= 3 ? ds : ds.slice(0, 1);
+      trung.forEach(o => { o.x.frozen = true; state.fx.push({ side: side === 'p' ? 'e' : 'p', i: o.i, kind: 'pow' }); });
+      if (trung.length) log(`${u.name}: ${u.skillName}, đóng băng ${trung.map(o => o.x.name).join(', ')}.`);
+      break;
+    }
     case 'cuopcau':
       if (!opp.field[slot]) chiemCau(side, slot, u.name);
       else log(`${u.name}: hàng này có địch chặn, chưa cắm cờ được.`);
@@ -5059,6 +5163,7 @@ function cleanup() {
         state.fx.push({ side: s, i, kind: 'death' });
         SFX.death();
         side.field[i] = null;
+        luuDanh(s, u, i);
         log(`${u.name} (${s === 'p' ? 'bên bạn' : 'bên địch'}) đã gục ngã.`, 'dead');
         if (hasKw(u, 'Tuẫn tiết')) {
           state[s === 'p' ? 'e' : 'p'].field.forEach(x => { if (x) dmgUnit(x, 2); });
@@ -5135,6 +5240,8 @@ function spellUseful(spell, side) {
   if (spell === 'recall') return recallable(side).length > 0 && me.hand.length < MAX_HAND;
   if (spell === 'burn3') return true;
   if (spell === 'rutvan') return flagsOf(side) >= 3;
+  if (spell === 'gacbut') return me.field.some(x => x && x.danhNhan && !(me.danh || []).includes(x.name));
+  if (spell === 'truyendoi') return soDanh(side) >= 3;
   if (spell === 'chiemcau') return me.field.some((x, i) => x && !opp.field[i] && state.flags[i] !== side);
   if (spell === 'bellows') return (opp.burn || 0) >= 2;
   if (spell === 'miasma') return opp.field.filter(Boolean).length >= 2;
@@ -5641,13 +5748,21 @@ function forecast() {
   const hit = (u, n) => { if (u.barrier) { u.barrier = false; return; } u.hp -= guarded(u, n); if (u.hp > 0) up(u, 'survive'); };
   const heal = (s, n) => { sim[s].hp = Math.min(sim[s].max, sim[s].hp + n); };
   const ledger = s => sim[s].field.forEach(x => { if (x && x.skill === 'ledger') sim[s === 'p' ? 'e' : 'p'].hp -= 1; });
+  const ten = { p: [...(state.p.danh || [])], e: [...(state.e.danh || [])] };
   const clean = () => {
     let again = false;
+    const luu = (s, u) => {
+      if (!u.danhNhan) return;
+      const f = s === 'p' ? 'e' : 'p';
+      if (!ten[s].includes(u.name)) { ten[s].push(u.name); sim[f].hp -= 1; }
+      sim[s].field.forEach(x => { if (!x || x.skill !== 'elekiter' || x.hp <= 0) return; const t = sim[f].field.filter(y => y && y.hp > 0).sort((a, b) => a.hp - b.hp)[0]; if (t) { hit(t, 2); again = true; } });
+    };
     ['p', 'e'].forEach(s => sim[s].field.forEach((u, i) => {
       if (!u || u.hp > 0) return;
       if (hasKw(u, 'Bền') && !u.revived) { u.revived = true; u.hp = 1; return; }
       sim[s].field[i] = null;
       die[s].add(i);
+      luu(s, u);
       if (hasKw(u, 'Tuẫn tiết')) { sim[s === 'p' ? 'e' : 'p'].field.forEach(x => { if (x) hit(x, 2); }); again = true; }
       if (u.skill === 'legacy') ledger(s);
       sim[s].field.forEach(x => { if (x && x.skill === 'martyr') { heal(s, 1); sim[s === 'p' ? 'e' : 'p'].hp -= 1; } });
@@ -5707,6 +5822,7 @@ function forecast() {
     if (state.rule === 'supply') heal('e', 1);
     if (state.e.burn) sim.e.hp -= state.e.burn;
     sim.p.hp -= mauCau(flags.filter(f => f === 'e').length, sim.e.field);
+    { const n = Math.min(DANH_MAX, ten.e.length); sim.p.hp -= n; if (n && sim.e.field.some(x => x && x.skill === 'trathat')) heal('e', Math.min(3, n)); }
     sim.e.field.forEach(u => { if (u && u.poison) { u.hp -= 1; u.poison -= 1; sim.p.field.forEach(x => { if (x && x.skill === 'toxin') sim.e.hp -= 1; }); } });
     clean();
     sim.e.field.forEach(u => { if (u) u.sick = false; });
@@ -5769,8 +5885,8 @@ function slotClick(i) {
 
 let fcNow = null;
 // Dải 4 khung đánh riêng của tướng (khung 192x152, chân trùng với hình đứng yên 128x128).
-const ATK_VE = ['Minamoto no Yoshitsune','Shimazu Yoshihiro','Fūma Kotarō','Ii Naomasa','Miyamoto Musashi','Gotō Matabei','Shimazu Toyohisa','Saika Magoichi','Naoe Kanetsugu','Mochizuki Chiyome','Kuroda Kanbei','Takenaka Hanbei','Tachibana Ginchiyo','Matsunaga Hisahide','Hōjō Ujiyasu','Ishida Mitsunari','Izumo no Okuni','Nene','Kennyo','Maeda Toshiie','Hattori Hanzo','Honda Tadakatsu','Toán cướp cầu','Đội giữ cầu','Kỵ binh vượt sông','Hachisuka Koroku','Sanada Yukimura', 'Uesugi Kenshin', 'Date Masamune', 'Oda Nobunaga', 'Katō Kiyomasa', 'Akechi Mitsuhide', 'Toyotomi Hideyoshi', 'Takeda Shingen', 'Tokugawa Ieyasu']; // dải vẽ riêng 4 dáng: đứng, lấy đà, đâm, thu về
-const ATK_ART = {'Minamoto no Yoshitsune':'img/atk-yoshitsune.png','Shimazu Yoshihiro':'img/atk-yoshihiro.png','Fūma Kotarō':'img/atk-kotaro.png','Ii Naomasa':'img/atk-naomasa.png','Miyamoto Musashi':'img/atk-musashi.png','Gotō Matabei':'img/atk-matabei.png','Shimazu Toyohisa':'img/atk-toyohisa.png','Saika Magoichi':'img/atk-magoichi.png','Naoe Kanetsugu':'img/atk-kanetsugu.png','Mochizuki Chiyome':'img/atk-chiyome.png','Kuroda Kanbei':'img/atk-kanbei.png','Takenaka Hanbei':'img/atk-hanbei.png','Tachibana Ginchiyo':'img/atk-ginchiyo.png','Matsunaga Hisahide':'img/atk-hisahide.png','Hōjō Ujiyasu':'img/atk-ujiyasu.png','Ishida Mitsunari':'img/atk-mitsunari.png','Izumo no Okuni':'img/atk-okuni.png','Nene':'img/atk-nene.png','Kennyo':'img/atk-kennyo.png','Maeda Toshiie':'img/atk-toshiie.png','Hattori Hanzo':'img/atk-hanzo.png','Honda Tadakatsu':'img/atk-tadakatsu.png','Toán cướp cầu':'img/atk-cuopcau.png','Đội giữ cầu':'img/atk-giucau.png','Kỵ binh vượt sông':'img/atk-vuotsong.png','Hachisuka Koroku':'img/atk-koroku.png', 'Tokugawa Ieyasu': 'img/atk-ieyasu.png', 'Takeda Shingen': 'img/atk-shingen.png', 'Toyotomi Hideyoshi': 'img/atk-hideyoshi.png', 'Akechi Mitsuhide': 'img/atk-akechi.png', 'Katō Kiyomasa': 'img/atk-kiyomasa.png', 'Oda Nobunaga': 'img/atk-nobunaga.png', 'Date Masamune': 'img/atk-masamune.png', 'Uesugi Kenshin': 'img/atk-kenshin.png', 'Sanada Yukimura': 'img/atk-yukimura.png', };
+const ATK_VE = ['Minamoto no Yoshitsune','Shimazu Yoshihiro','Fūma Kotarō','Ii Naomasa','Miyamoto Musashi','Gotō Matabei','Shimazu Toyohisa','Saika Magoichi','Naoe Kanetsugu','Mochizuki Chiyome','Kuroda Kanbei','Takenaka Hanbei','Tachibana Ginchiyo','Matsunaga Hisahide','Hōjō Ujiyasu','Ishida Mitsunari','Izumo no Okuni','Nene','Kennyo','Maeda Toshiie','Hattori Hanzo','Honda Tadakatsu','Toán cướp cầu','Đội giữ cầu','Kỵ binh vượt sông','Hachisuka Koroku','Matsuo Bashō','Murasaki Shikibu','Ikkyū Sōjun','Hiraga Gennai','Sen no Rikyū','Katsushika Hokusai','Zeami Motokiyo','Abe no Seimei','Sanada Yukimura', 'Uesugi Kenshin', 'Date Masamune', 'Oda Nobunaga', 'Katō Kiyomasa', 'Akechi Mitsuhide', 'Toyotomi Hideyoshi', 'Takeda Shingen', 'Tokugawa Ieyasu']; // dải vẽ riêng 4 dáng: đứng, lấy đà, đâm, thu về
+const ATK_ART = {'Minamoto no Yoshitsune':'img/atk-yoshitsune.png','Shimazu Yoshihiro':'img/atk-yoshihiro.png','Fūma Kotarō':'img/atk-kotaro.png','Ii Naomasa':'img/atk-naomasa.png','Miyamoto Musashi':'img/atk-musashi.png','Gotō Matabei':'img/atk-matabei.png','Shimazu Toyohisa':'img/atk-toyohisa.png','Saika Magoichi':'img/atk-magoichi.png','Naoe Kanetsugu':'img/atk-kanetsugu.png','Mochizuki Chiyome':'img/atk-chiyome.png','Kuroda Kanbei':'img/atk-kanbei.png','Takenaka Hanbei':'img/atk-hanbei.png','Tachibana Ginchiyo':'img/atk-ginchiyo.png','Matsunaga Hisahide':'img/atk-hisahide.png','Hōjō Ujiyasu':'img/atk-ujiyasu.png','Ishida Mitsunari':'img/atk-mitsunari.png','Izumo no Okuni':'img/atk-okuni.png','Nene':'img/atk-nene.png','Kennyo':'img/atk-kennyo.png','Maeda Toshiie':'img/atk-toshiie.png','Hattori Hanzo':'img/atk-hanzo.png','Honda Tadakatsu':'img/atk-tadakatsu.png','Toán cướp cầu':'img/atk-cuopcau.png','Đội giữ cầu':'img/atk-giucau.png','Kỵ binh vượt sông':'img/atk-vuotsong.png','Hachisuka Koroku':'img/atk-koroku.png','Matsuo Bashō':'img/atk-basho.png','Murasaki Shikibu':'img/atk-murasaki.png','Ikkyū Sōjun':'img/atk-ikkyu.png','Hiraga Gennai':'img/atk-gennai.png','Sen no Rikyū':'img/atk-rikyu.png','Katsushika Hokusai':'img/atk-hokusai.png','Zeami Motokiyo':'img/atk-zeami.png','Abe no Seimei':'img/atk-seimei.png', 'Tokugawa Ieyasu': 'img/atk-ieyasu.png', 'Takeda Shingen': 'img/atk-shingen.png', 'Toyotomi Hideyoshi': 'img/atk-hideyoshi.png', 'Akechi Mitsuhide': 'img/atk-akechi.png', 'Katō Kiyomasa': 'img/atk-kiyomasa.png', 'Oda Nobunaga': 'img/atk-nobunaga.png', 'Date Masamune': 'img/atk-masamune.png', 'Uesugi Kenshin': 'img/atk-kenshin.png', 'Sanada Yukimura': 'img/atk-yukimura.png', };
 const ATK_MS = 800;
 let liveAtk = [];
 // ===== DẢI RA ĐÒN TỰ DỰNG: tướng chưa có dải vẽ riêng thì uốn từ hình đứng thành 4 dáng, kèm nét đòn theo binh chủng =====
@@ -5883,7 +5999,7 @@ function slotHtml(u, side, i, target) {
   return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}"${terr ? ` data-terr="${TERRAIN[terr].chip}" title="${TERRAIN[terr].name}: ${TERRAIN[terr].text}"` : ''}${u && side === 'p' && canMove(i) ? ' draggable="true"' : ''}>${inner}${dmgs}${sprites}${laneFxHtml(side, i)}</div>`;
 }
 
-const SPELL_GLYPH = { chiemcau: '橋', rutvan: '断', burn3: '火', miasma: '毒', bellows: '煽', unsummon: '帰', clone: '影', burnboat: '焚', counter: '反', hold: '死', turntide: '逆', boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
+const SPELL_GLYPH = { gacbut: '筆', truyendoi: '伝', chiemcau: '橋', rutvan: '断', burn3: '火', miasma: '毒', bellows: '煽', unsummon: '帰', clone: '影', burnboat: '焚', counter: '反', hold: '死', turntide: '逆', boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
 function glyphOf(c, isEquip) {
   if (c.trap) return '伏';
   if (c.spell === 'dash') return '速';
@@ -5932,7 +6048,7 @@ function cardHtml(c, i) {
   const isEquip = c.type === 'equip';
   if (isEquip) c = Object.assign({}, c, { type: 'spell' });
   const sel = state.selected === i;
-  const can = c.cost <= state.p.energy && !(c.spell === 'trap' && state.p.traps.filter(Boolean).length >= MAX_TRAPS) && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length) && !(c.spell === 'rutvan' && !flagsOf('p'));
+  const can = c.cost <= state.p.energy && !(c.spell === 'trap' && state.p.traps.filter(Boolean).length >= MAX_TRAPS) && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length) && !(c.spell === 'rutvan' && !flagsOf('p')) && !(c.spell === 'gacbut' && !state.p.field.some(x => x && x.danhNhan)) && !(c.spell === 'truyendoi' && !soDanh('p'));
   const initials = c.name.split(' ').map(w => w[0]).join('');
   const art = `<div class="art" style="background:linear-gradient(160deg,${isEquip ? '#2a5a3a' : COST_BG[c.cost]},${isEquip ? '#0c1e12' : '#100c08'})">${
     c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${anhMac(c)}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
@@ -6086,7 +6202,8 @@ function drawTerrSlot() {
 function castleHtml(side, hp, max) {
   const n = flagsOf(side);
   const bad = lowHp(hp, max) && hp > 0;
-  return `<span class="cst ${side} ${bad || state[side].burn ? 'chay' : ''}" style="animation-delay:-${(performance.now() / 1000 % 1.1).toFixed(2)}s">${bad || state[side].burn ? '<i></i><i></i><i></i>' : ''}${side === 'p' && skinSan && wallet && wallet.equip && wallet.equip.lv ? `<b class="lv ${fxNow.some(f => f.side === 'e' && f.kind === 'dmg') ? 'mung' : ''}" style="animation-delay:-${(performance.now() / 1000 % 1.6).toFixed(2)}s,0s"></b>` : ''}</span>${state[side].burn ? `<span class="lua" title="Đầu lượt của bên này: thành mất ${state[side].burn} máu, rồi lửa tắt bớt 1">🔥 ${state[side].burn}</span>` : ''}${state[side].hold ? '<span class="giu">Không lui</span>' : bad ? '<span class="giu do" title="Thành còn nửa máu trở xuống: thẻ lối Lật kèo mạnh lên">Cùng đường</span>' : ''}<span class="lhp"><i style="width:${pct(hp, max)}%"></i><b class="num">${Math.max(0, hp)}/${max}</b></span><span class="cc ${mauCau(n, state[side].field) ? 'on' : ''}" title="Giữ từ ${FLAG_NEED} cầu: đầu lượt thành đối phương mất ${FLAG_DMG} máu. Có Hachisuka Koroku: mỗi cầu 1 máu">${Array.from({ length: SLOTS }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}<em>${state[side].field.some(x => x && x.chucau) ? `${n} cầu −${mauCau(n, state[side].field)}` : `${n}/${FLAG_NEED} cầu`}</em></span>`;
+  const sd = soDanh(side), dm = state[side].danhMoi; state[side].danhMoi = 0;
+  return `${sd ? `<span class="dnb ${dm ? 'moi' : ''}" title="Đã lưu danh: ${state[side].danh.join(', ')}. Đầu mỗi lượt thành đối phương mất ${sd} máu."><b>名${sd}</b><em>−${sd}/lượt</em></span>` : ''}<span class="cst ${side} ${bad || state[side].burn ? 'chay' : ''}" style="animation-delay:-${(performance.now() / 1000 % 1.1).toFixed(2)}s">${bad || state[side].burn ? '<i></i><i></i><i></i>' : ''}${side === 'p' && skinSan && wallet && wallet.equip && wallet.equip.lv ? `<b class="lv ${fxNow.some(f => f.side === 'e' && f.kind === 'dmg') ? 'mung' : ''}" style="animation-delay:-${(performance.now() / 1000 % 1.6).toFixed(2)}s,0s"></b>` : ''}</span>${state[side].burn ? `<span class="lua" title="Đầu lượt của bên này: thành mất ${state[side].burn} máu, rồi lửa tắt bớt 1">🔥 ${state[side].burn}</span>` : ''}${state[side].hold ? '<span class="giu">Không lui</span>' : bad ? '<span class="giu do" title="Thành còn nửa máu trở xuống: thẻ lối Lật kèo mạnh lên">Cùng đường</span>' : ''}<span class="lhp"><i style="width:${pct(hp, max)}%"></i><b class="num">${Math.max(0, hp)}/${max}</b></span><span class="cc ${mauCau(n, state[side].field) ? 'on' : ''}" title="Giữ từ ${FLAG_NEED} cầu: đầu lượt thành đối phương mất ${FLAG_DMG} máu. Có Hachisuka Koroku: mỗi cầu 1 máu">${Array.from({ length: SLOTS }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}<em>${state[side].field.some(x => x && x.chucau) ? `${n} cầu −${mauCau(n, state[side].field)}` : `${n}/${FLAG_NEED} cầu`}</em></span>`;
 }
 function forecastHtml(f) {
   if (!f) return '';
@@ -6380,6 +6497,12 @@ document.getElementById('starterBtns').addEventListener('click', ev => { const b
 // ===== CÁCH ĐÁNH TỪNG BỘ MẪU: dây xích mồi -> nối -> kết =====
 // xich: mỗi lá [tên, lá này làm gì]. Hai lá liền nhau: lá trước gọi được lá sau thì mũi tên ghi "gọi", còn lại là "hợp sức".
 const HUONG = {
+  'Lưu danh thiên cổ': {
+    y: 'Danh nhân đánh yếu, nhưng ngã xuống là lưu danh: mỗi tên rút thành địch 1 máu ngay lúc đó và đầu mỗi lượt, tới hết trận.',
+    xich: [['Xích lưu danh', [['Matsuo Bashō', 'Mồi. Thành địch −1, ngã là lưu danh'], ['Hiraga Gennai', 'Mỗi người ngã: địch yếu nhất −2'], ['Gác bút', 'Cho lui về đúng lúc, rút 1 thẻ']]],
+      ['Xích dứt điểm', [['Zeami Motokiyo', 'Gọi người đã ngã trở lại tay'], ['Sen no Rikyū', 'Mỗi tên: thành ta +1 mỗi lượt'], ['Truyền đời', 'Mỗi tên: thành địch −1, thành ta +1']]]],
+    giu: 'Matsuo Bashō, Murasaki Shikibu, Hiraga Gennai', dau: 'Ra quân rẻ chặn đường, đừng tiếc khi họ ngã.', giua: 'Gom 3, 4 tên khác nhau. Tên trùng chỉ tính một lần.', ket: 'Abe no Seimei khóa sân, Truyền đời dứt điểm.',
+    sai: 'Giữ quân quá kĩ. Không ai ngã thì không có tên nào được lưu.' },
   'Cướp cầu Yahagi': {
     y: 'Cắm cờ thật sớm. Có Koroku thì mỗi cây cầu đang giữ bào 1 máu thành địch mỗi lượt.',
     xich: [['Xích gọi', [['Kỵ binh vượt sông', 'Mồi. Mỗi cầu chiếm thêm: +1 công, +1 máu'], ['Đội giữ cầu', 'Đứng ở cầu của mình: +2 công'], ['Hachisuka Koroku', 'Kết. Mỗi cầu: thành địch −1 mỗi lượt']]],
@@ -6488,7 +6611,7 @@ function giaXich(ten) {
     const c = theTen(n);
     if (!i || !goiDuoc(ten[i - 1], n)) { noi = 0; return i && ten[i - 1] === 'Sakamoto Ryōma' ? Math.max(0, c.cost - 2) : c.cost; }
     noi++;
-    return c.cost - Math.min(noi >= 2 ? 2 : 1, c.cost - 1);
+    return c.cost - Math.min(noi >= 2 ? 2 : 1, Math.max(0, c.cost - 1));
   });
 }
 function xichHtml([ten, ds]) {
@@ -6539,6 +6662,8 @@ document.getElementById('huong').addEventListener('click', ev => {
 // Mở cách đánh của bộ đang dùng (từ bảng Cách chơi trong trận và từ màn Bộ bài)
 const huongCuaToi = () => { const n = currentDeckName(); return HUONG[n] ? n : null; };
 document.getElementById('helpTip').addEventListener('click', () => { const b = document.getElementById('luatHuong'), n = huongCuaToi(); b.hidden = !n; b.textContent = n ? `🔗 Cách đánh bộ ${n}` : ''; });
+{ const a = n => `url('${CARD_POOL.find(c => c.name === n).img}')`; document.querySelectorAll('.hthe').forEach(e => { e.style.backgroundImage = a('Oda Nobunaga'); }); document.querySelectorAll('.hta').forEach(e => { e.style.backgroundImage = a('Sanada Yukimura'); }); document.querySelectorAll('.hdich').forEach(e => { e.style.backgroundImage = a('Takeda Shingen'); }); }
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-hc]'); if (!b) return; document.getElementById('luat').style.display = 'none'; hideAll(); if (b.dataset.hc === 'wiki') openWiki(); else vdMo(); });
 document.getElementById('luatHuong').addEventListener('click', () => { document.getElementById('luat').style.display = 'none'; moHuong(huongCuaToi(), true); });
 document.getElementById('deckSave').addEventListener('click', saveDeck);
 document.getElementById('deckClear').addEventListener('click', () => { deckDraft = {}; deckMsg(''); renderDeck(); });
@@ -6708,7 +6833,7 @@ function currentDeckName() {
   return best;
 }
 // Máy tự đánh thử 2010 trận mỗi bộ (30 ải, mỗi ải 67 trận)
-const BOT_WIN = {"Thành Tokugawa": 60, "Xung phong": 67, "Hiệu lệnh Takeda": 64, "Hợp quân vùng": 69, "Tế thần": 55, "Kiểm soát": 54, "Tích lũy": 63, "Du kích Iga": 57, "Công trận": 56, "Thiên la địa võng": 56, "Xạ thủ Saika": 63, "Cùng đường tử chiến": 55, "Sổ lương Ishida": 64, "Gánh hát Okuni": 61, "Lửa âm ỉ": 61, "Cướp cầu Yahagi": 60};
+const BOT_WIN = {"Thành Tokugawa": 60, "Xung phong": 67, "Hiệu lệnh Takeda": 64, "Hợp quân vùng": 69, "Tế thần": 55, "Kiểm soát": 54, "Tích lũy": 63, "Du kích Iga": 57, "Công trận": 56, "Thiên la địa võng": 56, "Xạ thủ Saika": 63, "Cùng đường tử chiến": 55, "Sổ lương Ishida": 64, "Gánh hát Okuni": 61, "Lửa âm ỉ": 61, "Cướp cầu Yahagi": 60, "Lưu danh thiên cổ": 60};
 const DECK_COLOR = ['#a3341f', '#2f6b8f', '#6b7d2c', '#6d3f86', '#b07a1f', '#2c7a5c', '#5a5266'];
 let tkTab = 'me';
 function deckArt(name) {
@@ -6914,7 +7039,7 @@ const DAY = [
       bDoc('Bạn giữ 3 cầu, nên đầu lượt thành địch <b>tự mất 2 máu</b>. Muốn lấy lại, địch phải đánh qua hàng trống của bạn.', () => $thanh('e')),
       bHet('Một lượt nữa là sập. Kết thúc lượt!')] }
 ];
-const DO_KHO = { 'Xung phong': 1, 'Thành Tokugawa': 1, 'Lửa âm ỉ': 1, 'Hiệu lệnh Takeda': 1, 'Xạ thủ Saika': 1, 'Cướp cầu Yahagi': 2, 'Hợp quân vùng': 2, 'Tích lũy': 2, 'Tế thần': 2, 'Công trận': 2, 'Sổ lương Ishida': 2, 'Du kích Iga': 3, 'Thiên la địa võng': 3, 'Kiểm soát': 3, 'Cùng đường tử chiến': 3, 'Gánh hát Okuni': 3 };
+const DO_KHO = { 'Lưu danh thiên cổ': 2, 'Xung phong': 1, 'Thành Tokugawa': 1, 'Lửa âm ỉ': 1, 'Hiệu lệnh Takeda': 1, 'Xạ thủ Saika': 1, 'Cướp cầu Yahagi': 2, 'Hợp quân vùng': 2, 'Tích lũy': 2, 'Tế thần': 2, 'Công trận': 2, 'Sổ lương Ishida': 2, 'Du kích Iga': 3, 'Thiên la địa võng': 3, 'Kiểm soát': 3, 'Cùng đường tử chiến': 3, 'Gánh hát Okuni': 3 };
 const tapDoc = () => { try { return JSON.parse(localStorage.getItem('cq_day') || '{}') || {}; } catch (e) { return {}; } };
 const tapGhi = f => { const d = tapDoc(); f(d); try { localStorage.setItem('cq_day', JSON.stringify(d)); } catch (e) {} };
 const dayXongMay = () => { const d = tapDoc(); return DAY.filter((_, i) => d['d' + i]).length; };
@@ -7332,7 +7457,7 @@ function cpLa(r, o) {
 function cpMoi(r) {
   const cap = CP_GIA[Math.min(8, r.k)], n = r.bao.includes('guong') ? 4 : 3, dem = {};
   r.bo.forEach(o => { dem[o.n] = (dem[o.n] || 0) + 1; });
-  const kho = CARD_POOL.filter(c => c.cost <= Math.max(3, cap) && !c.requires && (dem[c.name] || 0) < COPY_MAX && c.name !== 'Đốt thuyền'), out = [];
+  const kho = CARD_POOL.filter(c => c.line !== 'Danh nhân' && c.cost <= Math.max(3, cap) && !c.requires && (dem[c.name] || 0) < COPY_MAX && c.name !== 'Đốt thuyền'), out = [];
   const lay = ds => { const c = cpRut(ds.filter(x => !out.includes(x.name)), 1)[0]; if (c) out.push(c.name); };
   const may = Object.keys(dem).filter(x => ENGINES[x]);
   if (may.length) { const m = cpRut(may, 1)[0]; lay(kho.filter(ENGINES[m][1])); }
@@ -7342,7 +7467,7 @@ function cpMoi(r) {
 }
 const cpHop = (r, n) => { const c = cpThe(n), m = [...new Set(r.bo.map(o => o.n))].find(x => x !== n && ENGINES[x] && ENGINES[x][1](c)); return m || ''; };
 function cpDich(r) {
-  const bo = STARTER_DECKS.map((d, i) => i).filter(i => (!STARTER_DECKS[i].noEnemy || CP_AI[r.k] >= 6) && i !== r.cu);
+  const bo = STARTER_DECKS.map((d, i) => i).filter(i => !STARTER_DECKS[i].docQuyen && (!STARTER_DECKS[i].noEnemy || CP_AI[r.k] >= 6) && i !== r.cu);
   const [a, b] = cpRut(bo, 2);
   if (r.k % 3 === 2) return [{ d: a, boss: cpRut(CP_TRUM[(r.k - 2) / 3], 1)[0] }];
   return [{ d: a }, { d: b, tinh: 1 }];
@@ -7536,7 +7661,11 @@ const SKIN = [
   { id: 'ginc-loi', unit: 'Tachibana Ginchiyo', name: 'Tử Điện Lôi Cơ', desc: 'Áo lụa tím thêu sấm vàng, trâm trăng khuyết, đao tia chớp', cost: 120, img: 'img/sk-ginc-loi.png', atk: 'img/sk-ginc-loi-atk.png' },
   { id: 'hanz-hong', unit: 'Hattori Hanzo', name: 'Dạ Xoa Bỉ Ngạn', desc: 'Nửa mặt nạ vàng đen, áo thêu bỉ ngạn đỏ, kiếm huyết quang', cost: 120, img: 'img/sk-hanz-hong.png', atk: 'img/sk-hanz-hong-atk.png' },
   { id: 'yosh-hai', unit: 'Shimazu Yoshihiro', name: 'Hải Long Lão Tướng', desc: 'Áo lụa thêu rồng biển, cổ lông trắng, đại kiếm sóng xanh', cost: 120, img: 'img/sk-yosh-hai.png', atk: 'img/sk-yosh-hai-atk.png' },
-  { id: 'chiy-diep', unit: 'Mochizuki Chiyome', name: 'Hồng Điệp Vu Nữ', desc: 'Áo lụa trắng đỏ thêu bướm vàng, song đoản đao hồng quang', cost: 120, img: 'img/sk-chiy-diep.png', atk: 'img/sk-chiy-diep-atk.png' }
+  { id: 'chiy-diep', unit: 'Mochizuki Chiyome', name: 'Hồng Điệp Vu Nữ', desc: 'Áo lụa trắng đỏ thêu bướm vàng, song đoản đao hồng quang', cost: 120, img: 'img/sk-chiy-diep.png', atk: 'img/sk-chiy-diep-atk.png' },
+  { id: 'seim-ho', unit: 'Abe no Seimei', name: 'Bạch Hồ Tinh Sư', desc: 'Tóc bạc, áo lụa đen thêu sao vàng, gọi hồn cáo trắng', cost: 120, img: 'img/sk-seim-ho.png', atk: 'img/sk-seim-ho-atk.png' },
+  { id: 'mura-nguyet', unit: 'Murasaki Shikibu', name: 'Nguyệt Dạ Genji', desc: 'Áo lụa xanh đêm thêu trăng rằm, bút mực ánh trăng', cost: 120, img: 'img/sk-mura-nguyet.png', atk: 'img/sk-mura-nguyet-atk.png' },
+  { id: 'hoku-long', unit: 'Katsushika Hokusai', name: 'Long Hải Họa Thánh', desc: 'Áo thêu rồng biển, vung cọ vẽ ra rồng nước', cost: 120, img: 'img/sk-hoku-long.png', atk: 'img/sk-hoku-long-atk.png' },
+  { id: 'riky-kim', unit: 'Sen no Rikyū', name: 'Kim Thiện Trà Tông', desc: 'Áo lụa đen nứt hàn vàng, chén trà than hồng', cost: 120, img: 'img/sk-riky-kim.png', atk: 'img/sk-riky-kim-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
