@@ -1212,26 +1212,26 @@ body.fr-jade .card::after{display:none}
 body.discarding #hand .card{box-shadow:0 0 0 6px rgba(255,90,74,.75),0 0 18px 4px #ff5a4a!important}
 #hand .card.noi{box-shadow:0 0 0 7px rgba(125,255,154,.55),0 0 22px 5px rgba(90,255,140,.7)!important}
 /* 4 khung độc nhất */
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .mt .ten{padding:2px 12px}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .mt .ten{padding:2px 12px}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
 @keyframes huyChay{from{background-position:0 0}to{background-position:100% 0}}
 .fr-rong{--ct:-21px;--cw2:60px;--ch2:43px;--sa:rgba(217,60,40,.38)}.fr-kin{--ct:-20px;--cw2:65px;--ch2:40px;--sa:rgba(240,190,70,.45)}.fr-lua{--ct:-22px;--cw2:65px;--ch2:44px;--sa:rgba(255,110,30,.55)}.fr-trang{--ct:-23px;--cw2:65px;--ch2:45px;--sa:rgba(150,190,255,.5)}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
-@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after,.sw i::before,.sw i::after{animation:none!important}}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) #tacBar{translate:0 -7px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i{overflow:visible!important}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i::after{top:-12px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen){margin-bottom:7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
+@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .card::after,.sw i::before,.sw i::after{animation:none!important}}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) #tacBar{translate:0 -7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) i{overflow:visible!important}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) i::after{top:-12px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom){margin-bottom:7px}
 #tacBar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;justify-content:safe center}#tacBar>*{flex:none}
 /* phụ kiện */
 .cst.p{animation-timing-function:step-end}
-body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
-body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-hom) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-hom) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
 @keyframes pk4{0%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0}}
 @keyframes pk12{to{background-position:-1200% 0}}
 .lv{position:absolute;right:-13%;bottom:-7%;width:44%;aspect-ratio:1;z-index:3;background:var(--lvp) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:pk4 1.6s step-end infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
@@ -1256,7 +1256,7 @@ body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen) .cs
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art img{transform:scale(.82);transform-origin:50% 94%}
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translate:0 7px}
 /* lớp phủ thẻ */
-:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen,.ph-hom) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
 .ph-vang{--phm:linear-gradient(115deg,transparent 42%,rgba(255,226,120,.5) 48%,rgba(255,250,214,.75) 50%,rgba(255,226,120,.5) 52%,transparent 58%);--ph1:128px 0;--pht:4.5s}
 .ph-cau{--phm:linear-gradient(115deg,rgba(255,70,120,.34),rgba(255,190,60,.34) 14%,rgba(90,255,140,.32) 28%,rgba(70,200,255,.36) 42%,rgba(180,90,255,.36) 56%,rgba(255,70,120,.34) 70%,rgba(255,190,60,.34) 84%,rgba(90,255,140,.32));--ph1:0 0;--pht:6s}
 .ph-sao{--phm:radial-gradient(circle at 30% 30%,rgba(120,70,255,.5),transparent 40%),radial-gradient(circle at 70% 75%,rgba(40,130,255,.45),transparent 42%);--ph1:128px 128px;--pht:14s}
@@ -1280,7 +1280,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translat
 @media(prefers-reduced-motion:reduce){.art::after,.sw.rv{animation:none!important}}
 
 .ph-thien{--phm:linear-gradient(115deg,transparent 30%,rgba(120,200,255,.3) 40%,rgba(255,226,120,.6) 48%,rgba(255,255,230,.9) 50%,rgba(255,226,120,.6) 52%,rgba(120,200,255,.3) 60%,transparent 70%);--ph1:0 0;--pht:3.4s;--pho:1}
-.cho:has(>.sw:is(.th-thien,.hx-thien,.lv-thien,.rv-thien,.ph-thien,.cb-thien,.fr-thien,.bf-thien,.bf-yen)){border-color:#ffd65e;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508);box-shadow:0 0 14px rgba(255,205,80,.35)}
+.cho:has(>.sw:is(.th-thien,.hx-thien,.lv-thien,.rv-thien,.ph-thien,.cb-thien,.fr-thien,.bf-thien,.bf-yen,.bf-hom)){border-color:#ffd65e;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508);box-shadow:0 0 14px rgba(255,205,80,.35)}
 body.cb-thien #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(255,205,80,.55)}
 @keyframes hxXem{0.00%{background-position:0.000% 0,0 0}9.09%{background-position:9.091% 0,0 0}18.18%{background-position:18.182% 0,0 0}27.27%{background-position:27.273% 0,0 0}36.36%{background-position:36.364% 0,0 0}45.45%{background-position:45.455% 0,0 0}54.55%{background-position:54.545% 0,0 0}63.64%{background-position:63.636% 0,0 0}72.73%{background-position:72.727% 0,0 0}81.82%{background-position:81.818% 0,0 0}90.91%{background-position:90.909% 0,0 0}100%{background-position:90.909% 0,0 0}}@keyframes rvXem{0.00%{background-position:15.385% 0,0 0}10.00%{background-position:23.077% 0,0 0}20.00%{background-position:30.769% 0,0 0}30.00%{background-position:38.462% 0,0 0}40.00%{background-position:46.154% 0,0 0}50.00%{background-position:53.846% 0,0 0}60.00%{background-position:61.538% 0,0 0}70.00%{background-position:69.231% 0,0 0}80.00%{background-position:76.923% 0,0 0}90.00%{background-position:84.615% 0,0 0}100%{background-position:84.615% 0,0 0}}
 .th-kim{--thp:url('img/pk-th-kim.png')}
@@ -1446,16 +1446,16 @@ body.bf-yen{--thong:url('img/san-cay-yen.png')}body.bf-yen #app{background:#1511
 .unit.sao10 .uname{background:linear-gradient(90deg,#4fc8ff,#e6fbff,#4fc8ff)!important;color:#04202c!important}
 .unit.sao10:not(.ascended) .uart{filter:drop-shadow(0 0 6px rgba(110,220,255,.85))}
 /* sàn mới */
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
 body.bf-lua .lanes::after{animation:hatNgang 24s linear infinite}body.bf-bien .lanes::after{animation:hatNgang 44s linear infinite}
 body.bf-ma .lanes::after{animation:hatLen 34s linear infinite,domDom 2.6s ease-in-out infinite alternate}body.bf-thien .lanes::after{animation:hatLen 40s linear infinite,domDom 1.8s ease-in-out infinite alternate}
 @keyframes hatNgang{to{transform:translate3d(576px,0,0)}}@keyframes hatLen{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-576px,0)}}
 body:is(.bf-ma,.bf-thien) .lanes::after{inset:-200px -320px -760px -920px}
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) .arena #laneBg{filter:none!important}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom) .arena #laneBg{filter:none!important}
 #thienFx{position:absolute;z-index:1;pointer-events:none;image-rendering:pixelated}
 #thienTruoc{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;image-rendering:pixelated}
-@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) .lanes::after{animation:none}}
+@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom) .lanes::after{animation:none}}
 /* khung mới */
 .fr-muc{--ct:-19px;--cw2:60px;--ch2:39px;--sa:rgba(240,230,210,.3)}.fr-dao{--ct:-21px;--cw2:68px;--ch2:43px;--sa:rgba(255,150,190,.5)}.fr-bang{--ct:-22px;--cw2:64px;--ch2:44px;--sa:rgba(120,210,255,.55)}.fr-loi{--ct:-22px;--cw2:70px;--ch2:44px;--sa:rgba(90,140,255,.55)}
 .fr-thien{--ct:-33px;--cw2:88px;--ch2:58px;--sa:rgba(255,205,80,.65)}
@@ -1478,7 +1478,7 @@ body.fr-thien #tacBar{translate:0 -22px!important}body:is(.fr-muc,.fr-dao,.fr-ba
 .fr-yen{--ct:-31px;--cw2:84px;--ch2:57px;--sa:rgba(170,90,255,.6)}body.fr-yen #tacBar{translate:0 -19px!important}
 body.bf-yen .lanes::after{animation:hatLen 36s linear infinite,domDom 2.2s ease-in-out infinite alternate}body.bf-yen #troi{opacity:0}
 .ph-yen{--ph1:0 -128px;--pht:6s;--pho:.9}
-.cho.yen,.cho:has(>.sw:is(.th-yen,.hx-yen,.lv-yen,.rv-yen,.ph-yen,.cb-yen,.fr-yen,.bf-yen)){border-color:#a866f0!important;background:linear-gradient(160deg,#2c1150,#140820 62%,#4a0f1e)!important;box-shadow:0 0 15px rgba(160,80,255,.4)}.cho.yen b{color:#e0baff}
+.cho.yen,.cho:has(>.sw:is(.th-yen,.hx-yen,.lv-yen,.rv-yen,.ph-yen,.cb-yen,.fr-yen,.bf-yen,.bf-hom)){border-color:#a866f0!important;background:linear-gradient(160deg,#2c1150,#140820 62%,#4a0f1e)!important;box-shadow:0 0 15px rgba(160,80,255,.4)}.cho.yen b{color:#e0baff}
 body.cb-yen #zDeck .fd:first-child{box-shadow:0 0 16px 3px rgba(170,90,255,.5)}
 /* ===== MÀN KẾT TRẬN ===== */
 #overlay.kt{z-index:24;padding:0;gap:0;display:none;overflow:hidden;background:none;animation:ktNen .6s 1.15s both}
@@ -1568,8 +1568,8 @@ body.dangphim #introOverlay,body.dangphim #app{visibility:hidden}body.dangphim #
 .md-dai,.md-bai{filter:none!important}
 .uart img{animation-timing-function:steps(7)}
 /* thẻ bài: nhịp 10 hình một giây cho lớp phủ, tách lớp để không vẽ lại cả lá */
-:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after{will-change:transform}
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen,.ph-hom) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom) .card::after{will-change:transform}
 .dnb{position:absolute;left:0;bottom:46px;width:52px;padding:5px 3px 4px;text-align:center;background:linear-gradient(#5b5560,#37323e);border:2px solid #1a1620;box-shadow:inset 0 0 0 2px #7d7686,0 4px 8px rgba(0,0,0,.5);color:#ffe6ae;line-height:1.05;z-index:3}
 .dnb b{display:block;font:900 23px/1 'Noto Serif JP','Yu Mincho',serif;color:#ffd76a}.dnb em{display:block;font-style:normal;font-size:12px;font-weight:800}.dnb.moi{animation:dnSang 1.1s both}@keyframes dnSang{0%{filter:brightness(3);transform:scale(1.35)}to{filter:none;transform:none}}
 #dnFx{position:fixed;z-index:42;pointer-events:none;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;animation:dnBay 1.7s both}#dnFx i{width:118px;height:150px;image-rendering:pixelated;background:center bottom/contain no-repeat;filter:sepia(1) hue-rotate(5deg) saturate(2.6) brightness(1.25) drop-shadow(0 0 10px #ffd76a)}#dnFx b{padding:4px 14px;font-size:19px;font-weight:900;color:#2a1408;background:#ffe3a0;border:2px solid #8a5a1e;white-space:nowrap}#dnFx b::before{content:'名';margin-right:8px;color:#b3261e}
@@ -1633,6 +1633,25 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 #gtSkin:has(.hm-chieu) .gt-o{display:none}
 .gt-hang{justify-content:safe center!important}#shopOverlay .gt-moi{display:none}.cho.sk.bqb{padding-top:46px!important;gap:10px}.cho.sk.bqb button.small{width:230px;flex:none;align-self:flex-start}
 .hm-chieu .hm.a{height:24vh!important}.hm-chieu .hm.b{height:33vh!important}
+/* cảnh hổ ngoạm */
+#ascendFx.hmt{animation:ascIn .25s ease-out,ascOut .45s 5.9s forwards}.hmt-nen{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#4a1210,#16060c 55%,#050205)}.hmt.no .hmt-nen{background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,170,60,.16) 0 6deg,transparent 6deg 18deg),radial-gradient(circle at 50% 46%,#c4521a,#4a100c 45%,#0c0406)}
+.hmt-rung{position:absolute;inset:0}.hmt-rung.r{animation:hmtRung .45s linear}@keyframes hmtRung{0%,100%{transform:none}15%{transform:translate(-14px,10px)}30%{transform:translate(13px,-9px)}45%{transform:translate(-9px,-7px)}60%{transform:translate(8px,6px)}80%{transform:translate(-4px,3px)}}
+.hmt img{position:absolute;image-rendering:auto;will-change:transform,opacity;opacity:0}.hmt-ng{left:50%;top:48%;height:66vh;z-index:2}.hmt-ho{left:50%;top:48%;height:76vh;transform-origin:82.6% 39.5%;z-index:1}.hmt-ng.than{filter:brightness(1.16) saturate(1.3) drop-shadow(0 0 3px #fff0b0) drop-shadow(0 0 22px #ff8a2a) drop-shadow(0 0 60px rgba(255,80,20,.8))}
+.hmt-ng.mac{image-rendering:pixelated;height:60vh}.hmt-ng.moi{filter:brightness(1.08) drop-shadow(0 0 2px #ffcf7a) drop-shadow(0 0 16px rgba(255,120,40,.75))}.hmt-ng.than{height:74vh}
+.hmt-toi{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,transparent 20%,#000 90%)}.hmt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:5;background:linear-gradient(transparent,rgba(8,2,4,.82) 62%);opacity:0;animation:ascText .5s 3.6s both;pointer-events:none}.hmt .asc-text em{color:#fff0b8!important;text-shadow:0 0 2px #2a0604,0 3px 0 #a82418,0 0 24px #ff7a2a!important}.hmt .asc-text b,.hmt .asc-text small,.hmt .asc-text span{text-shadow:0 2px 4px #000!important}
+.hmt .asc-text{bottom:3vh!important;top:auto!important;animation:ascText .5s 3.75s both!important;z-index:6!important}
+.hm.b{background-size:1400% 400%!important}.hm.khe{background-position:0 33.333%}.hm.ra{background-position:0 66.667%}.hm.ngoam{background-position:0 100%;animation:hm100 1.6s steps(14,jump-none) both}.hm.ngoam.than{filter:none}
+.th-hom{--thp:url('img/pk-th-hom.png')}
+.lv-hom{--lvp:url('img/pk-lv-hom.png')}
+.ph-hom{--php:url('img/pk-ph-hom.png')}
+.hx-hom{--hxp:url('img/pk-hx-hom.png')}.rv-hom{--rvp:url('img/pk-rv-hom.png')}
+:root{--kdh0:url('img/kd-hom0.png');--kdh1:url('img/kd-hom1.png');--kdh2:url('img/kd-hom2.png');--kdh3:url('img/kd-hom3.png');}
+.fr-hom{--kd0:var(--kdh0);--hu2:url('img/kd-hom-huy.png');--an:kdhom;--ct:-33px;--cw2:84px;--ch2:57px;--sa:rgba(255,120,40,.6)}body.fr-hom #tacBar{translate:0 -19px!important}
+@keyframes kdhom{0%{border-image-source:var(--kdh0)}25%{border-image-source:var(--kdh1)}50%{border-image-source:var(--kdh2)}75%{border-image-source:var(--kdh3)}}
+body.bf-hom,.sw.bf-hom{--dat:url('img/san-dat-hom.png');--hang:url('img/san-hang-hom.png');--suoi:url('img/san-suoi-hom.png')}body.bf-hom{--thong:url('img/san-cay-hom.png')}body.bf-hom #app{background:#15110e}body.bf-hom .lanes::after{background-image:url('img/san-roi-hom.png');animation:hatLen 32s linear infinite,domDom 2s ease-in-out infinite alternate}body.bf-hom #troi{opacity:0}body.bf-hom .arena :is(#laneBg,#lineBar){filter:none!important}
+:is(body.cb-hom .fd:not(.sw .fd),.sw.cb-hom .fd){background:url('img/lung-hom.png') center/100% 100% no-repeat!important;border-color:#ffb04a;image-rendering:auto}:is(body.cb-hom .fd:not(.sw .fd),.sw.cb-hom .fd)::after{display:none}body.cb-hom #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(255,120,40,.6)}
+.ph-hom{--ph1:0 -128px;--pht:5.5s;--pho:.85}
+.cho.hom{border-color:#ffb04a!important;background:linear-gradient(160deg,#5a1410,#1c080a 60%,#4a2408)!important;box-shadow:0 0 18px rgba(255,120,40,.5)!important}.cho.hom b{color:#ffe0a0}@media(prefers-reduced-motion:reduce){body.bf-hom .lanes::after{animation:none}}
 </style>
 </head>
 <body>
@@ -2435,6 +2454,7 @@ function ascend(u, q) {
   if (window.matchMedia) { const d = document.getElementById('ascendFx'), cho = setInterval(() => { if (d && d.isConnected) return; clearInterval(cho); nenSan(u); }, 60); }
 }
 function showAscend(q) {
+  if (q.bien === 1) { hmCanh(q); return; }
   closeAscend();
   const d = document.createElement('div');
   d.id = 'ascendFx';
@@ -2616,7 +2636,7 @@ function thangQuanFx(side, i, ten, duoc) {
   if (TQ_HINH[ten]) b.classList.add('lon');
   b.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + 'px'; b.style.top = Math.max(TQ_HINH[ten] ? 290 : 64, r.top + r.height * .2) + 'px';
   document.body.appendChild(b); setTimeout(() => b.remove(), TQ_HINH[ten] ? 2300 : 1700);
-  if (itChuyenDong() || document.querySelectorAll('.tt-san').length > 2) return; // nhiều tướng lên cùng lúc thì chỉ vẽ 3 cột cho nhẹ máy
+  if (itChuyenDong() || hmCo(state[side].field[i], side) || document.querySelectorAll('.tt-san').length > 2) return; // nhiều tướng lên cùng lúc thì chỉ vẽ 3 cột cho nhẹ máy
   vetSang(r.left + r.width / 2, r.top + r.height * .88, side === 'p' ? CANH_TT['Tokugawa Ieyasu'].mau : CANH_TT['Oda Nobunaga'].mau, 1, 120);
   sfxSweep(520, 1560, .28, 'triangle', .06, 0); sfxSweep(780, 2340, .3, 'triangle', .045, .12); sfxNoise(.2, .05, 5200, .1);
 }
@@ -2895,7 +2915,9 @@ const SPRITES = {
   'rv-khoi': { url: 'img/pk-rv-khoi.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-an': { url: 'img/pk-rv-an.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-thien': { url: 'img/pk-rv-thien.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
-  'rv-yen': { url: 'img/pk-rv-yen.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 }
+  'rv-yen': { url: 'img/pk-rv-yen.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'hx-hom': { url: 'img/pk-hx-hom.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 20 },
+  'rv-hom': { url: 'img/pk-rv-hom.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 18 }
 };
 let quanCu = new WeakSet(); // tướng ta đã có mặt trên sân, để biết ai vừa ra
 const hxCua = () => skinSan && wallet && wallet.equip && SPRITES[wallet.equip.hx] ? wallet.equip.hx : null; // hiệu ứng chém đang trang bị, chỉ đổi hình
@@ -4423,7 +4445,8 @@ function promote(u) {
   const i = state[side].field.indexOf(u);
   state.fx.push({ side, i, kind: 'pow' });
   if (side === 'p') trackEvent('promos', 1);
-  if (window.matchMedia) setTimeout(() => thangQuanFx(side, i, u.name, up.text), 80);
+  const canhLon = hmCo(u, side) && window.matchMedia && hmLen(u, up.text);
+  if (window.matchMedia && !canhLon) setTimeout(() => thangQuanFx(side, i, u.name, up.text), 80);
   log(`${u.name} thăng quan: ${up.text}.`);
 }
 function dmgUnit(u, amt, destroy) {
@@ -5139,7 +5162,7 @@ async function playAttacks(side) {
   document.body.classList.add('attacking');
   for (const _ of attackSteps(side)) {
     render();
-    await sleep(document.getElementById('ascendFx') ? 4100 : 650);
+    if (document.querySelector('#ascendFx.hmt')) await hmCho(); else await sleep(document.getElementById('ascendFx') ? 4100 : 650);
     if (state.gen !== g) break;
   }
   if (state.gen === g) state.attacking = false;
@@ -6021,11 +6044,11 @@ function duaDai(im, arm, len, dich) {
   return c.toDataURL('image/png');
 }
 // hình đang hiện của quân này và dải tự dựng của nó
-const daiCua = (u, side) => !u || !u.img ? null : daiTuDong(side === 'p' ? anhMac(u) : u.img, armOf(u), !!u.upDone, side === 'e');
+const daiCua = (u, side) => !u || !u.img ? null : daiTuDong(side === 'p' ? anhSan(u) : u.img, armOf(u), !!u.upDone, side === 'e');
 function atkArtHtml(u, side, i) {
   const a = liveAtk.find(x => x.side === side && x.i === i && x.name === u.name), tq = a && tqCua(u, side);
   if (tq) return `<div class="atkart ve" style="background-image:url(${tq[1]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>`;
-  const asc = u.ascended && QUESTS.find(q => q.unit === u.name), sk = !asc && side === 'p' && skinCua(u.name);
+  const asc = u.ascended && QUESTS.find(q => q.unit === u.name), sk = !asc && side === 'p' && skinSanDau(u);
   const tu = !asc && !(sk ? sk.atk : ATK_ART[u.name]) ? daiCua(u, side) : null; // gọi sẵn từ lúc quân ra sân để kịp dựng
   if (a && tu) return `<div class="atkart ve" style="background-image:url(${tu});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>`;
   return a && !(sk && !sk.atk) && (asc || sk || ATK_ART[u.name]) ? `<div class="atkart ${sk || (asc ? TT_VE : ATK_VE).includes(u.name) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : sk ? sk.atk : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
@@ -6056,7 +6079,7 @@ function slotHtml(u, side, i, target) {
     if (k && k.near) slotCls += ' linked';
     inner = `<div class="unit ${effAtk(u, side) >= 8 ? 'khi' : ''} ${u.lvl >= 3 ? 'star3' : ''} ${bacSao(u.lvl)} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''} ${u.upDone ? 'len' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
       <div class="uname">${armHtml(u)}<span>${u.ascended ? '✦ ' + QUESTS.find(q => q.unit === u.name).title : u.name}${u.barrier ? ' 🛡' : ''}</span></div>${tag}
-      <div class="uart ${u.upDone && TQ_HINH[u.name] ? 'tq-hq' : ''}" ${u.upDone && TQ_HINH[u.name] ? `style="--tq:${TQ_HINH[u.name][2]}"` : ''}>${hmCo(u, side) ? hmHtml(u) : atkArtHtml(u, side, i) || (u.img ? `<img src="${tqCua(u, side) ? tqCua(u, side)[0] : side === 'p' ? anhMac(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
+      <div class="uart ${u.upDone && TQ_HINH[u.name] ? 'tq-hq' : ''}" ${u.upDone && TQ_HINH[u.name] ? `style="--tq:${TQ_HINH[u.name][2]}"` : ''}>${hmCo(u, side) ? hmHtml(u) : atkArtHtml(u, side, i) || (u.img ? `<img src="${tqCua(u, side) ? tqCua(u, side)[0] : side === 'p' ? anhSan(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       ${stanceHtml(u, side, i)}
@@ -6134,7 +6157,7 @@ function cardHtml(c, i) {
   const can = c.cost <= state.p.energy && !(c.spell === 'trap' && state.p.traps.filter(Boolean).length >= MAX_TRAPS) && (!c.requires || state.p.field.some(x => x && x.name === c.requires)) && !(c.spell === 'recall' && !recallable('p').length) && !(c.spell === 'rutvan' && !flagsOf('p')) && !(c.spell === 'gacbut' && !state.p.field.some(x => x && x.danhNhan)) && !(c.spell === 'truyendoi' && !soDanh('p'));
   const initials = c.name.split(' ').map(w => w[0]).join('');
   const art = `<div class="art" style="background:linear-gradient(160deg,${isEquip ? '#2a5a3a' : COST_BG[c.cost]},${isEquip ? '#0c1e12' : '#100c08'})">${
-    c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${anhMac(c)}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
+    c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${anhSan(c)}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }${c.type !== 'spell' && (c.up || QUESTS.some(q => q.unit === c.name)) ? '<span class="qbadge" title="Có nhiệm vụ thăng quan">★</span>' : ''}</div>`;
   if (c.type === 'spell') {
     return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">${khx}
@@ -6306,7 +6329,7 @@ function render() {
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
-  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (f.side === 'p' && skinCua(u.name) && skinCua(u.name).atk) || daiCua(u, f.side) || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
+  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (f.side === 'p' && skinSanDau(u) && skinSanDau(u).atk) || daiCua(u, f.side) || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
   liveAtk = liveAtk.filter(a => nowT - a.start < ATK_MS);
 
   fitBoard();
@@ -7561,24 +7584,25 @@ function skKhung(now) {
   if (SkF.ds.length || SkF.hat.length) requestAnimationFrame(skKhung); else { SkF.chay = false; SkF.el.hidden = true; }
 }
 // ===== QUỐC BẢO: Hổ Môn Quỷ Tướng. Sáu hành động nung sẵn trong hai tấm hình, hổ cao gấp 1,25 người =====
-const HM = { a: 'img/hm-a.webp', b: 'img/hm-b.webp', bien: 'img/atk-hm-bien.png', dai: { dung: 1150, gam: 1150, do: 620, vo: 1100, khe: 1200, ra: 1400 }, lan: 0 }, hmLuc = new WeakMap(), hmThay = new WeakSet();
+const HM = { a: 'img/hm-a.webp', b: 'img/hm-b.webp', bien: 'img/atk-hm-bien.png', toNguoi: 'img/hm-to-nguoi.webp', toHo: 'img/hm-to-ho.webp', toThan: 'img/hm-to-than.webp', toMac: 'img/hm-to-mac.png', dai: { dung: 1150, gam: 1150, do: 620, vo: 1100, khe: 1200, ra: 1400, ngoam: 1600 }, lan: 0 }, hmLuc = new WeakMap(), hmThay = new WeakSet();
 const BAC = { qb: ['Quốc Bảo', '国宝'], tp: ['Tuyệt Phẩm', '絶品'], np: ['Nhã Phẩm', '雅品'] };
 const bacSkin = id => id === 'ieya-ho' ? 'qb' : /^(naga-ruou|tada-loc|musa-nguyet|ginc-loi|hanz-hong|yosh-hai|chiy-diep|seim-ho|mura-nguyet|hoku-long|riky-kim)$/.test(id) ? 'tp' : 'np';
 const bacHtml = id => `<span class="bac ${bacSkin(id)}">${BAC[bacSkin(id)][0]}<i>${BAC[bacSkin(id)][1]}</i></span>`;
-const hmCo = (u, side) => { if (!u || side !== 'p' || u.name !== 'Tokugawa Ieyasu' || itChuyenDong()) return false; const s = skinCua(u.name); return !!s && s.id === 'ieya-ho'; };
+const hmCo = (u, side) => { if (!u || side !== 'p' || u.name !== 'Tokugawa Ieyasu' || itChuyenDong() || !(u.upDone || u.ascended)) return false; const s = skinCua(u.name); return !!s && s.id === 'ieya-ho'; };
 function hmHtml(u) {
   const l = hmLuc.get(u), t = performance.now(), con = l && t - l.t0 < HM.dai[l.hd], hd = con ? l.hd : 'dung';
-  return `<div class="hm ${hd === 'vo' || hd === 'khe' || hd === 'ra' ? 'b' : 'a'} ${hd} ${u.ascended ? 'than' : ''}" style="animation-delay:-${Math.round(con ? t - l.t0 : t % HM.dai.dung)}ms"></div>`;
+  return `<div class="hm ${/vo|khe|ra|ngoam/.test(hd) ? 'b' : 'a'} ${hd} ${u.ascended ? 'than' : ''}" style="animation-delay:-${Math.round(con ? t - l.t0 : t % HM.dai.dung)}ms"></div>`;
 }
 function hmDat(u, hd) { // bắt đầu một hành động, xong thì tự về dáng đứng
   const l = hmLuc.get(u), t = performance.now();
-  if (l && t - l.t0 < HM.dai[l.hd] && (hd === 'gam' || (hd === 'do' && l.hd !== 'gam'))) return;
+  if (l && t - l.t0 < HM.dai[l.hd] && (hd === 'gam' || l.hd === 'ngoam' || (hd === 'do' && l.hd !== 'gam'))) return;
   hmLuc.set(u, { hd, t0: t }); const gen = state.gen;
   const ve = () => { if (state.gen !== gen) return; const i = state.p.field.indexOf(u), e = i >= 0 && document.querySelectorAll('#pField .slot')[i], h = e && e.querySelector('.hm'); if (h) h.outerHTML = hmHtml(u); };
   setTimeout(ve, 0); setTimeout(ve, HM.dai[hd] + 20);
   if (hd === 'gam') { sfxNoise(.7, .11, 260, 0); sfxSweep(150, 62, .7, 'sawtooth', .07, 0); sfxSweep(96, 48, .8, 'square', .03, .05); }
   else if (hd === 'vo') { sfxSweep(170, 70, .45, 'sawtooth', .07, 0); sfxNoise(.16, .12, 1500, .26); sfxSweep(1900, 260, .2, 'sawtooth', .05, .28); }
   else if (hd === 'khe') { sfxNoise(.14, .14, 420, .2); sfxNoise(.6, .1, 800, .38); sfxSweep(130, 60, .6, 'sawtooth', .06, .34); }
+  else if (hd === 'ngoam') { sfxSweep(80, 220, .45, 'sawtooth', .07, 0); sfxNoise(.2, .2, 260, .5); sfxSweep(190, 40, .3, 'square', .1, .5); sfxSweep(70, 36, .18, 'sine', .22, .72); sfxNoise(.6, .17, 320, .92); sfxSweep(150, 60, .6, 'sawtooth', .08, 1); }
   else if (hd === 'do') { sfxSweep(880, 420, .22, 'triangle', .08, 0); sfxNoise(.1, .09, 3000, 0); }
   else { sfxNoise(.5, .09, 300, 0); sfxSweep(60, 180, .4, 'sine', .12, 0); sfxNoise(.25, .17, 180, .66); sfxSweep(150, 58, .6, 'sawtooth', .07, .72); }
 }
@@ -7588,7 +7612,7 @@ function hmTheoDoi() { // gọi đầu mỗi lần vẽ sân
   if (!hmTai) { hmTai = true; [HM.a, HM.b].forEach(x => { const m = new Image(); m.src = x; if (m.decode) m.decode().catch(() => {}); }); }
   const moi = state.turn + '/' + state.active, doi = moi !== hmLuot; hmLuot = moi;
   state.p.field.forEach((u, i) => {
-    if (!hmCo(u, 'p')) return;
+    if (!hmCo(u, 'p') || document.querySelector('#ascendFx.hmt')) return;
     if (!hmThay.has(u)) { hmThay.add(u); hmDat(u, 'ra'); return; }
     const f = fxNow.filter(x => x.side === 'p' && x.i === i);
     if (f.some(x => x.kind === 'lunge')) hmDat(u, HM.lan++ % 2 ? 'khe' : 'vo');
@@ -7598,13 +7622,91 @@ function hmTheoDoi() { // gọi đầu mỗi lần vẽ sân
 }
 if (window.matchMedia) setInterval(() => { if (document.hidden || !state || !state.p || state.over) return; const u = state.p.field.find(x => hmCo(x, 'p')); if (u && document.querySelector('#pField .hm.dung')) hmDat(u, 'gam'); }, 9000);
 // đang mặc bộ này thì cảnh thăng thiên dùng đúng người này
-const hmThien = q => q.unit === 'Tokugawa Ieyasu' && !itChuyenDong() && skinCua(q.unit) && skinCua(q.unit).id === 'ieya-ho' ? { ...q, color: '#ff7a2a', art: skinCua(q.unit).img, atkArt: skinCua(q.unit).atk, morph: HM.bien } : q;
+const hmThien = q => q.unit === 'Tokugawa Ieyasu' && !itChuyenDong() && skinCua(q.unit) && skinCua(q.unit).id === 'ieya-ho' ? { ...q, bien: 1, tam: 'THĂNG THIÊN', color: '#ff7a2a', art: skinCua(q.unit).img, atkArt: skinCua(q.unit).atk, morph: HM.bien } : q;
+// ra trận vẫn là Ieyasu thường; thăng quan thì hổ ngoạm và biến thành Hổ Môn Quỷ Tướng
+function skinSanDau(u) { const s = skinCua(u.name); return s && s.id === 'ieya-ho' && !u.upDone && !u.ascended ? null : s; }
+function anhSan(c) { const s = !c.type && !c.ascended && skinSanDau(c); return s ? s.img : c.img; }
+async function hmCho() { const t = performance.now(); while (document.querySelector('#ascendFx.hmt') && performance.now() - t < 7000) await sleep(100); await sleep(500); }
+let hmTran = -1;
+function hmLen(u, text) {
+  hmThay.add(u);
+  if (hmTran === state.gen || document.hidden) { hmDat(u, 'ngoam'); return false; } // cảnh lớn mỗi trận một lần, sau đó ngoạm ngay trên sân
+  hmTran = state.gen; const gen = state.gen;
+  {
+    hmCanh({ unit: u.name, title: 'Hổ Môn Quỷ Tướng', gain: text, tam: 'THĂNG QUAN', mac: true }); const d = document.getElementById('ascendFx');
+    const cho = setInterval(() => { if (d && d.isConnected) return; clearInterval(cho); if (state.gen === gen && state.p.field.includes(u)) hmDat(u, 'ra'); }, 60);
+  }
+  return true;
+}
 // màn giới thiệu: chiếu lần lượt cả sáu hành động
 function hmChieu() {
   clearInterval(HM.hen); const o = document.querySelector('#gtSkin .hm-chieu'); if (!o) return;
-  const L = [['ra', 'Ra sân'], ['dung', 'Đứng thủ'], ['gam', 'Hổ gầm'], ['vo', 'Hổ vồ, người chém'], ['dung', 'Đứng thủ'], ['khe', 'Húc khiên, hổ khè lửa'], ['do', 'Giơ khiên đỡ'], ['dung', 'Đứng thủ']]; let k = 0;
-  const mot = () => { if (!o.isConnected) { clearInterval(HM.hen); return; } const [h, t] = L[k++ % L.length]; o.innerHTML = `<div class="hm ${/vo|khe|ra/.test(h) ? 'b' : 'a'} ${h}"></div><em>${t}</em>`; };
-  mot(); HM.hen = setInterval(mot, 1500);
+  const L = [['ngoam', 'Thăng quan: hổ ngoạm'], ['ra', 'Hổ nhập trận'], ['dung', 'Đứng thủ'], ['gam', 'Hổ gầm'], ['vo', 'Hổ vồ, người chém'], ['dung', 'Đứng thủ'], ['khe', 'Húc khiên, hổ khè lửa'], ['do', 'Giơ khiên đỡ'], ['dung', 'Đứng thủ']]; let k = 0;
+  const mot = () => { if (!o.isConnected) { clearInterval(HM.hen); return; } const [h, t] = L[k++ % L.length]; o.innerHTML = `<div class="hm ${/vo|khe|ra|ngoam/.test(h) ? 'b' : 'a'} ${h}"></div><em>${t}</em>`; };
+  mot(); HM.hen = setInterval(mot, 1650);
+}
+// ===== CẢNH THĂNG THIÊN CỦA HỔ MÔN QUỶ TƯỚNG: hổ rình sau lưng, ngoạm trọn, tối sầm, nổ tung thành dạng mới =====
+function hmCanh(q) {
+  closeAscend();
+  const d = document.createElement('div'); d.id = 'ascendFx'; d.className = 'hmt'; d.style.setProperty('--c', '#ff7a2a');
+  d.innerHTML = `<div class="hmt-nen"></div><div class="hmt-rung"><img class="hmt-ho" src="${HM.toHo}" alt=""><img class="hmt-ng" src="${q.mac ? HM.toMac : HM.toNguoi}" alt=""></div><div class="hmt-toi"></div><div class="asc-text"><small>${q.tam}</small><b>${q.unit}</b><em>${q.title}</em><span>${q.gain}</span></div>`;
+  if (q.mac) d.querySelector('.hmt-ng').classList.add('mac');
+  const sau2 = new Image(); sau2.src = q.mac ? HM.toNguoi : HM.toThan;
+  d.onclick = closeAscend; document.body.appendChild(d);
+  const sau = canvasDoi(d, false), tr = canvasDoi(d, true), { W, H } = tr, cx = W / 2, cy = H * .47, ho = d.querySelector('.hmt-ho'), ng = d.querySelector('.hmt-ng'), rg = d.querySelector('.hmt-rung'), toi = d.querySelector('.hmt-toi'), chu = d.querySelector('.asc-text');
+  const M = ['#fffbe0', '#ffd45a', '#ff8426', '#c02a12'], L = ['#fff6c4', '#ffce54', '#ff8424', '#ce2e14'], R = Math.random, ds = [], kep = x => Math.max(0, Math.min(1, x)), em = x => 1 - Math.pow(1 - kep(x), 3), vao = x => Math.pow(kep(x), 2.6), da = new Set(), mot = k => !da.has(k) && !!da.add(k);
+  const NGOAM = 2.05, NO = 3.15; let cu = performance.now(); const dau = cu;
+  const nanh = (g, y, s, ha) => { // s: -1 hàm trên, 1 hàm dưới
+    (s > 0 ? [[-166, 40, 16], [-126, 48, 18], [-64, 104, 23], [-28, 34, 14], [0, 30, 13], [28, 34, 14], [64, 104, 23], [126, 48, 18], [166, 40, 16]] : [[-178, 34, 15], [-140, 52, 18], [-98, 128, 27], [-58, 50, 17], [-24, 40, 15], [10, 40, 15], [46, 50, 17], [90, 128, 27], [134, 52, 18], [172, 34, 15]]).forEach(([X, dai, w]) => {
+      const goc = y + s * (ha + 34 + (1 - (X / 200) ** 2) * 34);
+      for (let j = -60; j < dai; j++) { const p = kep(j / dai), b = Math.max(1, w * Math.pow(1 - p, .72)), x = cx + X + Math.sin(p * 1.5) * 8 * (X > 0 ? -1 : 1), yy = Math.round(goc - s * j); g.fillStyle = '#2c0408'; g.fillRect(Math.round(x - b - 2), yy, Math.round(b * 2 + 4), 1); [[-1, .55, L[0]], [-.45, .75, L[1]], [.3, .7, L[2]]].forEach(([a, r, m]) => { g.fillStyle = m; g.fillRect(Math.round(x + a * b), yy, Math.max(1, Math.round(b * r)), 1); }); }
+    });
+    for (let x = 0; x < W; x += 2) { const k = (x - cx) / (W * .56), yy = y + s * (ha + 42 + (1 - k * k) * 30) + Math.sin(x * .09) * 3; g.fillStyle = '#3a060a'; if (s < 0) g.fillRect(x, 0, 2, Math.max(0, yy)); else g.fillRect(x, yy, 2, H); g.fillStyle = '#8a1a12'; g.fillRect(x, yy + (s < 0 ? -5 : 0), 2, 5); }
+  };
+  const ve = now => {
+    if (!d.isConnected) return;
+    const t = (now - dau) / 1000, dt = Math.min(.05, Math.max(0, now - cu) / 1000); cu = now; const a = sau.g, g = tr.g; a.clearRect(0, 0, W, H); g.clearRect(0, 0, W, H);
+    // tàn lửa nền
+    if (t < NGOAM || t > NO) for (let k = 0; k < (t > NO ? 5 : 2); k++) hatMoi(ds, { x: R() * W, y: H + 4, vx: 0, vy: -60 - R() * 110, xoay: 190, to: 3 + (t > NO ? 1 : 0), song: 1.7, lop: k % 2 });
+    if (t < NO) { // người đứng, hổ hiện sau lưng rồi lao tới
+      const r = vao((t - 1.25) / (NGOAM - 1.25)), hien = em((t - .75) / .7);
+      ng.style.opacity = em(t / .5); ng.style.transform = `translate(-50%,-50%) scale(${1 + .012 * Math.sin(t * 5)})`; ng.style.zIndex = t > 1.72 ? 1 : 2;
+      ho.style.opacity = hien * (.35 + .65 * kep((t - 1) / .6)); ho.style.transform = `translate(-82.6%,-39.5%) translate(${-15 * (1 - r)}vw,${-15 * (1 - r)}vh) scale(${.95 + r * 2.5})`;
+      if (t > .45 && t < 1.5) { const e = Math.min(1, (t - .45) / .15) * (1 - kep((t - 1.1) / .4)); a.globalAlpha = e; [[-74, -66], [-34, -60]].forEach(([x, y]) => { for (let j = -4; j <= 4; j++) { const w = 13 - Math.abs(j) * 2.6; a.fillStyle = Math.abs(j) < 2 ? M[0] : M[1]; a.fillRect(Math.round(cx + x - w / 2 + j * .8), Math.round(cy + y + j), Math.max(1, Math.round(w)), 1); } }); a.globalAlpha = 1; }
+      if (t > .5 && mot('gu')) { sfxSweep(74, 52, .9, 'sawtooth', .07, 0); sfxNoise(.8, .06, 180, 0); }
+      if (t > 1.3 && mot('lao')) { sfxSweep(90, 300, .6, 'sawtooth', .08, 0); sfxNoise(.7, .13, 420, 0); }
+    }
+    if (t > 1.5 && t < NO) { // hàm sập
+      const k = vao((t - 1.5) / (NGOAM - 1.5)), ha = 190 * (1 - k) - 46 * k + (t > NGOAM ? Math.sin(t * 60) * 2.5 * (1 - kep((t - NGOAM) / .3)) : 0);
+      if (t > NGOAM) { a.fillStyle = g.fillStyle = '#0a0204'; g.fillRect(0, 0, W, H); }
+      nanh(g, cy, 1, ha); nanh(g, cy, -1, ha);
+      if (t > NGOAM && mot('cap')) { sfxNoise(.3, .26, 240, 0); sfxSweep(190, 34, .4, 'square', .16, 0); sfxNoise(.08, .2, 2600, 0); rg.classList.add('r'); for (let n = 0; n < 70; n++) hatMoi(ds, { x: cx + (R() - .5) * 360, y: cy, vx: (R() - .5) * 300, vy: (R() - .5) * 460, loai: 'vet', to: 4, song: .5, g: 300, lop: 1 }); }
+      if (t > NGOAM + .25) { // tim đập, vết nứt sáng lan từ trong miệng
+        [NGOAM + .3, NGOAM + .68].forEach((b, i) => { if (t > b && mot('tim' + i)) { sfxSweep(70, 36, .18, 'sine', .3, 0); sfxSweep(60, 32, .16, 'sine', .22, .13); } });
+        const e = (t - NGOAM - .25) / (NO - NGOAM - .25), nh = 1 + .25 * Math.max(0, Math.sin(t * 16));
+        for (let n = 0; n < 15; n++) { let x = cx, y = cy; const q0 = n / 15 * 6.283; for (let j = 0; j < 150 * e; j++) { const q = q0 + (bam(n, Math.floor(j / 6)) - .5) * 1.7; x += Math.cos(q) * 2.6; y += Math.sin(q) * 1.9; const w = Math.max(2, Math.round((6 - j / 30) * nh)); g.fillStyle = M[2]; g.fillRect(Math.round(x - 1), Math.round(y - 1), w + 2, w + 2); g.fillStyle = M[0]; g.fillRect(Math.round(x), Math.round(y), w, w); } }
+        const r2 = 10 + e * 40 * nh; for (let j = -r2; j < r2; j++) { const w = Math.sqrt(r2 * r2 - j * j); g.fillStyle = Math.abs(j) < r2 * .6 ? M[0] : M[1]; g.fillRect(Math.round(cx - w), Math.round(cy + j * .8), Math.round(w * 2), 1); }
+      }
+    }
+    if (t >= NO) { // nổ tung, dạng mới
+      const u = t - NO;
+      if (mot('no')) {
+        d.classList.add('no'); rg.classList.remove('r'); void rg.offsetWidth; rg.classList.add('r'); ng.src = sau2.src; ng.classList.remove('mac'); ng.classList.add(q.mac ? 'moi' : 'than'); ng.style.zIndex = 2;
+        for (let n = 0; n < 190; n++) { const q = R() * 6.283, v = 120 + R() * 420; hatMoi(ds, { x: cx, y: cy, vx: Math.cos(q) * v, vy: Math.sin(q) * v * .8, loai: ['vet', 'than', 'manh'][n % 3], to: 3 + R() * 5, g: n % 3 === 2 ? 420 : 40, can: .96, song: .7 + R() * .9, lop: n % 2 }); }
+        sfxNoise(.9, .26, 300, 0); sfxSweep(110, 28, .9, 'sine', .32, 0); sfxSweep(160, 60, 1, 'sawtooth', .1, .18); sfxNoise(.9, .13, 260, .2);
+      }
+      for (let n = 0; n < 4; n++) { const v = u - n * .1; if (v > 0 && v < .9) { const e = em(v / .9); vongPx(n % 2 ? a : g, cx, H * .84, 300 * e, 74 * e, v < .3 ? 4 : 2, M[n % 4]); } }
+      if (u < .4) { g.globalAlpha = 1 - u / .4; g.fillStyle = '#fffbe8'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+      const e = em(u / .5); ng.style.opacity = 1; ng.style.transform = `translate(-50%,-50%) scale(${1.5 - .42 * e + .01 * Math.sin(t * 5)})`;
+      ho.style.opacity = .92; const gam = u > .25 && u < 1.1 ? Math.sin((u - .25) / .85 * 3.14) : 0; ho.style.transform = `translate(-82.6%,-39.5%) translate(${-13 - gam * -2}vw,${-17}vh) scale(${1.22 + .1 * gam + .012 * Math.sin(t * 4)})`;
+      if (gam > .1) for (let n = 0; n < 3; n++) { const r = (u - .25) * 210 - n * 26; if (r > 14) { g.fillStyle = M[n]; for (let k = -24; k < 25; k++) { const q = k / 24 * .8 + .1; g.fillRect(Math.round(cx - 50 + Math.cos(q) * r), Math.round(cy - 44 + Math.sin(q) * r), 3, 3); } } }
+      for (let k = 0; k < 5; k++) { const q = R() * 6.283; hatMoi(ds, { x: cx + Math.cos(q) * 96, y: H * .84 + Math.sin(q) * 20, vx: 0, vy: -110 - R() * 150, xoay: 230, to: 5, song: .9, lop: Math.sin(q) > 0 ? 1 : 0 }); }
+    }
+    toi.style.opacity = t < NO ? .25 + .3 * kep((t - .4) / .8) : 0;
+    hatChay(ds, dt, t); ds.forEach(h => hatVe(h.lop ? g : a, h, M)); quangSang(sau); quangSang(tr);
+    requestAnimationFrame(ve);
+  };
+  requestAnimationFrame(ve); setTimeout(() => d.remove(), 6400);
 }
 const skDaRa = new WeakSet();
 const skTam = (ben, i) => { const o = document.querySelectorAll('#' + ben + 'Field .slot')[i], r = o && o.getBoundingClientRect(); return r && r.width ? [r.left + r.width / 2, r.top + r.height * .42] : null; };
@@ -7977,7 +8079,7 @@ let shopTab = 'bo';
 
 // ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
 const SKIN = [
-  { id: 'ieya-ho', unit: 'Tokugawa Ieyasu', name: 'Hổ Môn Quỷ Tướng', desc: 'Nửa người nửa quỷ, khiên cổng đền rực lửa, hồn hổ cao hơn người luôn kề bên', cost: 320, img: 'img/sk-ieya-ho.png', atk: 'img/sk-ieya-ho-atk.png' },
+  { id: 'ieya-ho', unit: 'Tokugawa Ieyasu', name: 'Hổ Môn Quỷ Tướng', desc: 'Ra trận là Ieyasu thường, thăng quan thì bị hổ lửa ngoạm và hóa Hổ Môn Quỷ Tướng. Kèm trọn bộ 8 món Hổ Môn', cost: 1500, img: 'img/sk-ieya-ho.png', atk: 'img/sk-ieya-ho-atk.png' },
   { id: 'nobu-tay', unit: 'Oda Nobunaga', name: 'Nam Man Đại Tướng', desc: 'Áo choàng phương Tây, lông vũ đen', cost: 120, img: 'img/sk-nobu-tay.png', atk: 'img/sk-nobu-tay-atk.png' },
   { id: 'yuki-hoi', unit: 'Sanada Yukimura', name: 'Hỏa Tiết Ōsaka', desc: 'Áo hội mùa hè, khăn buộc trán', cost: 120, img: 'img/sk-yuki-hoi.png', atk: 'img/sk-yuki-hoi-atk.png' },
   { id: 'ken-tuyet', unit: 'Uesugi Kenshin', name: 'Tuyết Echigo', desc: 'Áo tuyết trắng, khăn choàng lông', cost: 120, img: 'img/sk-ken-tuyet.png', atk: 'img/sk-ken-tuyet-atk.png' },
@@ -8011,6 +8113,8 @@ function skinShop() {
     return `<div class="cho sk hiem b${bacSkin(s.id)} ${mac ? 'on' : ''} ${co ? 'damua' : ''}" ${GT_TRANH[s.id] ? `style="--gt:url('${GT_TRANH[s.id]}')"` : ''}>${bacHtml(s.id)}<span data-gtmo="${s.id}" class="skanh${s.atk ? '' : ' mot'}" style="background-image:url('${s.atk || s.img}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button>${s.id === 'ieya-ho' ? `<button class="small ghost" type="button" data-gtmo="${s.id}">Xem hành động</button>` : ''}</div>`;
   }).join('') + '</div>';
 }
+// bộ Quốc Bảo: có trang phục là có đủ 8 món đi kèm
+function tangKem() { if (wallet && wallet.owned && typeof wallet.owned === 'object') SHOP_ITEMS.forEach(x => { if (x.kem && wallet.owned[x.kem]) wallet.owned[x.id] = true; }); }
 function skinClick(id) {
   if (!wallet) loadWallet();
   const s = SKIN.find(x => x.id === id);
@@ -8021,6 +8125,7 @@ function skinClick(id) {
     wallet.diamonds -= s.cost;
     wallet.owned[id] = true;
     wallet.skin[s.unit] = id;
+    if (SHOP_ITEMS.some(x => x.kem === id)) { tangKem(); SHOP_ITEMS.forEach(x => { if (x.kem === id) wallet.equip[x.kind] = x.cls; }); applySkins(); showBanner('Đã nhận trang phục và 8 món đi kèm'); }
     SFX.reward();
   } else if (wallet.skin[s.unit] === id) delete wallet.skin[s.unit];
   else wallet.skin[s.unit] = id;
@@ -8028,6 +8133,14 @@ function skinClick(id) {
   renderShop();
 }
 const SHOP_ITEMS = [
+  { id: 'th_hom', kind: 'th', cls: 'th-hom', name: 'Hổ Môn Thành', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Lầu đen mái son, cổng đền rực lửa, mặt hổ trấn nóc' },
+  { id: 'hx_hom', kind: 'hx', cls: 'hx-hom', name: 'Hổ Phệ', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Đầu hổ lửa chồm tới, nanh sập xuống, ba vết vuốt cháy' },
+  { id: 'rv_hom', kind: 'rv', cls: 'rv-hom', name: 'Hổ Vượt Môn', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Cổng đền mọc lên, hổ lửa phóng xuyên qua' },
+  { id: 'lv_hom', kind: 'lv', cls: 'lv-hom', name: 'Hổ Con Giữ Đền', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Đeo chuông vàng, lâu lâu lim dim ngủ' },
+  { id: 'ph_hom', kind: 'ph', cls: 'ph-hom', name: 'Vằn Lửa', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Vằn hổ cháy và tàn lửa trên hình thẻ' },
+  { id: 'fr_hom', kind: 'fr', cls: 'fr-hom', name: 'Hổ Môn', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Viền vằn hổ cháy lửa, góc chuông vàng, mặt hổ trên đỉnh' },
+  { id: 'cb_hom', kind: 'cb', cls: 'cb-hom', name: 'Hổ Gầm Trước Cổng', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Hổ lửa gầm trước mặt trời đỏ' },
+  { id: 'bf_hom', kind: 'bf', cls: 'bf-hom', name: 'Hỏa Sơn Môn', cost: 1500, kem: 'ieya-ho', desc: 'Quốc Bảo · Đá núi lửa nứt dung nham, suối lửa, cổng đền' },
   { id: 'bf_def', kind: 'bf', cls: null, name: 'Sàn gốc', cost: 0, desc: 'Giao diện sàn đấu mặc định' },
   { id: 'bf_night', kind: 'bf', cls: 'bf-night', name: 'Đêm Kyoto', cost: 40, desc: 'Sàn đấu xanh đêm' },
   { id: 'bf_snow', kind: 'bf', cls: 'bf-snow', name: 'Tuyết Echigo', cost: 60, desc: 'Sàn đấu phủ tuyết' },
@@ -8237,19 +8350,20 @@ function applySkins() {
 }
 function renderShop() {
   if (!wallet) loadWallet();
+  tangKem();
   document.getElementById('shopLine').innerHTML = `Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Vàng: <b style="color:#e0b35a">${wallet.gold}</b>`;
   document.getElementById('shopList').innerHTML = `<div id="shopTab">${[['bo', 'Trọn bộ'], ['sk', 'Trang phục'], ...Object.entries(SHOP_KINDS)].map(([k, t]) => `<button type="button" data-tab="${k}" class="${k === shopTab ? 'on' : ''}">${t}</button>`).join('')}</div>` + (shopTab === 'bo' ? boShop() : shopTab === 'sk' ? skinShop() : '') + Object.keys(SHOP_KINDS).filter(k => k === shopTab).map(k => {
-    const rows = SHOP_ITEMS.filter(x => x.kind === k).map(it => {
+    const rows = SHOP_ITEMS.filter(x => x.kind === k).sort((a, b) => (a.cost ? a.kem ? 1 : 2 : 0) - (b.cost ? b.kem ? 1 : 2 : 0)).map(it => {
       const owned = it.cost === 0 || wallet.owned[it.id];
       const on = (wallet.equip[k] || null) === it.cls;
-      const label = on ? 'Đang dùng' : (owned ? 'Trang bị' : `Mua · ${it.cost} 💎`);
+      const label = on ? 'Đang dùng' : (owned ? 'Trang bị' : it.kem ? `Mua chung trang phục · ${it.cost} 💎` : `Mua · ${it.cost} 💎`);
       const cls = it.cls || k + '-base';
       const swatch = k === 'cb' ? `<span class="${cls} sw"><i class="fd"></i></span>`
         : k === 'ph' ? `<span class="${cls} sw phu"><span class="art">${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</span></span>`
         : SW_LOP[k] ? `<span class="${cls} sw ${SW_LOP[k]}"></span>`
         : k === 'bf' ? `<span class="${cls} sw san"><i></i><b></b></span>`
         : `<span class="${cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`;
-      return `<div class="cho ${on ? 'on' : ''} ${owned ? 'damua' : ''} ${it.asc ? 'hiem' : ''}">${swatch}<b>${it.name}</b><span class="note">${it.desc}</span><button class="small ${owned ? 'ghost' : ''}" data-shop="${it.id}" ${on || (!owned && wallet.diamonds < it.cost) ? 'disabled' : ''}>${label}</button></div>`;
+      return `<div class="cho ${on ? 'on' : ''} ${owned ? 'damua' : ''} ${it.asc ? 'hiem' : ''} ${it.kem ? 'hom' : ''}">${swatch}<b>${it.name}</b><span class="note">${it.desc}</span><button class="small ${owned ? 'ghost' : ''}" ${it.kem && !owned ? `data-skin="${it.kem}"` : `data-shop="${it.id}"`} ${on || (!owned && wallet.diamonds < it.cost) ? 'disabled' : ''}>${label}</button></div>`;
     }).join('');
     return `<h3>${SHOP_KINDS[k]}</h3><div class="cholist">${rows}</div>`;
   }).join('');
@@ -8257,6 +8371,7 @@ function renderShop() {
 const SW_LOP = { th: 'thanh', hx: 'hx', lv: 'linhvat', rv: 'rv' };
 // Bộ đồng màu: mua món còn thiếu rẻ hơn 30%, mặc hết bằng một nút
 const BO = [
+  { name: 'Hổ Môn', kem: 'ieya-ho', mon: ['th_hom', 'hx_hom', 'rv_hom', 'lv_hom', 'ph_hom', 'fr_hom', 'cb_hom', 'bf_hom'] },
   { name: 'Kim Long Cửu Thiên', toi: true, mon: ['th_thien', 'hx_thien', 'rv_thien', 'lv_thien', 'ph_thien', 'fr_thien', 'cb_thien', 'bf_thien'] },
   { name: 'Bách Quỷ Dạ Yến', yen: true, mon: ['th_yen', 'hx_yen', 'rv_yen', 'lv_yen', 'ph_yen', 'fr_yen', 'cb_yen', 'bf_yen'] },
   { name: 'Anh Đào', mon: ['th_dao', 'hx_hoa', 'rv_hoa', 'lv_cho', 'ph_hoa', 'fr_crimson', 'cb_hoadao', 'bf_dao'] },
@@ -8271,16 +8386,17 @@ const BO = [
   { name: 'Dạ Quỷ', mon: ['fr_dao', 'bf_ma', 'hx_vuot'] },
 ];
 const monCua = b => b.mon.map(id => SHOP_ITEMS.find(x => x.id === id)).filter(Boolean);
-const giaBo = b => { const g = monCua(b).filter(x => !wallet.owned[x.id]).reduce((n, x) => n + x.cost, 0); return [g, Math.ceil(g * .07) * 10]; };
+const giaBo = b => { if (b.kem) { const c = wallet.owned[b.kem] ? 0 : SKIN.find(x => x.id === b.kem).cost; return [c, c]; } const g = monCua(b).filter(x => !wallet.owned[x.id]).reduce((n, x) => n + x.cost, 0); return [g, Math.ceil(g * .07) * 10]; };
 function boShop() {
   return '<h3>Trọn bộ</h3><p class="note skghi">Mua cả bộ rẻ hơn 30%. Món đã có thì không tính tiền lại. Chỉ đổi hình, không cộng chỉ số.</p><div class="bohop">' + BO.map((b, i) => {
     const m = monCua(b), [g, gia] = giaBo(b), on = m.every(x => wallet.equip[x.kind] === x.cls);
-    return `<div class="cho hiem ${b.toi ? 'toi' : b.yen ? 'yen' : ''} ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${(m.length > 3 ? m.filter(x => SW_LOP[x.kind]) : m).map(x => SW_LOP[x.kind] ? `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>` : x.kind === 'bf' ? `<span class="${x.cls} sw san"><i></i><b></b></span>` : `<span class="${x.cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`).join('')}</div><b>${b.name}</b><span class="note">${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
+    return `<div class="cho hiem ${b.toi ? 'toi' : b.yen ? 'yen' : b.kem ? 'hom' : ''} ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${(m.length > 3 ? m.filter(x => SW_LOP[x.kind]) : m).map(x => SW_LOP[x.kind] ? `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>` : x.kind === 'bf' ? `<span class="${x.cls} sw san"><i></i><b></b></span>` : `<span class="${x.cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`).join('')}</div>${b.kem ? bacHtml(b.kem) : ''}<b>${b.name}</b><span class="note">${b.kem ? 'Trang phục Hổ Môn Quỷ Tướng và ' : ''}${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? b.kem ? `Mua cả trang phục · ${gia} 💎` : `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
   }).join('') + '</div>';
 }
 function boClick(i) {
   if (!wallet) loadWallet();
   const b = BO[i], [g, gia] = giaBo(b);
+  if (b.kem && g) { skinClick(b.kem); return; }
   if (g && wallet.diamonds < gia) { showBanner('Chưa đủ kim cương'); return; }
   if (g) { wallet.diamonds -= gia; SFX.reward(); }
   monCua(b).forEach(x => { wallet.owned[x.id] = true; wallet.equip[x.kind] = x.cls; });
