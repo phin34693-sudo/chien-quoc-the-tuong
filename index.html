@@ -7423,7 +7423,7 @@ function coCheLanDau() {
   coCheMo(ten);
 }
 // ===== GIỚI THIỆU TRANG PHỤC: màn hình lớn, mỗi bộ một màu, một cảnh =====
-const GT_TRANH = {'seim-ho':'img/gt-seim-ho.webp'};
+const GT_TRANH = {'naga-ruou':'img/gt-naga-ruou.webp','seim-ho':'img/gt-seim-ho.webp','mura-nguyet':'img/gt-mura-nguyet.webp','hoku-long':'img/gt-hoku-long.webp','riky-kim':'img/gt-riky-kim.webp'};
 const GT = { // id: [sáng, chính, tối, cảnh nền khi chưa có tranh lớn]
   'nobu-tay': ['#ffe0a0', '#e0503a', '#2a0a12', 'sakai'], 'yuki-hoi': ['#ffd0a0', '#ff5a3a', '#2c0a0a', 'hoa'], 'ken-tuyet': ['#ffffff', '#7fc4ff', '#0c1c38', 'ronin'], 'masa-thuyen': ['#fff0b0', '#4a90e8', '#0a1534', 'cau'],
   'ake-dem': ['#f0d8ff', '#9a5ae8', '#1a0a30', 'mo'], 'ieya-ung': ['#fff3d0', '#c8a050', '#1c1a14', 'lang'], 'hide-tra': ['#fff6c8', '#ffc040', '#2c1a06', 'tra'], 'shin-tang': ['#ffe0b0', '#f0602a', '#2a0c06', 'den'], 'kiyo-ho': ['#ffffff', '#e8b060', '#1e1610', 'lang'],
@@ -7432,6 +7432,7 @@ const GT = { // id: [sáng, chính, tối, cảnh nền khi chưa có tranh lớ
   'seim-ho': ['#fffbe0', '#ffc840', '#0e0c20', 'guong'], 'mura-nguyet': ['#ffffff', '#70b0ff', '#0a1030', 'hoa'], 'hoku-long': ['#e8fbff', '#38a8ff', '#06142c', 'cau'], 'riky-kim': ['#fff0c0', '#ff9a30', '#180c08', 'tra']
 };
 let gtId = null;
+const gtDs = () => [...SKIN].sort((a, b) => !!GT_TRANH[b.id] - !!GT_TRANH[a.id]); // bộ có tranh lớn đứng trước
 function gtMo(id) {
   if (!wallet) loadWallet();
   const s = SKIN.find(x => x.id === id);
@@ -7443,8 +7444,8 @@ function gtMo(id) {
     d = document.createElement('div'); d.id = 'gtSkin'; document.body.appendChild(d);
     d.addEventListener('click', ev => {
       const b = ev.target.closest('[data-gt]'); if (!b) return;
-      const v = b.dataset.gt, i = SKIN.findIndex(x => x.id === gtId);
-      if (v === 'dong') gtDong(); else if (v === 'mua') { skinClick(gtId); gtMo(gtId); } else if (v === 'truoc' || v === 'sau') gtMo(SKIN[(i + (v === 'sau' ? 1 : SKIN.length - 1)) % SKIN.length].id); else gtMo(v);
+      const v = b.dataset.gt, L = gtDs(), i = L.findIndex(x => x.id === gtId);
+      if (v === 'dong') gtDong(); else if (v === 'mua') { skinClick(gtId); gtMo(gtId); } else if (v === 'truoc' || v === 'sau') gtMo(L[(i + (v === 'sau' ? 1 : L.length - 1)) % L.length].id); else gtMo(v);
     });
   }
   ['--s', '--c', '--t'].forEach((k, i) => d.style.setProperty(k, m[i]));
@@ -7454,7 +7455,7 @@ function gtMo(id) {
     <div class="gt-chu"><small>Trang phục · ${s.unit}</small><h2>${dong.map((x, k) => `<span style="animation-delay:${.25 + k * .14}s">${x}</span>`).join('')}</h2><p>${s.desc}.</p>
       <button type="button" class="gt-mua" data-gt="mua" ${thieu ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : thieu ? `Cần ${s.cost} 💎` : `Sở hữu ngay · ${s.cost} 💎`}</button><em>Bạn đang có ${wallet.diamonds} 💎. Chỉ đổi hình, không cộng chỉ số.</em></div>
     <button type="button" class="gt-nut tr" data-gt="truoc" aria-label="Bộ trước">◀</button><button type="button" class="gt-nut sa" data-gt="sau" aria-label="Bộ sau">▶</button><button type="button" class="gt-nut dg" data-gt="dong" aria-label="Đóng">✕</button>
-    <div class="gt-hang">${SKIN.map(x => `<button type="button" data-gt="${x.id}" class="${x.id === id ? 'on' : ''} ${wallet.owned[x.id] ? 'co' : ''}" title="${x.name}"><i style="background-image:url('${x.img}')"></i></button>`).join('')}</div>`;
+    <div class="gt-hang">${gtDs().map(x => `<button type="button" data-gt="${x.id}" class="${x.id === id ? 'on' : ''} ${wallet.owned[x.id] ? 'co' : ''}" title="${x.name}"><i style="background-image:url('${x.img}')"></i></button>`).join('')}</div>`;
   d.style.display = 'block';
   const on = d.querySelector('.gt-hang .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.clientWidth / 2;
   sfxNoise(.5, .08, 1400); sfxSweep(200, 900, .4, 'triangle', .05);
