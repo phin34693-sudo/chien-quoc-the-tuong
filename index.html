@@ -5503,9 +5503,62 @@ const ATK_VE = ['Sanada Yukimura', 'Uesugi Kenshin', 'Date Masamune', 'Oda Nobun
 const ATK_ART = { 'Tokugawa Ieyasu': 'img/atk-ieyasu.png', 'Takeda Shingen': 'img/atk-shingen.png', 'Toyotomi Hideyoshi': 'img/atk-hideyoshi.png', 'Akechi Mitsuhide': 'img/atk-akechi.png', 'Katō Kiyomasa': 'img/atk-kiyomasa.png', 'Oda Nobunaga': 'img/atk-nobunaga.png', 'Date Masamune': 'img/atk-masamune.png', 'Uesugi Kenshin': 'img/atk-kenshin.png', 'Sanada Yukimura': 'img/atk-yukimura.png', };
 const ATK_MS = 800;
 let liveAtk = [];
+// ===== DẢI RA ĐÒN TỰ DỰNG: tướng chưa có dải vẽ riêng thì uốn từ hình đứng thành 4 dáng, kèm nét đòn theo binh chủng =====
+const DAI_TU = {}; // khóa: hình + binh chủng + đã thăng quan
+function daiTuDong(src, arm, len, dich) {
+  if (!window.matchMedia || !src) return null;
+  const khoa = src.slice(-60) + src.length + arm + (len ? 1 : 0) + (dich ? 1 : 0), co = DAI_TU[khoa];
+  if (co) return co.url || null;
+  const o = DAI_TU[khoa] = {}, im = new Image();
+  im.onload = () => { try { o.url = duaDai(im, arm, len, dich); } catch (e) { o.url = null; } };
+  im.src = src;
+  return null;
+}
+function duaDai(im, arm, len, dich) {
+  const c = document.createElement('canvas'); c.width = 768; c.height = 152;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  const than = document.createElement('canvas'); than.width = than.height = 128;
+  const t = than.getContext('2d'); t.imageSmoothingEnabled = false; t.drawImage(im, 0, 0, 128, 128);
+  // một dáng: nghiêng (đẩy từng hàng điểm ảnh), lún, dịch, giạng chân
+  const dang = (f, nghieng, lun, dich0, giang, mo) => {
+    const x0 = f * 192 + 32 + dich0, y0 = 24;
+    g.globalAlpha = mo || 1;
+    for (let y = 0; y < 128; y++) {
+      const p = y / 127, tren = Math.pow(1 - p, 1.15), yy = Math.round(y0 + 127 - (127 - y) * (1 - lun)), dx = Math.round(nghieng * tren);
+      if (giang && p > .66) { // tách đôi nửa dưới cho chân bước rộng
+        const s = Math.round(giang * (p - .66) / .34);
+        g.drawImage(than, 0, y, 64, 1, x0 + dx - s, yy, 64, 1); g.drawImage(than, 64, y, 64, 1, x0 + dx + 64 + s, yy, 64, 1);
+        if (s) g.drawImage(than, 63, y, 2, 1, x0 + dx + 64 - s, yy, s * 2, 1);
+      } else g.drawImage(than, 0, y, 128, 1, x0 + dx, yy, 128, 1);
+    }
+    g.globalAlpha = 1;
+  };
+  dang(0, 0, 0, 0, 0);
+  dang(1, -17, .07, -7, 3);
+  dang(2, 20, .05, -9, 7, .28); // bóng mờ kéo sau
+  dang(2, 27, .06, 8, 7);
+  dang(3, 7, .02, 2, 3);
+  // nét đòn ở dáng 3
+  const mau = len ? ['#fffbe0', '#ffd95a', '#e08a1e'] : dich ? ['#fff0e6', '#ff8a6a', '#c0302a'] : ['#ffffff', '#a8dcff', '#3f86e0'];
+  const X = 2 * 192, cham = (x, y, m, d) => { g.fillStyle = m; g.fillRect(Math.round(x), Math.round(y), d, d); };
+  if (arm === 'C') { // cung, súng: chớp đầu nòng và vệt đạn
+    for (let k = 0; k < 46; k++) cham(X + 140 + k, 84 + (k % 7 ? 0 : 1), mau[k > 30 ? 0 : 1], k > 34 ? 3 : 2);
+    for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283, r = k % 2 ? 13 : 7; for (let q = 3; q < r; q++) cham(X + 138 + Math.cos(a) * q, 85 + Math.sin(a) * q, mau[q < 6 ? 0 : q < 10 ? 1 : 2], 2); }
+  } else if (arm === 'G') { // giáo: mũi đâm xé gió
+    for (let k = 0; k < 66; k++) { const w = Math.round(6 * Math.sin(Math.PI * Math.pow(k / 66, .6))); for (let q = -w; q <= w; q++) cham(X + 120 + k, 86 + q, mau[Math.abs(q) < w * .35 ? 0 : Math.abs(q) < w * .75 ? 1 : 2], 1); }
+    for (let k = 0; k < 3; k++) for (let q = 0; q < 20 + k * 5; q++) cham(X + 104 + q, 70 + k * 15, mau[1], 1);
+  } else { // kỵ, kiếm: vầng trăng khuyết
+    for (let n = 0; n < 150; n++) { const u = n / 149, a = -1.35 + 2.5 * u, w = 11 * Math.sin(Math.PI * Math.min(1, u * .92 + .05)); for (let q = 0; q < w; q++) cham(X + 112 + Math.cos(a) * (62 - q) * 1.05, 82 + Math.sin(a) * (62 - q) * .95, mau[q < w * .3 ? 1 : q < w * .62 ? 0 : 2], 1); }
+  }
+  return c.toDataURL('image/png');
+}
+// hình đang hiện của quân này và dải tự dựng của nó
+const daiCua = (u, side) => !u || !u.img ? null : daiTuDong(side === 'p' ? anhMac(u) : u.img, armOf(u), !!u.upDone, side === 'e');
 function atkArtHtml(u, side, i) {
   const a = liveAtk.find(x => x.side === side && x.i === i && x.name === u.name);
   const asc = u.ascended && QUESTS.find(q => q.unit === u.name), sk = !asc && side === 'p' && skinCua(u.name);
+  const tu = !asc && !(sk ? sk.atk : ATK_ART[u.name]) ? daiCua(u, side) : null; // gọi sẵn từ lúc quân ra sân để kịp dựng
+  if (a && tu) return `<div class="atkart ve" style="background-image:url(${tu});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>`;
   return a && !(sk && !sk.atk) && (asc || sk || ATK_ART[u.name]) ? `<div class="atkart ${sk || (!asc && ATK_VE.includes(u.name)) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : sk ? sk.atk : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
 }
 function slotHtml(u, side, i, target) {
@@ -5781,7 +5834,7 @@ function render() {
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
-  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (f.side === 'p' && skinCua(u.name) && skinCua(u.name).atk) || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
+  fxNow.forEach(f => { const u = f.kind === 'lunge' && state[f.side].field[f.i]; if (u && (ATK_ART[u.name] || (f.side === 'p' && skinCua(u.name) && skinCua(u.name).atk) || daiCua(u, f.side) || (u.ascended && QUESTS.some(q => q.unit === u.name)))) liveAtk.push({ side: f.side, i: f.i, name: u.name, start: nowT }); });
   liveAtk = liveAtk.filter(a => nowT - a.start < ATK_MS);
 
   fitBoard();
