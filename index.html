@@ -1335,7 +1335,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translat
 .kieu header{display:flex;justify-content:flex-start!important;text-align:left;align-items:center;gap:10px;margin-bottom:8px}
 .kieu header i{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:5px;background:var(--kc);color:#171020;font:900 23px/1 'Yu Mincho','Noto Serif CJK JP',serif}
 .kieu header b{font-size:17px;color:var(--kc);white-space:nowrap}.kieu header span{font-size:13.5px;line-height:1.35;color:#eadfc6}
-.kieu>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.kieu>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
 #mauHop #starterBtns .deck-tile{width:100%!important;height:clamp(146px,calc((100vh - 400px)/3),220px)!important}
 #mauHop #starterBtns .deck-tile:hover{border-color:var(--kc)}
 .hg-kieu{display:inline-flex;align-items:center;gap:7px;margin-left:12px;padding:3px 11px 3px 4px;border-radius:5px;border:1px solid var(--kc);color:var(--kc);font:700 14px/1.2 inherit;vertical-align:middle}
@@ -2516,9 +2516,9 @@ const STARTER_DECKS = [
 
 // ===== 3 KIỂU CHƠI GỐC: mọi bộ bài và thẻ mới đều phải thuộc về một trong ba =====
 const KIEU = [
-  { id: 'kn', chu: '速', ten: 'Đánh nhanh', noi: 'Ra quân dồn dập, lao qua hàng trống, hạ thành trước khi địch kịp dựng sân.', bo: ['Xung phong', 'Hợp quân vùng', 'Du kích Iga', 'Hiệu lệnh Takeda', 'Tế thần'] },
-  { id: 'kb', chu: '蝕', ten: 'Bào mòn', noi: 'Rút máu từng chút, làm yếu và làm chậm. Địch còn quân mà thành đã cạn.', bo: ['Lửa âm ỉ', 'Sổ lương Ishida', 'Thiên la địa võng', 'Xạ thủ Saika', 'Kiểm soát'] },
-  { id: 'kh', chu: '待', ten: 'Chờ thời', noi: 'Chịu đòn, dựng thế, để dành. Đúng lúc thì bung hết và lật ngược trận.', bo: ['Cùng đường tử chiến', 'Thành Tokugawa', 'Tích lũy', 'Công trận', 'Gánh hát Okuni'] },
+  { id: 'kn', chu: '速', ten: 'Đánh nhanh', noi: 'Ra quân dồn dập, lao qua hàng trống, hạ thành trước khi địch kịp dựng sân.', bo: ['Xung phong', 'Du kích Iga', 'Tế thần', 'Hợp quân vùng', 'Hiệu lệnh Takeda'] },
+  { id: 'kb', chu: '蝕', ten: 'Bào mòn', noi: 'Đốt thành, rút máu, rỉa quân từng chút. Không cần đánh tràn mà địch vẫn cạn dần.', bo: ['Lửa âm ỉ', 'Sổ lương Ishida', 'Thiên la địa võng', 'Xạ thủ Saika'] },
+  { id: 'kh', chu: '待', ten: 'Chờ thời', noi: 'Giữ thành, khóa sân, để dành. Đúng lúc thì bung hết và lật ngược trận.', bo: ['Thành Tokugawa', 'Tích lũy', 'Cùng đường tử chiến', 'Công trận', 'Kiểm soát', 'Gánh hát Okuni'] },
 ];
 const kieuCua = ten => KIEU.find(k => k.bo.includes(ten));
 
