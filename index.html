@@ -1617,6 +1617,22 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .tq-bang.lon{animation-duration:2.3s}.tq-hinh{width:290px;aspect-ratio:192/152;margin-bottom:-6px;background:0 0/400% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 16px var(--tq));animation:atkVe 1s .55s step-end 2,tqHinh .5s ease-out both}@keyframes tqHinh{from{filter:brightness(6) drop-shadow(0 0 30px var(--tq));scale:.55}}
 @media(prefers-reduced-motion:reduce){.tq-hinh{animation:none}}
 .sk-san .tt-mo{opacity:.4!important}
+/* Quốc Bảo: Hổ Môn Quỷ Tướng. 100% chiều cao ô hình = 128 điểm ảnh */
+.hm{position:absolute;left:50%;bottom:-6.25%;z-index:1;pointer-events:none;image-rendering:pixelated;background-repeat:no-repeat}
+.hm.a{height:181.25%;aspect-ratio:320/232;translate:-66.875% 0;background-image:url('img/hm-a.webp');background-size:1200% 300%}
+.hm.b{height:290.625%;aspect-ratio:360/372;translate:-59.44% 0;background-image:url('img/hm-b.webp');background-size:1400% 300%}
+.hm.dung{animation:hm100 1.15s steps(12,jump-none) infinite}.hm.gam{background-position:0 50%;animation:hm100 1.15s steps(12,jump-none) both}.hm.do{background-position:0 100%;animation:hm63 .62s steps(8,jump-none) both}
+.hm.vo{animation:hm84 1.1s steps(12,jump-none) both}.hm.khe{background-position:0 50%;animation:hm84 1.2s steps(12,jump-none) both}.hm.ra{background-position:0 100%;animation:hm100 1.4s steps(14,jump-none) both}
+@keyframes hm100{from{background-position-x:0}to{background-position-x:100%}}@keyframes hm63{from{background-position-x:0}to{background-position-x:63.636%}}@keyframes hm84{from{background-position-x:0}to{background-position-x:84.615%}}
+.hm.than{filter:brightness(1.1) saturate(1.2) drop-shadow(0 0 5px #ff8a2a) drop-shadow(0 0 14px rgba(255,90,20,.8))}
+.unit:has(.hm){animation:none!important}#pField:has(.hm) .slot{z-index:1}#pField:has(.hm) .slot:has(.hm){z-index:0}#pField:has(.hm) .slot:has(.hm.b){z-index:9}#pField .unit:has(.hm) .uart{overflow:visible}
+.bac{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;font-weight:900;font-size:14px;font-style:normal;line-height:1.2;color:#241018;background:#c8c2b4}.bac i{font:700 13px 'Noto Serif JP','Yu Mincho',serif;opacity:.75}.bac.tp{background:linear-gradient(100deg,#d9a8ff,#a45cff);color:#1c0630}.bac.qb{background:linear-gradient(100deg,#ffe9a0,#ffb52e 45%,#ff5a2a);color:#3a0a04;box-shadow:0 0 14px rgba(255,140,40,.75)}
+#shopOverlay .cho.sk{position:relative}#shopOverlay .cho.sk>.bac{position:absolute;left:0;top:0;z-index:2}.cho.sk.bqb{grid-column:1/-1;border-color:#ffb52e!important;background:linear-gradient(90deg,rgba(20,8,12,.94) 30%,rgba(20,8,12,.25)),var(--gt) 50% 26%/cover!important;min-height:250px;justify-content:center;align-items:flex-start!important;padding-left:30px!important;text-align:left!important;box-shadow:0 0 26px rgba(255,120,30,.45)}.cho.sk.bqb .skanh{display:none}.cho.sk.bqb b{font-size:30px;color:#ffe27a}.cho.sk.bqb .note{max-width:380px;font-size:15px}
+.gt-chu small .bac{margin-left:10px;vertical-align:middle}
+.hm-chieu{position:absolute;left:3.2%;top:2.5%;width:300px;height:25vh;min-height:170px;overflow:hidden;border:3px solid #ffb52e;background:radial-gradient(circle at 60% 70%,#5a1c10,#14080e 75%)}.hm-chieu .hm.a{height:19.5vh;bottom:22px;left:54%;translate:-50% 0}.hm-chieu .hm.b{height:26vh;bottom:22px;left:52%;translate:-52% 0}.hm-chieu em{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;font-style:normal;font-weight:800;font-size:15px;color:#ffe9b0;background:rgba(10,4,8,.72);z-index:2}
+#gtSkin:has(.hm-chieu) .gt-o{display:none}
+.gt-hang{justify-content:safe center!important}#shopOverlay .gt-moi{display:none}.cho.sk.bqb{padding-top:46px!important;gap:10px}.cho.sk.bqb button.small{width:230px;flex:none;align-self:flex-start}
+.hm-chieu .hm.a{height:24vh!important}.hm-chieu .hm.b{height:33vh!important}
 </style>
 </head>
 <body>
@@ -2409,6 +2425,7 @@ function checkUnlock() {
   });
 }
 function ascend(u, q) {
+  q = hmThien(q);
   u.ascended = true;
   u.img = q.art;
   q.buff(u);
@@ -6039,7 +6056,7 @@ function slotHtml(u, side, i, target) {
     if (k && k.near) slotCls += ' linked';
     inner = `<div class="unit ${effAtk(u, side) >= 8 ? 'khi' : ''} ${u.lvl >= 3 ? 'star3' : ''} ${bacSao(u.lvl)} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''} ${u.upDone ? 'len' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
       <div class="uname">${armHtml(u)}<span>${u.ascended ? '✦ ' + QUESTS.find(q => q.unit === u.name).title : u.name}${u.barrier ? ' 🛡' : ''}</span></div>${tag}
-      <div class="uart ${u.upDone && TQ_HINH[u.name] ? 'tq-hq' : ''}" ${u.upDone && TQ_HINH[u.name] ? `style="--tq:${TQ_HINH[u.name][2]}"` : ''}>${atkArtHtml(u, side, i) || (u.img ? `<img src="${tqCua(u, side) ? tqCua(u, side)[0] : side === 'p' ? anhMac(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
+      <div class="uart ${u.upDone && TQ_HINH[u.name] ? 'tq-hq' : ''}" ${u.upDone && TQ_HINH[u.name] ? `style="--tq:${TQ_HINH[u.name][2]}"` : ''}>${hmCo(u, side) ? hmHtml(u) : atkArtHtml(u, side, i) || (u.img ? `<img src="${tqCua(u, side) ? tqCua(u, side)[0] : side === 'p' ? anhMac(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       ${stanceHtml(u, side, i)}
@@ -6285,6 +6302,7 @@ function render() {
   fxNow.forEach(f => { if (SPRITE_FOR[f.kind]) liveFx.push({ name: (f.kind === 'dmg' && f.side === 'e' && hxCua()) || SPRITE_FOR[f.kind], side: f.side, i: f.i, start: nowT }); });
   if (window.matchMedia && skinSan && wallet && wallet.equip) state.p.field.forEach((u, i) => { if (!u || quanCu.has(u)) return; quanCu.add(u); if (SPRITES[wallet.equip.rv]) liveFx.push({ name: wallet.equip.rv, side: 'p', i, start: nowT }); });
   skTheoDoi();
+  hmTheoDoi();
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
@@ -7463,13 +7481,13 @@ function coCheLanDau() {
   coCheMo(ten);
 }
 // ===== GIỚI THIỆU TRANG PHỤC: màn hình lớn, mỗi bộ một màu, một cảnh =====
-const GT_TRANH = {'naga-ruou':'img/gt-naga-ruou.webp','seim-ho':'img/gt-seim-ho.webp','mura-nguyet':'img/gt-mura-nguyet.webp','hoku-long':'img/gt-hoku-long.webp','riky-kim':'img/gt-riky-kim.webp'};
+const GT_TRANH = {'ieya-ho':'img/gt-ieya-ho.webp','naga-ruou':'img/gt-naga-ruou.webp','seim-ho':'img/gt-seim-ho.webp','mura-nguyet':'img/gt-mura-nguyet.webp','hoku-long':'img/gt-hoku-long.webp','riky-kim':'img/gt-riky-kim.webp'};
 const GT = { // id: [sáng, chính, tối, cảnh nền khi chưa có tranh lớn]
   'nobu-tay': ['#ffe0a0', '#e0503a', '#2a0a12', 'sakai'], 'yuki-hoi': ['#ffd0a0', '#ff5a3a', '#2c0a0a', 'hoa'], 'ken-tuyet': ['#ffffff', '#7fc4ff', '#0c1c38', 'ronin'], 'masa-thuyen': ['#fff0b0', '#4a90e8', '#0a1534', 'cau'],
   'ake-dem': ['#f0d8ff', '#9a5ae8', '#1a0a30', 'mo'], 'ieya-ung': ['#fff3d0', '#c8a050', '#1c1a14', 'lang'], 'hide-tra': ['#fff6c8', '#ffc040', '#2c1a06', 'tra'], 'shin-tang': ['#ffe0b0', '#f0602a', '#2a0c06', 'den'], 'kiyo-ho': ['#ffffff', '#e8b060', '#1e1610', 'lang'],
   'sasu-anime': ['#ffffff', '#e84a5a', '#1c0c1c', 'mo'], 'naga-ruou': ['#f0dcff', '#a050f0', '#1c0828', 'quan'], 'doset-ghe': ['#ffffff', '#ffd040', '#10142c', 'cau'], 'tada-loc': ['#ffe8b0', '#ff9a30', '#161008', 'mo'], 'musa-nguyet': ['#ffffff', '#60c8ff', '#081a34', 'ronin'],
   'ginc-loi': ['#f4e0ff', '#a868ff', '#180c34', 'cau'], 'hanz-hong': ['#ffd8d0', '#f02a3a', '#1c060a', 'quan'], 'yosh-hai': ['#e8ffff', '#38b8f0', '#061c30', 'cau'], 'chiy-diep': ['#ffe8f4', '#ff5aa0', '#2a0818', 'hoa'],
-  'seim-ho': ['#fffbe0', '#ffc840', '#0e0c20', 'guong'], 'mura-nguyet': ['#ffffff', '#70b0ff', '#0a1030', 'hoa'], 'hoku-long': ['#e8fbff', '#38a8ff', '#06142c', 'cau'], 'riky-kim': ['#fff0c0', '#ff9a30', '#180c08', 'tra']
+  'seim-ho': ['#fffbe0', '#ffc840', '#0e0c20', 'guong'], 'ieya-ho': ['#fff0b0', '#ff7a2a', '#1a0608', 'den'], 'mura-nguyet': ['#ffffff', '#70b0ff', '#0a1030', 'hoa'], 'hoku-long': ['#e8fbff', '#38a8ff', '#06142c', 'cau'], 'riky-kim': ['#fff0c0', '#ff9a30', '#180c08', 'tra']
 };
 // ===== HIỆU ỨNG RIÊNG CỦA TRANG PHỤC: lúc ra sân và lúc ra đòn. Chỉ để đẹp =====
 const SK_FX = { // id: [kiểu, 4 màu sáng -> tối]
@@ -7542,6 +7560,52 @@ function skKhung(now) {
   hatChay(SkF.hat, dt, now / 1000); SkF.hat.forEach(h => hatVe(g, h, h.bang || ['#fff', '#fff', '#fff', '#fff'])); quangSang(c);
   if (SkF.ds.length || SkF.hat.length) requestAnimationFrame(skKhung); else { SkF.chay = false; SkF.el.hidden = true; }
 }
+// ===== QUỐC BẢO: Hổ Môn Quỷ Tướng. Sáu hành động nung sẵn trong hai tấm hình, hổ cao gấp 1,25 người =====
+const HM = { a: 'img/hm-a.webp', b: 'img/hm-b.webp', bien: 'img/atk-hm-bien.png', dai: { dung: 1150, gam: 1150, do: 620, vo: 1100, khe: 1200, ra: 1400 }, lan: 0 }, hmLuc = new WeakMap(), hmThay = new WeakSet();
+const BAC = { qb: ['Quốc Bảo', '国宝'], tp: ['Tuyệt Phẩm', '絶品'], np: ['Nhã Phẩm', '雅品'] };
+const bacSkin = id => id === 'ieya-ho' ? 'qb' : /^(naga-ruou|tada-loc|musa-nguyet|ginc-loi|hanz-hong|yosh-hai|chiy-diep|seim-ho|mura-nguyet|hoku-long|riky-kim)$/.test(id) ? 'tp' : 'np';
+const bacHtml = id => `<span class="bac ${bacSkin(id)}">${BAC[bacSkin(id)][0]}<i>${BAC[bacSkin(id)][1]}</i></span>`;
+const hmCo = (u, side) => { if (!u || side !== 'p' || u.name !== 'Tokugawa Ieyasu' || itChuyenDong()) return false; const s = skinCua(u.name); return !!s && s.id === 'ieya-ho'; };
+function hmHtml(u) {
+  const l = hmLuc.get(u), t = performance.now(), con = l && t - l.t0 < HM.dai[l.hd], hd = con ? l.hd : 'dung';
+  return `<div class="hm ${hd === 'vo' || hd === 'khe' || hd === 'ra' ? 'b' : 'a'} ${hd} ${u.ascended ? 'than' : ''}" style="animation-delay:-${Math.round(con ? t - l.t0 : t % HM.dai.dung)}ms"></div>`;
+}
+function hmDat(u, hd) { // bắt đầu một hành động, xong thì tự về dáng đứng
+  const l = hmLuc.get(u), t = performance.now();
+  if (l && t - l.t0 < HM.dai[l.hd] && (hd === 'gam' || (hd === 'do' && l.hd !== 'gam'))) return;
+  hmLuc.set(u, { hd, t0: t }); const gen = state.gen;
+  const ve = () => { if (state.gen !== gen) return; const i = state.p.field.indexOf(u), e = i >= 0 && document.querySelectorAll('#pField .slot')[i], h = e && e.querySelector('.hm'); if (h) h.outerHTML = hmHtml(u); };
+  setTimeout(ve, 0); setTimeout(ve, HM.dai[hd] + 20);
+  if (hd === 'gam') { sfxNoise(.7, .11, 260, 0); sfxSweep(150, 62, .7, 'sawtooth', .07, 0); sfxSweep(96, 48, .8, 'square', .03, .05); }
+  else if (hd === 'vo') { sfxSweep(170, 70, .45, 'sawtooth', .07, 0); sfxNoise(.16, .12, 1500, .26); sfxSweep(1900, 260, .2, 'sawtooth', .05, .28); }
+  else if (hd === 'khe') { sfxNoise(.14, .14, 420, .2); sfxNoise(.6, .1, 800, .38); sfxSweep(130, 60, .6, 'sawtooth', .06, .34); }
+  else if (hd === 'do') { sfxSweep(880, 420, .22, 'triangle', .08, 0); sfxNoise(.1, .09, 3000, 0); }
+  else { sfxNoise(.5, .09, 300, 0); sfxSweep(60, 180, .4, 'sine', .12, 0); sfxNoise(.25, .17, 180, .66); sfxSweep(150, 58, .6, 'sawtooth', .07, .72); }
+}
+let hmLuot = -1, hmTai = false;
+function hmTheoDoi() { // gọi đầu mỗi lần vẽ sân
+  if (!window.matchMedia || !skinSan || !wallet || !wallet.skin || wallet.skin['Tokugawa Ieyasu'] !== 'ieya-ho') return;
+  if (!hmTai) { hmTai = true; [HM.a, HM.b].forEach(x => { const m = new Image(); m.src = x; if (m.decode) m.decode().catch(() => {}); }); }
+  const moi = state.turn + '/' + state.active, doi = moi !== hmLuot; hmLuot = moi;
+  state.p.field.forEach((u, i) => {
+    if (!hmCo(u, 'p')) return;
+    if (!hmThay.has(u)) { hmThay.add(u); hmDat(u, 'ra'); return; }
+    const f = fxNow.filter(x => x.side === 'p' && x.i === i);
+    if (f.some(x => x.kind === 'lunge')) hmDat(u, HM.lan++ % 2 ? 'khe' : 'vo');
+    else if (f.some(x => x.kind === 'block' || (x.text && String(x.text).startsWith('-')))) hmDat(u, 'do');
+    else if (doi && state.active === 'p' && !state.over) setTimeout(() => { if (state.p.field.includes(u)) hmDat(u, 'gam'); }, 500);
+  });
+}
+if (window.matchMedia) setInterval(() => { if (document.hidden || !state || !state.p || state.over) return; const u = state.p.field.find(x => hmCo(x, 'p')); if (u && document.querySelector('#pField .hm.dung')) hmDat(u, 'gam'); }, 9000);
+// đang mặc bộ này thì cảnh thăng thiên dùng đúng người này
+const hmThien = q => q.unit === 'Tokugawa Ieyasu' && !itChuyenDong() && skinCua(q.unit) && skinCua(q.unit).id === 'ieya-ho' ? { ...q, color: '#ff7a2a', art: skinCua(q.unit).img, atkArt: skinCua(q.unit).atk, morph: HM.bien } : q;
+// màn giới thiệu: chiếu lần lượt cả sáu hành động
+function hmChieu() {
+  clearInterval(HM.hen); const o = document.querySelector('#gtSkin .hm-chieu'); if (!o) return;
+  const L = [['ra', 'Ra sân'], ['dung', 'Đứng thủ'], ['gam', 'Hổ gầm'], ['vo', 'Hổ vồ, người chém'], ['dung', 'Đứng thủ'], ['khe', 'Húc khiên, hổ khè lửa'], ['do', 'Giơ khiên đỡ'], ['dung', 'Đứng thủ']]; let k = 0;
+  const mot = () => { if (!o.isConnected) { clearInterval(HM.hen); return; } const [h, t] = L[k++ % L.length]; o.innerHTML = `<div class="hm ${/vo|khe|ra/.test(h) ? 'b' : 'a'} ${h}"></div><em>${t}</em>`; };
+  mot(); HM.hen = setInterval(mot, 1500);
+}
 const skDaRa = new WeakSet();
 const skTam = (ben, i) => { const o = document.querySelectorAll('#' + ben + 'Field .slot')[i], r = o && o.getBoundingClientRect(); return r && r.width ? [r.left + r.width / 2, r.top + r.height * .42] : null; };
 function skTheoDoi() { // gọi trong render: tướng mặc trang phục vừa ra sân hoặc vừa ra đòn
@@ -7558,7 +7622,7 @@ function skChieu() {
   setTimeout(mot, 700); skHen = setInterval(mot, 2600);
 }
 let gtId = null;
-const gtDs = () => [...SKIN].sort((a, b) => !!GT_TRANH[b.id] - !!GT_TRANH[a.id]); // bộ có tranh lớn đứng trước
+const gtDs = () => [...SKIN].sort((a, b) => (bacSkin(b.id) === 'qb') - (bacSkin(a.id) === 'qb') || !!GT_TRANH[b.id] - !!GT_TRANH[a.id]); // bộ có tranh lớn đứng trước
 function gtMo(id) {
   if (!wallet) loadWallet();
   const s = SKIN.find(x => x.id === id);
@@ -7578,20 +7642,20 @@ function gtMo(id) {
   const ten = s.name.split(' '), nua = Math.ceil(ten.length / 2), dong = ten.length > 3 ? [ten.slice(0, nua).join(' '), ten.slice(nua).join(' ')] : [s.name];
   d.innerHTML = `<div class="gt-nen ${tr ? 'tranh' : ''}" style="background-image:url('${tr || SU_CANH[m[3]]}')"></div>${tr ? '' : `<div class="gt-tia"></div><div class="gt-lon" style="background-image:url('${s.atk}')"></div>`}<div class="gt-phu"></div>${tanLua(26)}
     <div class="gt-o"><div><i style="background-image:url('${s.atk}')"></i></div><div><i style="background-image:url('${s.img}')"></i></div></div>
-    <div class="gt-chu"><small>Trang phục · ${s.unit}</small><h2>${dong.map((x, k) => `<span style="animation-delay:${.25 + k * .14}s">${x}</span>`).join('')}</h2><p>${s.desc}.</p>
+    <div class="gt-chu"><small>Trang phục · ${s.unit}</small>${bacHtml(s.id)}<h2>${dong.map((x, k) => `<span style="animation-delay:${.25 + k * .14}s">${x}</span>`).join('')}</h2><p>${s.desc}.</p>
       <button type="button" class="gt-mua" data-gt="mua" ${thieu ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : thieu ? `Cần ${s.cost} 💎` : `Sở hữu ngay · ${s.cost} 💎`}</button><em>Có hiệu ứng ra sân và ra đòn riêng. Bạn đang có ${wallet.diamonds} 💎. Chỉ để đẹp, không cộng chỉ số.</em></div>
     <button type="button" class="gt-nut tr" data-gt="truoc" aria-label="Bộ trước">◀</button><button type="button" class="gt-nut sa" data-gt="sau" aria-label="Bộ sau">▶</button><button type="button" class="gt-nut dg" data-gt="dong" aria-label="Đóng">✕</button>
     <div class="gt-hang">${gtDs().map(x => `<button type="button" data-gt="${x.id}" class="${x.id === id ? 'on' : ''} ${wallet.owned[x.id] ? 'co' : ''}" title="${x.name}"><i style="background-image:url('${x.img}')"></i></button>`).join('')}</div>`;
   d.style.display = 'block';
   const on = d.querySelector('.gt-hang .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.clientWidth / 2;
   sfxNoise(.5, .08, 1400); sfxSweep(200, 900, .4, 'triangle', .05);
-  skChieu();
+  if (id === 'ieya-ho') { const o = document.createElement('div'); o.className = 'hm-chieu'; d.appendChild(o); hmChieu(); clearInterval(skHen); } else skChieu();
 }
 function gtDong() { const d = document.getElementById('gtSkin'); if (d) { d.style.display = 'none'; d.innerHTML = ''; } if (getComputedStyle(document.getElementById('shopOverlay')).display !== 'none') renderShop(); }
 if (window.matchMedia) document.addEventListener('keydown', ev => { const d = document.getElementById('gtSkin'); if (!d || d.style.display !== 'block') return; if (ev.key === 'Escape') gtDong(); else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') d.querySelector(`[data-gt=${ev.key === 'ArrowRight' ? 'sau' : 'truoc'}]`).click(); });
 // skin mới: về sảnh thì giới thiệu đúng một lần
 function gtMoiRa() {
-  const id = 'seim-ho';
+  const id = 'ieya-ho';
   if (!window.matchMedia || progress < 1 || !wallet || wallet.owned[id]) return;
   try { if (localStorage.getItem('cq_gt') === id) return; localStorage.setItem('cq_gt', id); } catch (e) { return; }
   setTimeout(() => { if (document.getElementById('lobby').style.display === 'flex') gtMo(id); }, 900);
@@ -7913,6 +7977,7 @@ let shopTab = 'bo';
 
 // ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
 const SKIN = [
+  { id: 'ieya-ho', unit: 'Tokugawa Ieyasu', name: 'Hổ Môn Quỷ Tướng', desc: 'Nửa người nửa quỷ, khiên cổng đền rực lửa, hồn hổ cao hơn người luôn kề bên', cost: 320, img: 'img/sk-ieya-ho.png', atk: 'img/sk-ieya-ho-atk.png' },
   { id: 'nobu-tay', unit: 'Oda Nobunaga', name: 'Nam Man Đại Tướng', desc: 'Áo choàng phương Tây, lông vũ đen', cost: 120, img: 'img/sk-nobu-tay.png', atk: 'img/sk-nobu-tay-atk.png' },
   { id: 'yuki-hoi', unit: 'Sanada Yukimura', name: 'Hỏa Tiết Ōsaka', desc: 'Áo hội mùa hè, khăn buộc trán', cost: 120, img: 'img/sk-yuki-hoi.png', atk: 'img/sk-yuki-hoi-atk.png' },
   { id: 'ken-tuyet', unit: 'Uesugi Kenshin', name: 'Tuyết Echigo', desc: 'Áo tuyết trắng, khăn choàng lông', cost: 120, img: 'img/sk-ken-tuyet.png', atk: 'img/sk-ken-tuyet-atk.png' },
@@ -7941,9 +8006,9 @@ function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.s
 function anhMac(c) { const s = !c.type && !c.ascended && skinCua(c.name); return s ? s.img : c.img; };
 function skinShop() {
   if (!SKIN.length) return '';
-  return '<h3>Trang phục tướng</h3><p class="note skghi">Mỗi bộ có hình, hiệu ứng ra sân và ra đòn riêng. Chỉ để đẹp, không cộng chỉ số. Bấm vào hình để xem lớn.</p>' + (() => { const m = SKIN.find(x => x.id === 'seim-ho'); return `<button type="button" class="gt-moi" data-gtmo="${m.id}" style="--a:url('${GT_TRANH[m.id] || SU_CANH.guong}')"><span><small>Trang phục mới</small><b>${m.name}</b><span>${m.unit} · bấm để xem</span></span></button>`; })() + '<div class="cholist">' + SKIN.map(s => {
+  return '<h3>Trang phục tướng</h3><p class="note skghi">Mỗi bộ có hình, hiệu ứng ra sân và ra đòn riêng. Chỉ để đẹp, không cộng chỉ số. Bấm vào hình để xem lớn.</p>' + (() => { const m = SKIN.find(x => x.id === 'ieya-ho'); return `<button type="button" class="gt-moi" data-gtmo="${m.id}" style="--a:url('${GT_TRANH[m.id] || SU_CANH.guong}')"><span><small>Trang phục Quốc Bảo</small><b>${m.name}</b><span>${m.unit} · bấm để xem</span></span></button>`; })() + '<div class="cholist">' + SKIN.map(s => {
     const co = wallet.owned[s.id], mac = co && (wallet.skin || {})[s.unit] === s.id;
-    return `<div class="cho sk hiem ${mac ? 'on' : ''} ${co ? 'damua' : ''}"><span data-gtmo="${s.id}" class="skanh${s.atk ? '' : ' mot'}" style="background-image:url('${s.atk || s.img}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button></div>`;
+    return `<div class="cho sk hiem b${bacSkin(s.id)} ${mac ? 'on' : ''} ${co ? 'damua' : ''}" ${GT_TRANH[s.id] ? `style="--gt:url('${GT_TRANH[s.id]}')"` : ''}>${bacHtml(s.id)}<span data-gtmo="${s.id}" class="skanh${s.atk ? '' : ' mot'}" style="background-image:url('${s.atk || s.img}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button>${s.id === 'ieya-ho' ? `<button class="small ghost" type="button" data-gtmo="${s.id}">Xem hành động</button>` : ''}</div>`;
   }).join('') + '</div>';
 }
 function skinClick(id) {
