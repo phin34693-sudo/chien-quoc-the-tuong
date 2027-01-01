@@ -1328,6 +1328,19 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translat
 .hg-nut{margin-left:auto;display:flex;gap:8px;flex:none}
 #luatHuong{width:100%;margin:0 0 10px;padding:11px;font-size:16px}#luatBox .closeX{width:auto;left:auto;right:12px;top:12px}#luatHuong[hidden]{display:none}
 @media(max-width:900px){.hg-buoc{grid-template-columns:1fr 1fr}}
+/* 3 kiểu chơi gốc */
+#mauHop #starterBtns{display:flex;flex-direction:column;flex-wrap:nowrap;gap:12px}
+.kieu{--kc:#ff8a5a;border:1px solid color-mix(in srgb,var(--kc) 45%,#2a2238);border-left:5px solid var(--kc);border-radius:7px;background:color-mix(in srgb,var(--kc) 9%,#15111f);padding:9px 11px 11px;text-align:left}
+.kieu.kb,.hg-kieu.kb{--kc:#b98cff}.kieu.kh,.hg-kieu.kh{--kc:#6fc3ff}.hg-kieu{--kc:#ff8a5a}
+.kieu header{display:flex;justify-content:flex-start!important;text-align:left;align-items:center;gap:10px;margin-bottom:8px}
+.kieu header i{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:5px;background:var(--kc);color:#171020;font:900 23px/1 'Yu Mincho','Noto Serif CJK JP',serif}
+.kieu header b{font-size:17px;color:var(--kc);white-space:nowrap}.kieu header span{font-size:13.5px;line-height:1.35;color:#eadfc6}
+.kieu>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#mauHop #starterBtns .deck-tile{width:100%!important;height:clamp(146px,calc((100vh - 400px)/3),220px)!important}
+#mauHop #starterBtns .deck-tile:hover{border-color:var(--kc)}
+.hg-kieu{display:inline-flex;align-items:center;gap:7px;margin-left:12px;padding:3px 11px 3px 4px;border-radius:5px;border:1px solid var(--kc);color:var(--kc);font:700 14px/1.2 inherit;vertical-align:middle}
+.hg-kieu i{width:24px;height:24px;display:grid;place-items:center;border-radius:4px;background:var(--kc);color:#171020;font:900 16px/1 'Yu Mincho','Noto Serif CJK JP',serif}
+@media(max-width:1000px){.kieu>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .skghi{text-align:left;margin:0 0 8px}
 .skanh{display:block;width:192px;max-width:100%;aspect-ratio:192/152;margin:0 auto;background-size:400% 100%;background-position:0 0;image-rendering:pixelated}
@@ -2501,6 +2514,14 @@ const STARTER_DECKS = [
     cards: { 'Matsunaga Hisahide': 3, 'Lính ném đuốc': 3, 'Pháo thủ hōroku': 3, 'Phóng hỏa thành': 3, 'Thổi bễ': 2, 'Hōjō Ujiyasu': 3, 'Nhẫn giả Kōga': 3, 'Đội tường thành': 2, 'Honda Tadakatsu': 2, 'Uesugi Kenshin': 2, 'Kennyo': 2, 'Phu gánh lương': 2, 'Oda Nobunaga': 1 } },
 ];
 
+// ===== 3 KIỂU CHƠI GỐC: mọi bộ bài và thẻ mới đều phải thuộc về một trong ba =====
+const KIEU = [
+  { id: 'kn', chu: '速', ten: 'Đánh nhanh', noi: 'Ra quân dồn dập, lao qua hàng trống, hạ thành trước khi địch kịp dựng sân.', bo: ['Xung phong', 'Hợp quân vùng', 'Du kích Iga', 'Hiệu lệnh Takeda', 'Tế thần'] },
+  { id: 'kb', chu: '蝕', ten: 'Bào mòn', noi: 'Rút máu từng chút, làm yếu và làm chậm. Địch còn quân mà thành đã cạn.', bo: ['Lửa âm ỉ', 'Sổ lương Ishida', 'Thiên la địa võng', 'Xạ thủ Saika', 'Kiểm soát'] },
+  { id: 'kh', chu: '待', ten: 'Chờ thời', noi: 'Chịu đòn, dựng thế, để dành. Đúng lúc thì bung hết và lật ngược trận.', bo: ['Cùng đường tử chiến', 'Thành Tokugawa', 'Tích lũy', 'Công trận', 'Gánh hát Okuni'] },
+];
+const kieuCua = ten => KIEU.find(k => k.bo.includes(ten));
+
 // ===== GỌI QUÂN: mồi -> nối -> kết. Quân gọi vào sân thì xem mấy lá đầu bộ, chọn 1 lá cùng nhóm, lá đó rẻ hơn 1 trong lượt =====
 const NHOM = {
   'Trấn thủ': ['Tokugawa Ieyasu', 'Honda Tadakatsu', 'Ii Naomasa', 'Thống lĩnh Edo', 'Maeda Toshiie', 'Cố thủ', 'Sōhei tu sĩ', 'Đội tường thành', 'Lính Kantō', 'Mōri Motonari'],
@@ -2845,7 +2866,8 @@ function renderDeck() {
   const cur = [1, 2, 3, 4, 5].map(k => mine.filter(c => c.cost === k).reduce((a, c) => a + deckDraft[c.name], 0)), top = Math.max(1, ...cur);
   document.getElementById('deckCurve').innerHTML = cur.map((n, i) => `<div><b>${n || ''}</b><i style="height:${Math.round(n / top * 32)}px"></i>${i + 1}◆</div>`).join('');
   document.getElementById('deckArms').innerHTML = ['G', 'K', 'C'].map(k => `<span title="${ARM_NAME[k]}"><i class="bc ${k}"></i> ${mine.filter(c => !c.type && armOf(c) === k).reduce((a, c) => a + deckDraft[c.name], 0)}</span>`).join('');
-  document.getElementById('starterBtns').innerHTML = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}${d === BO_MOI ? '<span class="dt-moi">Nên thử trước</span>' : ''}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span><span class="dt-cores">${coresOf(new Set(Object.keys(d.cards))).slice(0, 3).map(k => '⚭ ' + k.name).join('<br>')}</span></button>`; }).join('');
+  const oMau = STARTER_DECKS.map((d, i) => { const c = CARD_POOL.find(x => x.name === d.lead) || {}; const art = c.img ? `<img src="${c.img}" alt="">` : `<span class="dt-init">${(d.lead || '?')[0]}</span>`; return `<button class="deck-tile" data-starter="${i}" title="${d.desc}">${art}${d === BO_MOI ? '<span class="dt-moi">Nên thử trước</span>' : ''}<span class="dt-deck">${d.name}</span><span class="dt-plan">${d.plan || ''}</span><span class="dt-lead">${d.lead}${c.region ? ' · ' + c.region : ''}</span><span class="dt-cores">${coresOf(new Set(Object.keys(d.cards))).slice(0, 3).map(k => '⚭ ' + k.name).join('<br>')}</span></button>`; });
+  document.getElementById('starterBtns').innerHTML = KIEU.map(k => `<section class="kieu ${k.id}"><header><i>${k.chu}</i><b>${k.ten}</b><span>${k.noi}</span></header><div>${k.bo.map(n => oMau[STARTER_DECKS.findIndex(d => d.name === n)]).join('')}</div></section>`).join('');
   document.getElementById('regionBtns').innerHTML = ['Tất cả', ...REGIONS].map(r => `<option value="${r}" ${r === regionFilter ? 'selected' : ''}>${r === 'Tất cả' ? 'Mọi vùng' : r}</option>`).join('');
   document.getElementById('kindBtns').innerHTML = KINDS.map(([k, t]) => `<button type="button" class="${k === kindFilter ? '' : 'ghost'}" data-kind="${k}">${ARM_NAME[k] ? `<i class="bc ${k}"></i>` : ''}${t}</button>`).join('');
   document.getElementById('deckSave').disabled = total < DECK_MIN;
@@ -5929,7 +5951,7 @@ function moHuong(ten, xemThoi) {
   if (!d || !h) return;
   huongTen = ten;
   document.getElementById('huongBox').innerHTML = `<button class="ghost small closeX" data-dong aria-label="Đóng">✕</button>
-    <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}</h2><p>${h.y}</p></div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>Dùng bộ này</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
+    <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}<span class="hg-kieu ${kieuCua(ten).id}"><i>${kieuCua(ten).chu}</i>${kieuCua(ten).ten}</span></h2><p>${h.y}</p></div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>Dùng bộ này</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
     <div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
     <ol class="hg-buoc"><li><b>Giữ trên tay</b>${h.giu}</li><li><b>Đầu trận</b>${h.dau}</li><li><b>Giữa trận</b>${h.giua}</li><li><b>Dứt điểm</b>${h.ket}</li></ol>
     <p class="hg-sai"><b>Dễ sai</b>${h.sai}</p>
