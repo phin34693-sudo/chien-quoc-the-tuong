@@ -2375,22 +2375,22 @@ const QUESTS = [
     title: 'Đại Ngự Sở', color: '#ffd54a', art: 'img/asc-tokugawa.png', morph: 'img/morph-tokugawa.png', atkArt: 'img/asc-atk-tokugawa.png', gain: '+2 công, +4 HP · lãnh chúa hồi 6 · toàn quân được Chắn',
     buff: u => { u.atk += 2; u.hp += 4; u.maxHp += 4; healCmd('p', 6); state.fx.push({ side: 'p', i: -1, kind: 'heal' }); state.p.field.forEach(x => { if (x) x.barrier = true; }); } },
   { unit: 'Uesugi Kenshin', need: 2, goal: 'ra đòn 2 lần', count: u => u.fights || 0,
-    title: 'Quân Thần Echigo', color: '#8fe0ff', art: 'img/asc-kenshin.png', morph: 'img/morph-kenshin.png', atkArt: 'img/asc-atk-kenshin.png', gain: '+2 công, +2 HP · đóng băng mọi tướng địch',
+    title: 'Quân Thần Echigo', color: '#8fe0ff', art: 'img/q-a2-kenshin.png', morph: 'img/atk-mo2-kenshin.png', atkArt: 'img/atk-a2-kenshin.png', gain: '+2 công, +2 HP · đóng băng mọi tướng địch',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; state.e.field.forEach((x, i) => { if (x) { x.frozen = true; state.fx.push({ side: 'e', i, kind: 'pow' }); } }); } },
   { unit: 'Katō Kiyomasa', need: 2, goal: 'hạ 2 tướng địch', count: () => state.kills || 0,
-    title: 'Mãnh Hổ Higo', color: '#ffa53a', art: 'img/asc-kiyomasa.png', morph: 'img/morph-kiyomasa.png', atkArt: 'img/asc-atk-kiyomasa.png', gain: '+2 công, +2 HP, Quét',
+    title: 'Mãnh Hổ Higo', color: '#ffa53a', art: 'img/q-a2-kiyomasa.png', morph: 'img/atk-mo2-kiyomasa.png', atkArt: 'img/atk-a2-kiyomasa.png', gain: '+2 công, +2 HP, Quét',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Quét')) u.kw = [...(u.kw || []), 'Quét']; } },
   { unit: 'Akechi Mitsuhide', need: 2, goal: 'trụ qua 2 lượt địch', count: u => u.stood || 0,
-    title: 'Kẻ Đốt Honnō-ji', canh: 'den', color: '#c07aff', art: 'img/asc-akechi.png', morph: 'img/morph-akechi.png', atkArt: 'img/asc-atk-akechi.png', gain: '+2 công, +2 HP · thành địch Cháy 4',
+    title: 'Kẻ Đốt Honnō-ji', canh: 'den', color: '#c07aff', art: 'img/q-a2-akechi.png', morph: 'img/atk-mo2-akechi.png', atkArt: 'img/atk-a2-akechi.png', gain: '+2 công, +2 HP · thành địch Cháy 4',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; addBurn('e', 4); } },
   { unit: 'Sanada Yukimura', need: 2, goal: 'ra đòn 2 lần', count: u => u.fights || 0,
-    title: 'Quỷ Đỏ Ōsaka', color: '#ff5a2a', art: 'img/asc-yukimura.png', morph: 'img/morph-yukimura.png', atkArt: 'img/asc-atk-yukimura.png', gain: '+3 công, +2 HP, Quét',
+    title: 'Quỷ Đỏ Ōsaka', color: '#ff5a2a', art: 'img/q-a2-yukimura.png', morph: 'img/atk-mo2-yukimura.png', atkArt: 'img/atk-a2-yukimura.png', gain: '+3 công, +2 HP, Quét',
     buff: u => { u.atk += 3; u.hp += 2; u.maxHp += 2; if (!hasKw(u, 'Quét')) u.kw = [...(u.kw || []), 'Quét']; } },
   { unit: 'Date Masamune', need: 2, goal: 'hạ 2 tướng địch', count: () => state.kills || 0,
-    title: 'Rồng Phương Bắc', color: '#4fb4ff', art: 'img/asc-masamune.png', morph: 'img/morph-masamune.png', atkArt: 'img/asc-atk-masamune.png', gain: '+2 công, +2 HP · sét đánh mọi tướng địch 2 sát thương',
+    title: 'Rồng Phương Bắc', color: '#4fb4ff', art: 'img/q-a2-masamune.png', morph: 'img/atk-mo2-masamune.png', atkArt: 'img/atk-a2-masamune.png', gain: '+2 công, +2 HP · sét đánh mọi tướng địch 2 sát thương',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; state.e.field.forEach((x, i) => { if (x) { dmgUnit(x, 2); state.fx.push({ side: 'e', i, kind: 'pow' }); } }); cleanup(); } },
   { unit: 'Toyotomi Hideyoshi', need: 3, goal: 'trụ qua 1 lượt địch, rồi có 3 vùng khác nhau trên sân', count: u => { const n = new Set(state.p.field.filter(x => x && x.region).map(x => x.region)).size; return u.stood ? n : Math.min(2, n); },
-    title: 'Thái Các Hoàng Kim', canh: 'sakai', color: '#ffd24a', art: 'img/asc-hideyoshi.png', morph: 'img/morph-hideyoshi.png', atkArt: 'img/asc-atk-hideyoshi.png', gain: '+2 công, +2 HP · gọi 2 Dân binh',
+    title: 'Thái Các Hoàng Kim', canh: 'sakai', color: '#ffd24a', art: 'img/q-a2-hideyoshi.png', morph: 'img/atk-mo2-hideyoshi.png', atkArt: 'img/atk-a2-hideyoshi.png', gain: '+2 công, +2 HP · gọi 2 Dân binh',
     buff: u => { u.atk += 2; u.hp += 2; u.maxHp += 2; let n = 0; for (let j = 0; j < SLOTS && n < 2; j++) if (!state.p.field[j]) { state.p.field[j] = militia(); n++; } } }
 ];
 function checkUnlock() {
@@ -5948,6 +5948,7 @@ let fcNow = null;
 // Dáng thăng quan: đứng, dải 4 dáng, màu hào quang. Đang mặc trang phục thì giữ trang phục và chỉ thêm hào quang
 const TQ_HINH = {'Matsuo Bashō':['img/q-tq-basho.png','img/atk-tq-basho.png','#ff8a3a'],'Murasaki Shikibu':['img/q-tq-murasaki.png','img/atk-tq-murasaki.png','#d59bff'],'Ikkyū Sōjun':['img/q-tq-ikkyu.png','img/atk-tq-ikkyu.png','#ffd76a'],'Hiraga Gennai':['img/q-tq-gennai.png','img/atk-tq-gennai.png','#7fd8ff'],'Sen no Rikyū':['img/q-tq-rikyu.png','img/atk-tq-rikyu.png','#a8e08a'],'Katsushika Hokusai':['img/q-tq-hokusai.png','img/atk-tq-hokusai.png','#5cc8ff'],'Zeami Motokiyo':['img/q-tq-zeami.png','img/atk-tq-zeami.png','#ffc65a'],'Abe no Seimei':['img/q-tq-seimei.png','img/atk-tq-seimei.png','#9fd4ff']};
 const tqCua = (u, side) => u && u.upDone && TQ_HINH[u.name] && !(side === 'p' && skinCua(u.name)) ? TQ_HINH[u.name] : null;
+const TT_VE = ['Uesugi Kenshin','Katō Kiyomasa','Akechi Mitsuhide','Sanada Yukimura','Date Masamune','Toyotomi Hideyoshi']; // thăng thiên có dải 4 dáng vẽ riêng
 const ATK_VE = ['Minamoto no Yoshitsune','Shimazu Yoshihiro','Fūma Kotarō','Ii Naomasa','Miyamoto Musashi','Gotō Matabei','Shimazu Toyohisa','Saika Magoichi','Naoe Kanetsugu','Mochizuki Chiyome','Kuroda Kanbei','Takenaka Hanbei','Tachibana Ginchiyo','Matsunaga Hisahide','Hōjō Ujiyasu','Ishida Mitsunari','Izumo no Okuni','Nene','Kennyo','Maeda Toshiie','Hattori Hanzo','Honda Tadakatsu','Toán cướp cầu','Đội giữ cầu','Kỵ binh vượt sông','Hachisuka Koroku','Matsuo Bashō','Murasaki Shikibu','Ikkyū Sōjun','Hiraga Gennai','Sen no Rikyū','Katsushika Hokusai','Zeami Motokiyo','Abe no Seimei','Sanada Yukimura', 'Uesugi Kenshin', 'Date Masamune', 'Oda Nobunaga', 'Katō Kiyomasa', 'Akechi Mitsuhide', 'Toyotomi Hideyoshi', 'Takeda Shingen', 'Tokugawa Ieyasu']; // dải vẽ riêng 4 dáng: đứng, lấy đà, đâm, thu về
 const ATK_ART = {'Minamoto no Yoshitsune':'img/atk-yoshitsune.png','Shimazu Yoshihiro':'img/atk-yoshihiro.png','Fūma Kotarō':'img/atk-kotaro.png','Ii Naomasa':'img/atk-naomasa.png','Miyamoto Musashi':'img/atk-musashi.png','Gotō Matabei':'img/atk-matabei.png','Shimazu Toyohisa':'img/atk-toyohisa.png','Saika Magoichi':'img/atk-magoichi.png','Naoe Kanetsugu':'img/atk-kanetsugu.png','Mochizuki Chiyome':'img/atk-chiyome.png','Kuroda Kanbei':'img/atk-kanbei.png','Takenaka Hanbei':'img/atk-hanbei.png','Tachibana Ginchiyo':'img/atk-ginchiyo.png','Matsunaga Hisahide':'img/atk-hisahide.png','Hōjō Ujiyasu':'img/atk-ujiyasu.png','Ishida Mitsunari':'img/atk-mitsunari.png','Izumo no Okuni':'img/atk-okuni.png','Nene':'img/atk-nene.png','Kennyo':'img/atk-kennyo.png','Maeda Toshiie':'img/atk-toshiie.png','Hattori Hanzo':'img/atk-hanzo.png','Honda Tadakatsu':'img/atk-tadakatsu.png','Toán cướp cầu':'img/atk-cuopcau.png','Đội giữ cầu':'img/atk-giucau.png','Kỵ binh vượt sông':'img/atk-vuotsong.png','Hachisuka Koroku':'img/atk-koroku.png','Matsuo Bashō':'img/atk-basho.png','Murasaki Shikibu':'img/atk-murasaki.png','Ikkyū Sōjun':'img/atk-ikkyu.png','Hiraga Gennai':'img/atk-gennai.png','Sen no Rikyū':'img/atk-rikyu.png','Katsushika Hokusai':'img/atk-hokusai.png','Zeami Motokiyo':'img/atk-zeami.png','Abe no Seimei':'img/atk-seimei.png', 'Tokugawa Ieyasu': 'img/atk-ieyasu.png', 'Takeda Shingen': 'img/atk-shingen.png', 'Toyotomi Hideyoshi': 'img/atk-hideyoshi.png', 'Akechi Mitsuhide': 'img/atk-akechi.png', 'Katō Kiyomasa': 'img/atk-kiyomasa.png', 'Oda Nobunaga': 'img/atk-nobunaga.png', 'Date Masamune': 'img/atk-masamune.png', 'Uesugi Kenshin': 'img/atk-kenshin.png', 'Sanada Yukimura': 'img/atk-yukimura.png', };
 const ATK_MS = 800;
@@ -6009,7 +6010,7 @@ function atkArtHtml(u, side, i) {
   const asc = u.ascended && QUESTS.find(q => q.unit === u.name), sk = !asc && side === 'p' && skinCua(u.name);
   const tu = !asc && !(sk ? sk.atk : ATK_ART[u.name]) ? daiCua(u, side) : null; // gọi sẵn từ lúc quân ra sân để kịp dựng
   if (a && tu) return `<div class="atkart ve" style="background-image:url(${tu});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>`;
-  return a && !(sk && !sk.atk) && (asc || sk || ATK_ART[u.name]) ? `<div class="atkart ${sk || (!asc && ATK_VE.includes(u.name)) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : sk ? sk.atk : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
+  return a && !(sk && !sk.atk) && (asc || sk || ATK_ART[u.name]) ? `<div class="atkart ${sk || (asc ? TT_VE : ATK_VE).includes(u.name) ? 've' : ''}" style="background-image:url(${asc ? asc.atkArt : sk ? sk.atk : ATK_ART[u.name]});animation-delay:-${((performance.now() - a.start) / 1000).toFixed(2)}s"></div>` : '';
 }
 function slotHtml(u, side, i, target) {
   const fx = fxNow.filter(f => f.side === side && f.i === i);
@@ -6686,7 +6687,7 @@ function moHuong(ten, xemThoi) {
   if (!d || !h) return;
   huongTen = ten;
   document.getElementById('huongBox').innerHTML = `<button class="ghost small closeX" data-dong aria-label="Đóng">✕</button>
-    <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}<span class="hg-kieu ${kieuCua(ten).id}"><i>${kieuCua(ten).chu}</i>${kieuCua(ten).ten}</span></h2><p>${h.y}</p>${BO_KHOA[ten] && progress < BO_KHOA[ten] ? `<p class="hg-khoa">Phần thưởng qua ải ${BO_KHOA[ten]}.${TEST_GIFT ? ' Đang mở sẵn trong bản thử nghiệm.' : ' Giờ có thể đánh thử trong Võ đường.'}</p>` : ''}</div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>Dùng bộ này</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
+    <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}<span class="hg-kieu ${kieuCua(ten).id}"><i>${kieuCua(ten).chu}</i>${kieuCua(ten).ten}</span></h2><p>${h.y}</p>${BO_KHOA[ten] && progress < BO_KHOA[ten] ? `<p class="hg-khoa">Phần thưởng qua ải ${BO_KHOA[ten]}.${TEST_GIFT ? ' Đang mở sẵn trong bản thử nghiệm.' : ' Giờ có thể đánh thử trong Võ đường.'}</p>` : ''}</div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>' + (khoaBo(ten) ? 'Mở khi qua ải ' + khoaBo(ten) : 'Dùng bộ này') + '</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
     ${coCheHtml(ten)}<div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
     <ol class="hg-buoc"><li><b>Giữ trên tay</b>${h.giu}</li><li><b>Đầu trận</b>${h.dau}</li><li><b>Giữa trận</b>${h.giua}</li><li><b>Dứt điểm</b>${h.ket}</li></ol>
     <p class="hg-sai"><b>Dễ sai</b>${h.sai}</p>
@@ -7437,7 +7438,7 @@ const CO_CHE = {
 function coCheHtml(ten) {
   const c = CO_CHE[ten];
   if (!c) return '';
-  return `<div class="cc-hop"><h3>${c.ten}</h3><div class="cc-day">${c.o.map(([k, n, kh, t, mo], i) => `${i ? '<u></u>' : ''}<div class="cc-o"><span class="cc-hinh ${k}">${n ? `<img src="${theTen(n).img}" alt="">` : k === 'thanh' ? '<i class="cst e"></i>' : ''}${kh ? `<em>${kh}</em>` : ''}</span><b>${i + 1}. ${t}</b><p>${mo}</p></div>`).join('')}</div><p class="cc-meo">${c.meo}</p></div>`;
+  return `<div class="cc-hop"><h3>${c.ten}</h3><div class="cc-day">${c.o.map(([k, n, kh, t, mo], i) => `${i ? '<u></u>' : ''}<div class="cc-o"><span class="cc-hinh ${k}">${n ? `<img src="${k === 'tuong len' && TQ_HINH[n] ? TQ_HINH[n][0] : theTen(n).img}" alt="">` : k === 'thanh' ? '<i class="cst e"></i>' : ''}${kh ? `<em>${kh}</em>` : ''}</span><b>${i + 1}. ${t}</b><p>${mo}</p></div>`).join('')}</div><p class="cc-meo">${c.meo}</p></div>`;
 }
 function coCheMo(ten) {
   if (!CO_CHE[ten]) return;
