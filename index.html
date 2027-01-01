@@ -1216,6 +1216,46 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) #tacBar{translate:0 -7px}
 .sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) i::after{top:-12px}
 .sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang){margin-bottom:7px}
 #tacBar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;justify-content:safe center}#tacBar>*{flex:none}
+/* phụ kiện */
+.cst.p{animation-timing-function:step-end}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
+@keyframes pk4{0%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0}}
+@keyframes pk12{to{background-position:-1200% 0}}
+.lv{position:absolute;right:-13%;bottom:-7%;width:44%;aspect-ratio:1;z-index:3;background:var(--lvp) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:pk4 1.6s step-end infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.lv:hover,.lv.mung{animation:pk4 .5s step-end infinite,lvNhay .38s ease-out 3}
+@keyframes lvNhay{50%{translate:0 -13px}}
+.sw.thanh,.sw.hx,.sw.linhvat{display:block;image-rendering:pixelated;margin:0 auto}
+.sw.thanh{width:128px;height:112px;background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
+.sw.thanh.th-base{background:var(--th-p) center/100% 100%;animation:none}
+.sw.linhvat{width:min(112px,100%);height:auto;aspect-ratio:1;background:var(--lvp) 0 0/400% 100% no-repeat;animation:pk4 1.6s step-end infinite}
+.sw.hx{width:min(128px,100%);height:auto!important;aspect-ratio:1;border-radius:6px;background:var(--hxp) 0 0/1200% 100%,#2b2530;animation:hxXem 1.1s step-end infinite}
+.sw.hx.hx-base,.sw.linhvat.lv-base{background:#2b2530;animation:none;display:grid;place-items:center;border-radius:6px;font:700 34px/1 serif;color:#8a8090}
+.sw.hx.hx-base::after{content:'斬'}.sw.linhvat.lv-base::after{content:'無'}
+#shopTab{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 0;margin:4px 0 2px;background:#1b1730}
+#shopTab button{padding:7px 13px;font-size:13px;border-radius:5px;background:#33271c;color:#e9d9b8;border:1px solid #6b5230;box-shadow:none;margin:0}
+#shopTab button.on{background:#e0b35a;color:#241606;border-color:#fff0c0}
+@media(prefers-reduced-motion:reduce){.lv,.cst.p,.sw.thanh,.sw.linhvat,.sw.hx{animation:none!important}}
+.fxnum,.cmdfx{z-index:12!important}
+@keyframes hxXem{0.00%{background-position:0.000% 0,0 0}5.50%{background-position:9.091% 0,0 0}11.00%{background-position:18.182% 0,0 0}16.50%{background-position:27.273% 0,0 0}22.00%{background-position:36.364% 0,0 0}27.50%{background-position:45.455% 0,0 0}33.00%{background-position:54.545% 0,0 0}38.50%{background-position:63.636% 0,0 0}44.00%{background-position:72.727% 0,0 0}49.50%{background-position:81.818% 0,0 0}55.00%{background-position:90.909% 0,0 0}60.50%{background-position:100.000% 0,0 0}66%,100%{background-position:100% 0,0 0}}
+.th-kim{--thp:url('img/pk-th-kim.png')}
+.th-qua{--thp:url('img/pk-th-qua.png')}
+.th-tuyet{--thp:url('img/pk-th-tuyet.png')}
+.th-rong{--thp:url('img/pk-th-rong.png')}
+.th-dao{--thp:url('img/pk-th-dao.png')}
+.th-ma{--thp:url('img/pk-th-ma.png')}
+.hx-hoa{--hxp:url('img/pk-hx-hoa.png')}
+.hx-loi{--hxp:url('img/pk-hx-loi.png')}
+.hx-hoal{--hxp:url('img/pk-hx-hoal.png')}
+.hx-muc{--hxp:url('img/pk-hx-muc.png')}
+.hx-bang{--hxp:url('img/pk-hx-bang.png')}
+.hx-vuot{--hxp:url('img/pk-hx-vuot.png')}
+.lv-cao{--lvp:url('img/pk-lv-cao.png')}
+.lv-meo{--lvp:url('img/pk-lv-meo.png')}
+.lv-rong{--lvp:url('img/pk-lv-rong.png')}
+.lv-hac{--lvp:url('img/pk-lv-hac.png')}
+.lv-daruma{--lvp:url('img/pk-lv-daruma.png')}
+.lv-cho{--lvp:url('img/pk-lv-cho.png')}
 /* cách đánh từng bộ */
 #huong{z-index:24}
 #unitInfo{z-index:30}
@@ -2305,8 +2345,15 @@ const SPRITES = {
   'heal': { url: 'img/69c980b7dba311f428ac0e92c0fea0c2.png', fw: 80, fh: 104, cols: 8, n: 58, fps: 30 },
   'cartoon-pow': { url: 'img/dadb42ad8b156ace44829b25907fc648.png', fw: 184, fh: 144, cols: 6, n: 33, fps: 30 },
   'flame-pillar': { url: 'img/965c41fa6a7c166703cfa006c25df677.png', fw: 92, fh: 128, cols: 9, n: 76, fps: 15 },
-  'confetti': { url: 'img/e6df7fb210ac532faf2f90a467d77226.png', fw: 100, fh: 70, cols: 8, n: 52, fps: 15 }
+  'confetti': { url: 'img/e6df7fb210ac532faf2f90a467d77226.png', fw: 100, fh: 70, cols: 8, n: 52, fps: 15 },
+  'hx-hoa': { url: 'img/pk-hx-hoa.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'hx-loi': { url: 'img/pk-hx-loi.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'hx-hoal': { url: 'img/pk-hx-hoal.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'hx-muc': { url: 'img/pk-hx-muc.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'hx-bang': { url: 'img/pk-hx-bang.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'hx-vuot': { url: 'img/pk-hx-vuot.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 }
 };
+const hxCua = () => skinSan && wallet && wallet.equip && SPRITES[wallet.equip.hx] ? wallet.equip.hx : null; // hiệu ứng chém đang trang bị, chỉ đổi hình
 const SPRITE_FOR = { dmg: 'hit-spark', block: 'shield-block', death: 'poof', heal: 'heal', flame: 'flame-pillar', pow: 'cartoon-pow', bond: 'bond-ring', dash: 'move-dash' };
 
 function ensureKf(name) {
@@ -5160,7 +5207,7 @@ function atkArtHtml(u, side, i) {
 function slotHtml(u, side, i, target) {
   const fx = fxNow.filter(f => f.side === side && f.i === i);
   const lunge = fx.find(f => f.kind === 'lunge');
-  const dmgs = fx.filter(f => f.text).map(f => `<div class="fxnum ${f.kind === 'block' ? 'block' : parseInt(f.text, 10) <= -5 ? 'to' : ''}">${f.text}</div>`).join('') + (fx.some(f => f.kind === 'gear') ? '<div class="gearfx">⚙</div>' : '') + (fx.some(f => f.kind === 'dmg' && f.text) ? '<div class="chem"></div>' : '') + (fx.some(f => f.kind === 'death') ? '<div class="tan"></div>' : '');
+  const dmgs = fx.filter(f => f.text).map(f => `<div class="fxnum ${f.kind === 'block' ? 'block' : parseInt(f.text, 10) <= -5 ? 'to' : ''}">${f.text}</div>`).join('') + (fx.some(f => f.kind === 'gear') ? '<div class="gearfx">⚙</div>' : '') + (fx.some(f => f.kind === 'dmg' && f.text) && !(side === 'e' && hxCua()) ? '<div class="chem"></div>' : '') + (fx.some(f => f.kind === 'death') ? '<div class="tan"></div>' : '');
   const sprites = liveFx.filter(f => f.side === side && f.i === i).map(f => spriteHtml(f.name, (performance.now() - f.start) / 1000, false)).join('');
   let inner = '', slotCls = '';
   const field = state[side].field;
@@ -5412,7 +5459,7 @@ function drawTerrSlot() {
 function castleHtml(side, hp, max) {
   const n = flagsOf(side);
   const bad = lowHp(hp, max) && hp > 0;
-  return `<span class="cst ${side} ${bad || state[side].burn ? 'chay' : ''}">${bad || state[side].burn ? '<i></i><i></i><i></i>' : ''}</span>${state[side].burn ? `<span class="lua" title="Đầu lượt của bên này: thành mất ${state[side].burn} máu, rồi lửa tắt bớt 1">🔥 ${state[side].burn}</span>` : ''}${state[side].hold ? '<span class="giu">Không lui</span>' : bad ? '<span class="giu do" title="Thành còn nửa máu trở xuống: thẻ lối Lật kèo mạnh lên">Cùng đường</span>' : ''}<span class="lhp"><i style="width:${pct(hp, max)}%"></i><b class="num">${Math.max(0, hp)}/${max}</b></span><span class="cc ${n >= FLAG_NEED ? 'on' : ''}" title="Giữ từ ${FLAG_NEED} cầu: đầu lượt thành đối phương mất ${FLAG_DMG} máu">${Array.from({ length: SLOTS }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}<em>${n}/${FLAG_NEED} cầu</em></span>`;
+  return `<span class="cst ${side} ${bad || state[side].burn ? 'chay' : ''}" style="animation-delay:-${(performance.now() / 1000 % 1.1).toFixed(2)}s">${bad || state[side].burn ? '<i></i><i></i><i></i>' : ''}${side === 'p' && skinSan && wallet && wallet.equip && wallet.equip.lv ? `<b class="lv ${fxNow.some(f => f.side === 'e' && f.kind === 'dmg') ? 'mung' : ''}" style="animation-delay:-${(performance.now() / 1000 % 1.6).toFixed(2)}s,0s"></b>` : ''}</span>${state[side].burn ? `<span class="lua" title="Đầu lượt của bên này: thành mất ${state[side].burn} máu, rồi lửa tắt bớt 1">🔥 ${state[side].burn}</span>` : ''}${state[side].hold ? '<span class="giu">Không lui</span>' : bad ? '<span class="giu do" title="Thành còn nửa máu trở xuống: thẻ lối Lật kèo mạnh lên">Cùng đường</span>' : ''}<span class="lhp"><i style="width:${pct(hp, max)}%"></i><b class="num">${Math.max(0, hp)}/${max}</b></span><span class="cc ${n >= FLAG_NEED ? 'on' : ''}" title="Giữ từ ${FLAG_NEED} cầu: đầu lượt thành đối phương mất ${FLAG_DMG} máu">${Array.from({ length: SLOTS }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}<em>${n}/${FLAG_NEED} cầu</em></span>`;
 }
 function forecastHtml(f) {
   if (!f) return '';
@@ -5425,7 +5472,7 @@ function render() {
   fxNow = state.fx;
   state.fx = [];
   const nowT = performance.now();
-  fxNow.forEach(f => { if (SPRITE_FOR[f.kind]) liveFx.push({ name: SPRITE_FOR[f.kind], side: f.side, i: f.i, start: nowT }); });
+  fxNow.forEach(f => { if (SPRITE_FOR[f.kind]) liveFx.push({ name: (f.kind === 'dmg' && f.side === 'e' && hxCua()) || SPRITE_FOR[f.kind], side: f.side, i: f.i, start: nowT }); });
   fxNow.forEach(f => { if (f.kind === 'trap' || f.kind === 'terr') laneFx.push({ ...f, start: nowT }); });
   laneFx = laneFx.filter(f => nowT - f.start < LANE_FX_MS);
   liveFx = liveFx.filter(f => (nowT - f.start) / 1000 < SPRITES[f.name].n / SPRITES[f.name].fps);
@@ -6474,7 +6521,8 @@ function renderAch() {
   }).join('');
 }
 function openAch() { hideAll(); renderAch(); document.getElementById('achOverlay').style.display = 'flex'; }
-const SHOP_KINDS = { cb: 'Mặt sau thẻ', bf: 'Sàn đấu', fr: 'Khung thẻ' };
+const SHOP_KINDS = { th: 'Thành', hx: 'Hiệu ứng chém', lv: 'Linh vật', fr: 'Khung thẻ', cb: 'Mặt sau thẻ', bf: 'Sàn đấu' };
+let shopTab = 'sk';
 
 // ===== TRANG PHỤC TƯỚNG: chỉ đổi hình, không đổi chỉ số. Mỗi bộ có hình đứng và dải ra đòn 4 dáng =====
 const SKIN = [
@@ -6559,6 +6607,27 @@ const SHOP_ITEMS = [
   { id: 'fr_kin', kind: 'fr', cls: 'fr-kin', name: 'Sơn Mài Vá Vàng', cost: 180, desc: 'Sơn mài đen nứt, hàn lại bằng vàng ròng' },
   { id: 'fr_lua', kind: 'fr', cls: 'fr-lua', name: 'Phượng Hoàng Lửa', cost: 200, desc: 'Viền cháy không tắt, phượng hoàng dang cánh' },
   { id: 'fr_trang', kind: 'fr', cls: 'fr-trang', name: 'Nguyệt Ảnh', cost: 180, desc: 'Bạc ánh trăng, sao nhấp nháy' },
+  { id: 'th_base', kind: 'th', cls: null, name: 'Thành gốc', cost: 0, desc: 'Tường trắng mái xanh' },
+  { id: 'hx_base', kind: 'hx', cls: null, name: 'Nhát chém gốc', cost: 0, desc: 'Tia lửa vàng' },
+  { id: 'lv_base', kind: 'lv', cls: null, name: 'Không có', cost: 0, desc: 'Thành đứng một mình' },
+  { id: 'th_kim', kind: 'th', cls: 'th-kim', name: 'Kim Các', cost: 220, desc: 'Điện dát vàng soi bóng trên hồ' },
+  { id: 'th_qua', kind: 'th', cls: 'th-qua', name: 'Hắc Ô Thành', cost: 220, desc: 'Thành đen cửa đỏ, quạ bay quanh nóc' },
+  { id: 'th_tuyet', kind: 'th', cls: 'th-tuyet', name: 'Bạch Tuyết Thành', cost: 200, desc: 'Mái phủ tuyết, đèn ấm trong cửa sổ' },
+  { id: 'th_rong', kind: 'th', cls: 'th-rong', name: 'Long Cung', cost: 240, desc: 'San hô, bong bóng, ngói ngọc' },
+  { id: 'th_dao', kind: 'th', cls: 'th-dao', name: 'Anh Đào Các', cost: 200, desc: 'Ngói hồng, cánh hoa rơi suốt trận' },
+  { id: 'th_ma', kind: 'th', cls: 'th-ma', name: 'U Linh Thành', cost: 240, desc: 'Mái tím, ma trơi lập lòe' },
+  { id: 'hx_hoa', kind: 'hx', cls: 'hx-hoa', name: 'Anh Đào Trảm', cost: 150, desc: 'Lưỡi hồng, cánh hoa tung ra' },
+  { id: 'hx_loi', kind: 'hx', cls: 'hx-loi', name: 'Lôi Kích', cost: 160, desc: 'Sét đánh thẳng xuống đầu địch' },
+  { id: 'hx_hoal', kind: 'hx', cls: 'hx-hoal', name: 'Viêm Nguyệt', cost: 160, desc: 'Vầng trăng lửa quét ngang' },
+  { id: 'hx_muc', kind: 'hx', cls: 'hx-muc', name: 'Mặc Bút', cost: 180, desc: 'Một nét mực, đóng ấn son' },
+  { id: 'hx_bang', kind: 'hx', cls: 'hx-bang', name: 'Băng Thứ', cost: 150, desc: 'Gai băng đâm lên rồi vỡ vụn' },
+  { id: 'hx_vuot', kind: 'hx', cls: 'hx-vuot', name: 'Quỷ Trảo', cost: 160, desc: 'Ba vết vuốt tím' },
+  { id: 'lv_cao', kind: 'lv', cls: 'lv-cao', name: 'Cáo Trắng', cost: 130, desc: 'Ngồi canh thành, ve vẩy đuôi' },
+  { id: 'lv_meo', kind: 'lv', cls: 'lv-meo', name: 'Mèo Chiêu Tài', cost: 130, desc: 'Vẫy tay không biết mỏi' },
+  { id: 'lv_rong', kind: 'lv', cls: 'lv-rong', name: 'Rồng Con', cost: 160, desc: 'Ôm ngọc không cho ai đụng' },
+  { id: 'lv_hac', kind: 'lv', cls: 'lv-hac', name: 'Hạc Đỉnh Đỏ', cost: 130, desc: 'Đứng một chân trên đá' },
+  { id: 'lv_daruma', kind: 'lv', cls: 'lv-daruma', name: 'Daruma', cost: 110, desc: 'Lắc mãi không ngã' },
+  { id: 'lv_cho', kind: 'lv', cls: 'lv-cho', name: 'Shiba Đội Giáp', cost: 150, desc: 'Đội mũ giáp, lúc nào cũng hớn hở' },
 ];
 // Mặt sau có hình tướng: dựng kiểu từ chính ảnh tướng trong bộ thẻ
 (function () {
@@ -6578,13 +6647,14 @@ function applySkins() {
 function renderShop() {
   if (!wallet) loadWallet();
   document.getElementById('shopLine').innerHTML = `Kim cương: <b style="color:#8fd0ff">${wallet.diamonds}</b> · Vàng: <b style="color:#e0b35a">${wallet.gold}</b>`;
-  document.getElementById('shopList').innerHTML = skinShop() + Object.keys(SHOP_KINDS).map(k => {
+  document.getElementById('shopList').innerHTML = `<div id="shopTab">${[['sk', 'Trang phục'], ...Object.entries(SHOP_KINDS)].map(([k, t]) => `<button type="button" data-tab="${k}" class="${k === shopTab ? 'on' : ''}">${t}</button>`).join('')}</div>` + (shopTab === 'sk' ? skinShop() : '') + Object.keys(SHOP_KINDS).filter(k => k === shopTab).map(k => {
     const rows = SHOP_ITEMS.filter(x => x.kind === k).map(it => {
       const owned = it.cost === 0 || wallet.owned[it.id];
       const on = (wallet.equip[k] || null) === it.cls;
       const label = on ? 'Đang dùng' : (owned ? 'Trang bị' : `Mua · ${it.cost} 💎`);
       const cls = it.cls || k + '-base';
       const swatch = k === 'cb' ? `<span class="${cls} sw"><i class="fd"></i></span>`
+        : k === 'th' || k === 'hx' || k === 'lv' ? `<span class="${cls} sw ${{ th: 'thanh', hx: 'hx', lv: 'linhvat' }[k]}"></span>`
         : k === 'bf' ? `<span class="${cls} sw san"><i></i><b></b></span>`
         : `<span class="${cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`;
       return `<div class="cho ${on ? 'on' : ''} ${owned ? 'damua' : ''} ${it.asc ? 'hiem' : ''}">${swatch}<b>${it.name}</b><span class="note">${it.desc}</span><button class="small ${owned ? 'ghost' : ''}" data-shop="${it.id}" ${on || (!owned && wallet.diamonds < it.cost) ? 'disabled' : ''}>${label}</button></div>`;
@@ -6679,7 +6749,7 @@ document.getElementById('bkLoad').addEventListener('click', () => {
   setTimeout(() => location.reload(), 600);
 });
 document.getElementById('closeShopBtn').addEventListener('click', () => { document.getElementById('shopOverlay').style.display = 'none'; showLobby(); });
-document.getElementById('shopList').addEventListener('click', ev => { const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
+document.getElementById('shopList').addEventListener('click', ev => { const tb = ev.target.closest('[data-tab]'); if (tb) { shopTab = tb.dataset.tab; renderShop(); return; } const sk = ev.target.closest('[data-skin]'); if (sk) { if (!sk.disabled) skinClick(sk.dataset.skin); return; }
   const b = ev.target.closest('[data-shop]');
   if (b && !b.disabled) shopClick(b.dataset.shop);
 });
