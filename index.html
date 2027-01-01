@@ -1169,6 +1169,28 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 .lobby .sn-day .lb-nav:hover{translate:0 -3px;border-color:#ffd54a;background:linear-gradient(#5a3040,#2c1626);color:#fff}.lobby .sn-day .nutcho i{background:#1f6a7a}
 @media(max-height:690px){.sn-the.lon h3{font-size:32px}.sn-the.lon{padding:12px 18px}.sn-the .sn-chu p{font-size:13px}.sn-the:not(.lon) .sn-chu p{display:none}.sn-the.lon .sn-bam{padding:8px 24px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.tt-tia,.tt-lua i,.sn-roi i,.tt-hero img,.sn-tuong img,.tt-start{animation:none}.tt-lua,.sn-roi{display:none}}
+:root{--k-linh:url('img/khung-linh.png');--k-tuong:url('img/khung-tuong.png');--k-danh:url('img/khung-danh.png');--k-lenh:url('img/khung-lenh.png');--k-ke:url('img/khung-ke.png');--k-dia:url('img/khung-dia.png');--k-bi:url('img/khung-bi.png');--k-vang:url('img/khung-vang.png');--k-ngoc:url('img/khung-ngoc.png');--k-do:url('img/khung-do.png');--h-tuong:url('img/huy-tuong.png');--h-danh:url('img/huy-danh.png');--h-vang:url('img/huy-vang.png');--h-do:url('img/huy-do.png');}
+/* khung thẻ pixel */
+.card{--kh:var(--k-tuong);border-color:transparent!important;border-radius:8px;background-clip:padding-box}
+.card::before{content:'';position:absolute;inset:-7px;border:32px solid transparent;border-image:var(--kh) 16/32px round;image-rendering:pixelated;pointer-events:none;z-index:1}
+.card:is(.k-tuong,.k-danh)::after{content:'';position:absolute;left:50%;top:-15px;width:24px;height:14px;transform:translateX(-50%);background:var(--hu) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2}
+.card.k-danh::after{width:44px;height:20px;top:-20px}
+.card:not(.spell):not(.equip),.card.spell,.card.equip{box-shadow:0 7px 14px rgba(0,0,0,.5)}
+.card.sel{box-shadow:0 0 0 7px rgba(255,213,74,.5),0 0 22px 6px #ffd54a!important}
+.mt{border-color:transparent!important;border-radius:5px}
+.mt::after{content:'';position:absolute;inset:-2px;border:24px solid transparent;border-image:var(--kh) 16/24px round;image-rendering:pixelated;pointer-events:none;z-index:3}
+.mt .gia,.mt .bc{z-index:4}
+.mt.trong{box-shadow:0 0 0 2px #ffd54a,0 0 12px rgba(255,213,74,.45)}
+.mt .sl{padding:4px 8px 7px}.mt .cs{padding:0 9px 3px}
+.k-linh{--kh:var(--k-linh)!important}.k-tuong{--kh:var(--k-tuong)!important;--hu:var(--h-tuong)}.k-danh{--kh:var(--k-danh)!important;--hu:var(--h-danh)}
+.k-lenh{--kh:var(--k-lenh)!important}.k-ke{--kh:var(--k-ke)!important}.k-dia{--kh:var(--k-dia)!important}.k-bi{--kh:var(--k-bi)!important}
+body.fr-gold :is(.card,.mt){--kh:var(--k-vang)!important;--hu:var(--h-vang)}body.fr-jade :is(.card,.mt){--kh:var(--k-ngoc)!important}body.fr-crimson :is(.card,.mt){--kh:var(--k-do)!important;--hu:var(--h-do)}
+body.fr-jade .card::after{display:none}
+.sw:is(.fr-gold,.fr-jade,.fr-crimson) i{border:0!important;box-shadow:none!important;position:relative}
+.sw.fr-gold i{--kh:var(--k-vang)}.sw.fr-jade i{--kh:var(--k-ngoc)}.sw.fr-crimson i{--kh:var(--k-do)}
+.sw:is(.fr-gold,.fr-jade,.fr-crimson) i::before{content:'';position:absolute;inset:-4px;border:24px solid transparent;border-image:var(--kh) 16/24px round;image-rendering:pixelated}
+body.discarding #hand .card{box-shadow:0 0 0 6px rgba(255,90,74,.75),0 0 18px 4px #ff5a4a!important}
+#hand .card.noi{box-shadow:0 0 0 7px rgba(125,255,154,.55),0 0 22px 5px rgba(90,255,140,.7)!important}
 /* cách đánh từng bộ */
 #huong{z-index:24}
 #unitInfo{z-index:30}
@@ -2684,7 +2706,7 @@ const artOf = c => c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type
 function miniTile(c, n, deckFull) {
   const w = withLevel(c), k = kindOf(c);
   const sub = c.type === 'equip' ? c.slot : c.type ? { terr: 'Địa thế', trap: 'Kế úp', spell: 'Thẻ lệnh' }[k] : c.skillName;
-  return `<div class="mt ${c.type ? k : ''} ${n ? 'trong' : ''} ${n >= COPY_MAX || deckFull ? 'max' : ''}" data-add="${c.name}" style="--bg:${COST_BG[c.cost]}" title="${c.desc}">
+  return `<div class="mt ${khungCua(c)} ${c.type ? k : ''} ${n ? 'trong' : ''} ${n >= COPY_MAX || deckFull ? 'max' : ''}" data-add="${c.name}" style="--bg:${COST_BG[c.cost]}" title="${c.desc}">
     <div class="hinh">${artOf(c)}<span class="gia">${c.cost}</span>${c.type ? '' : armHtml(c)}${c.type ? '' : `<div class="cs"><span class="a">⚔ ${w.atk}</span><span class="h">♥ ${w.hp}</span></div>`}</div>
     <div class="ten">${c.name}</div><div class="phu">${sub}${!c.type && cardLevel(c.name) ? ' <span style="color:#ffd54a">' + '★'.repeat(cardLevel(c.name)) + '</span>' : ''}</div>
     <div class="sl"><button type="button" class="bot" data-bot="${c.name}" title="Bớt 1 lá" ${n ? '' : 'hidden'}>−</button>${[1, 2, 3].map(j => `<i class="${j <= n ? 'du' : ''}"></i>`).join('')}<button type="button" class="xem" data-xem="${c.name}" title="Xem chi tiết">i</button></div></div>`;
@@ -5200,7 +5222,10 @@ function cardDescHtml(c) {
   if (!x.tasks.length) return `<div class="cdesc">${x.skill}</div>`;
   return `<div class="cdesc two"><div class="side-skill"><h6>⚔ Kỹ năng</h6>${x.skill}</div><div class="side-task"><h6>★ Nhiệm vụ thăng quan</h6>${tasksHtml(x.tasks)}</div></div>`;
 }
+const LINH = /^(Lính|Thị vệ|Võ sĩ|Đội|Thống lĩnh|Kỵ binh|Trống trận|Trinh sát|Sōhei|Khinh kỵ|Nhẫn giả|Sơn binh|Thợ|Thủy quân|Kunoichi|Mật thám|Quân sư|Quân y|Xạ thủ|Phu |Pháo|Thầy|Ashigaru|Hộ giá|Thân binh|Thám báo|Dân binh)/;
+const khungCua = c => c.type === 'equip' ? 'k-bi' : c.type ? (c.spell === 'trap' ? 'k-ke' : c.spell === 'terr' ? 'k-dia' : 'k-lenh') : QUESTS.some(q => q.unit === c.name) ? 'k-danh' : LINH.test(c.name) ? 'k-linh' : 'k-tuong';
 function cardHtml(c, i) {
+  const khung = khungCua(c);
   const isEquip = c.type === 'equip';
   if (isEquip) c = Object.assign({}, c, { type: 'spell' });
   const sel = state.selected === i;
@@ -5210,7 +5235,7 @@ function cardHtml(c, i) {
     c.terr ? `<span class="terrart t-${c.terr}"></span>` : c.type === 'spell' ? `<span class="glyph">${glyphOf(c, isEquip)}</span>` : (c.img ? `<img src="${anhMac(c)}" alt="" style="width:96px;height:96px;image-rendering:pixelated;display:block">` : initials)
   }${c.type !== 'spell' && (c.up || QUESTS.some(q => q.unit === c.name)) ? '<span class="qbadge" title="Có nhiệm vụ thăng quan">★</span>' : ''}</div>`;
   if (c.type === 'spell') {
-    return `<div class="card ${c.goi !== undefined ? 'noi' : ''} ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
+    return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${isEquip ? 'equip' : 'spell'} ${c.spell === 'trap' ? 'trapc' : c.spell === 'terr' ? 'terrc' : ''} ${state.selected === i ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
       <div class="cost">${c.cost}</div>
       ${art}
       <div class="cname">${c.name}</div>
@@ -5224,7 +5249,7 @@ function cardHtml(c, i) {
   const lineTag = c.line ? `<div class="kws line">Lối ${c.line}</div>` : '';
   const tribeTag = c.tribe ? `<div class="kws" style="color:#e0b35a">${c.tribe}${c.region ? ' · ' + c.region : ''}</div>` : '';
   const kws = (c.kw && c.kw.length) ? `<div class="kws">${c.kw.join(' · ')}</div>` : '';
-  return `<div class="card ${c.goi !== undefined ? 'noi' : ''} ${c.lvl >= 3 ? 'star3' : ''} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
+  return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${c.lvl >= 3 ? 'star3' : ''} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
     <div class="cost">${c.cost}</div>
     ${art.replace(/<\/div>$/, armTag + '</div>')}
     <div class="cname">${c.name}${c.lvl ? ' ' + '★'.repeat(c.lvl) : ''}</div>
