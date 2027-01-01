@@ -1540,9 +1540,31 @@ body.tap :is(#hint,#swapBtn,.corewrap,#eHand,#cmdInfo){display:none!important}bo
 #moDau:not(.chay) :is(.md-vien,#mdChu){display:none}
 #moDau.nhe :is(.md-anh,.md-soc,.md-kanji,.md-dai,.md-ten,#mdCua b,#mdCua span){animation:mdVao .6s both!important}#moDau.nhe .md-anh{transform:scale(1.17)}#moDau.nhe .md-la{animation:mdVao .6s both!important}
 #moDau.chutren #mdChu{bottom:auto;top:17vh}
+/* màn chờ tải */
+#taiGame{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0a0612;color:#ffe6b0;font-weight:800;font-size:19px;text-align:center}
+#taiGame b{font-size:clamp(26px,3.4vw,46px);font-weight:900;color:#ffcf5a;letter-spacing:.04em}#taiGame i{display:block;width:260px;height:12px;border:3px solid #8a6238;background:#1c0e1c;overflow:hidden}#taiGame i::before{content:'';display:block;width:40%;height:100%;background:#e2452a;animation:taiChay 1.1s linear infinite}@keyframes taiChay{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+#taiGame button{font-size:18px;padding:10px 24px}#taiGame.xong{opacity:0;transition:opacity .25s;pointer-events:none}
+/* màn tựa: bóng viền vẽ sẵn một lần, không tính lại mỗi khung hình */
+.tt-hero .tt-than,.tt-hero.xa .tt-than{filter:none}.tt-hero.dang .tt-than{filter:drop-shadow(0 0 1px #ffb869)}.tt-hero.xa.dang .tt-than{filter:brightness(.85)}
+.tt-hero .tt-than>canvas{position:absolute;left:-12.5%;top:-12.5%;width:125%;height:125%;animation:ttTho 2.4s ease-in-out infinite alternate;transform-origin:50% 90%}.tt-than.nuong>img{visibility:hidden;animation:none!important}.dang>.tt-than>canvas{opacity:0;animation:none!important}
+.tt-tia{will-change:rotate}.tt-lua i{box-shadow:none;background:#ffb347;outline:1px solid rgba(255,106,31,.55)}
+body.dangphim #introOverlay,body.dangphim #app{visibility:hidden}body.dangphim #introOverlay *{animation-play-state:paused!important}
+.md-dai,.md-bai{filter:none!important}
+.uart img{animation-timing-function:steps(7)}
+/* thẻ bài: nhịp 10 hình một giây cho lớp phủ, tách lớp để không vẽ lại cả lá */
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::after{will-change:transform}
 </style>
 </head>
 <body>
+<div id="taiGame"><b>CHIẾN QUỐC THẺ TƯỚNG</b><i></i><span>Đang tải...</span></div>
+<script>
+(function () { // trang chưa sẵn sàng thì che lại, quá lâu hoặc lỗi thì cho tải lại
+  function keu(t) { var o = document.getElementById('taiGame'); if (!o || o.className || o.querySelector('button')) return; o.querySelector('span').textContent = t; var b = document.createElement('button'); b.textContent = 'Tải lại'; b.onclick = function () { location.reload(); }; o.appendChild(b); }
+  window.addEventListener('error', function (e) { if (e.message) keu('Game chưa khởi động được.'); });
+  setTimeout(function () { keu('Mạng đang chậm. Chờ thêm hoặc tải lại.'); }, 20000);
+})();
+</script>
 <div id="app">
   <header>
     <h1>CHIẾN QUỐC THẺ TƯỚNG</h1>
@@ -3834,6 +3856,15 @@ let ttHen = null;
 function ttBuild() {
   const t = (n, k, lop) => { const c = CARD_POOL.find(x => x.name === n); return `<div class="tt-hero ${lop} ${n === 'Oda Nobunaga' ? 'mid' : ''}" style="animation-delay:${k * .09}s" data-n="${n}"><div class="tt-than"><img src="${c.img}" alt="${n}"></div></div>`; };
   document.getElementById('ttScene').innerHTML = `<div class="tt-tia"></div><div class="tt-hang sau">${TT_SAU.map((n, k) => t(n, k + 5, 'xa')).join('')}</div><div class="tt-hang">${TT_TRUOC.map((n, k) => t(n, [2, 1, 0, 1, 2][k], '')).join('')}</div>${tanLua(34)}`;
+  if (window.matchMedia) document.querySelectorAll('#ttScene .tt-than').forEach(th => {
+    const im = th.querySelector('img'), ve = () => {
+      const xa = th.parentElement.classList.contains('xa'), v = document.createElement('canvas'), N = 640, g = v.getContext('2d'); v.width = v.height = N;
+      const S = N * .8, k = Math.min(S / im.naturalWidth, S / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      g.imageSmoothingEnabled = false; g.filter = xa ? 'brightness(.42) saturate(.8) drop-shadow(0 0 3px #ff9a4a)' : 'drop-shadow(0 0 2px #ffb869) drop-shadow(0 0 16px rgba(20,4,16,.9))';
+      g.drawImage(im, (N - w) / 2, N * .9 - h, w, h); th.prepend(v); th.classList.add('nuong');
+    };
+    if (im.complete && im.naturalWidth) ve(); else im.addEventListener('load', ve, { once: true });
+  });
   clearInterval(ttHen);
   if (!itChuyenDong()) ttHen = setInterval(() => {
     const o = document.getElementById('introOverlay');
@@ -6531,6 +6562,7 @@ startFree('easy');
 booted = true;
 showIntro();
 if (window.matchMedia) { let xem = false; try { xem = localStorage.getItem('cq_modau') === '1'; } catch (e) {} if (!xem) queueMicrotask(() => mdMo()); }
+if (window.matchMedia) queueMicrotask(() => { const o = document.getElementById('taiGame'); o.className = 'xong'; setTimeout(() => o.remove(), 300); });
 
 // ví, thành tựu và nhiệm vụ: lưu trong trình duyệt. Kim cương chỉ nhận từ thành tựu và nhiệm vụ, không bán bằng tiền thật.
 const WALLET_KEY = 'cq_wallet';
@@ -7079,6 +7111,8 @@ const MD_TUONG = [
   ['Oda Nobunaga', '信長', 'Ma Vương xứ Owari', '#5a1420', '#c8452c'], ['Uesugi Kenshin', '謙信', 'Rồng xứ Echigo', '#0f2f52', '#5fb4e0'], ['Takeda Shingen', '信玄', 'Mãnh hổ xứ Kai', '#6a1a0c', '#f0a02c'],
   ['Date Masamune', '政宗', 'Độc Nhãn Long', '#101c48', '#e8c04a'], ['Sanada Yukimura', '幸村', 'Ngọn giáo đỏ Ōsaka', '#6a0d12', '#ff6a3a'], ['Tokugawa Ieyasu', '家康', 'Kẻ biết chờ thời', '#173a2a', '#d8b04a']
 ];
+const mdKho = new Map();
+function mdToi(im, b) { if (!b) return im; const k = im.src + b; let v = mdKho.get(k); if (!v) { v = document.createElement('canvas'); v.width = im.naturalWidth; v.height = im.naturalHeight; const g = v.getContext('2d'); g.filter = `brightness(${1 - b * .24})`; g.drawImage(im, 0, 0); mdKho.set(k, v); } return v; }
 const MD = { chay: false, hat: [] };
 // âm thanh: trống lớn, sáo, gió
 function mdTrong(v = .5, tre = 0) { if (muted) return; try { const a = sfxCtx(), t = a.currentTime + tre, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(36, t + .32); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .75); o.connect(g); g.connect(sfxOut()); o.start(t); o.stop(t + .8); const q = a.createOscillator(), k = a.createGain(); q.type = 'triangle'; q.frequency.setValueAtTime(330, t); q.frequency.exponentialRampToValueAtTime(150, t + .16); k.gain.setValueAtTime(v * .32, t); k.gain.exponentialRampToValueAtTime(.0001, t + .26); q.connect(k); k.connect(sfxOut()); q.start(t); q.stop(t + .3); } catch (e) {} }
@@ -7105,7 +7139,7 @@ const MD_CANH = [
       const k = 1.9, toi = Math.min(1, t / k), ease = toi * toi * .55 + toi * .45, san = H * .865; if (!MD.linh) return;
       for (let b = 2; b >= 0; b--) for (let i = 0; i < 8; i++) [1, -1].forEach(s => {
         const im = MD.linh[(i + b) % MD.linh.length]; if (!im.width) return; const h = Math.round(H * .3) - b * 9, lui = t > k ? Math.min(1, (t - k) * 2.2) * (6 + i * 5) : 0, dich = W / 2 - s * (20 + i * 27 + b * 12 + lui), x = dich - s * (1 - ease) * W * .62, nhay = t < k ? Math.abs(Math.sin(t * 13 + i * 1.7 + b)) * 3 : Math.abs(Math.sin(t * 20 + i)) * 2;
-        g.save(); g.translate(x | 0, san - b * 12 - nhay | 0); if (s < 0) g.scale(-1, 1); g.rotate(t < k ? .07 : Math.sin(t * 18 + i) * .07); g.globalAlpha = 1; if (b) g.filter = `brightness(${1 - b * .24})`; g.drawImage(im, -h / 2, -h, h, h); g.restore();
+        g.save(); g.translate(x | 0, san - b * 12 - nhay | 0); if (s < 0) g.scale(-1, 1); g.rotate(t < k ? .07 : Math.sin(t * 18 + i) * .07); g.globalAlpha = 1; g.drawImage(mdToi(im, b), -h / 2, -h, h, h); g.restore();
       });
       if (t < k && Math.random() < .8) mdHat(W / 2 + (Math.random() < .5 ? -1 : 1) * (W * .62 * (1 - ease) + Math.random() * 120), san, (Math.random() - .5), -.6 - Math.random(), .7, '#c89a6a', 2, .02);
       if (t > k) { mdNo(g, W / 2, san - 20, 70, (t - k) / .7); [[-76, .25], [82, .45], [-26, .8], [50, 1.15]].forEach(([x, d]) => mdNo(g, W / 2 + x, san - 26 - Math.abs(x) * .3, 36, (t - k - d) / .55)); if (t < k + 1.7) for (let i = 0; i < 4; i++) mdHat(W / 2 + (Math.random() - .5) * 90, san - 22, (Math.random() - .5) * 6, -Math.random() * 4.4, .8, ['#ffffff', '#ffe17a', '#ff8a3c', '#c8322c'][i], 2, .14); } } },
@@ -7121,7 +7155,7 @@ function mdMo(xemLai) {
   const o = document.getElementById('moDau'); if (MD.chay) return;
   Object.assign(MD, { chay: false, hat: [], i: -1, xemLai });
   o.innerHTML = '<div id="mdCanh"></div><canvas id="mdFx" aria-hidden="true"></canvas><div id="mdLoe"></div><div class="md-vien tren"></div><div class="md-vien duoi"></div><div id="mdChu" aria-live="polite"></div><button type="button" id="mdBo">Bỏ qua ▸</button><div id="mdCua"><b>戦国</b><span>Bấm để bắt đầu</span><small>Bật loa nghe cho đã</small></div>';
-  o.style.display = 'block'; o.classList.toggle('nhe', itChuyenDong());
+  o.style.display = 'block'; document.body.classList.add('dangphim'); o.classList.toggle('nhe', itChuyenDong());
   MD_CANH.forEach(c => { if (c.anh) { const i = new Image(); i.src = SU_CANH[c.anh]; } });
   MD.linh = ['Ashigaru tiên phong', 'Lính Kantō', 'Khinh kỵ', 'Lính Kinai'].map(n => { const i = new Image(); i.src = CARD_POOL.find(c => c.name === n).img; return i; });
   if (xemLai) mdChay();
@@ -7164,7 +7198,7 @@ function mdXong() {
   if (!MD.chay && !document.getElementById('mdCanh')) return;
   MD.chay = false; try { localStorage.setItem('cq_modau', '1'); } catch (e) {}
   const o = document.getElementById('moDau'), het = MD.i >= MD_CANH.length - 1 && !o.classList.contains('nhe');
-  music.mode = 'calm'; showIntro();
+  document.body.classList.remove('dangphim'); music.mode = 'calm'; showIntro();
   if (het) { mdTrong(1); sfxNoise(.8, .12, 1200); }
   o.classList.remove('chay', 'lac', 'tuong', 'rong'); o.classList.add(het ? 'mora' : 'tatdan');
   setTimeout(() => { o.style.display = 'none'; o.innerHTML = ''; o.classList.remove('mora', 'tatdan'); }, het ? 900 : 350);
