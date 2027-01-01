@@ -1188,6 +1188,8 @@ body.bai #hint,body.bai #swapBtn,body.bai #cmdInfo,body.bai .corewrap,body.bai #
 @keyframes kdloi{0%{border-image-source:url('img/kd-loi0.png')}25%{border-image-source:url('img/kd-loi1.png')}50%{border-image-source:url('img/kd-loi2.png')}75%{border-image-source:url('img/kd-loi3.png')}}
 .fr-thien{--kd0:url('img/kd-thien0.png');--hu2:url('img/kd-thien-huy.png');--an:kdthien}
 @keyframes kdthien{0%{border-image-source:url('img/kd-thien0.png')}25%{border-image-source:url('img/kd-thien1.png')}50%{border-image-source:url('img/kd-thien2.png')}75%{border-image-source:url('img/kd-thien3.png')}}
+.fr-yen{--kd0:url('img/kd-yen0.png');--hu2:url('img/kd-yen-huy.png');--an:kdyen}
+@keyframes kdyen{0%{border-image-source:url('img/kd-yen0.png')}25%{border-image-source:url('img/kd-yen1.png')}50%{border-image-source:url('img/kd-yen2.png')}75%{border-image-source:url('img/kd-yen3.png')}}
 /* khung thẻ pixel */
 .card{--kh:var(--k-tuong);border-color:transparent!important;border-radius:8px;background-clip:padding-box}
 .card::before{content:'';position:absolute;inset:-7px;border:32px solid transparent;border-image:var(--kh) 16/32px round;image-rendering:pixelated;pointer-events:none;z-index:1}
@@ -1210,26 +1212,26 @@ body.fr-jade .card::after{display:none}
 body.discarding #hand .card{box-shadow:0 0 0 6px rgba(255,90,74,.75),0 0 18px 4px #ff5a4a!important}
 #hand .card.noi{box-shadow:0 0 0 7px rgba(125,255,154,.55),0 0 22px 5px rgba(90,255,140,.7)!important}
 /* 4 khung độc nhất */
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .mt .ten{padding:2px 12px}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .mt .ten{padding:2px 12px}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
 @keyframes huyChay{from{background-position:0 0}to{background-position:100% 0}}
 .fr-rong{--ct:-21px;--cw2:60px;--ch2:43px;--sa:rgba(217,60,40,.38)}.fr-kin{--ct:-20px;--cw2:65px;--ch2:40px;--sa:rgba(240,190,70,.45)}.fr-lua{--ct:-22px;--cw2:65px;--ch2:44px;--sa:rgba(255,110,30,.55)}.fr-trang{--ct:-23px;--cw2:65px;--ch2:45px;--sa:rgba(150,190,255,.5)}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
-@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::after,.sw i::before,.sw i::after{animation:none!important}}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) #tacBar{translate:0 -7px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i{overflow:visible!important}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) i::after{top:-12px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien){margin-bottom:7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
+@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after,.sw i::before,.sw i::after{animation:none!important}}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) #tacBar{translate:0 -7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i{overflow:visible!important}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) i::after{top:-12px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen){margin-bottom:7px}
 #tacBar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;justify-content:safe center}#tacBar>*{flex:none}
 /* phụ kiện */
 .cst.p{animation-timing-function:step-end}
-body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
-body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
 @keyframes pk4{0%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0}}
 @keyframes pk12{to{background-position:-1200% 0}}
 .lv{position:absolute;right:-13%;bottom:-7%;width:44%;aspect-ratio:1;z-index:3;background:var(--lvp) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:pk4 1.6s step-end infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
@@ -1254,7 +1256,7 @@ body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien) .cst.p.chay
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art img{transform:scale(.82);transform-origin:50% 94%}
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translate:0 7px}
 /* lớp phủ thẻ */
-:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
 .ph-vang{--phm:linear-gradient(115deg,transparent 42%,rgba(255,226,120,.5) 48%,rgba(255,250,214,.75) 50%,rgba(255,226,120,.5) 52%,transparent 58%);--ph1:128px 0;--pht:4.5s}
 .ph-cau{--phm:linear-gradient(115deg,rgba(255,70,120,.34),rgba(255,190,60,.34) 14%,rgba(90,255,140,.32) 28%,rgba(70,200,255,.36) 42%,rgba(180,90,255,.36) 56%,rgba(255,70,120,.34) 70%,rgba(255,190,60,.34) 84%,rgba(90,255,140,.32));--ph1:0 0;--pht:6s}
 .ph-sao{--phm:radial-gradient(circle at 30% 30%,rgba(120,70,255,.5),transparent 40%),radial-gradient(circle at 70% 75%,rgba(40,130,255,.45),transparent 42%);--ph1:128px 128px;--pht:14s}
@@ -1278,7 +1280,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translat
 @media(prefers-reduced-motion:reduce){.art::after,.sw.rv{animation:none!important}}
 
 .ph-thien{--phm:linear-gradient(115deg,transparent 30%,rgba(120,200,255,.3) 40%,rgba(255,226,120,.6) 48%,rgba(255,255,230,.9) 50%,rgba(255,226,120,.6) 52%,rgba(120,200,255,.3) 60%,transparent 70%);--ph1:0 0;--pht:3.4s;--pho:1}
-.cho:has(>.sw:is(.th-thien,.hx-thien,.lv-thien,.rv-thien,.ph-thien,.cb-thien,.fr-thien,.bf-thien)){border-color:#ffd65e;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508);box-shadow:0 0 14px rgba(255,205,80,.35)}
+.cho:has(>.sw:is(.th-thien,.hx-thien,.lv-thien,.rv-thien,.ph-thien,.cb-thien,.fr-thien,.bf-thien,.bf-yen)){border-color:#ffd65e;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508);box-shadow:0 0 14px rgba(255,205,80,.35)}
 body.cb-thien #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(255,205,80,.55)}
 @keyframes hxXem{0.00%{background-position:0.000% 0,0 0}9.09%{background-position:9.091% 0,0 0}18.18%{background-position:18.182% 0,0 0}27.27%{background-position:27.273% 0,0 0}36.36%{background-position:36.364% 0,0 0}45.45%{background-position:45.455% 0,0 0}54.55%{background-position:54.545% 0,0 0}63.64%{background-position:63.636% 0,0 0}72.73%{background-position:72.727% 0,0 0}81.82%{background-position:81.818% 0,0 0}90.91%{background-position:90.909% 0,0 0}100%{background-position:90.909% 0,0 0}}@keyframes rvXem{0.00%{background-position:15.385% 0,0 0}10.00%{background-position:23.077% 0,0 0}20.00%{background-position:30.769% 0,0 0}30.00%{background-position:38.462% 0,0 0}40.00%{background-position:46.154% 0,0 0}50.00%{background-position:53.846% 0,0 0}60.00%{background-position:61.538% 0,0 0}70.00%{background-position:69.231% 0,0 0}80.00%{background-position:76.923% 0,0 0}90.00%{background-position:84.615% 0,0 0}100%{background-position:84.615% 0,0 0}}
 .th-kim{--thp:url('img/pk-th-kim.png')}
@@ -1316,6 +1318,11 @@ body.cb-thien #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(255,205,80,.55
 .lv-thien{--lvp:url('img/pk-lv-thien.png')}
 .rv-thien{--rvp:url('img/pk-rv-thien.png')}
 .ph-thien{--php:url('img/pk-ph-thien.png')}
+.th-yen{--thp:url('img/pk-th-yen.png')}
+.hx-yen{--hxp:url('img/pk-hx-yen.png')}
+.lv-yen{--lvp:url('img/pk-lv-yen.png')}
+.rv-yen{--rvp:url('img/pk-rv-yen.png')}
+.ph-yen{--php:url('img/pk-ph-yen.png')}
 /* cách đánh từng bộ */
 #huong{z-index:24}
 #unitInfo{z-index:30}
@@ -1392,6 +1399,8 @@ body.bf-cuc,.sw.bf-cuc{--dat:url('img/san-dat-cuc.png');--hang:url('img/san-hang
 body.bf-cuc{--thong:url('img/san-cay-cuc.png')}body.bf-cuc #app{background:#15110e}body.bf-cuc .lanes::after{background-image:url('img/san-roi-cuc.png')}
 body.bf-thien,.sw.bf-thien{--dat:url('img/san-dat-thien.png');--hang:url('img/san-hang-thien.png');--suoi:url('img/san-suoi-thien.png')}
 body.bf-thien{--thong:url('img/san-cay-thien.png')}body.bf-thien #app{background:#15110e}body.bf-thien .lanes::after{background-image:url('img/san-roi-thien.png')}
+body.bf-yen,.sw.bf-yen{--dat:url('img/san-dat-yen.png');--hang:url('img/san-hang-yen.png');--suoi:url('img/san-suoi-yen.png')}
+body.bf-yen{--thong:url('img/san-cay-yen.png')}body.bf-yen #app{background:#15110e}body.bf-yen .lanes::after{background-image:url('img/san-roi-yen.png')}
 :is(body.cb-hoadao .fd:not(.sw .fd),.sw.cb-hoadao .fd){background:url('img/lung-dao.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-hoadao .fd:not(.sw .fd),.sw.cb-hoadao .fd)::after{display:none}
 :is(body.cb-laphong .fd:not(.sw .fd),.sw.cb-laphong .fd){background:url('img/lung-phong.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-laphong .fd:not(.sw .fd),.sw.cb-laphong .fd)::after{display:none}
 :is(body.cb-hoasen .fd:not(.sw .fd),.sw.cb-hoasen .fd){background:url('img/lung-sen.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-hoasen .fd:not(.sw .fd),.sw.cb-hoasen .fd)::after{display:none}
@@ -1399,6 +1408,7 @@ body.bf-thien{--thong:url('img/san-cay-thien.png')}body.bf-thien #app{background
 :is(body.cb-tudang .fd:not(.sw .fd),.sw.cb-tudang .fd){background:url('img/lung-dang.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-tudang .fd:not(.sw .fd),.sw.cb-tudang .fd)::after{display:none}
 :is(body.cb-cachep .fd:not(.sw .fd),.sw.cb-cachep .fd){background:url('img/lung-ca.png') center/100% 100% no-repeat!important;border-color:#f0c86a;image-rendering:auto}:is(body.cb-cachep .fd:not(.sw .fd),.sw.cb-cachep .fd)::after{display:none}
 :is(body.cb-thien .fd:not(.sw .fd),.sw.cb-thien .fd){background:url('img/lung-thien.png') center/100% 100% no-repeat!important;border-color:#ffd24a;image-rendering:auto}:is(body.cb-thien .fd:not(.sw .fd),.sw.cb-thien .fd)::after{display:none}
+:is(body.cb-yen .fd:not(.sw .fd),.sw.cb-yen .fd){background:url('img/lung-yen.png') center/100% 100% no-repeat!important;border-color:#ffd76a;image-rendering:auto}:is(body.cb-yen .fd:not(.sw .fd),.sw.cb-yen .fd)::after{display:none}
 /* cảnh thăng thiên, thăng quan */
 .tt-net,.tt-mo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tt-net{image-rendering:pixelated}
@@ -1436,16 +1446,16 @@ body.bf-thien{--thong:url('img/san-cay-thien.png')}body.bf-thien #app{background
 .unit.sao10 .uname{background:linear-gradient(90deg,#4fc8ff,#e6fbff,#4fc8ff)!important;color:#04202c!important}
 .unit.sao10:not(.ascended) .uart{filter:drop-shadow(0 0 6px rgba(110,220,255,.85))}
 /* sàn mới */
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
 body.bf-lua .lanes::after{animation:hatNgang 24s linear infinite}body.bf-bien .lanes::after{animation:hatNgang 44s linear infinite}
 body.bf-ma .lanes::after{animation:hatLen 34s linear infinite,domDom 2.6s ease-in-out infinite alternate}body.bf-thien .lanes::after{animation:hatLen 40s linear infinite,domDom 1.8s ease-in-out infinite alternate}
 @keyframes hatNgang{to{transform:translate3d(576px,0,0)}}@keyframes hatLen{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-576px,0)}}
 body:is(.bf-ma,.bf-thien) .lanes::after{inset:-200px -320px -760px -920px}
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) .arena #laneBg{filter:none!important}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) .arena #laneBg{filter:none!important}
 #thienFx{position:absolute;z-index:1;pointer-events:none;image-rendering:pixelated}
 #thienTruoc{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;image-rendering:pixelated}
-@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien) .lanes::after{animation:none}}
+@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen) .lanes::after{animation:none}}
 /* khung mới */
 .fr-muc{--ct:-19px;--cw2:60px;--ch2:39px;--sa:rgba(240,230,210,.3)}.fr-dao{--ct:-21px;--cw2:68px;--ch2:43px;--sa:rgba(255,150,190,.5)}.fr-bang{--ct:-22px;--cw2:64px;--ch2:44px;--sa:rgba(120,210,255,.55)}.fr-loi{--ct:-22px;--cw2:70px;--ch2:44px;--sa:rgba(90,140,255,.55)}
 .fr-thien{--ct:-33px;--cw2:88px;--ch2:58px;--sa:rgba(255,205,80,.65)}
@@ -1464,6 +1474,12 @@ body.fr-thien .card .art::after{content:'';position:absolute;inset:0;pointer-eve
 .cho.toi{border-color:#ffd65e!important;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508)!important;box-shadow:0 0 18px rgba(255,205,80,.45)}
 .cho.toi b{color:#ffe17a}
 body.fr-thien #tacBar{translate:0 -22px!important}body:is(.fr-muc,.fr-dao,.fr-bang,.fr-loi) #tacBar{translate:0 -11px!important}
+/* Bách Quỷ Dạ Yến */
+.fr-yen{--ct:-31px;--cw2:84px;--ch2:57px;--sa:rgba(170,90,255,.6)}body.fr-yen #tacBar{translate:0 -19px!important}
+body.bf-yen .lanes::after{animation:hatLen 36s linear infinite,domDom 2.2s ease-in-out infinite alternate}body.bf-yen #troi{opacity:0}
+.ph-yen{--ph1:0 -128px;--pht:6s;--pho:.9}
+.cho.yen,.cho:has(>.sw:is(.th-yen,.hx-yen,.lv-yen,.rv-yen,.ph-yen,.cb-yen,.fr-yen,.bf-yen)){border-color:#a866f0!important;background:linear-gradient(160deg,#2c1150,#140820 62%,#4a0f1e)!important;box-shadow:0 0 15px rgba(160,80,255,.4)}.cho.yen b{color:#e0baff}
+body.cb-yen #zDeck .fd:first-child{box-shadow:0 0 16px 3px rgba(170,90,255,.5)}
 /* ===== MÀN KẾT TRẬN ===== */
 #overlay.kt{z-index:24;padding:0;gap:0;display:none;overflow:hidden;background:none;animation:ktNen .6s 1.15s both}
 #overlay.kt.thua{animation-delay:.25s}
@@ -1552,8 +1568,8 @@ body.dangphim #introOverlay,body.dangphim #app{visibility:hidden}body.dangphim #
 .md-dai,.md-bai{filter:none!important}
 .uart img{animation-timing-function:steps(7)}
 /* thẻ bài: nhịp 10 hình một giây cho lớp phủ, tách lớp để không vẽ lại cả lá */
-:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien) .card::after{will-change:transform}
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen) .card::after{will-change:transform}
 </style>
 </head>
 <body>
@@ -2787,13 +2803,15 @@ const SPRITES = {
   'hx-bang': { url: 'img/pk-hx-bang.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
   'hx-vuot': { url: 'img/pk-hx-vuot.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
   'hx-thien': { url: 'img/pk-hx-thien.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
+  'hx-yen': { url: 'img/pk-hx-yen.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 22 },
   'rv-hoa': { url: 'img/pk-rv-hoa.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-nuoc': { url: 'img/pk-rv-nuoc.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-tuyet': { url: 'img/pk-rv-tuyet.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-lua': { url: 'img/pk-rv-lua.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-khoi': { url: 'img/pk-rv-khoi.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
   'rv-an': { url: 'img/pk-rv-an.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
-  'rv-thien': { url: 'img/pk-rv-thien.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 }
+  'rv-thien': { url: 'img/pk-rv-thien.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 },
+  'rv-yen': { url: 'img/pk-rv-yen.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 20 }
 };
 let quanCu = new WeakSet(); // tướng ta đã có mặt trên sân, để biết ai vừa ra
 const hxCua = () => skinSan && wallet && wallet.equip && SPRITES[wallet.equip.hx] ? wallet.equip.hx : null; // hiệu ứng chém đang trang bị, chỉ đổi hình
@@ -7512,7 +7530,13 @@ const SKIN = [
   { id: 'kiyo-ho', unit: 'Katō Kiyomasa', name: 'Bạch Hổ Kumamoto', desc: 'Áo lông hổ trắng, mũ bạc cao, thương chữ thập', cost: 120, img: 'img/sk-kiyo-ho.png', atk: 'img/sk-kiyo-ho-atk.png' },
   { id: 'sasu-anime', unit: 'Sarutobi Sasuke', name: 'Nguyệt Hồ Song Đao', desc: 'Mặt nạ cáo bạc, khăn lụa đỏ, song đao ánh trăng', cost: 120, img: 'img/sk-sasu-anime.png', atk: 'img/sk-sasu-anime-atk.png' },
   { id: 'naga-ruou', unit: 'Miyoshi Nagayoshi', name: 'Quỷ Vương Dạ Yến', desc: 'Áo lụa thêu rồng vàng, mặt nạ quỷ, thương chữ thập tím', cost: 120, img: 'img/sk-naga-ruou.png', atk: 'img/sk-naga-ruou-atk.png' },
-  { id: 'doset-ghe', unit: 'Tachibana Dōsetsu', name: 'Lôi Thần Ngũ Cổ', desc: 'Năm trống sấm vàng sau lưng, kiếm bằng tia sét', cost: 120, img: 'img/sk-doset-ghe.png', atk: 'img/sk-doset-ghe-atk.png' }
+  { id: 'doset-ghe', unit: 'Tachibana Dōsetsu', name: 'Lôi Thần Ngũ Cổ', desc: 'Năm trống sấm vàng sau lưng, kiếm bằng tia sét', cost: 120, img: 'img/sk-doset-ghe.png', atk: 'img/sk-doset-ghe-atk.png' },
+  { id: 'tada-loc', unit: 'Honda Tadakatsu', name: 'Hắc Lộc Dạ Hành', desc: 'Vương miện gạc hươu đen, áo lụa thêu hươu vàng, thương hổ phách', cost: 120, img: 'img/sk-tada-loc.png', atk: 'img/sk-tada-loc-atk.png' },
+  { id: 'musa-nguyet', unit: 'Miyamoto Musashi', name: 'Nguyệt Ba Song Kiếm', desc: 'Áo lụa xanh thêu trăng và sóng bạc, hai kiếm băng quang', cost: 120, img: 'img/sk-musa-nguyet.png', atk: 'img/sk-musa-nguyet-atk.png' },
+  { id: 'ginc-loi', unit: 'Tachibana Ginchiyo', name: 'Tử Điện Lôi Cơ', desc: 'Áo lụa tím thêu sấm vàng, trâm trăng khuyết, đao tia chớp', cost: 120, img: 'img/sk-ginc-loi.png', atk: 'img/sk-ginc-loi-atk.png' },
+  { id: 'hanz-hong', unit: 'Hattori Hanzo', name: 'Dạ Xoa Bỉ Ngạn', desc: 'Nửa mặt nạ vàng đen, áo thêu bỉ ngạn đỏ, kiếm huyết quang', cost: 120, img: 'img/sk-hanz-hong.png', atk: 'img/sk-hanz-hong-atk.png' },
+  { id: 'yosh-hai', unit: 'Shimazu Yoshihiro', name: 'Hải Long Lão Tướng', desc: 'Áo lụa thêu rồng biển, cổ lông trắng, đại kiếm sóng xanh', cost: 120, img: 'img/sk-yosh-hai.png', atk: 'img/sk-yosh-hai-atk.png' },
+  { id: 'chiy-diep', unit: 'Mochizuki Chiyome', name: 'Hồng Điệp Vu Nữ', desc: 'Áo lụa trắng đỏ thêu bướm vàng, song đoản đao hồng quang', cost: 120, img: 'img/sk-chiy-diep.png', atk: 'img/sk-chiy-diep-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
@@ -7553,6 +7577,7 @@ const SHOP_ITEMS = [
   { id: 'bf_ma', kind: 'bf', cls: 'bf-ma', name: 'Bãi tha ma', cost: 120, desc: 'Bia đá, cây khô, ma trơi bay lên' },
   { id: 'bf_cuc', kind: 'bf', cls: 'bf-cuc', name: 'Băng nguyên cực quang', cost: 140, desc: 'Băng nứt, tinh thể, cực quang' },
   { id: 'bf_thien', kind: 'bf', cls: 'bf-thien', name: 'Kim Long Cửu Thiên', cost: 600, desc: 'Tối thượng · Rồng vàng bay giữa biển mây, sét đánh xuống thành' },
+  { id: 'bf_yen', kind: 'bf', cls: 'bf-yen', name: 'Bách Quỷ Dạ Yến', cost: 160, desc: 'Sân tiệc đêm, thảm đỏ, hoa đăng trôi suối, ma trơi bay lên' },
   { id: 'cb_def', kind: 'cb', cls: null, name: 'Mặt sau gốc', cost: 0, desc: 'Sọc nâu viền vàng' },
   { id: 'cb_wave', kind: 'cb', cls: 'cb-wave', name: 'Sóng biển', cost: 40, desc: 'Vảy sóng xanh kiểu Nhật' },
   { id: 'cb_hemp', kind: 'cb', cls: 'cb-hemp', name: 'Lưới đỏ son', cost: 60, desc: 'Ô trám trên nền đỏ' },
@@ -7564,6 +7589,7 @@ const SHOP_ITEMS = [
   { id: 'cb_tudang', kind: 'cb', cls: 'cb-tudang', name: 'Tử đằng', cost: 80, desc: 'Giàn hoa tím dưới trăng non' },
   { id: 'cb_cachep', kind: 'cb', cls: 'cb-cachep', name: 'Đôi cá chép', cost: 90, desc: 'Hai con cá chép lượn vòng' },
   { id: 'cb_thien', kind: 'cb', cls: 'cb-thien', name: 'Kim Long Ôm Ngọc', cost: 150, desc: 'Tối thượng · Rồng vàng cuộn quanh ngọc bích' },
+  { id: 'cb_yen', kind: 'cb', cls: 'cb-yen', name: 'Mặt Nạ Quỷ Vương', cost: 100, desc: 'Mặt nạ quỷ trước trăng đỏ, lửa tím bập bùng' },
   { id: 'cb_tokugawa', kind: 'cb', cls: 'cb-tokugawa', name: 'Ieyasu trấn thành', cost: 40, desc: 'Lam và bạc', who: 'Tokugawa Ieyasu', c: ['#24406e', '#0d1730', '#a9c8f5'] },
   { id: 'cb_takeda', kind: 'cb', cls: 'cb-takeda', name: 'Shingen cầm quạt', cost: 40, desc: 'Đỏ sơn mài', who: 'Takeda Shingen', c: ['#7a1f1c', '#2a0a0c', '#ffb36b'] },
   { id: 'cb_uesugi', kind: 'cb', cls: 'cb-uesugi', name: 'Kenshin giữa tuyết', cost: 40, desc: 'Trắng băng', who: 'Uesugi Kenshin', c: ['#6f8fb5', '#1c2a44', '#e8f4ff'] },
@@ -7631,11 +7657,17 @@ const SHOP_ITEMS = [
   { id: 'lv_thien', kind: 'lv', cls: 'lv-thien', name: 'Kỳ Lân Vàng', cost: 250, desc: 'Tối thượng · Bờm lửa lam, cưỡi mây canh thành' },
   { id: 'rv_thien', kind: 'rv', cls: 'rv-thien', name: 'Long Thăng', cost: 250, desc: 'Tối thượng · Rồng cuộn từ đất lên quanh tướng vừa ra' },
   { id: 'ph_thien', kind: 'ph', cls: 'ph-thien', name: 'Long Lân', cost: 200, desc: 'Tối thượng · Vảy rồng vàng ánh lên trên hình' },
+  { id: 'th_yen', kind: 'th', cls: 'th-yen', name: 'Dạ Yến Lâu', cost: 260, desc: 'Lầu mái tím treo đèn lồng, mặt quỷ trấn nóc' },
+  { id: 'hx_yen', kind: 'hx', cls: 'hx-yen', name: 'Quỷ Diện Trảm', cost: 200, desc: 'Mặt quỷ hiện ra, hai nhát tím chém chéo' },
+  { id: 'lv_yen', kind: 'lv', cls: 'lv-yen', name: 'Tiểu Quỷ Ôm Rượu', cost: 160, desc: 'Say cả trận, lâu lâu chợp mắt' },
+  { id: 'rv_yen', kind: 'rv', cls: 'rv-yen', name: 'Lửa Ma Đón Khách', cost: 170, desc: 'Vòng lửa tím bùng lên, đèn lồng bay theo' },
+  { id: 'ph_yen', kind: 'ph', cls: 'ph-yen', name: 'Ma Trơi Bỉ Ngạn', cost: 130, desc: 'Lửa tím lập lòe, cánh bỉ ngạn rơi' },
   { id: 'fr_muc', kind: 'fr', cls: 'fr-muc', name: 'Thủy Mặc', cost: 160, desc: 'Giấy dó, nét cọ mực, ấn son đỏ' },
   { id: 'fr_dao', kind: 'fr', cls: 'fr-dao', name: 'Cành Anh Đào', cost: 180, desc: 'Hoa nở rồi rung quanh thẻ' },
   { id: 'fr_bang', kind: 'fr', cls: 'fr-bang', name: 'Băng Tinh', cost: 180, desc: 'Gai băng mọc quanh viền' },
   { id: 'fr_loi', kind: 'fr', cls: 'fr-loi', name: 'Lôi Thần', cost: 200, desc: 'Sét nhảy trong khung thép, trống sấm trên đỉnh' },
   { id: 'fr_thien', kind: 'fr', cls: 'fr-thien', name: 'Kim Long Cửu Thiên', cost: 600, desc: 'Tối thượng · Đầu rồng vàng, mây trôi trong viền, đốm sáng chạy vòng' },
+  { id: 'fr_yen', kind: 'fr', cls: 'fr-yen', name: 'Bách Quỷ Dạ Yến', cost: 240, desc: 'Lửa ma chạy trong viền, góc đèn lồng, mặt quỷ trên đỉnh' },
 ];
 // Mặt sau có hình tướng: dựng kiểu từ chính ảnh tướng trong bộ thẻ
 (function () {
@@ -7763,6 +7795,7 @@ const SW_LOP = { th: 'thanh', hx: 'hx', lv: 'linhvat', rv: 'rv' };
 // Bộ đồng màu: mua món còn thiếu rẻ hơn 30%, mặc hết bằng một nút
 const BO = [
   { name: 'Kim Long Cửu Thiên', toi: true, mon: ['th_thien', 'hx_thien', 'rv_thien', 'lv_thien', 'ph_thien', 'fr_thien', 'cb_thien', 'bf_thien'] },
+  { name: 'Bách Quỷ Dạ Yến', yen: true, mon: ['th_yen', 'hx_yen', 'rv_yen', 'lv_yen', 'ph_yen', 'fr_yen', 'cb_yen', 'bf_yen'] },
   { name: 'Anh Đào', mon: ['th_dao', 'hx_hoa', 'rv_hoa', 'lv_cho', 'ph_hoa', 'fr_crimson', 'cb_hoadao', 'bf_dao'] },
   { name: 'Long Cung', mon: ['th_rong', 'hx_loi', 'rv_nuoc', 'lv_rong', 'ph_cau', 'fr_jade', 'cb_hoasen', 'bf_sen'] },
   { name: 'Hàn Tuyết', mon: ['th_tuyet', 'hx_bang', 'rv_tuyet', 'lv_hac', 'ph_tuyet', 'fr_trang', 'cb_night', 'bf_snow'] },
@@ -7779,7 +7812,7 @@ const giaBo = b => { const g = monCua(b).filter(x => !wallet.owned[x.id]).reduce
 function boShop() {
   return '<h3>Trọn bộ</h3><p class="note skghi">Mua cả bộ rẻ hơn 30%. Món đã có thì không tính tiền lại. Chỉ đổi hình, không cộng chỉ số.</p><div class="bohop">' + BO.map((b, i) => {
     const m = monCua(b), [g, gia] = giaBo(b), on = m.every(x => wallet.equip[x.kind] === x.cls);
-    return `<div class="cho hiem ${b.toi ? 'toi' : ''} ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${(m.length > 3 ? m.filter(x => SW_LOP[x.kind]) : m).map(x => SW_LOP[x.kind] ? `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>` : x.kind === 'bf' ? `<span class="${x.cls} sw san"><i></i><b></b></span>` : `<span class="${x.cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`).join('')}</div><b>${b.name}</b><span class="note">${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
+    return `<div class="cho hiem ${b.toi ? 'toi' : b.yen ? 'yen' : ''} ${on ? 'on' : ''} ${g ? '' : 'damua'}"><div class="hang">${(m.length > 3 ? m.filter(x => SW_LOP[x.kind]) : m).map(x => SW_LOP[x.kind] ? `<span class="${x.cls} sw ${SW_LOP[x.kind]}"></span>` : x.kind === 'bf' ? `<span class="${x.cls} sw san"><i></i><b></b></span>` : `<span class="${x.cls} sw khung"><i>${artOf(CARD_POOL.find(c => c.name === 'Honda Tadakatsu'))}</i></span>`).join('')}</div><b>${b.name}</b><span class="note">${m.length} món: ${m.map(x => x.name).join(', ')}</span><button class="small ${g ? '' : 'ghost'}" data-bo="${i}" ${on && !g || g && wallet.diamonds < gia ? 'disabled' : ''}>${g ? `Mua · <s>${g}</s>${gia} 💎` : on ? 'Đang dùng' : 'Mặc cả bộ'}</button></div>`;
   }).join('') + '</div>';
 }
 function boClick(i) {
