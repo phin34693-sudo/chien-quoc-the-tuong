@@ -1574,7 +1574,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 </head>
 <body>
 <div id="taiGame"><b>CHIẾN QUỐC THẺ TƯỚNG</b><i></i><span>Đang tải...</span></div>
-<script>
+<script data-tai>
 (function () { // trang chưa sẵn sàng thì che lại, quá lâu hoặc lỗi thì cho tải lại
   function keu(t) { var o = document.getElementById('taiGame'); if (!o || o.className || o.querySelector('button')) return; o.querySelector('span').textContent = t; var b = document.createElement('button'); b.textContent = 'Tải lại'; b.onclick = function () { location.reload(); }; o.appendChild(b); }
   window.addEventListener('error', function (e) { if (e.message) keu('Game chưa khởi động được.'); });
