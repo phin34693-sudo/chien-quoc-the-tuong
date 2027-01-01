@@ -1392,6 +1392,19 @@ body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#1511
 .unit.len:not(.ascended) .uname::before{content:'▲';font-size:9px;color:#ffd95a;margin-right:1px}
 .unit.len.enemy:not(.ascended) .uart{filter:drop-shadow(0 0 5px rgba(255,90,80,.85))}
 @media(prefers-reduced-motion:reduce){#ascendFx.no{animation:none}}
+
+/* 10 sao */
+.up .sao{display:flex;gap:1px;align-items:center;letter-spacing:0;font-size:13px;line-height:1}
+.up .sao i{font-style:normal;color:#4d445f}.up .sao i.saoco{color:#ffd54a}.up .sao i.saomoc{font-size:18px}
+.up.sao5 .sao i.saoco{color:#ff9f3c}.up.sao10 .sao i.saoco{color:#7fe3ff}
+.up .tiep{color:#9fd0ff}
+.up.sao5{border-color:#ff9f3c;box-shadow:0 0 12px rgba(255,140,50,.45)}.up.sao10{border-color:#7fe3ff;box-shadow:0 0 16px rgba(110,220,255,.6)}
+.up.vua{animation:saoVua .5s ease-out}
+@keyframes saoVua{0%{filter:brightness(2)}100%{filter:none}}
+.card.sao5 .cname{color:#ffb35c!important}.card.sao10 .cname{color:#9becff!important;text-shadow:0 0 8px #3fc8ff}
+.unit.sao5 .uname{background:linear-gradient(90deg,#ff9f3c,#ffe0a8,#ff9f3c)!important;color:#241000!important}
+.unit.sao10 .uname{background:linear-gradient(90deg,#4fc8ff,#e6fbff,#4fc8ff)!important;color:#04202c!important}
+.unit.sao10:not(.ascended) .uart{filter:drop-shadow(0 0 6px rgba(110,220,255,.85))}
 </style>
 </head>
 <body>
@@ -1649,7 +1662,7 @@ body.bf-sen{--thong:url('img/san-cay-sen.png')}body.bf-sen #app{background:#1511
     <button class="ghost small closeX" id="closeUpBtn" aria-label="Đóng">✕</button>
     <h2>NÂNG CẤP THẺ</h2>
     <div id="upLine" style="text-align:left;font-size:20px;font-weight:700;margin:6px 0"></div>
-    <div class="note" style="margin-top:0">Cấp ★ thêm 1 HP (100 vàng), cấp ★★ thêm 1 công (250 vàng). Một số tướng lên được ★★★ (500 vàng) để mạnh thêm kỹ năng. Chỉ có tác dụng trong Chiến dịch.</div>
+    <div class="note" style="margin-top:0">Mỗi thẻ lên tối đa <b>10 sao</b>, sao càng cao càng tốn vàng. Chỉ số tăng ở ★1, ★2, rồi mốc <b>★5</b> và <b>★10</b>. Tám tướng có kĩ năng mạnh thêm ở ★3. Chỉ có tác dụng trong Chiến dịch.</div>
     <div id="upList" style="max-height:55vh;overflow:auto;padding-right:4px"></div>
   </div>
 </div>
@@ -3476,7 +3489,13 @@ function fireCommander() {
 function bonusList() {
   try { return JSON.parse(localStorage.getItem('cq_bonus') || '[]') || []; } catch (e) { return []; }
 }
-const LV_COST = [100, 250, 500];
+const LV_COST = [100, 250, 500, 800, 1200, 1700, 2300, 3000, 3900, 5000]; // càng cao càng tốn
+const MAX_SAO = LV_COST.length;
+// chỉ số cộng dồn theo sao: [công, máu]
+const saoThem = lv => [(lv >= 2 ? 1 : 0) + (lv >= 10 ? 1 : 0), (lv >= 1 ? 1 : 0) + (lv >= 5 ? 1 : 0) + (lv >= 10 ? 1 : 0)];
+const MOC_SAO = [[1, '+1 máu'], [2, '+1 công'], [5, '+1 máu'], [10, '+1 công, +1 máu']];
+const bacSao = lv => lv >= 10 ? 'sao10' : lv >= 5 ? 'sao5' : '';
+const chuSao = lv => lv > 3 ? '★' + lv : '★'.repeat(lv);
 // ★★★: nâng lần ba không cộng chỉ số mà cho kỹ năng thêm một nấc
 const STAR3 = {
   'Tokugawa Ieyasu': { text: 'vào sân còn cho tướng ở ô cạnh Chắn', run: (s, i) => neighbours(s, i).forEach(x => { x.barrier = true; }) },
@@ -3488,11 +3507,12 @@ const STAR3 = {
   'Đội tường thành': { text: 'lãnh chúa hồi thêm 2 HP', run: s => healLeader(s, 2) },
   'Yamamoto Kansuke': { text: 'rút thêm 1 thẻ', run: s => draw(s) }
 };
-const upCost = name => (cardLevel(name) >= 2 && !STAR3[name]) ? undefined : LV_COST[cardLevel(name)];
-function cardLevel(name) { if (!wallet) loadWallet(); return Math.max(0, Math.min(STAR3[name] ? 3 : 2, Number((wallet.lv || {})[name]) || 0)); }
+const upCost = name => LV_COST[cardLevel(name)];
+function cardLevel(name) { if (!wallet) loadWallet(); return Math.max(0, Math.min(MAX_SAO, Number((wallet.lv || {})[name]) || 0)); }
 function withLevel(c) {
   const lv = c.type === 'spell' || c.type === 'equip' ? 0 : cardLevel(c.name);
-  return lv ? { ...c, lvl: lv, hp: c.hp + 1, atk: c.atk + (lv >= 2 ? 1 : 0) } : { ...c };
+  const [a, h] = saoThem(lv);
+  return lv ? { ...c, lvl: lv, hp: c.hp + h, atk: c.atk + a } : { ...c };
 }
 function withBonus(d) {
   bonusList().forEach(name => { const c = CARD_POOL.find(x => x.name === name); if (c) d.push({ ...c }); });
@@ -5512,7 +5532,7 @@ function slotHtml(u, side, i, target) {
     const wait = !k && side === 'p' && matesOf(u.name).find(m => state.p.hand.some(h => h.name === m.mate));
     const tag = k ? `<div class="bondtag ${k.near ? 'on' : ''}">⚭ ${k.name}</div>` : wait ? `<div class="bondtag wait">chờ ${wait.mate}</div>` : '';
     if (k && k.near) slotCls += ' linked';
-    inner = `<div class="unit ${effAtk(u, side) >= 8 ? 'khi' : ''} ${u.lvl >= 3 ? 'star3' : ''} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''} ${u.upDone ? 'len' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
+    inner = `<div class="unit ${effAtk(u, side) >= 8 ? 'khi' : ''} ${u.lvl >= 3 ? 'star3' : ''} ${bacSao(u.lvl)} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''} ${u.upDone ? 'len' : ''}" title="${u.desc}"${u.ascended ? ` style="--c:${QUESTS.find(q => q.unit === u.name).color}"` : ''}>
       <div class="uname">${armHtml(u)}<span>${u.ascended ? '✦ ' + QUESTS.find(q => q.unit === u.name).title : u.name}${u.barrier ? ' 🛡' : ''}</span></div>${tag}
       <div class="uart">${atkArtHtml(u, side, i) || (u.img ? `<img src="${side === 'p' ? anhMac(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
@@ -5609,10 +5629,10 @@ function cardHtml(c, i) {
   const lineTag = c.line ? `<div class="kws line">Lối ${c.line}</div>` : '';
   const tribeTag = c.tribe ? `<div class="kws" style="color:#e0b35a">${c.tribe}${c.region ? ' · ' + c.region : ''}</div>` : '';
   const kws = (c.kw && c.kw.length) ? `<div class="kws">${c.kw.join(' · ')}</div>` : '';
-  return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${c.lvl >= 3 ? 'star3' : ''} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
+  return `<div class="card ${khung} ${c.goi !== undefined ? 'noi' : ''} ${c.lvl >= 3 ? 'star3' : ''} ${bacSao(c.lvl)} ${sel ? 'sel' : ''} ${can ? '' : 'dim'}" data-hi="${i}">
     <div class="cost">${c.cost}</div>
     ${art.replace(/<\/div>$/, armTag + '</div>')}
-    <div class="cname">${c.name}${c.lvl ? ' ' + '★'.repeat(c.lvl) : ''}</div>
+    <div class="cname">${c.name}${c.lvl ? ' ' + chuSao(c.lvl) : ''}</div>
     <div class="kw">${c.skillName}</div>
     ${bondHintHtml(c)}${lineTag}${tribeTag}${kws}
     ${cardDescHtml(c)}
@@ -6820,9 +6840,9 @@ const SKIN = [
   { id: 'hide-tra', unit: 'Toyotomi Hideyoshi', name: 'Trà Thất Hoàng Kim', desc: 'Áo trà sư dát vàng, quạt lớn', cost: 120, img: 'img/sk-hide-tra.png', atk: 'img/sk-hide-tra-atk.png' },
   { id: 'shin-tang', unit: 'Takeda Shingen', name: 'Cao Tăng Núi Kai', desc: 'Áo cà sa đỏ, tràng hạt gỗ, quạt sắt', cost: 120, img: 'img/sk-shin-tang.png', atk: 'img/sk-shin-tang-atk.png' },
   { id: 'kiyo-ho', unit: 'Katō Kiyomasa', name: 'Bạch Hổ Kumamoto', desc: 'Áo lông hổ trắng, mũ bạc cao, thương chữ thập', cost: 120, img: 'img/sk-kiyo-ho.png', atk: 'img/sk-kiyo-ho-atk.png' },
-  { id: 'sasu-anime', unit: 'Sarutobi Sasuke', name: 'Nhẫn Giả Anime', desc: 'Tóc xù, khăn đỏ, cười lém', cost: 90, img: 'img/sk-sasu-anime.png', atk: '' },
-  { id: 'naga-ruou', unit: 'Miyoshi Nagayoshi', name: 'Chén Rượu Sơn Son', desc: 'Lãnh chúa trẻ kiêu ngạo, giáp tím vàng', cost: 90, img: 'img/sk-naga-ruou.png', atk: '' },
-  { id: 'doset-ghe', unit: 'Tachibana Dōsetsu', name: 'Ghế Trận Lôi Thần', desc: 'Ngồi ghế trận, kiếm đặt ngang đùi', cost: 90, img: 'img/sk-doset-ghe.png', atk: '' }
+  { id: 'sasu-anime', unit: 'Sarutobi Sasuke', name: 'Nguyệt Hồ Song Đao', desc: 'Mặt nạ cáo bạc, khăn lụa đỏ, song đao ánh trăng', cost: 120, img: 'img/sk-sasu-anime.png', atk: 'img/sk-sasu-anime-atk.png' },
+  { id: 'naga-ruou', unit: 'Miyoshi Nagayoshi', name: 'Quỷ Vương Dạ Yến', desc: 'Áo lụa thêu rồng vàng, mặt nạ quỷ, thương chữ thập tím', cost: 120, img: 'img/sk-naga-ruou.png', atk: 'img/sk-naga-ruou-atk.png' },
+  { id: 'doset-ghe', unit: 'Tachibana Dōsetsu', name: 'Lôi Thần Ngũ Cổ', desc: 'Năm trống sấm vàng sau lưng, kiếm bằng tia sét', cost: 120, img: 'img/sk-doset-ghe.png', atk: 'img/sk-doset-ghe-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
@@ -7014,18 +7034,18 @@ function renderUp() {
   const deck = Object.keys(loadDeckMap()).length ? loadDeckMap() : BO_MOI.cards;
   const units = CARD_POOL.filter(c => c.type !== 'spell' && c.type !== 'equip').sort((a, b) => (STAR3[b.name] ? 1 : 0) - (STAR3[a.name] ? 1 : 0) || (deck[b.name] ? 1 : 0) - (deck[a.name] ? 1 : 0) || a.cost - b.cost);
   document.getElementById('upList').innerHTML = units.map(c => {
-    const lv = cardLevel(c.name), w = withLevel(c), cost = upCost(c.name), cap = STAR3[c.name] ? 3 : 2;
+    const lv = cardLevel(c.name), w = withLevel(c), cost = upCost(c.name), moc = [...MOC_SAO, ...(STAR3[c.name] ? [[3, 'kĩ năng mạnh thêm']] : [])].sort((a, b) => a[0] - b[0]).find(m => m[0] > lv);
     const old = (wallet.lv || {})[c.name];
     wallet.lv = wallet.lv || {};
     wallet.lv[c.name] = lv + 1;
     const nx = cost === undefined ? w : withLevel(c);
     if (old === undefined) delete wallet.lv[c.name]; else wallet.lv[c.name] = old;
     const step = (x, y) => x === y ? x : `${x} <em>→ ${y}</em>`;
-    return `<div class="up ${deck[c.name] ? 'trong' : ''} ${lv >= 3 ? 'ba' : ''}" style="--bg:${COST_BG[c.cost]}"><div class="hinh" data-xem="${c.name}" title="Bấm để xem thẻ">${artOf(c)}${armHtml(c)}</div><div class="nd"><b>${c.name}</b>
-      <span class="sao">${'★'.repeat(lv)}<s>${'★'.repeat(cap - lv)}</s></span>
+    return `<div class="up ${deck[c.name] ? 'trong' : ''} ${lv >= 3 ? 'ba' : ''} ${bacSao(lv)}" data-the="${c.name}" style="--bg:${COST_BG[c.cost]}"><div class="hinh" data-xem="${c.name}" title="Bấm để xem thẻ">${artOf(c)}${armHtml(c)}</div><div class="nd"><b>${c.name}</b>
+      <span class="sao" aria-label="${lv} trên ${MAX_SAO} sao">${LV_COST.map((_, i) => `<i class="${i < lv ? 'saoco' : ''} ${i === 4 || i === 9 ? 'saomoc' : ''}">★</i>`).join('')}</span><span class="s3 tiep">${moc ? `Mốc ★${moc[0]}: ${moc[1]}${moc[0] - lv > 1 ? ` · còn ${moc[0] - lv} sao` : ''}` : 'Đã đủ 10 sao'}</span>
       <span class="cso"><span class="a">⚔ ${step(w.atk, nx.atk)}</span><span class="h">♥ ${step(w.hp, nx.hp)}</span></span>
       ${STAR3[c.name] ? `<span class="s3" style="${lv >= 3 ? 'color:#ffd54a' : ''}">★★★ ${STAR3[c.name].text}</span>` : ''}${deck[c.name] ? '<span class="s3">Đang trong bộ bài</span>' : ''}
-      <button class="small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Đã tối đa' : 'Nâng · ' + cost + ' vàng'}</button></div></div>`;
+      <button class="small" data-up="${c.name}" ${cost === undefined || wallet.gold < cost ? 'disabled' : ''}>${cost === undefined ? 'Đã tối đa' : `Lên ★${lv + 1} · ${cost.toLocaleString('vi-VN')} vàng`}</button></div></div>`;
   }).join('');
 }
 function upClick(name) {
@@ -7033,6 +7053,14 @@ function upClick(name) {
   if (cost === undefined || wallet.gold < cost) return;
   wallet.gold -= cost; wallet.lv[name] = lv + 1;
   saveWallet(); SFX.equip(); renderUp();
+  const o = window.matchMedia && [...document.querySelectorAll('#upList [data-the]')].find(x => x.dataset.the === name);
+  if (!o) return;
+  o.classList.add('vua');
+  if (lv + 1 !== 5 && lv + 1 !== MAX_SAO) return;
+  SFX.reward(); tinNho(`${name} đạt ★${lv + 1}`, MOC_SAO.find(m => m[0] === lv + 1)[1]);
+  if (itChuyenDong()) return;
+  const r = o.querySelector('.hinh').getBoundingClientRect();
+  vetSang(r.left + r.width / 2, r.bottom - 12, CANH_TT[lv + 1 === 5 ? 'Tokugawa Ieyasu' : 'Date Masamune'].mau, 1, 110);
 }
 function openUp() { hideAll(); renderUp(); document.getElementById('upOverlay').style.display = 'flex'; }
 const BK_KEYS = ['cq_wallet', 'cq_progress', 'cq_stars', 'cq_deck', 'cq_cmd', 'cq_bonus', 'cq_tut', 'cq_mute', 'cq_stats', 'cq_run', 'cq_runs', 'cq_bai'];
