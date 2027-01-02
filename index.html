@@ -1212,26 +1212,26 @@ body.fr-jade .card::after{display:none}
 body.discarding #hand .card{box-shadow:0 0 0 6px rgba(255,90,74,.75),0 0 18px 4px #ff5a4a!important}
 #hand .card.noi{box-shadow:0 0 0 7px rgba(125,255,154,.55),0 0 22px 5px rgba(90,255,140,.7)!important}
 /* 4 khung độc nhất */
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .mt .ten{padding:2px 12px}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .card::before{inset:-9px;border-width:56px;border-image:var(--kd0) 28/56px round!important;animation:var(--an) .72s steps(1) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .card::after{content:'';position:absolute;left:50%;top:var(--ct);width:var(--cw2);height:var(--ch2);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:2;display:block;animation:huyChay .72s steps(4,jump-none) infinite}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .mt::after{inset:-2px;border-width:28px;border-image:var(--kd0) 28/28px round!important}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .mt .ten{padding:2px 12px}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .card:not(.sel):not(.noi){box-shadow:0 0 16px 4px var(--sa),0 7px 14px rgba(0,0,0,.5)!important}
 @keyframes huyChay{from{background-position:0 0}to{background-position:100% 0}}
 .fr-rong{--ct:-21px;--cw2:60px;--ch2:43px;--sa:rgba(217,60,40,.38)}.fr-kin{--ct:-20px;--cw2:65px;--ch2:40px;--sa:rgba(240,190,70,.45)}.fr-lua{--ct:-22px;--cw2:65px;--ch2:44px;--sa:rgba(255,110,30,.55)}.fr-trang{--ct:-23px;--cw2:65px;--ch2:45px;--sa:rgba(150,190,255,.5)}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
-@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .card::after,.sw i::before,.sw i::after{animation:none!important}}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) #tacBar{translate:0 -7px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) i{overflow:visible!important}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) i::after{top:-12px}
-.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga){margin-bottom:7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) i{border:0!important;box-shadow:0 0 16px 3px var(--sa)!important;position:relative}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) i::before{content:'';position:absolute;inset:-6px;border:28px solid transparent;border-image:var(--kd0) 28/28px round;image-rendering:pixelated;animation:var(--an) .72s steps(1) infinite}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) i::after{content:'';position:absolute;left:50%;top:-20px;width:calc(var(--cw2)*.8);height:calc(var(--ch2)*.8);transform:translateX(-50%);background:var(--hu2) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:huyChay .72s steps(4,jump-none) infinite}
+@media(prefers-reduced-motion:reduce){body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .card::before,body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .card::after,.sw i::before,.sw i::after{animation:none!important}}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) #tacBar{translate:0 -7px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech){overflow:visible!important}.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) i{overflow:visible!important}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) i::after{top:-12px}
+.sw:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech){margin-bottom:7px}
 #tacBar{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;justify-content:safe center}#tacBar>*{flex:none}
 /* phụ kiện */
 .cst.p{animation-timing-function:step-end}
-body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-hom,.th-xim,.th-mav,.th-son,.th-nga) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
-body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-hom,.th-xim,.th-mav,.th-son,.th-nga) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-hom,.th-xim,.th-mav,.th-son,.th-nga,.th-ech) .cst.p{background:var(--thp) 0 0/400% 100% no-repeat;animation:pk4 1.1s step-end infinite}
+body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-hom,.th-xim,.th-mav,.th-son,.th-nga,.th-ech) .cst.p.chay{animation:pk4 1.1s step-end infinite,chay .9s ease-in-out infinite alternate}
 @keyframes pk4{0%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0}}
 @keyframes pk12{to{background-position:-1200% 0}}
 .lv{position:absolute;right:-13%;bottom:-7%;width:44%;aspect-ratio:1;z-index:3;background:var(--lvp) 0 0/400% 100% no-repeat;image-rendering:pixelated;animation:pk4 1.6s step-end infinite;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
@@ -1256,7 +1256,7 @@ body:is(.th-kim,.th-qua,.th-tuyet,.th-rong,.th-dao,.th-ma,.th-thien,.th-yen,.th-
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art img{transform:scale(.82);transform-origin:50% 94%}
 body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translate:0 7px}
 /* lớp phủ thẻ */
-:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen,.ph-hom,.ph-xim,.ph-mav,.ph-son,.ph-nga) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen,.ph-hom,.ph-xim,.ph-mav,.ph-son,.ph-nga,.ph-ech) .art::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--php) 0 0/128px 128px,var(--phm,none) 0 0/300% 300%;image-rendering:pixelated;animation:phChay var(--pht,7s) linear infinite;opacity:var(--pho,.9)}
 .ph-vang{--phm:linear-gradient(115deg,transparent 42%,rgba(255,226,120,.5) 48%,rgba(255,250,214,.75) 50%,rgba(255,226,120,.5) 52%,transparent 58%);--ph1:128px 0;--pht:4.5s}
 .ph-cau{--phm:linear-gradient(115deg,rgba(255,70,120,.34),rgba(255,190,60,.34) 14%,rgba(90,255,140,.32) 28%,rgba(70,200,255,.36) 42%,rgba(180,90,255,.36) 56%,rgba(255,70,120,.34) 70%,rgba(255,190,60,.34) 84%,rgba(90,255,140,.32));--ph1:0 0;--pht:6s}
 .ph-sao{--phm:radial-gradient(circle at 30% 30%,rgba(120,70,255,.5),transparent 40%),radial-gradient(circle at 70% 75%,rgba(40,130,255,.45),transparent 42%);--ph1:128px 128px;--pht:14s}
@@ -1280,7 +1280,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang) .card .art .glyph{scale:.86;translat
 @media(prefers-reduced-motion:reduce){.art::after,.sw.rv{animation:none!important}}
 
 .ph-thien{--phm:linear-gradient(115deg,transparent 30%,rgba(120,200,255,.3) 40%,rgba(255,226,120,.6) 48%,rgba(255,255,230,.9) 50%,rgba(255,226,120,.6) 52%,rgba(120,200,255,.3) 60%,transparent 70%);--ph1:0 0;--pht:3.4s;--pho:1}
-.cho:has(>.sw:is(.th-thien,.hx-thien,.lv-thien,.rv-thien,.ph-thien,.cb-thien,.fr-thien,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga)){border-color:#ffd65e;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508);box-shadow:0 0 14px rgba(255,205,80,.35)}
+.cho:has(>.sw:is(.th-thien,.hx-thien,.lv-thien,.rv-thien,.ph-thien,.cb-thien,.fr-thien,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga,.bf-ech)){border-color:#ffd65e;background:linear-gradient(160deg,#141a4d,#0a0d2c 60%,#3a2508);box-shadow:0 0 14px rgba(255,205,80,.35)}
 body.cb-thien #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(255,205,80,.55)}
 @keyframes hxXem{0.00%{background-position:0.000% 0,0 0}9.09%{background-position:9.091% 0,0 0}18.18%{background-position:18.182% 0,0 0}27.27%{background-position:27.273% 0,0 0}36.36%{background-position:36.364% 0,0 0}45.45%{background-position:45.455% 0,0 0}54.55%{background-position:54.545% 0,0 0}63.64%{background-position:63.636% 0,0 0}72.73%{background-position:72.727% 0,0 0}81.82%{background-position:81.818% 0,0 0}90.91%{background-position:90.909% 0,0 0}100%{background-position:90.909% 0,0 0}}@keyframes rvXem{0.00%{background-position:15.385% 0,0 0}10.00%{background-position:23.077% 0,0 0}20.00%{background-position:30.769% 0,0 0}30.00%{background-position:38.462% 0,0 0}40.00%{background-position:46.154% 0,0 0}50.00%{background-position:53.846% 0,0 0}60.00%{background-position:61.538% 0,0 0}70.00%{background-position:69.231% 0,0 0}80.00%{background-position:76.923% 0,0 0}90.00%{background-position:84.615% 0,0 0}100%{background-position:84.615% 0,0 0}}
 .th-kim{--thp:url('img/pk-th-kim.png')}
@@ -1446,16 +1446,16 @@ body.bf-yen{--thong:url('img/san-cay-yen.png')}body.bf-yen #app{background:#1511
 .unit.sao10 .uname{background:linear-gradient(90deg,#4fc8ff,#e6fbff,#4fc8ff)!important;color:#04202c!important}
 .unit.sao10:not(.ascended) .uart{filter:drop-shadow(0 0 6px rgba(110,220,255,.85))}
 /* sàn mới */
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga,.bf-ech) .lanes::after{content:'';position:absolute;inset:-760px -320px -200px -920px;z-index:1;pointer-events:none;background-size:576px 576px;image-rendering:pixelated;opacity:.85;animation:hoaRoi 30s linear infinite}
 body.bf-lua .lanes::after{animation:hatNgang 24s linear infinite}body.bf-bien .lanes::after{animation:hatNgang 44s linear infinite}
 body.bf-ma .lanes::after{animation:hatLen 34s linear infinite,domDom 2.6s ease-in-out infinite alternate}body.bf-thien .lanes::after{animation:hatLen 40s linear infinite,domDom 1.8s ease-in-out infinite alternate}
 @keyframes hatNgang{to{transform:translate3d(576px,0,0)}}@keyframes hatLen{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-576px,0)}}
 body:is(.bf-ma,.bf-thien) .lanes::after{inset:-200px -320px -760px -920px}
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
-body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga) .arena #laneBg{filter:none!important}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga,.bf-ech) #troi{opacity:.3}body.bf-thien #troi{opacity:0}
+body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga,.bf-ech) .arena #laneBg{filter:none!important}
 #thienFx{position:absolute;z-index:1;pointer-events:none;image-rendering:pixelated}
 #thienTruoc{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;image-rendering:pixelated}
-@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga) .lanes::after{animation:none}}
+@media (prefers-reduced-motion:reduce){body:is(.bf-lua,.bf-bien,.bf-ma,.bf-cuc,.bf-thien,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga,.bf-ech) .lanes::after{animation:none}}
 /* khung mới */
 .fr-muc{--ct:-19px;--cw2:60px;--ch2:39px;--sa:rgba(240,230,210,.3)}.fr-dao{--ct:-21px;--cw2:68px;--ch2:43px;--sa:rgba(255,150,190,.5)}.fr-bang{--ct:-22px;--cw2:64px;--ch2:44px;--sa:rgba(120,210,255,.55)}.fr-loi{--ct:-22px;--cw2:70px;--ch2:44px;--sa:rgba(90,140,255,.55)}
 .fr-thien{--ct:-33px;--cw2:88px;--ch2:58px;--sa:rgba(255,205,80,.65)}
@@ -1478,7 +1478,7 @@ body.fr-thien #tacBar{translate:0 -22px!important}body:is(.fr-muc,.fr-dao,.fr-ba
 .fr-yen{--ct:-31px;--cw2:84px;--ch2:57px;--sa:rgba(170,90,255,.6)}body.fr-yen #tacBar{translate:0 -19px!important}
 body.bf-yen .lanes::after{animation:hatLen 36s linear infinite,domDom 2.2s ease-in-out infinite alternate}body.bf-yen #troi{opacity:0}
 .ph-yen{--ph1:0 -128px;--pht:6s;--pho:.9}
-.cho.yen,.cho:has(>.sw:is(.th-yen,.hx-yen,.lv-yen,.rv-yen,.ph-yen,.cb-yen,.fr-yen,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga)){border-color:#a866f0!important;background:linear-gradient(160deg,#2c1150,#140820 62%,#4a0f1e)!important;box-shadow:0 0 15px rgba(160,80,255,.4)}.cho.yen b{color:#e0baff}
+.cho.yen,.cho:has(>.sw:is(.th-yen,.hx-yen,.lv-yen,.rv-yen,.ph-yen,.cb-yen,.fr-yen,.bf-yen,.bf-hom,.bf-xim,.bf-mav,.bf-son,.bf-nga,.bf-ech)){border-color:#a866f0!important;background:linear-gradient(160deg,#2c1150,#140820 62%,#4a0f1e)!important;box-shadow:0 0 15px rgba(160,80,255,.4)}.cho.yen b{color:#e0baff}
 body.cb-yen #zDeck .fd:first-child{box-shadow:0 0 16px 3px rgba(170,90,255,.5)}
 /* ===== MÀN KẾT TRẬN ===== */
 #overlay.kt{z-index:24;padding:0;gap:0;display:none;overflow:hidden;background:none;animation:ktNen .6s 1.15s both}
@@ -1568,8 +1568,8 @@ body.dangphim #introOverlay,body.dangphim #app{visibility:hidden}body.dangphim #
 .md-dai,.md-bai{filter:none!important}
 .uart img{animation-timing-function:steps(7)}
 /* thẻ bài: nhịp 10 hình một giây cho lớp phủ, tách lớp để không vẽ lại cả lá */
-:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen,.ph-hom,.ph-xim,.ph-mav,.ph-son,.ph-nga) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
-body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga) .card::after{will-change:transform}
+:is(.ph-vang,.ph-cau,.ph-sao,.ph-tuyet,.ph-than,.ph-hoa,.ph-thien,.ph-yen,.ph-hom,.ph-xim,.ph-mav,.ph-son,.ph-nga,.ph-ech) .art::after{animation-timing-function:steps(64)!important;will-change:transform}
+body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-thien,.fr-yen,.fr-hom,.fr-xim,.fr-mav,.fr-son,.fr-nga,.fr-ech) .card::after{will-change:transform}
 .dnb{position:absolute;left:0;bottom:46px;width:52px;padding:5px 3px 4px;text-align:center;background:linear-gradient(#5b5560,#37323e);border:2px solid #1a1620;box-shadow:inset 0 0 0 2px #7d7686,0 4px 8px rgba(0,0,0,.5);color:#ffe6ae;line-height:1.05;z-index:3}
 .dnb b{display:block;font:900 23px/1 'Noto Serif JP','Yu Mincho',serif;color:#ffd76a}.dnb em{display:block;font-style:normal;font-size:12px;font-weight:800}.dnb.moi{animation:dnSang 1.1s both}@keyframes dnSang{0%{filter:brightness(3);transform:scale(1.35)}to{filter:none;transform:none}}
 #dnFx{position:fixed;z-index:42;pointer-events:none;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;animation:dnBay 1.7s both}#dnFx i{width:118px;height:150px;image-rendering:pixelated;background:center bottom/contain no-repeat;filter:sepia(1) hue-rotate(5deg) saturate(2.6) brightness(1.25) drop-shadow(0 0 10px #ffd76a)}#dnFx b{padding:4px 14px;font-size:19px;font-weight:900;color:#2a1408;background:#ffe3a0;border:2px solid #8a5a1e;white-space:nowrap}#dnFx b::before{content:'名';margin-right:8px;color:#b3261e}
@@ -1685,6 +1685,16 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .ntt .asc-text em{color:#eef8ff!important;text-shadow:0 0 2px #04102a,0 3px 0 #1c4c92,0 0 24px #5ab0ff!important}.hm-chieu:has(.nt){background:radial-gradient(circle at 55% 62%,#2c5a9e,#0e1e40 52%,#040814 86%)}
 .cho.sk.bqb[data-qb="hanz-anh"]{--qm:#16325e;border-color:#8fd0ff!important;box-shadow:0 0 26px rgba(90,170,255,.5)}.cho.sk.bqb[data-qb="hanz-anh"] b{color:#e2f4ff}
 .unit:has(.hm.nt.than) :is(.uname,.bondtag,.chnut,.stbtn){translate:0 -34px}
+/* Quốc Bảo: Băng Long Quân Thần */
+.hm.kr.a{background-image:url('img/kr-a.webp');translate:-64.4% 0}.hm.kr.b{background-image:url('img/kr-b.webp');translate:-57.2% 0}.hm.kr.a.than{background-image:url('img/kr-a2.webp')}.hm.kr.b.than{background-image:url('img/kr-b2.webp')}.hm.kr.than{filter:drop-shadow(0 0 3px rgba(255,220,140,.75)) drop-shadow(0 0 10px rgba(255,190,80,.35))}.hm.kr.ngoam{animation-duration:2s!important}
+.krt .hmt-nen{background:radial-gradient(circle at 50% 46%,#4a78b4,#1a3466 52%,#081226)}.krt.no .hmt-nen{background:repeating-conic-gradient(from 0deg at 50% 54%,rgba(255,224,150,.13) 0 6deg,transparent 6deg 18deg),radial-gradient(circle at 50% 52%,#8ac4ee,#2a5a9e 44%,#0c1a3a)}
+.krt-rong,.krt-rong2{left:50%;top:92%;height:86vh;z-index:0;transform-origin:50% 100%;filter:brightness(.82) drop-shadow(0 0 26px #7cd0ff)}.krt-gai{left:50%;top:88%;height:30vh;z-index:1;transform-origin:50% 100%;filter:drop-shadow(0 0 14px #7cd0ff)}
+.krt-ng{left:50%;top:86%;height:56vh;z-index:2}.krt-ng.mac{image-rendering:pixelated!important;height:44vh}.krt-cot{left:50%;top:0;height:92vh;z-index:3;filter:drop-shadow(0 0 20px #7cd0ff)}.krt-vong{left:50%;top:60%;height:58vh;z-index:3;filter:drop-shadow(0 0 20px #7cd0ff)}.krt-bang{left:50%;top:90%;height:66vh;z-index:4;transform-origin:50% 100%}
+.krt-moi{left:50%;top:87%;height:66vh;z-index:5;transform-origin:50% 100%}.krt-moi.than{height:72vh}
+.krt :is(.tt-net,.tt-mo):not(.tr){z-index:0}.krt .hmt-rung{z-index:1}.krt .hmt-toi{z-index:1}.krt :is(.tt-net,.tt-mo).tr{z-index:2}
+.krt .asc-text em{color:#fff4d4!important;text-shadow:0 0 2px #0a1a3c,0 3px 0 #a8741c,0 0 24px #ffcf70!important}.hm-chieu:has(.kr){background:radial-gradient(circle at 55% 62%,#5a8cc4,#1c3a70 52%,#081226 86%)}
+.cho.sk.bqb[data-qb="kens-rong"]{--qm:#22508e;border-color:#ffd070!important;box-shadow:0 0 26px rgba(255,200,100,.45)}.cho.sk.bqb[data-qb="kens-rong"] b{color:#fff0c8}
+.unit:has(.hm.kr) :is(.uname,.bondtag,.chnut,.stbtn){translate:0 -40px}
 .th-hom{--thp:url('img/pk-th-hom.png')}
 .lv-hom{--lvp:url('img/pk-lv-hom.png')}
 .ph-hom{--php:url('img/pk-ph-hom.png')}
@@ -1740,6 +1750,17 @@ body.bf-nga,.sw.bf-nga{--dat:url('img/san-dat-nga.png');--hang:url('img/san-hang
 :is(body.cb-nga .fd:not(.sw .fd),.sw.cb-nga .fd){background:url('img/lung-nga.png') center/100% 100% no-repeat!important;border-color:#a9b8cc;image-rendering:auto}:is(body.cb-nga .fd:not(.sw .fd),.sw.cb-nga .fd)::after{display:none}body.cb-nga #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(110,180,255,.6)}
 .ph-nga{--ph1:0 128px;--pht:7s;--pho:.9}
 @media(prefers-reduced-motion:reduce){body.bf-nga .lanes::after{animation:none}}
+.th-ech{--thp:url('img/pk-th-ech.png')}
+.lv-ech{--lvp:url('img/pk-lv-ech.png')}
+.ph-ech{--php:url('img/pk-ph-ech.png')}
+.hx-ech{--hxp:url('img/pk-hx-ech.png')}.rv-ech{--rvp:url('img/pk-rv-ech.png')}
+:root{--kdh0:url('img/kd-ech0.png');--kdh1:url('img/kd-ech1.png');--kdh2:url('img/kd-ech2.png');--kdh3:url('img/kd-ech3.png');}
+.fr-ech{--kd0:var(--kdh0);--hu2:url('img/kd-ech-huy.png');--an:kdech;--ct:-33px;--cw2:84px;--ch2:57px;--sa:rgba(255,206,110,.6)}body.fr-ech #tacBar{translate:0 -19px!important}
+@keyframes kdech{0%{border-image-source:var(--kdh0)}25%{border-image-source:var(--kdh1)}50%{border-image-source:var(--kdh2)}75%{border-image-source:var(--kdh3)}}
+body.bf-ech,.sw.bf-ech{--dat:url('img/san-dat-ech.png');--hang:url('img/san-hang-ech.png');--suoi:url('img/san-suoi-ech.png')}body.bf-ech{--thong:url('img/san-cay-ech.png')}body.bf-ech #app{background:#8ea8c6}body.bf-ech .lanes::after{background-image:url('img/san-roi-ech.png');animation:hatLen 40s linear infinite reverse}body.bf-ech #troi{opacity:0}body.bf-ech .arena :is(#laneBg,#lineBar){filter:none!important}
+:is(body.cb-ech .fd:not(.sw .fd),.sw.cb-ech .fd){background:url('img/lung-ech.png') center/100% 100% no-repeat!important;border-color:#d9a23a;image-rendering:auto}:is(body.cb-ech .fd:not(.sw .fd),.sw.cb-ech .fd)::after{display:none}body.cb-ech #zDeck .fd:first-child{box-shadow:0 0 18px 3px rgba(255,206,110,.6)}
+.ph-ech{--ph1:0 128px;--pht:7s;--pho:.9}
+@media(prefers-reduced-motion:reduce){body.bf-ech .lanes::after{animation:none}}
 /* ===== ba phase ===== */
 #pbar{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;white-space:nowrap}#pbar i{font-style:normal;color:#8a6238;font-weight:900;font-size:12px}
 #pbar button{flex:1;min-width:0;padding:5px 0;font-size:11px;font-weight:800;line-height:1.1;color:#b9a780;background:rgba(12,9,20,.9);border:1px solid #6d4a2a;border-radius:3px;cursor:pointer;box-shadow:none;transform:none}
@@ -3137,7 +3158,9 @@ const SPRITES = {
   'hx-son': { url: 'img/pk-hx-son.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 18 },
   'rv-son': { url: 'img/pk-rv-son.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 18 },
   'hx-nga': { url: 'img/pk-hx-nga.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 18 },
-  'rv-nga': { url: 'img/pk-rv-nga.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 18 }
+  'rv-nga': { url: 'img/pk-rv-nga.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 18 },
+  'hx-ech': { url: 'img/pk-hx-ech.png', fw: 128, fh: 128, cols: 12, n: 12, fps: 18 },
+  'rv-ech': { url: 'img/pk-rv-ech.png', fw: 128, fh: 128, cols: 14, n: 14, fps: 18 }
 };
 let quanCu = new WeakSet(); // tướng ta đã có mặt trên sân, để biết ai vừa ra
 const hxCua = () => skinSan && wallet && wallet.equip && SPRITES[wallet.equip.hx] ? wallet.equip.hx : null; // hiệu ứng chém đang trang bị, chỉ đổi hình
@@ -3306,7 +3329,7 @@ CARD_POOL.forEach(c => {
 });
 // ===== THĂNG QUAN: [điều kiện, công, máu, từ khóa] =====
 const DK_QUAN = { danh: 'một danh nhân khác của bạn lưu danh', survive: 'sống sót qua một đòn', face: 'đánh trúng lãnh chúa địch', kill: 'hạ một tướng địch' };
-const THANG_QUAN = {"Matsuo Bashō": ["danh", 1, 0, []], "Murasaki Shikibu": ["danh", 1, 0, []], "Ikkyū Sōjun": ["danh", 0, 1, ["Chắn"]], "Hiraga Gennai": ["danh", 0, 1, []], "Sen no Rikyū": ["danh", 0, 2, []], "Katsushika Hokusai": ["danh", 1, 0, ["Xuyên"]], "Zeami Motokiyo": ["danh", 1, 0, []], "Abe no Seimei": ["danh", 1, 0, ["Chắn"]], "Sanada Yukimura": ["kill", 0, 1, []], "Minamoto no Yoshitsune": ["face", 1, 1, []], "Shimazu Yoshihiro": ["face", 1, 1, []], "Fūma Kotarō": ["face", 1, 1, []], "Ii Naomasa": ["kill", 1, 2, []], "Miyamoto Musashi": ["kill", 0, 3, []], "Gotō Matabei": ["kill", 1, 1, ["Quét"]], "Shimazu Toyohisa": ["kill", 1, 2, []], "Saika Magoichi": ["kill", 1, 2, []], "Naoe Kanetsugu": ["survive", 1, 1, []], "Mochizuki Chiyome": ["survive", 1, 1, []], "Kuroda Kanbei": ["survive", 1, 2, []], "Takenaka Hanbei": ["survive", 1, 1, []], "Tachibana Ginchiyo": ["survive", 1, 1, []], "Matsunaga Hisahide": ["survive", 0, 3, []], "Hōjō Ujiyasu": ["survive", 0, 2, ["Chắn"]], "Ishida Mitsunari": ["survive", 0, 2, ["Chắn"]], "Izumo no Okuni": ["survive", 0, 2, ["Chắn"]], "Nene": ["survive", 0, 3, []], "Kennyo": ["survive", 1, 2, []], "Maeda Toshiie": ["survive", 1, 2, []]};
+const THANG_QUAN = {"Matsuo Bashō": ["danh", 1, 0, []], "Murasaki Shikibu": ["danh", 1, 0, []], "Ikkyū Sōjun": ["danh", 0, 1, ["Chắn"]], "Hiraga Gennai": ["danh", 0, 1, []], "Sen no Rikyū": ["danh", 0, 2, []], "Katsushika Hokusai": ["danh", 1, 0, ["Xuyên"]], "Zeami Motokiyo": ["danh", 1, 0, []], "Abe no Seimei": ["danh", 1, 0, ["Chắn"]], "Uesugi Kenshin": ["survive", 0, 1, []], "Sanada Yukimura": ["kill", 0, 1, []], "Minamoto no Yoshitsune": ["face", 1, 1, []], "Shimazu Yoshihiro": ["face", 1, 1, []], "Fūma Kotarō": ["face", 1, 1, []], "Ii Naomasa": ["kill", 1, 2, []], "Miyamoto Musashi": ["kill", 0, 3, []], "Gotō Matabei": ["kill", 1, 1, ["Quét"]], "Shimazu Toyohisa": ["kill", 1, 2, []], "Saika Magoichi": ["kill", 1, 2, []], "Naoe Kanetsugu": ["survive", 1, 1, []], "Mochizuki Chiyome": ["survive", 1, 1, []], "Kuroda Kanbei": ["survive", 1, 2, []], "Takenaka Hanbei": ["survive", 1, 1, []], "Tachibana Ginchiyo": ["survive", 1, 1, []], "Matsunaga Hisahide": ["survive", 0, 3, []], "Hōjō Ujiyasu": ["survive", 0, 2, ["Chắn"]], "Ishida Mitsunari": ["survive", 0, 2, ["Chắn"]], "Izumo no Okuni": ["survive", 0, 2, ["Chắn"]], "Nene": ["survive", 0, 3, []], "Kennyo": ["survive", 1, 2, []], "Maeda Toshiie": ["survive", 1, 2, []]};
 CARD_POOL.forEach(c => {
   const t = THANG_QUAN[c.name];
   if (!t || c.up) return;
@@ -8046,13 +8069,13 @@ function coCheLanDau() {
   coCheMo(ten);
 }
 // ===== GIỚI THIỆU TRANG PHỤC: màn hình lớn, mỗi bộ một màu, một cảnh =====
-const GT_TRANH = {'ieya-ho':'img/gt-ieya-ho.webp','naga-ruou':'img/gt-naga-ruou.webp','seim-ho':'img/gt-seim-ho.webp','mura-nguyet':'img/gt-mura-nguyet.webp','hoku-long':'img/gt-hoku-long.webp','riky-kim':'img/gt-riky-kim.webp','yuki-ma':'img/gt-yuki-ma.webp','nobu-ma':'img/gt-nobu-ma.webp','shin-son':'img/gt-shin-son.webp','hanz-anh':'img/gt-hanz-anh.webp'};
+const GT_TRANH = {'ieya-ho':'img/gt-ieya-ho.webp','naga-ruou':'img/gt-naga-ruou.webp','seim-ho':'img/gt-seim-ho.webp','mura-nguyet':'img/gt-mura-nguyet.webp','hoku-long':'img/gt-hoku-long.webp','riky-kim':'img/gt-riky-kim.webp','yuki-ma':'img/gt-yuki-ma.webp','nobu-ma':'img/gt-nobu-ma.webp','shin-son':'img/gt-shin-son.webp','hanz-anh':'img/gt-hanz-anh.webp','kens-rong':'img/gt-kens-rong.webp'};
 const GT = { // id: [sáng, chính, tối, cảnh nền khi chưa có tranh lớn]
   'nobu-tay': ['#ffe0a0', '#e0503a', '#2a0a12', 'sakai'], 'yuki-hoi': ['#ffd0a0', '#ff5a3a', '#2c0a0a', 'hoa'], 'ken-tuyet': ['#ffffff', '#7fc4ff', '#0c1c38', 'ronin'], 'masa-thuyen': ['#fff0b0', '#4a90e8', '#0a1534', 'cau'],
   'ake-dem': ['#f0d8ff', '#9a5ae8', '#1a0a30', 'mo'], 'ieya-ung': ['#fff3d0', '#c8a050', '#1c1a14', 'lang'], 'hide-tra': ['#fff6c8', '#ffc040', '#2c1a06', 'tra'], 'shin-tang': ['#ffe0b0', '#f0602a', '#2a0c06', 'den'], 'kiyo-ho': ['#ffffff', '#e8b060', '#1e1610', 'lang'],
   'sasu-anime': ['#ffffff', '#e84a5a', '#1c0c1c', 'mo'], 'naga-ruou': ['#f0dcff', '#a050f0', '#1c0828', 'quan'], 'doset-ghe': ['#ffffff', '#ffd040', '#10142c', 'cau'], 'tada-loc': ['#ffe8b0', '#ff9a30', '#161008', 'mo'], 'musa-nguyet': ['#ffffff', '#60c8ff', '#081a34', 'ronin'],
   'ginc-loi': ['#f4e0ff', '#a868ff', '#180c34', 'cau'], 'hanz-hong': ['#ffd8d0', '#f02a3a', '#1c060a', 'quan'], 'yosh-hai': ['#e8ffff', '#38b8f0', '#061c30', 'cau'], 'chiy-diep': ['#ffe8f4', '#ff5aa0', '#2a0818', 'hoa'],
-  'seim-ho': ['#fffbe0', '#ffc840', '#0e0c20', 'guong'], 'ieya-ho': ['#fff0b0', '#ff7a2a', '#1a0608', 'den'], 'yuki-ma': ['#fff0e8', '#ff4a38', '#1a0608', 'den'], 'nobu-ma': ['#f4e0ff', '#b25cff', '#12061e', 'den'], 'shin-son': ['#e0fff4', '#5fe0c0', '#06201e', 'den'], 'hanz-anh': ['#f0faff', '#7cc4ff', '#060c1e', 'den'], 'mura-nguyet': ['#ffffff', '#70b0ff', '#0a1030', 'hoa'], 'hoku-long': ['#e8fbff', '#38a8ff', '#06142c', 'cau'], 'riky-kim': ['#fff0c0', '#ff9a30', '#180c08', 'tra']
+  'seim-ho': ['#fffbe0', '#ffc840', '#0e0c20', 'guong'], 'ieya-ho': ['#fff0b0', '#ff7a2a', '#1a0608', 'den'], 'yuki-ma': ['#fff0e8', '#ff4a38', '#1a0608', 'den'], 'nobu-ma': ['#f4e0ff', '#b25cff', '#12061e', 'den'], 'shin-son': ['#e0fff4', '#5fe0c0', '#06201e', 'den'], 'hanz-anh': ['#f0faff', '#7cc4ff', '#060c1e', 'den'], 'kens-rong': ['#fff6dc', '#ffd070', '#0c1a3c', 'den'], 'mura-nguyet': ['#ffffff', '#70b0ff', '#0a1030', 'hoa'], 'hoku-long': ['#e8fbff', '#38a8ff', '#06142c', 'cau'], 'riky-kim': ['#fff0c0', '#ff9a30', '#180c08', 'tra']
 };
 // ===== HIỆU ỨNG RIÊNG CỦA TRANG PHỤC: lúc ra sân và lúc ra đòn. Chỉ để đẹp =====
 const SK_FX = { // id: [kiểu, 4 màu sáng -> tối]
@@ -8134,7 +8157,8 @@ const QB = {
   'yuki-ma': { lop: 'xm', title: 'Xích Mã Song Thương', canh: q => xmCanh(q), anh: ['img/xm-a.webp', 'img/xm-b.webp', 'img/xm-a2.webp', 'img/xm-b2.webp'], to: { mac: 'img/xm-to-mac.png', nguoi: 'img/xm-to-nguoi.webp', than: 'img/xm-to-than.webp', nhay: ['img/xm-nhay0.webp', 'img/xm-nhay1.webp', 'img/xm-nhay2.webp', 'img/xm-nhay3.webp', 'img/xm-nhay4.webp', 'img/xm-nhay5.webp', 'img/xm-nhay6.webp', 'img/xm-nhay7.webp'] }, chieu: ['Thăng quan: tung mình lên ngựa', 'Phi ngựa nhập trận', 'Chiến mã hí vang', 'Xoay song thương quét sạch', 'Ngựa chồm, song thương bổ xuống', 'Xoay thương chắn đòn', 'Thăng thiên: lục văn hộ thân', 'Thăng thiên: xoay song thương', 'Thăng thiên: song thương bổ xuống'] },
   'nobu-ma': { lop: 'mv', title: 'Đệ Lục Thiên Ma Vương', canh: q => mvCanh(q), anh: ['img/mv-a.webp', 'img/mv-b.webp', 'img/mv-a2.webp', 'img/mv-b2.webp'], to: { mac: 'img/mv-to-mac.png', nguoi: 'img/mv-to-nguoi.webp', than: 'img/mv-to-than.webp', vua: 'img/mv-to-vua.webp', rong: 'img/mv-to-rong.webp', tay: 'img/mv-to-tay.webp', dau: 'img/mv-to-dau.webp', qua1: 'img/mv-to-qua1.webp', qua2: 'img/mv-to-qua2.webp' }, chieu: ['Thăng quan: tay quỷ xé lửa', 'Bước ra từ lửa tím', 'Ma Vương gầm, quạ đáp vai', 'Súng đầu rồng khạc đầu quỷ', 'Ma Vương nã đại pháo', 'Dựng súng đỡ đòn', 'Thăng thiên: sừng vàng, cánh quạ', 'Thăng thiên: súng rồng', 'Thăng thiên: đại pháo'] },
   'shin-son': { lop: 'sn', title: 'Bất Động Như Sơn', canh: q => snCanh(q), anh: ['img/sn-a.webp', 'img/sn-b.webp', 'img/sn-a2.webp', 'img/sn-b2.webp'], to: { mac: 'img/sn-to-mac.png', nguoi: 'img/sn-to-nguoi.webp', than: 'img/sn-to-than.webp', rua: 'img/sn-to-rua.webp', ruagam: 'img/sn-to-ruagam.webp', nui: 'img/sn-to-nui.webp', nuigam: 'img/sn-to-nuigam.webp', dalua: 'img/sn-to-dalua.webp', ken: 'img/sn-to-ken.webp', vong: 'img/sn-to-vong.webp', cot: 'img/sn-to-cot.webp' }, chieu: ['Thăng quan: núi phun, kén đá vỡ', 'Rùa núi trồi lên', 'Rùa núi gầm', 'Phong Lâm: lốc ngọc, rừng tre', 'Hỏa Sơn: đá tảng giáng trời', 'Vách đá chắn đòn', 'Thăng thiên: núi lửa thức giấc', 'Thăng thiên: lốc và tre', 'Thăng thiên: mưa đá lửa'] },
-  'hanz-anh': { lop: 'nt', title: 'Nguyệt Ảnh Hồ Diện', canh: q => ntCanh(q), anh: ['img/nt-a.webp', 'img/nt-b.webp', 'img/nt-a2.webp', 'img/nt-b2.webp'], to: { mac: 'img/nt-to-mac.png', nguoi: 'img/nt-to-nguoi.webp', than: 'img/nt-to-than.webp', bong1: 'img/nt-to-bong1.webp', bong2: 'img/nt-to-bong2.webp', trang: 'img/nt-to-trang.webp', ten: 'img/nt-to-ten.webp', no: 'img/nt-to-no.webp', khoi: 'img/nt-to-khoi.webp', cao: 'img/nt-to-cao.webp' }, chieu: ['Thăng quan: tứ ảnh hợp nhất', 'Từ trên trăng đáp xuống', 'Kết ấn, phân thân', 'Mũi tên trăng uốn cong', 'Tan khói, bốn bóng vây bắn', 'Trúng đòn chỉ là khói', 'Thăng thiên: cáo trăng hộ thân', 'Thăng thiên: mũi tên trăng', 'Thăng thiên: bốn bóng vây bắn'] }
+  'hanz-anh': { lop: 'nt', title: 'Nguyệt Ảnh Hồ Diện', canh: q => ntCanh(q), anh: ['img/nt-a.webp', 'img/nt-b.webp', 'img/nt-a2.webp', 'img/nt-b2.webp'], to: { mac: 'img/nt-to-mac.png', nguoi: 'img/nt-to-nguoi.webp', than: 'img/nt-to-than.webp', bong1: 'img/nt-to-bong1.webp', bong2: 'img/nt-to-bong2.webp', trang: 'img/nt-to-trang.webp', ten: 'img/nt-to-ten.webp', no: 'img/nt-to-no.webp', khoi: 'img/nt-to-khoi.webp', cao: 'img/nt-to-cao.webp' }, chieu: ['Thăng quan: tứ ảnh hợp nhất', 'Từ trên trăng đáp xuống', 'Kết ấn, phân thân', 'Mũi tên trăng uốn cong', 'Tan khói, bốn bóng vây bắn', 'Trúng đòn chỉ là khói', 'Thăng thiên: cáo trăng hộ thân', 'Thăng thiên: mũi tên trăng', 'Thăng thiên: bốn bóng vây bắn'] },
+  'kens-rong': { lop: 'kr', title: 'Băng Long Quân Thần', canh: q => krCanh(q), anh: ['img/kr-a.webp', 'img/kr-b.webp', 'img/kr-a2.webp', 'img/kr-b2.webp'], to: { mac: 'img/kr-to-mac.png', nguoi: 'img/kr-to-nguoi.webp', than: 'img/kr-to-than.webp', rong: 'img/kr-to-rong.webp', rong2: 'img/kr-to-rong2.webp', cot: 'img/kr-to-cot.webp', vong: 'img/kr-to-vong.webp', gai: 'img/kr-to-gai.webp', bang: 'img/kr-to-bang.webp' }, chieu: ['Thăng quan: rồng cuốn, khối băng vỡ', 'Rồng lao từ trời xuống', 'Rồng gầm, gai băng mọc', 'Thất chi đao: bảy lưỡi băng', 'Cắm đao, rồng trồi dưới chân địch', 'Rồng cuộn thành khiên', 'Thăng thiên: rồng băng hiện nguyên hình', 'Thăng thiên: bảy lưỡi băng', 'Thăng thiên: rồng phá đất'] }
 };
 const qbMac = ten => { const s = skinCua(ten); return s && QB[s.id] ? QB[s.id] : null; };
 const bacSkin = id => QB[id] ? 'qb' : /^(naga-ruou|tada-loc|musa-nguyet|ginc-loi|hanz-hong|yosh-hai|chiy-diep|seim-ho|mura-nguyet|hoku-long|riky-kim)$/.test(id) ? 'tp' : 'np';
@@ -8146,7 +8170,7 @@ document.addEventListener('click', ev => {
   o.querySelectorAll('[data-qbd]').forEach(x => x.classList.toggle('on', x === b)); SFX.play && SFX.play();
 }, true);
 const bacHtml = id => `<span class="bac ${bacSkin(id)}">${BAC[bacSkin(id)][0]}<i>${BAC[bacSkin(id)][1]}</i></span>`;
-const hmDai = (u, hd) => hd === 'ngoam' && qbMac(u.name) === QB['yuki-ma'] ? 2100 : hd === 'ngoam' && qbMac(u.name) === QB['nobu-ma'] ? 1900 : hd === 'ngoam' && qbMac(u.name) === QB['shin-son'] ? 2000 : hd === 'ngoam' && qbMac(u.name) === QB['hanz-anh'] ? 1900 : HM.dai[hd];
+const hmDai = (u, hd) => hd === 'ngoam' && qbMac(u.name) === QB['yuki-ma'] ? 2100 : hd === 'ngoam' && qbMac(u.name) === QB['nobu-ma'] ? 1900 : hd === 'ngoam' && qbMac(u.name) === QB['shin-son'] ? 2000 : hd === 'ngoam' && qbMac(u.name) === QB['hanz-anh'] ? 1900 : hd === 'ngoam' && qbMac(u.name) === QB['kens-rong'] ? 2000 : HM.dai[hd];
 const hmCo = (u, side) => { if (!u || side !== 'p' || !qbMac(u.name) || itChuyenDong() || !(u.upDone || u.ascended)) return false; return true; };
 function hmHtml(u) {
   const l = hmLuc.get(u), t = performance.now(), con = l && t - l.t0 < hmDai(u, l.hd), hd = con ? l.hd : 'dung';
@@ -8159,7 +8183,7 @@ function hmDat(u, hd) { // bắt đầu một hành động, xong thì tự về
   hmLuc.set(u, { hd, t0: t }); const gen = state.gen;
   const ve = () => { if (state.gen !== gen) return; const i = state.p.field.indexOf(u), e = i >= 0 && document.querySelectorAll('#pField .slot')[i], h = e && e.querySelector('.hm'); if (h) h.outerHTML = hmHtml(u); };
   setTimeout(ve, 0); setTimeout(ve, hmDai(u, hd) + 20);
-  if (qbMac(u.name) === QB['yuki-ma']) xmTieng(hd); else if (qbMac(u.name) === QB['nobu-ma']) mvTieng(hd); else if (qbMac(u.name) === QB['shin-son']) snTieng(hd); else if (qbMac(u.name) === QB['hanz-anh']) ntTieng(hd);
+  if (qbMac(u.name) === QB['yuki-ma']) xmTieng(hd); else if (qbMac(u.name) === QB['nobu-ma']) mvTieng(hd); else if (qbMac(u.name) === QB['shin-son']) snTieng(hd); else if (qbMac(u.name) === QB['hanz-anh']) ntTieng(hd); else if (qbMac(u.name) === QB['kens-rong']) krTieng(hd);
   else if (hd === 'gam') { sfxNoise(.7, .11, 260, 0); sfxSweep(150, 62, .7, 'sawtooth', .07, 0); sfxSweep(96, 48, .8, 'square', .03, .05); }
   else if (hd === 'vo') { sfxSweep(170, 70, .45, 'sawtooth', .07, 0); sfxNoise(.16, .12, 1500, .26); sfxSweep(1900, 260, .2, 'sawtooth', .05, .28); }
   else if (hd === 'khe') { sfxNoise(.14, .14, 420, .2); sfxNoise(.6, .1, 800, .38); sfxSweep(130, 60, .6, 'sawtooth', .06, .34); }
@@ -8561,6 +8585,66 @@ function ntCanh(q) {
   };
   requestAnimationFrame(ve); setTimeout(() => d.remove(), 6400);
 }
+// ===== CẢNH LỚN CỦA BĂNG LONG QUÂN THẦN: bão tuyết, rồng lao từ trời xuống cuốn lấy người, đông thành khối băng, nứt rồi vỡ tung =====
+function gioTuyet(t0, dai, to) { sfxNoise(dai, .1 * to, 900, t0); sfxNoise(dai, .06 * to, 2400, t0 + .1); sfxSweep(190, 420, dai * .6, 'sine', .04 * to, t0); }
+function rongGam(t0) { sfxSweep(64, 132, .3, 'sawtooth', .11, t0); sfxSweep(132, 46, .95, 'sawtooth', .12, t0 + .28); sfxSweep(260, 92, .9, 'square', .03, t0 + .28); sfxNoise(1, .12, 480, t0 + .2); }
+function bangNut(t0, to) { [2900, 2100, 3600].forEach((f, i) => { sfxNoise(.05, .15 * to, f, t0 + i * .035); sfxSweep(f, f * .5, .07, 'square', .03 * to, t0 + i * .035); }); }
+function bangVo(t0, to) { sfxNoise(.5, .26 * to, 2600, t0); sfxNoise(.35, .22 * to, 320, t0); sfxSweep(120, 32, .6, 'sine', .3 * to, t0); for (let i = 0; i < 9; i++) sfxSweep(1500 + (i * 617) % 2300, 1200 + (i * 617) % 2000, .22, 'sine', .03 * to, t0 + .05 + i * .045); }
+function krTieng(hd) {
+  if (hd === 'gam') rongGam(.15); else if (hd === 'vo') { sfxSweep(240, 980, .24, 'sawtooth', .05, 0); sfxNoise(.25, .17, 1700, .2); for (let i = 0; i < 7; i++) sfxSweep(2100 + i * 110, 900, .12, 'triangle', .035, .28 + i * .03); bangNut(.52, 1); bangVo(.74, .9); }
+  else if (hd === 'khe') { sfxSweep(700, 130, .2, 'sawtooth', .07, .12); sfxNoise(.3, .24, 260, .2); bangNut(.28, 1); rongGam(.32); bangVo(.52, .9); }
+  else if (hd === 'do') { rongGam(0); sfxSweep(1700, 900, .18, 'triangle', .07, .08); bangNut(.1, .7); }
+  else if (hd === 'ngoam') { gioTuyet(0, .7, 1); rongGam(.1); bangNut(.66, 1); bangNut(.9, 1); bangVo(1.18, 1.1); }
+  else { rongGam(0); gioTuyet(0, .7, 1); bangVo(.68, .9); }
+}
+function krCanh(q) {
+  closeAscend(); const X = QB['kens-rong'].to, len = !!q.mac;
+  const d = document.createElement('div'); d.id = 'ascendFx'; d.className = 'hmt krt' + (len ? '' : ' thien'); d.style.setProperty('--c', '#ffd070');
+  d.innerHTML = `<div class="hmt-nen"></div><div class="hmt-rung"><img class="krt-rong" src="${X.rong}" alt=""><img class="krt-rong2" src="${X.rong2}" alt=""><img class="krt-gai" src="${X.gai}" alt=""><img class="krt-gai b" src="${X.gai}" alt=""><img class="krt-ng" src="${len ? X.mac : X.nguoi}" alt=""><img class="krt-cot" src="${X.cot}" alt=""><img class="krt-vong" src="${X.vong}" alt=""><img class="krt-bang" src="${X.bang}" alt=""><img class="krt-moi" src="${len ? X.nguoi : X.than}" alt=""></div><div class="hmt-toi"></div><div class="asc-text"><small>${q.tam}</small><b>${q.unit}</b><em>${q.title}</em><span>${q.gain}</span></div>`;
+  const $ = c => d.querySelector(c), ro = $('.krt-rong'), ro2 = $('.krt-rong2'), gai = [...d.querySelectorAll('.krt-gai')], ng = $('.krt-ng'), cot = $('.krt-cot'), vong = $('.krt-vong'), bang = $('.krt-bang'), moi = $('.krt-moi'), rg = $('.hmt-rung'), toi = $('.hmt-toi'); if (len) ng.classList.add('mac'); else moi.classList.add('than');
+  d.onclick = closeAscend; document.body.appendChild(d);
+  const sau = canvasDoi(d, false), tr = canvasDoi(d, true), { W, H } = tr, cx = W / 2, san = H * .86, cy = H * .58, R = Math.random, kep = x => Math.max(0, Math.min(1, x)), em = x => 1 - Math.pow(1 - kep(x), 3), vao = x => Math.pow(kep(x), 2.3), da = new Set(), mot = k => !da.has(k) && !!da.add(k);
+  const M = ['#ffffff', '#c8f0ff', '#64c0f6', '#2268b8', '#0c2250'], V = '#ffd070', ds = [], mb = [];
+  const LAO = .7, CUON = 1.3, DONG = 1.9, NO = 3.45, t00 = performance.now(); let cu = t00;
+  const rung = () => { rg.classList.remove('r'); void rg.offsetWidth; rg.classList.add('r'); };
+  const manh = (n, x, y, v, rong, cao) => { for (let i = 0; i < n; i++) { const g = R() * 6.283, u = v * (.25 + R()); mb.push({ x: x + (R() - .5) * rong, y: y + (R() - .5) * cao, vx: Math.cos(g) * u, vy: Math.sin(g) * u - v * .25, a: R() * 6, w: (R() - .5) * 14, z: 3 + R() * 9, m: M[1 + (i % 3)], t: 0 }); } };
+  // các đường nứt cố định trên khối băng
+  const nut = []; for (let n = 0; n < 11; n++) { let x = 0, y = 0; const g0 = n / 11 * 6.283 + bam(n, 2), D = [[0, 0]]; for (let j = 0; j < 9; j++) { const g = g0 + (bam(n, j + 4) - .5) * 1.5; x += Math.cos(g) * H * .021; y += Math.sin(g) * H * .034; D.push([x, y]); } nut.push(D); }
+  gioTuyet(0, 1.5, 1.2);
+  const ve = now => {
+    if (!d.isConnected) return;
+    const t = Math.max(0, now - t00) / 1000, dt = Math.min(.05, Math.max(0, now - cu) / 1000); cu = now; const a = sau.g, g = tr.g; a.clearRect(0, 0, W, H); g.clearRect(0, 0, W, H);
+    const bao = t < NO ? kep(t / .5) : .45; // bão tuyết: hạt bay xiên
+    for (let i = 0; i < 150 * bao; i++) { const v = 130 + bam(i, 1) * 330, x = ((bam(i, 2) * (W + 200) + t * v) % (W + 200)) - 100, y = ((bam(i, 3) * H + t * v * .42) % H), z = 1 + (i % 4 === 0) + (i % 11 === 0); const c = i % 3 ? a : g; c.fillStyle = i % 5 ? '#e8f6ff' : '#a8dcff'; c.fillRect(Math.round(x), Math.round(y), z + (t < NO ? 1 : 0), z); }
+    // rồng lao từ trời xuống
+    const l = kep((t - LAO) / (CUON - LAO)); cot.style.opacity = t > LAO && t < CUON + .18 ? 1 - kep((t - CUON) / .18) : 0; cot.style.transform = `translate(-50%,-100%) translate(${Math.sin(l * 5) * 7}vw,${-30 + 118 * vao(l)}vh) scaleY(-1)`;
+    if (t > LAO && mot('lao')) { rongGam(0); sfxSweep(1200, 160, .6, 'sawtooth', .04, 0); }
+    // cuốn vòng quanh người, siết lại
+    const u = kep((t - CUON) / (DONG - CUON)); vong.style.opacity = t > CUON && t < DONG + .25 ? Math.min(1, u * 5) * (1 - kep((t - DONG) / .25)) : 0; vong.style.transform = `translate(-50%,-50%) rotate(${t * 420}deg) scale(${1.5 - .55 * em(u)})`;
+    if (t > CUON && mot('cuon')) { rung(); gioTuyet(0, .7, 1.5); }
+    if (t > CUON && t < DONG) for (let k = 0; k < 5; k++) { const z = R() * 6.283, r = W * .13; hatMoi(ds, { x: cx + Math.cos(z) * r, y: cy + Math.sin(z) * r * .9, vx: -Math.sin(z) * 190, vy: Math.cos(z) * 190, to: 3, song: .5, lop: k % 2 }); }
+    ng.style.opacity = t < DONG + .2 ? em(t / .35) : 0; ng.style.transform = 'translate(-50%,-100%)'; ng.style.filter = t > CUON ? `brightness(${1 + u * .9}) hue-rotate(${u * 20}deg) saturate(${1 - u * .7})` : '';
+    // khối băng đông lại, nứt, tim đập
+    const b = em((t - DONG + .1) / .35), N1 = DONG + .55, k1 = kep((t - N1) / (NO - N1)), dap = t > N1 ? Math.max(0, Math.sin((t - N1) * 12)) * k1 : 0; bang.style.opacity = t > DONG - .1 && t < NO ? Math.min(1, b * 1.3) : 0; bang.style.transform = `translate(-50%,-100%) translate(${(R() - .5) * dap * 1.2}vw,0) scale(${.8 + .2 * b + .03 * dap},${.55 + .45 * b})`; bang.style.filter = `brightness(${.84 + .3 * (1 - b) * 3 + dap * .35 + vao(k1) * .6}) drop-shadow(0 0 ${14 + 34 * dap}px #7cd0ff)`;
+    if (t > DONG - .05 && mot('dong')) { bangNut(0, 1.3); sfxSweep(300, 1500, .3, 'sine', .06, 0); rung(); manh(26, cx, san - H * .1, 190, W * .2, H * .1); }
+    if (t > N1 && t < NO) nut.forEach((D, n) => { const so = k1 * 1.25 * (D.length - 1) - bam(n, 1) * 1.6; for (const [w, c] of [[5, V], [2, '#ffffff']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(cx + D[0][0], cy + D[0][1]); for (let j = 1; j <= so && j < D.length; j++) g.lineTo(cx + D[j][0], cy + D[j][1]); g.stroke(); } });
+    [N1, N1 + .36, N1 + .66].forEach((x, i) => { if (t > x && mot('nut' + i)) { bangNut(0, .9 + i * .2); sfxSweep(72, 36, .18, 'sine', .28, 0); manh(9, cx, cy, 150, W * .12, H * .3); } });
+    if (t >= NO) {
+      const v = t - NO;
+      if (mot('no')) { rung(); d.classList.add('no'); bangVo(0, 1.5); manh(130, cx, cy, 560, W * .14, H * .34); for (let n = 0; n < 120; n++) { const z = R() * 6.283, w = 120 + R() * 440; hatMoi(ds, { x: cx, y: cy, vx: Math.cos(z) * w, vy: Math.sin(z) * w * .8, loai: n % 2 ? 'vet' : 'than', to: 4, song: .7, lop: n % 2, mau: n % 5 ? undefined : V }); } }
+      for (let n = 0; n < 4; n++) { const w = v - n * .1; if (w > 0 && w < .9) { const z = em(w / .9); vongPx(n % 2 ? a : g, cx, san + 2, 300 * z, 60 * z, w < .3 ? 4 : 2, n === 1 ? V : M[n % 4]); } }
+      moi.style.opacity = 1; moi.style.transform = `translate(-50%,-100%) translate(${len ? 12 : 11}vw,1vh) scale(${1.3 - .3 * em(v / .45) + .006 * Math.sin(t * 3)})`; moi.style.filter = `brightness(${1 + 1.8 * (1 - kep(v / .45))}) drop-shadow(0 0 2px #060a18) drop-shadow(0 0 20px rgba(255,206,110,.8))`;
+      const r = em((v - .12) / .7), gam = v > .5 && v < 1.9; if (gam && mot('gam')) { rongGam(0); rung(); }
+      [[ro, !gam], [ro2, gam]].forEach(([m, o]) => { m.style.opacity = o ? r * (len ? .78 : 1) : 0; m.style.transform = `translate(-50%,-100%) translate(-10vw,${(1 - r) * 40 + Math.sin(t * 2) * .5}vh) scale(${-(.85 + .15 * r)},${.85 + .15 * r})`; });
+      if (gam && v < 1.5) for (let n = 0; n < 5; n++) { const z = Math.PI + (R() - .5) * .7 - .25, w = 150 + R() * 260; hatMoi(ds, { x: cx - W * .222, y: H * .385, vx: Math.cos(z) * w, vy: Math.sin(z) * -w * .6, loai: n % 3 ? 'than' : 'vet', to: 3 + R() * 4, song: .8, lop: n % 2, mau: n % 2 ? M[0] : undefined }); } // hơi lạnh phun từ miệng rồng
+      gai.forEach((m, i) => { const z = em((v - .05 - i * .08) / .4); m.style.opacity = z > 0 ? 1 : 0; m.style.transform = `translate(-50%,-100%) translate(${i ? 31 : -29}vw,3vh) scale(${(i ? -1 : 1) * (.9 + .1 * z)},${z})`; });
+      if (v < .3) { g.globalAlpha = .95 * (1 - v / .3); g.fillStyle = '#f2fbff'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    }
+    for (let i = mb.length; i--;) { const h = mb[i]; h.t += dt; h.vy += 560 * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.a += h.w * dt; if (h.t > 2 || h.y > H + 10) { mb.splice(i, 1); continue; } const c = i % 4 ? g : a; c.fillStyle = h.m; c.beginPath(); for (let k = 0; k < 3; k++) { const z = h.a + k * 2.1, s = h.z * (k ? .7 : 1.6); c.lineTo(h.x + Math.cos(z) * s, h.y + Math.sin(z) * s); } c.fill(); c.fillStyle = '#fff'; c.fillRect(Math.round(h.x), Math.round(h.y), 2, 1); }
+    toi.style.opacity = t < NO ? .3 : .12; hatChay(ds, dt, t); ds.forEach(h => hatVe(h.lop ? g : a, h, M)); quangSang(sau); quangSang(tr); requestAnimationFrame(ve);
+  };
+  requestAnimationFrame(ve); setTimeout(() => d.remove(), 6400);
+}
 const skDaRa = new WeakSet();
 const skTam = (ben, i) => { const o = document.querySelectorAll('#' + ben + 'Field .slot')[i], r = o && o.getBoundingClientRect(); return r && r.width ? [r.left + r.width / 2, r.top + r.height * .42] : null; };
 function skTheoDoi() { // gọi trong render: tướng mặc trang phục vừa ra sân hoặc vừa ra đòn
@@ -8610,7 +8694,7 @@ function gtDong() { const d = document.getElementById('gtSkin'); if (d) { d.styl
 if (window.matchMedia) document.addEventListener('keydown', ev => { const d = document.getElementById('gtSkin'); if (!d || d.style.display !== 'block') return; if (ev.key === 'Escape') gtDong(); else if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') d.querySelector(`[data-gt=${ev.key === 'ArrowRight' ? 'sau' : 'truoc'}]`).click(); });
 // skin mới: về sảnh thì giới thiệu đúng một lần
 function gtMoiRa() {
-  const id = 'hanz-anh';
+  const id = 'kens-rong';
   if (!window.matchMedia || progress < 1 || !wallet || wallet.owned[id]) return;
   try { if (localStorage.getItem('cq_gt') === id) return; localStorage.setItem('cq_gt', id); } catch (e) { return; }
   setTimeout(() => { if (document.getElementById('lobby').style.display === 'flex') gtMo(id); }, 900);
@@ -8958,14 +9042,15 @@ const SKIN = [
   { id: 'yuki-ma', unit: 'Sanada Yukimura', name: 'Xích Mã Song Thương', desc: 'Ra trận là Yukimura thường, thăng quan thì tung mình lên chiến mã đỏ, xoay song thương. Kèm trọn bộ 8 món Lục Văn', cost: 1500, img: 'img/sk-yuki-ma.png', atk: 'img/sk-yuki-ma-atk.png' },
   { id: 'nobu-ma', unit: 'Oda Nobunaga', name: 'Đệ Lục Thiên Ma Vương', desc: 'Ra trận là Nobunaga thường, thăng quan thì bước ra từ lửa tím, sau lưng có Ma Vương khổng lồ vác đại pháo. Kèm trọn bộ 8 món Bản Năng Tự', cost: 1500, img: 'img/sk-nobu-ma.png', atk: 'img/sk-nobu-ma-atk.png' },
   { id: 'shin-son', unit: 'Takeda Shingen', name: 'Bất Động Như Sơn', desc: 'Ra trận là Shingen thường, thăng quan thì rùa núi trồi lên từ lòng đất, phun trào và đúc ông thành hình dạng mới. Kèm trọn bộ 8 món Phong Lâm Hỏa Sơn', cost: 1500, img: 'img/sk-shin-son.png', atk: 'img/sk-shin-son-atk.png' },
-  { id: 'hanz-anh', unit: 'Hattori Hanzo', name: 'Nguyệt Ảnh Hồ Diện', desc: 'Ra trận là Hanzo thường, thăng quan thì tan thành khói, bốn phân thân từ bốn góc cùng nã tên rồi hợp nhất thành hình dạng mới. Kèm trọn bộ 8 món Nguyệt Dạ Iga', cost: 1500, img: 'img/sk-hanz-anh.png', atk: 'img/sk-hanz-anh-atk.png' }
+  { id: 'hanz-anh', unit: 'Hattori Hanzo', name: 'Nguyệt Ảnh Hồ Diện', desc: 'Ra trận là Hanzo thường, thăng quan thì tan thành khói, bốn phân thân từ bốn góc cùng nã tên rồi hợp nhất thành hình dạng mới. Kèm trọn bộ 8 món Nguyệt Dạ Iga', cost: 1500, img: 'img/sk-hanz-anh.png', atk: 'img/sk-hanz-anh-atk.png' },
+  { id: 'kens-rong', unit: 'Uesugi Kenshin', name: 'Băng Long Quân Thần', desc: 'Ra trận là Kenshin thường, thăng quan thì rồng băng lao từ trời xuống cuốn lấy ông, đông thành khối băng rồi vỡ tung ra hình dạng mới. Kèm trọn bộ 8 món Tuyết Thành Echigo', cost: 1500, img: 'img/sk-kens-rong.png', atk: 'img/sk-kens-rong-atk.png' }
 ];
 var skinSan = true; // lúc trang mới nạp, thẻ được vẽ trước khi có ví nên phải chờ cờ này
 function skinCua(ten) { if (!skinSan) return null; const id = wallet && wallet.skin && wallet.skin[ten]; return id && wallet.owned[id] ? SKIN.find(s => s.id === id) : null; }
 function anhMac(c) { const s = !c.type && !c.ascended && skinCua(c.name); return s ? s.img : c.img; };
 function skinShop() {
   if (!SKIN.length) return '';
-  return '<h3>Trang phục tướng</h3><p class="note skghi">Mỗi bộ có hình, hiệu ứng ra sân và ra đòn riêng. Chỉ để đẹp, không cộng chỉ số. Bấm vào hình để xem lớn.</p>' + (() => { const m = SKIN.find(x => x.id === 'hanz-anh'); return `<button type="button" class="gt-moi" data-gtmo="${m.id}" style="--a:url('${GT_TRANH[m.id] || SU_CANH.guong}')"><span><small>Trang phục Quốc Bảo</small><b>${m.name}</b><span>${m.unit} · bấm để xem</span></span></button>`; })() + '<div class="cholist">' + [...SKIN].sort((a, b) => !!QB[b.id] - !!QB[a.id] || (QB[a.id] ? SKIN.indexOf(b) - SKIN.indexOf(a) : 0)).map(s => {
+  return '<h3>Trang phục tướng</h3><p class="note skghi">Mỗi bộ có hình, hiệu ứng ra sân và ra đòn riêng. Chỉ để đẹp, không cộng chỉ số. Bấm vào hình để xem lớn.</p>' + (() => { const m = SKIN.find(x => x.id === 'kens-rong'); return `<button type="button" class="gt-moi" data-gtmo="${m.id}" style="--a:url('${GT_TRANH[m.id] || SU_CANH.guong}')"><span><small>Trang phục Quốc Bảo</small><b>${m.name}</b><span>${m.unit} · bấm để xem</span></span></button>`; })() + '<div class="cholist">' + [...SKIN].sort((a, b) => !!QB[b.id] - !!QB[a.id] || (QB[a.id] ? SKIN.indexOf(b) - SKIN.indexOf(a) : 0)).map(s => {
     const co = wallet.owned[s.id], mac = co && (wallet.skin || {})[s.unit] === s.id;
     return `<div class="cho sk hiem b${bacSkin(s.id)} ${mac ? 'on' : ''} ${co ? 'damua' : ''}" ${QB[s.id] ? `data-qb="${s.id}"` : ''} ${GT_TRANH[s.id] ? `style="--gt:url('${GT_TRANH[s.id]}')"` : ''}>${bacHtml(s.id)}${qbO(s.id)}<span data-gtmo="${s.id}" class="skanh${s.atk ? '' : ' mot'}" style="background-image:url('${s.atk || s.img}')"></span><b>${s.name}</b><span class="note">${s.unit}<br>${s.desc}</span><button class="small ${co ? 'ghost' : ''}" data-skin="${s.id}" ${!co && wallet.diamonds < s.cost ? 'disabled' : ''}>${mac ? 'Cởi ra' : co ? 'Mặc vào' : `Mua · ${s.cost} 💎`}</button>${QB[s.id] ? `<button class="small ghost" type="button" data-gtmo="${s.id}">Xem hành động</button>` : ''}</div>`;
   }).join('') + '</div>';
@@ -8990,6 +9075,14 @@ function skinClick(id) {
   renderShop();
 }
 const SHOP_ITEMS = [
+  { id: 'th_ech', kind: 'th', cls: 'th-ech', name: 'Thành Rồng Tuyết', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Rồng băng quấn quanh thành mái lam, núi tuyết và tùng trắng' },
+  { id: 'hx_ech', kind: 'hx', cls: 'hx-ech', name: 'Thất Băng Nhận', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Bảy lưỡi băng chụm vào, đông thành khối rồi vỡ tung' },
+  { id: 'rv_ech', kind: 'rv', cls: 'rv-ech', name: 'Rồng Phá Băng', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Gai băng mọc lên, rồng băng vút lên gầm' },
+  { id: 'lv_ech', kind: 'lv', cls: 'lv-ech', name: 'Rồng Băng Con', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Rồng con sừng vàng, bờm trắng, tuyết lấp lánh' },
+  { id: 'ph_ech', kind: 'ph', cls: 'ph-ech', name: 'Hoa Tuyết', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Bông tuyết rơi trên hình thẻ' },
+  { id: 'fr_ech', kind: 'fr', cls: 'fr-ech', name: 'Lam Ngọc Nạm Vàng', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Băng xoắn chạy trong khung vàng, đầu rồng giữa gai băng' },
+  { id: 'cb_ech', kind: 'cb', cls: 'cb-ech', name: 'Rồng Băng Ngậm Trăng', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Rồng băng uốn mình trước trăng vàng và núi tuyết' },
+  { id: 'bf_ech', kind: 'bf', cls: 'bf-ech', name: 'Đồng Tuyết Kawanakajima', cost: 1500, kem: 'kens-rong', desc: 'Quốc Bảo · Đồng tuyết trắng, thảm lam thêu bông tuyết vàng, sông băng' },
   { id: 'th_nga', kind: 'th', cls: 'th-nga', name: 'Thành Nguyệt Cáo', cost: 1500, kem: 'hanz-anh', desc: 'Quốc Bảo · Thành đêm mái chàm trước trăng tròn, hai cáo trắng canh cổng' },
   { id: 'hx_nga', kind: 'hx', cls: 'hx-nga', name: 'Tứ Ảnh Tiễn', cost: 1500, kem: 'hanz-anh', desc: 'Quốc Bảo · Bốn mũi tên trăng từ bốn góc bắn vào rồi nổ sáng' },
   { id: 'rv_nga', kind: 'rv', cls: 'rv-nga', name: 'Bóng Nhảy Dưới Trăng', cost: 1500, kem: 'hanz-anh', desc: 'Quốc Bảo · Khói đen cuộn lên, ba bóng ninja bật ra trước trăng' },
@@ -9260,6 +9353,7 @@ function renderShop() {
 const SW_LOP = { th: 'thanh', hx: 'hx', lv: 'linhvat', rv: 'rv' };
 // Bộ đồng màu: mua món còn thiếu rẻ hơn 30%, mặc hết bằng một nút
 const BO = [
+  { name: 'Tuyết Thành Echigo', kem: 'kens-rong', mon: ['th_ech', 'hx_ech', 'rv_ech', 'lv_ech', 'ph_ech', 'fr_ech', 'cb_ech', 'bf_ech'] },
   { name: 'Nguyệt Dạ Iga', kem: 'hanz-anh', mon: ['th_nga', 'hx_nga', 'rv_nga', 'lv_nga', 'ph_nga', 'fr_nga', 'cb_nga', 'bf_nga'] },
   { name: 'Phong Lâm Hỏa Sơn', kem: 'shin-son', mon: ['th_son', 'hx_son', 'rv_son', 'lv_son', 'ph_son', 'fr_son', 'cb_son', 'bf_son'] },
   { name: 'Bản Năng Tự', kem: 'nobu-ma', mon: ['th_mav', 'hx_mav', 'rv_mav', 'lv_mav', 'ph_mav', 'fr_mav', 'cb_mav', 'bf_mav'] },
