@@ -1704,6 +1704,7 @@ body.phdanh #hand{filter:brightness(.55);pointer-events:none}body.phdanh.cothanh
 .lobby .sn-cu{position:relative;display:block!important}.lobby .sn-cu #snCai{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:15px;font-weight:800}#snCai i{font-style:normal;font-size:19px;line-height:1}
 #snCaiHop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;gap:4px;width:210px;padding:8px;background:#1a1024;border:2px solid #8a6238;box-shadow:0 10px 28px rgba(0,0,0,.6)}#snCaiHop[hidden]{display:none}#snCaiHop .lb-nav{padding:11px 14px;font-size:14.5px;text-align:left}#lbReset{color:#ffb4a4!important}
 @media(prefers-reduced-motion:reduce){#pbang.chay{animation-duration:.95s;animation-name:none;opacity:1;visibility:visible}#ngam .t{animation:none}}
+.tq-bang{flex-direction:row!important;align-items:flex-end!important;gap:4px 34px!important;padding-inline:60px!important}.tq-o{display:flex;flex-direction:column;align-items:center;gap:1px}.tq-tinh{display:none}.tq-bang.lon .tq-tinh{display:block;height:min(170px,calc(((100vw - 200px)/var(--n) - 34px)*.7));margin-bottom:2px;image-rendering:pixelated;filter:drop-shadow(0 0 12px #ffd95a)}.tq-bang:has(.tq-o+.tq-o) .tq-hinh{width:min(240px,calc((100vw - 200px)/var(--n) - 34px))}
 </style>
 </head>
 <body>
@@ -2704,12 +2705,15 @@ function vetSang(px, py, mau, co, cot) {
 function thangQuanFx(side, i, ten, duoc) {
   const o = document.querySelectorAll('#' + side + 'Field .slot')[i];
   if (!o) return;
-  const r = o.getBoundingClientRect(), b = document.createElement('div');
-  b.className = 'tq-bang ' + side;
-  b.innerHTML = `${TQ_HINH[ten] ? `<i class="tq-hinh" style="--tq:${TQ_HINH[ten][2]};background-image:url(${TQ_HINH[ten][1]})"></i>` : ''}<small>THĂNG QUAN</small><b>${ten}</b><span>${duoc}</span>`;
-  if (TQ_HINH[ten]) b.classList.add('lon');
-  b.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + 'px'; b.style.top = Math.max(TQ_HINH[ten] ? 290 : 64, r.top + r.height * .2) + 'px';
-  document.body.appendChild(b); setTimeout(() => b.remove(), TQ_HINH[ten] ? 2300 : 1700);
+  const r = o.getBoundingClientRect(), now = performance.now(), ao = side === 'p' && skinCua(ten), hinh = TQ_HINH[ten] && [ao && ao.atk ? ao.atk : TQ_HINH[ten][1], TQ_HINH[ten][2]];
+  let b = [...document.querySelectorAll('.tq-bang')].find(x => x.classList.contains(side) && now - x.t0 < 450);
+  if (!b) { document.querySelectorAll('.tq-bang').forEach(x => x.remove()); b = document.createElement('div'); b.className = 'tq-bang ' + side; b.t0 = now; b.cho = []; document.body.appendChild(b); }
+  const o1 = document.createElement('div'); o1.className = 'tq-o'; o1.style.order = i;
+  o1.innerHTML = `${hinh ? `<i class="tq-hinh" style="--tq:${hinh[1]};background-image:url(${hinh[0]})"></i>` : `<img class="tq-tinh" src="${ao ? ao.img : state[side].field[i] ? state[side].field[i].img : theTen(ten).img}" alt="">`}<small>THĂNG QUAN</small><b>${ten}</b><span>${duoc}</span>`;
+  b.appendChild(o1); b.cho.push(r.left + r.width / 2); if (hinh) b.classList.add('lon'); b.style.setProperty('--n', b.cho.length);
+  const nua = b.offsetWidth / 2 + 10, giua = b.cho.reduce((x, y) => x + y, 0) / b.cho.length;
+  b.style.left = Math.min(innerWidth - nua, Math.max(nua, giua)) + 'px'; b.style.top = Math.max(b.offsetHeight + 8, r.top + r.height * .2) + 'px';
+  clearTimeout(b.het); b.het = setTimeout(() => b.remove(), b.classList.contains('lon') ? 2300 : 1700);
   if (itChuyenDong() || hmCo(state[side].field[i], side) || document.querySelectorAll('.tt-san').length > 2) return; // nhiều tướng lên cùng lúc thì chỉ vẽ 3 cột cho nhẹ máy
   vetSang(r.left + r.width / 2, r.top + r.height * .88, side === 'p' ? CANH_TT['Tokugawa Ieyasu'].mau : CANH_TT['Oda Nobunaga'].mau, 1, 120);
   sfxSweep(520, 1560, .28, 'triangle', .06, 0); sfxSweep(780, 2340, .3, 'triangle', .045, .12); sfxNoise(.2, .05, 5200, .1);
