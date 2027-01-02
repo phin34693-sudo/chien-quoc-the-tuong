@@ -585,7 +585,7 @@ body.bf-ember,.sw.bf-ember{--dat:url('img/san-dat-ember.png');--hang:url('img/sa
 .field{position:relative;z-index:2}
 #laneBg{position:absolute;left:0;right:0;top:17%;bottom:-10px;z-index:0;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 #laneBg i{background:var(--hang) center top/calc(64px*var(--k)) auto repeat-y;image-rendering:pixelated}
-#laneBg i.hill{background-image:var(--h-hill)}#laneBg i.forest{background-image:var(--h-forest)}#laneBg i.swamp{background-image:var(--h-swamp)}
+#laneBg :is(i,b).hill{background-image:var(--h-hill)}#laneBg :is(i,b).forest{background-image:var(--h-forest)}#laneBg :is(i,b).swamp{background-image:var(--h-swamp)}
 #lineBar{position:relative;z-index:1;height:clamp(34px,6vh,64px);margin:2px 0}
 #lineBar::before{content:'';position:absolute;left:-220px;right:-220px;top:50%;height:calc(24px*var(--k));transform:translateY(-50%);background:var(--suoi) 0 0/calc(96px*var(--k)) auto repeat-x;image-rendering:pixelated;animation:suoi 14s steps(48) infinite}
 @keyframes suoi{to{background-position-x:calc(96px*var(--k))}}
@@ -799,7 +799,7 @@ body.khai.cho #zDeck{animation:keo 1s ease-in-out infinite alternate;cursor:grab
 #diaThe.sang{border-color:#ffd54a;box-shadow:0 0 0 2px #1a110a,0 0 20px 4px #ffd54a;animation:bondPulse 1s ease-in-out infinite}
 
 /* binh chủng */
-#laneBg i.plain{background-image:url('img/hang-plain.png')}
+#laneBg :is(i,b).plain{background-image:url('img/hang-plain.png')}
 .terrart.t-plain{background-image:url('img/card-plain.png')}
 .bc{display:inline-block;width:18px;height:18px;background:center/100% 100% no-repeat;image-rendering:pixelated;vertical-align:-4px}
 .bc.G{background-image:url('img/bc-G.png')}.bc.K{background-image:url('img/bc-K.png')}.bc.C{background-image:url('img/bc-C.png')}
@@ -1699,12 +1699,20 @@ body.phdanh #hand{filter:brightness(.55);pointer-events:none}body.phdanh.cothanh
 .keup span{position:absolute;left:50%;top:100%;transform:translateX(-50%);display:none;padding:2px 7px;font-size:11px;white-space:nowrap;background:rgba(12,9,20,.94);border:1px solid #b98cff;border-radius:3px;z-index:5}.keup button:hover span{display:block}@keyframes keVao{from{transform:translateY(-18px) rotate(-14deg) scale(1.35);opacity:0}}
 .trapmark,.br .tn{display:none!important}
 /* địa thế phủ cả sân */
-.lanes{position:relative}.arena::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s}body.dt-hill .arena::after{opacity:1;background:linear-gradient(rgba(230,170,80,.2),rgba(160,100,40,.24))}body.dt-forest .arena::after{opacity:1;background:linear-gradient(rgba(70,190,90,.16),rgba(20,110,60,.26))}body.dt-plain .arena::after{opacity:1;background:linear-gradient(rgba(250,220,90,.14),rgba(210,180,60,.24))}body.dt-swamp .arena::after{opacity:1;background:linear-gradient(rgba(40,140,130,.2),rgba(16,70,80,.36))}
+.lanes{position:relative}.arena::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .5s}
 /* nút Cài đặt */
 .lobby .sn-cu{position:relative;display:block!important}.lobby .sn-cu #snCai{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:15px;font-weight:800}#snCai i{font-style:normal;font-size:19px;line-height:1}
 #snCaiHop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;gap:4px;width:210px;padding:8px;background:#1a1024;border:2px solid #8a6238;box-shadow:0 10px 28px rgba(0,0,0,.6)}#snCaiHop[hidden]{display:none}#snCaiHop .lb-nav{padding:11px 14px;font-size:14.5px;text-align:left}#lbReset{color:#ffb4a4!important}
 @media(prefers-reduced-motion:reduce){#pbang.chay{animation-duration:.95s;animation-name:none;opacity:1;visibility:visible}#ngam .t{animation:none}}
 .tq-bang{flex-direction:row!important;align-items:flex-end!important;gap:4px 34px!important;padding-inline:60px!important}.tq-o{display:flex;flex-direction:column;align-items:center;gap:1px}.tq-tinh{display:none}.tq-bang.lon .tq-tinh{display:block;height:min(170px,calc(((100vw - 200px)/var(--n) - 34px)*.7));margin-bottom:2px;image-rendering:pixelated;filter:drop-shadow(0 0 12px #ffd95a)}.tq-bang:has(.tq-o+.tq-o) .tq-hinh{width:min(240px,calc((100vw - 200px)/var(--n) - 34px))}
+/* hai ô địa thế, sân chia đôi khi hai bên cùng đặt */
+#laneBg i{position:relative}#laneBg b{position:absolute;left:0;right:0;top:0;height:calc((100% - 90vh)/2 + 30vh);background:center top/calc(64px*var(--k)) auto repeat-y;image-rendering:pixelated}
+.arena::after{--gi:calc(var(--top) + var(--rh) + var(--sh)/2);background:linear-gradient(var(--mE) var(--gi),var(--mP) var(--gi))}body.dt-co .arena::after{opacity:1}
+body.dt-doi .arena::after{background:linear-gradient(var(--mE) calc(var(--gi) - 2px),rgba(255,226,140,.75) calc(var(--gi) - 2px) calc(var(--gi) + 1px),var(--mP) calc(var(--gi) + 1px))}
+.arena #diaThe.odat,.arena #diaDich{position:absolute;z-index:4;left:calc((var(--sw) - var(--dw))/2);width:var(--dw);height:calc(var(--dw)*.66);padding:0;border-radius:6px;border:3px solid #4b8df0;background:#2a1d14;box-shadow:0 0 0 2px #1a110a,0 4px 10px rgba(0,0,0,.5);color:#e9dcbc;cursor:pointer;display:block;transform:none}
+.arena #diaThe.odat{top:calc(var(--top) + var(--rh) + var(--sh)/2 + 3px)}.arena #diaDich{top:auto;bottom:calc(100% - var(--top) - var(--rh) - var(--sh)/2 + 3px);border-color:#e0503f}
+.odat .hinh{position:absolute;inset:3px 3px 19px;border-radius:3px;background:#1c130c center 38%/cover no-repeat;image-rendering:pixelated;display:grid;place-items:center;font-size:calc(var(--dw)*.24);color:rgba(224,179,90,.35)}.odat .ten{position:absolute;left:0;right:0;bottom:2px;font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}.odat:not(.co){opacity:.72}
+.arena #keP{top:calc(var(--top) + var(--rh) + var(--sh)/2 + var(--dw)*.72)}.arena #keE{top:calc(var(--top) + var(--rh) + var(--sh)/2 - var(--dw)*.72)}
 </style>
 </head>
 <body>
@@ -1740,7 +1748,7 @@ body.phdanh #hand{filter:brightness(.55);pointer-events:none}body.phdanh.cothanh
     </div>
     <span id="eHand"></span>
     <div class="edeck" title="Bộ bài của địch"><i class="fd" style="--i:0"></i><i class="fd" style="--i:1"></i><i class="fd" style="--i:2"></i><b id="eInfo"></b></div>
-    <button type="button" id="diaThe" aria-label="Ô địa thế"></button>
+    <button type="button" id="diaDich" class="odat e" aria-label="Ô địa thế của địch"></button><button type="button" id="diaThe" class="odat p" aria-label="Ô địa thế của bạn"></button>
     <div class="keup" id="keE"></div><div class="keup" id="keP"></div>
     <div class="goc goc-e"><div class="orb" id="eOrb"></div></div>
     <div id="luatTrum"></div>
@@ -1773,7 +1781,7 @@ body.phdanh #hand{filter:brightness(.55);pointer-events:none}body.phdanh.cothanh
 <div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Đánh thành</b><p>Ô đối diện trống thì đánh thẳng được vào thành.</p></div>
 <div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
 <div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
-<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Địa thế phủ cả sân, hai bên cùng chịu. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
 <div id="unitInfo" class="ov"><div class="panel" id="unitInfoBox" style="max-width:360px"></div></div>
 <div id="routeOverlay" class="ov"><div class="panel"><h2>BẢN ĐỒ</h2><div class="note" id="routeNote" style="margin-top:0"></div><div class="modes" id="routeList"></div></div></div>
 <div id="rewardOverlay" class="ov"><div class="panel"><h2>PHẦN THƯỞNG</h2><div class="note" id="rewardNote" style="margin-top:0"></div><div class="pick-row" id="rewardList"></div></div></div>
@@ -1924,7 +1932,7 @@ body.phdanh #hand{filter:brightness(.55);pointer-events:none}body.phdanh.cothanh
 <div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Đánh thành</b><p>Ô đối diện trống thì đánh thẳng được vào thành.</p></div>
 <div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
 <div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
-<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Địa thế phủ cả sân, hai bên cùng chịu. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
     </div>
   </div>
 </div>
@@ -2170,7 +2178,7 @@ const CARD_POOL = [
     desc:'Khi vào sân: +1 công cho mỗi đồng minh đang có Chắn.',
     lore:'Tướng dưới trướng Tokugawa Ieyasu, nổi tiếng với đội quân Ii.', img:'img/cb364bf8ca877a941aea7bdf8be6c745.png' },
   { name:'Kuroda Kanbei', cost:3, atk:3, hp:3, skill:'flood', skillName:'Dẫn nước công thành', kw:[],
-    desc:'Khi vào sân: cả sân thành Đầm lầy, tướng đối diện mất 3 máu.',
+    desc:'Khi vào sân: tướng đối diện mất 3 máu. Bạn chưa có địa thế thì trải Đầm lầy.',
     lore:'Quân sư tài ba của Toyotomi Hideyoshi.', img:'img/3f2fbc86d0a1964c8cc60c4ee7aee651.png' },
   { name:'Katō Kiyomasa', cost:4, atk:5, hp:4, skill:'breach', skillName:'Mãnh tướng', pair:['Oda Nobunaga'], kw:['Xung trận','Xuyên'],
     desc:'Khi vào sân: gây 1 sát thương cho tướng đối diện và 1 cho lãnh chúa địch. Xung trận, Xuyên.',
@@ -2188,7 +2196,7 @@ const CARD_POOL = [
     desc:'Khi vào sân: đưa 1 tướng hoặc thẻ lệnh ngẫu nhiên từ mộ về tay.',
     lore:'Daimyo xứ Bungo trên đảo Kyushu thời Sengoku.', img:'img/79de9bb1ef68f8df81a919f277984bbd.png' },
   { name:'Nanbu Toshinao', cost:2, atk:3, hp:3, skill:'pasture', skillName:'Ngựa xứ Nanbu', kw:[],
-    desc:'Khi vào sân: cả sân thành Đồng trống.',
+    desc:'Khi vào sân: bạn chưa có địa thế thì trải Đồng trống.',
     lore:'Lãnh chúa vùng Nanbu, giữ đất phương bắc.', img:'img/e2978c3a3f379a992626b1a181f1ad0d.png' },
   { name:'Takenaka Hanbei', cost:3, atk:2, hp:4, skill:'plot', skillName:'Mưu kế', kw:['Quét'],
     desc:'Khi vào sân: rút 1 thẻ và gây 1 sát thương cho tướng đối diện. Quét.',
@@ -2239,13 +2247,13 @@ const CARD_POOL = [
     desc:'Hồi 4 HP cho lãnh chúa của bạn.',
     lore:'Củng cố thành lũy trước khi địch kéo tới.' },
   { type:'spell', name:'Đắp gò', cost:1, spell:'terr', terr:'hill', kw:[],
-    desc:'Cả sân thành Gò cao: mọi quân +1 công, riêng Cung +2. Rút 1 thẻ.', lore:'Chiếm được đất cao là chiếm được nửa trận.' },
+    desc:'Địa thế của bạn thành Gò cao: quân bạn +1 công, riêng Cung +2. Rút 1 thẻ.', lore:'Chiếm được đất cao là chiếm được nửa trận.' },
   { type:'spell', name:'Trồng tre', cost:1, spell:'terr', terr:'forest', kw:[],
-    desc:'Cả sân thành Rừng tre: mỗi quân được Chắn một lần. Giáo thêm +1 công. Rút 1 thẻ.', lore:'Tre dày che được cả một đội quân.' },
+    desc:'Địa thế của bạn thành Rừng tre: mỗi quân bạn được Chắn một lần, Giáo thêm +1 công. Rút 1 thẻ.', lore:'Tre dày che được cả một đội quân.' },
   { type:'spell', name:'Khơi đầm', cost:1, spell:'terr', terr:'swamp', kw:[],
-    desc:'Cả sân thành Đầm lầy: mọi quân −2 công, không dời được. Kỵ −3 công. Rút 1 thẻ.', lore:'Ngựa sa lầy thì kỵ binh cũng vô dụng.' },
+    desc:'Địa thế của bạn thành Đầm lầy: quân địch −1 công, riêng Kỵ −2. Rút 1 thẻ.', lore:'Ngựa sa lầy thì kỵ binh cũng vô dụng.' },
   { type:'spell', name:'Dọn đồng', cost:1, spell:'terr', terr:'plain', kw:[],
-    desc:'Cả sân thành Đồng trống: quân mới ra đánh được ngay. Kỵ +1 công. Rút 1 thẻ.', lore:'Cỏ phát quang, vó ngựa mới có đường.' },
+    desc:'Địa thế của bạn thành Đồng trống: quân bạn mới ra đánh được ngay, Kỵ +1 công. Rút 1 thẻ.', lore:'Cỏ phát quang, vó ngựa mới có đường.' },
   { type:'spell', name:'Hố chông', cost:1, spell:'trap', trap:'pit', kw:[],
     desc:'Kế úp, canh cả sân. Tướng địch kế tiếp ra quân chịu 3 sát thương.', lore:'Cỏ phủ lên trên, chông nằm bên dưới.' },
   { type:'spell', name:'Phục binh', cost:2, spell:'trap', trap:'ambush', kw:[],
@@ -2266,13 +2274,13 @@ const CARD_POOL = [
   { type:'spell', name:'Thần tốc', cost:1, spell:'dash', line:'Du kích', kw:[],
     desc:'Kĩ năng khi dời quân của các tướng dùng lại được trong lượt này. Rút 1 thẻ.', lore:'Đi trước khi địch kịp trở tay.' },
   { name:'Sơn binh', img:'img/ln-sonbinh.png', cost:2, atk:3, hp:3, skill:'mountain', skillName:'Giữ cao điểm', line:'Công trận', kw:[],
-    desc:'Trên Gò cao: +3 công.',
+    desc:'Khi địa thế của bạn là Gò cao: +3 công.',
     lore:'Đất càng cao, mũi giáo càng sâu.' },
   { name:'Thợ đắp lũy', img:'img/ln-luy.png', cost:2, atk:3, hp:4, skill:'sapper', skillName:'Đắp lũy', line:'Công trận', kw:[],
-    desc:'Khi vào sân: cả sân thành Gò cao.',
+    desc:'Khi vào sân: bạn chưa có địa thế thì đắp Gò cao.',
     lore:'Một đêm là có một gò đất.' },
   { name:'Thủy quân Murakami', img:'img/ln-thuyquan.png', cost:3, atk:4, hp:4, skill:'marine', skillName:'Quen sông nước', line:'Công trận', kw:[],
-    desc:'Trong Đầm lầy: +2 công thay vì bị trừ, và vẫn dời được.',
+    desc:'Khi có Đầm lầy trên sân, của bên nào cũng được: +2 công, không bị trừ.',
     lore:'Bùn nước là sân nhà.' },
   { name:'Đội công thành', img:'img/ln-congthanh.png', cost:3, atk:3, hp:4, skill:'builder', skillName:'Công phá', line:'Công trận', kw:[],
     desc:'Còn trên sân: mỗi thẻ địa thế bạn đánh gây 3 sát thương cho tướng đối diện. Trước mặt trống thì thành địch mất 2 máu.',
@@ -2722,10 +2730,10 @@ function closeAscend() { const d = document.getElementById('ascendFx'); if (d) d
 
 // ----- Địa thế: đặt bằng thẻ, tác dụng lên cả hàng của hai bên
 const TERRAIN = {
-  hill: { name: 'Gò cao', chip: '⛰ Gò cao · Cung lợi', atk: 1, fav: 'C', text: 'mọi quân trên sân +1 công, riêng Cung +2' },
-  forest: { name: 'Rừng tre', chip: '🎋 Rừng tre · Giáo lợi', atk: 0, fav: 'G', text: 'mỗi quân trên sân được 1 lớp Chắn (một lần), Giáo thêm +1 công' },
-  plain: { name: 'Đồng trống', chip: '🌾 Đồng trống · Kỵ lợi', atk: 0, fav: 'K', text: 'quân mới ra đánh được ngay, không phải chờ lượt; Kỵ +1 công' },
-  swamp: { name: 'Đầm lầy', chip: '≈ Đầm lầy · Kỵ hại', atk: -2, hate: 'K', text: 'mọi quân −2 công và không dời được, Kỵ −3 công' }
+  hill: { name: 'Gò cao', chip: '⛰ Gò cao · Cung lợi', atk: 1, fav: 'C', text: 'quân của bên đặt +1 công, riêng Cung +2' },
+  forest: { name: 'Rừng tre', chip: '🎋 Rừng tre · Giáo lợi', atk: 0, fav: 'G', text: 'mỗi quân của bên đặt được 1 lớp Chắn (một lần), Giáo thêm +1 công' },
+  plain: { name: 'Đồng trống', chip: '🌾 Đồng trống · Kỵ lợi', atk: 0, fav: 'K', text: 'quân mới ra của bên đặt đánh được ngay; Kỵ +1 công' },
+  swamp: { name: 'Đầm lầy', chip: '≈ Đầm lầy · Kỵ hại', atk: -1, hate: 'K', text: 'quân đối phương −1 công, riêng Kỵ −2' }
 };
 // ----- Binh chủng: Giáo thắng Kỵ, Kỵ thắng Cung, Cung thắng Giáo (+1 công khi giao chiến)
 const ARM_NAME = { G: 'Giáo', K: 'Kỵ', C: 'Cung' }, ARM_BEATS = { G: 'K', K: 'C', C: 'G' };
@@ -2735,8 +2743,14 @@ const ARM_OF = {};
 const armOf = u => u.arm || ARM_OF[u.name] || 'G'; // thẻ mới chỉ cần ghi arm:'G' | 'K' | 'C'
 const armBonus = (u, t) => (u && t && ARM_BEATS[armOf(u)] === armOf(t) ? 1 : 0);
 const armHtml = u => `<i class="bc ${armOf(u)}" title="${ARM_NAME[armOf(u)]}: thắng ${ARM_NAME[ARM_BEATS[armOf(u)]]}"></i>`;
-function terrAt(i) { return (state && state.terrain && state.terrain[i]) || null; }
-function terrAtk(i, u) { return terrVal(terrAt(i), u) + (u && u.skill === 'giucau' && u.phe && state.flags[i] === u.phe ? 2 : 0); }
+// Mỗi bên một địa thế: state.terrain = { p, e }. Đất tốt chỉ tính cho bên đặt, Đầm lầy chỉ tính cho bên kia.
+function terrCua(side) { return (state && state.terrain && state.terrain[side]) || null; }
+function datVal(side, u, nha, khach) {
+  const a = nha === undefined ? terrCua(side) : nha, b = khach === undefined ? terrCua(side === 'p' ? 'e' : 'p') : khach;
+  if (u && u.skill === 'marine') return (a && a !== 'swamp' ? terrVal(a, u) : 0) + (a === 'swamp' || b === 'swamp' ? 2 : 0);
+  return (a && a !== 'swamp' ? terrVal(a, u) : 0) + (b === 'swamp' ? terrVal(b, u) : 0);
+}
+function terrAtk(i, u, side) { return datVal(side || (state.e.field.includes(u) ? 'e' : 'p'), u) + (u && u.skill === 'giucau' && u.phe && state.flags[i] === u.phe ? 2 : 0); }
 function terrVal(t, u) {
   if (!t) return 0;
   if (u && u.skill === 'mountain' && t === 'hill') return 3;
@@ -2744,26 +2758,21 @@ function terrVal(t, u) {
   const T = TERRAIN[t], arm = u && armOf(u);
   return T.atk + (arm && T.fav === arm ? 1 : 0) - (arm && T.hate === arm ? 1 : 0);
 }
-// Cả sân chỉ có 1 địa thế: đặt cái mới thì lá địa thế cũ rời sân xuống mộ chủ của nó
+// Đặt địa thế cho một bên. Thẻ mới thay thẻ cũ của chính bên đó; tướng vào sân chỉ trải đất khi ô còn trống nên không phá đất đang có.
 function setTerrain(lane, type, card, side) {
-  const old = state.terrCard;
-  if (old) {
-    const s = state[old.side];
-    s.grave = s.grave || [];
-    s.grave.push(old.card);
-    state.gravePulse = 1;
-    flyToGrave(+Object.keys(state.terrain)[0], old.side, old.card.name);
-    log(`${old.card.name} rời sân, xuống mộ.`);
+  const s = state[side], old = state.terrCard[side];
+  if (card || !terrCua(side)) {
+    if (old) { s.grave = s.grave || []; s.grave.push(old); state.gravePulse = 1; flyToGrave(0, side, old.name); log(`${old.name} rời sân, xuống mộ.`); }
+    state.terrain = { ...state.terrain, [side]: type }; state.terrCard[side] = card ? { ...card } : null;
+    const bi = type === 'swamp' ? (side === 'p' ? 'e' : 'p') : side;
+    for (let i = 0; i < SLOTS; i++) state.fx.push({ side: bi, i, kind: 'terr', terr: type });
   }
-  state.terrain = {};
-  for (let i = 0; i < SLOTS; i++) { state.terrain[i] = type; state.fx.push({ side: 'p', i, kind: 'terr', terr: type }, { side: 'e', i, kind: 'terr', terr: type }); }
-  state.terrCard = card ? { side, card: { ...card } } : null;
   ['p', 'e'].forEach(k => state[k].field.forEach(x => { if (x && x.skill === 'tide') { x.atk += 2; x.hp += 1; x.maxHp += 1; engineLit(x); pushFx(x, '+2', 'block'); log(`${x.name}: ${x.skillName}, +2 công, +1 máu.`); } }));
 }
 function terrainSweep() {
   ['p', 'e'].forEach(side => state[side].field.forEach((u, i) => {
-    if (u && u.sick && terrAt(i) === 'plain') { u.sick = false; log(`${u.name} ra Đồng trống: đánh được ngay.`); }
-    if (!u || u.forested || terrAt(i) !== 'forest') return;
+    if (u && u.sick && terrCua(side) === 'plain') { u.sick = false; log(`${u.name} ra Đồng trống: đánh được ngay.`); }
+    if (!u || u.forested || terrCua(side) !== 'forest') return;
     u.forested = true;
     u.barrier = true;
     pushFx(u, 'Chắn', 'block');
@@ -2778,7 +2787,7 @@ const lastAtk = (u, hp, max) => u.skill === 'laststand' && lowHp(hp, max) ? 2 : 
 function effAtk(u, side) {
   const s = state[side];
   const i = s.field.indexOf(u);
-  return Math.max(0, u.atk + (u.skill === 'pack' ? s.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + (i < 0 ? 0 : terrAtk(i, u)) + lastAtk(u, s.hp, lordMax(side)));
+  return Math.max(0, u.atk + (u.skill === 'pack' ? s.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + (i < 0 ? 0 : terrAtk(i, u, side)) + lastAtk(u, s.hp, lordMax(side)));
 }
 function healCmd(side, n) {
   const s = state[side];
@@ -3086,7 +3095,7 @@ const STARTER_DECKS = [
     cards: { 'Uesugi Kenshin': 2, 'Phu mỏ Iwami': 3, 'Thợ rèn Sakai': 3, 'Saigō Takamori': 1, 'Miyamoto Musashi': 1, 'Honda Tadakatsu': 2, 'Hiệu lệnh': 2, 'Sasaki Kojirō': 2, 'Naoe Kanetsugu': 2, 'Maeda Toshiie': 2, 'Mōri Motonari': 2, 'Không thành kế': 2, 'Trồng tre': 2, 'Gamō Ujisato': 2, 'Ukita Hideie': 1, 'Hachisuka Koroku': 1 } },
   { name: 'Du kích Iga', lead: 'Nhẫn giả Iga', plan: 'Dời quân · đánh bọc', cmd: 'charge', noEnemy: true, desc: 'Lối Du kích: dời quân để Khinh kỵ mạnh lên, Nhẫn giả tập hậu và Đội cờ lệnh bào máu lãnh chúa.',
     cards: { 'Khinh kỵ': 3, 'Nhẫn giả Iga': 3, 'Đội cờ lệnh': 3, 'Thần tốc': 2, 'Hattori Hanzo': 3, 'Kỵ binh xung phong': 3, 'Minamoto no Yoshitsune': 2, 'Shimazu Yoshihiro': 3, 'Ashigaru tiên phong': 2, 'Thám báo': 3, 'Date Masamune': 2, 'Dọn đồng': 1 } },
-  { name: 'Công trận', lead: 'Sơn binh', plan: 'Địa thế · chiếm hàng', cmd: 'heal6', desc: 'Lối Công trận: biến hàng thành gò, đầm, tre rồi dùng lính quen địa hình ép địch.',
+  { name: 'Công trận', lead: 'Sơn binh', plan: 'Địa thế · chiếm hàng', cmd: 'heal6', desc: 'Lối Công trận: chiếm gò, trải đầm, trồng tre rồi dùng lính quen địa hình ép địch.',
     cards: { 'Sơn binh': 3, 'Thợ đắp lũy': 3, 'Đội công thành': 3, 'Kuki Yoshitaka': 3, 'Đắp gò': 3, 'Khơi đầm': 1, 'Kuroda Kanbei': 3, 'Honda Tadakatsu': 2, 'Đội tường thành': 2, 'Katō Kiyomasa': 2, 'Phu gánh lương': 3, 'Tachibana Ginchiyo': 2, 'Kobayakawa Takakage': 1 } },
   { name: 'Thiên la địa võng', lead: 'Kunoichi', plan: 'Kế úp · phản đòn', cmd: 'draw2', desc: 'Lối Mai phục: giăng kế, mỗi kế sập thì Kunoichi mạnh lên và Quân sư đánh vào lãnh chúa.',
     cards: { 'Kunoichi': 3, 'Mật thám': 3, 'Quân sư mai phục': 3, 'Hố chông': 3, 'Phục binh': 3, 'Lưới vây': 2, 'Hattori Hanzo': 3, 'Mochizuki Chiyome': 3, 'Honda Tadakatsu': 2, 'Oda Nobunaga': 3, 'Đội tường thành': 2 } },
@@ -3808,7 +3817,7 @@ function newGame(cfg) {
     return shuffle(d);
   };
   state = {
-    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', phase: 'mo', danhTu: null, run: cfg.run || null, tap: cfg.tap || null, lesson: cfg.lesson === undefined ? null : cfg.lesson, over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: {}, terrCard: null, flags: Array(SLOTS).fill(null),
+    gen, stage: cfg.stage, rule: cfg.rule || 'none', pool: cfg.pool, turn: 1, active: 'pick', phase: 'mo', danhTu: null, run: cfg.run || null, tap: cfg.tap || null, lesson: cfg.lesson === undefined ? null : cfg.lesson, over: false, result: '', selected: null, logs: [], fx: [], kills: 0, done: {}, terrain: { p: null, e: null }, terrCard: { p: null, e: null }, flags: Array(SLOTS).fill(null),
     p: { traps: Array(SLOTS).fill(null), cmd: cfg.cmd || playerCmdId(), cmdUsed: false, cmdReady: false, faceHits: 0, spellsUsed: 0, bestUnits: 0, hp: cfg.php || START_HP, energy: 2, maxEnergy: 2, deck: cfg.deck ? shuffle(cfg.deck) : cfg.stage !== null ? withBonus(playerDeck() || mkDeck(CARD_POOL)).map(withLevel) : (playerDeck() || mkDeck(CARD_POOL)), hand: [], grave: [], field: Array(SLOTS).fill(null) },
     e: { traps: Array(SLOTS).fill(null), hp: cfg.hp, maxHp: cfg.hp, energy: 1, maxEnergy: 1, deck: enemyDeckFor(cfg.pool, cfg.foe), hand: [], grave: [], field: Array(SLOTS).fill(null) }
   };
@@ -4155,6 +4164,7 @@ const itChuyenDong = () => !window.matchMedia || matchMedia('(prefers-reduced-mo
 // Danh tướng ra trận: dải cờ quét ngang màn hình, mỗi tướng một lần mỗi trận
 let ratranHen = 0;
 function raTran(side, c) {
+  return;
   if (itChuyenDong() || c.type || c.cost < 3 || !c.region || /^(Lính|Đội|Thợ|Phu|Kỵ binh|Trống)/.test(c.name)) return;
   state.daRa = state.daRa || {};
   if (state.daRa[side + c.name]) return;
@@ -4945,7 +4955,7 @@ function onEnter(side, slot) {
     }
     case 'pasture':
       setTerrain(slot, 'plain', null, side); terrainSweep();
-      log(`${u.name}: cả sân thành Đồng trống.`);
+      log(`${u.name}: ${u.skillName}, ${terrCua(side) === 'plain' ? 'quân mới ra đánh được ngay' : 'giữ nguyên địa thế đang có'}.`);
       break;
     case 'sweep':
       draw(side);
@@ -4956,7 +4966,7 @@ function onEnter(side, slot) {
     case 'flood':
       setTerrain(slot, 'swamp', null, side);
       if (foe) { dmgUnit(foe, 3); hitFx(slot); }
-      log(`${u.name}: ${u.skillName}, cả sân thành Đầm lầy${foe ? `, ${foe.name} mất 3 máu` : ''}.`);
+      log(`${u.name}: ${u.skillName}${terrCua(side) === 'swamp' ? ', trải Đầm lầy' : ''}${foe ? `, ${foe.name} mất 3 máu` : ''}.`);
       break;
     case 'reddevil': {
       const n = me.field.filter(x => x && x !== u && x.barrier).length;
@@ -4973,7 +4983,7 @@ function onEnter(side, slot) {
       break;
     case 'sapper':
       setTerrain(slot, 'hill', null, side);
-      log(`${u.name} đắp lũy: cả sân thành Gò cao.`);
+      log(`${u.name}: ${terrCua(side) === 'hill' ? 'đắp lũy, có Gò cao' : 'giữ nguyên địa thế đang có'}.`);
       break;
     case 'agent': {
       const k = me.deck.findIndex(x => x.spell === 'trap');
@@ -5264,7 +5274,7 @@ async function playAttacks(side) {
 }
 // ===== BA PHASE: Mở đầu (ra bài, dời quân) → Tấn công (chọn ai đánh ai) → Kết thúc =====
 // Chọn mục tiêu cho máy, cho nút Tự đánh và cho phần dự báo. Chỉ nhìn sân, không dùng ngẫu nhiên, nên ba nơi luôn ra cùng kết quả.
-function chonMuc(me, opp, thanh, i, a, deo) {
+function chonMuc(me, opp, thanh, i, a, deo, oside) {
   const u = me[i], suong = state.rule === 'fog' && state.turn <= 2, trong = !opp[i] && !suong;
   if (!u || a <= 0) return -1;
   if (deo) return opp[i] || trong ? i : -1;
@@ -5272,7 +5282,7 @@ function chonMuc(me, opp, thanh, i, a, deo) {
   if (trong) { const d = giapThanh(opp, a); best = i; bs = d >= thanh ? 1000 : d * 1.15 + .6 + (u.up && !u.upDone && u.up.cond === 'face' ? 1.5 : 0); }
   opp.forEach((t, j) => {
     if (!t || t.hp <= 0) return;
-    const d = a + armBonus(u, t), back = Math.max(0, t.atk + terrVal(terrAt(j), t) + armBonus(t, u)), ha = !t.barrier && d >= t.hp, chet = !u.barrier && back >= u.hp;
+    const d = a + armBonus(u, t), back = Math.max(0, t.atk + datVal(oside, t) + armBonus(t, u)), ha = !t.barrier && d >= t.hp, chet = !u.barrier && back >= u.hp;
     const v = (ha ? 2.5 + t.atk * 1.1 + t.hp * .3 : t.barrier ? 1 : Math.min(d, t.hp) * .55) - (chet ? 1.5 + u.atk * .8 + u.hp * .2 : u.barrier ? 0 : back * .25) + (ha && u.up && !u.upDone && u.up.cond === 'kill' ? 1 : 0);
     if (v > bs + .001) { bs = v; best = j; }
   });
@@ -5311,7 +5321,7 @@ function donDanh(side, i, j) {
   }
   const t = opp.field[j];
   if (t) {
-    const kU = armBonus(u, t), kT = armBonus(t, u), atkU = Math.max(0, effAtk(u, side) + kU), atkT = Math.max(0, t.atk + terrAtk(j, t) + kT + lastAtk(t, opp.hp, lordMax(oside)));
+    const kU = armBonus(u, t), kT = armBonus(t, u), atkU = Math.max(0, effAtk(u, side) + kU), atkT = Math.max(0, t.atk + terrAtk(j, t, oside) + kT + lastAtk(t, opp.hp, lordMax(oside)));
     if (kU || kT) state.fx.push(kU ? { side, i, kind: 'khac' } : { side: oside, i: j, kind: 'khac' });
     const hpBefore = t.hp, hadBarrier = !!t.barrier;
     dmgUnit(t, atkU, true);
@@ -5350,7 +5360,7 @@ function* attackSteps(side) {
     const u = me.field[i];
     if (u && u.frozen) { u.frozen = false; log(`${u.name} bị đóng băng, không tấn công lượt này.`); continue; }
     if (!u || u.sick || u.hp <= 0 || u.danhRoi) continue;
-    const j = chonMuc(me.field, opp.field, opp.hp, i, effAtk(u, side), mayDeo(side));
+    const j = chonMuc(me.field, opp.field, opp.hp, i, effAtk(u, side), mayDeo(side), side === 'p' ? 'e' : 'p');
     if (j < 0) continue;
     const kq = donDanh(side, i, j);
     if (state.over) return;
@@ -5438,7 +5448,7 @@ function aiSlot(c) {
   const empties = [];
   for (let i = 0; i < SLOTS; i++) if (!e.field[i]) empties.push(i);
   if (aiStage() < 6) return empties[0];
-  const pref = i => terrVal(terrAt(i), c) + ({ forest: 1, plain: c.atk * .5, swamp: -1 }[terrAt(i)] || 0) + 1.5 * (armBonus(c, state.p.field[i]) - armBonus(state.p.field[i], c));
+  const pref = i => 1.5 * (armBonus(c, state.p.field[i]) - armBonus(state.p.field[i], c));
   empties.sort((a, b) => pref(b) - pref(a));
   const near = empties.find(i => { const k = findBond(e.field, c.name, i); return k && k.near; });
   if (near !== undefined) return near;
@@ -5524,7 +5534,7 @@ function aiComboBonus(c) {
 const DU_KICH = ['roam', 'shadow', 'banner'];
 function nuocDoi(f, P) { // địch tìm chỗ hở: quân sẵn sàng thì đứng vào hàng trống của người chơi
   if (aiStage() < 6) return null;
-  const ket = (x, i) => x && (x.frozen || (terrAt(i) === 'swamp' && x.skill !== 'marine'));
+  const ket = (x, i) => x && x.frozen;
   const o = (x, i) => !x ? 0 : (x.sick ? 0 : P[i] ? 0 : 1 + x.atk) + (x.skill === 'shadow' && !x.doiRoi && P[i] ? 2 : 0);
   let best = null, bs = .9;
   for (let a = 0; a < SLOTS; a++) for (let b = 0; b < SLOTS; b++) {
@@ -5774,14 +5784,12 @@ function laneFor(side, c) {
     if (o < 0 || n >= MAX_TRAPS || (c.trap !== 'pit' && !opp.field.some(Boolean) && state.turn > 2)) return -1;
     return o;
   }
-  if (c.spell === 'terr') {
-    let sc = 0;
-    for (let i = 0; i < SLOTS; i++) {
-      const now = terrAt(i), val = x => x ? terrVal(c.terr, x) - terrVal(now, x) + (c.terr === 'forest' && !x.barrier && !x.forested ? 1.5 : 0) + (c.terr === 'plain' && x.sick ? x.atk * .7 : 0) : 0;
-      if (now === c.terr) return -1;
-      sc += val(me.field[i]) - val(opp.field[i]);
-    }
-    me.field.forEach(x => { if (x && (x.skill === 'builder' || x.skill === 'tide')) sc += 2.5; });
+  if (c.spell === 'terr') { // được lợi bao nhiêu so với địa thế mình đang có
+    const now = terrCua(side), os = side === 'p' ? 'e' : 'p', kia = terrCua(os);
+    if (now === c.terr) return -1;
+    const diem = t => me.field.reduce((v, x) => v + (x ? datVal(side, x, t, kia) : 0), 0) - opp.field.reduce((v, x) => v + (x ? Math.max(-x.atk, datVal(os, x, kia, t)) : 0), 0);
+    let sc = diem(c.terr) - diem(now) + (now ? 0 : .6);
+    me.field.forEach(x => { if (!x) return; if (c.terr === 'forest' && !x.barrier && !x.forested) sc += 1.5; if (c.terr === 'plain' && x.sick) sc += x.atk * .7; if (x.skill === 'builder' || x.skill === 'tide') sc += 2.5; });
     return sc >= .9 ? 0 : -1;
   }
   let best = -1, bestSc = 0;
@@ -5838,7 +5846,7 @@ function placeLaneCard(side, hi, lane) {
     log(`${side === 'p' ? `Bạn đặt kế úp ${c.name}` : 'Địch úp một kế'}.`);
   } else {
     setTerrain(0, c.terr, c, side);
-    log(`${side === 'p' ? 'Bạn' : 'Địch'} dùng ${c.name}: cả sân thành ${TERRAIN[c.terr].name}, rút 1 thẻ.`);
+    log(`${side === 'p' ? 'Bạn' : 'Địch'} dùng ${c.name}: ${TERRAIN[c.terr].name}, ${c.terr === 'swamp' ? 'hại quân đối phương' : 'lợi quân mình'}, rút 1 thẻ.`);
     draw(side);
     const os = side === 'p' ? 'e' : 'p', opp = state[os];
     s.field.forEach((x, k) => {
@@ -5908,13 +5916,12 @@ function onMoved(list, side = 'p') {
 }
 function canMove(i) {
   const u = state.p.field[i];
-  return !!u && !u.frozen && !u.danhRoi && state.phase !== 'danh' && state.phase !== 'ket' && (terrAt(i) !== 'swamp' || u.skill === 'marine') && state.active === 'p' && !state.over && state.selected === null && state.equipPick == null && !(state.pendingDiscard > 0) && !state.swapMode;
+  return !!u && !u.frozen && !u.danhRoi && state.phase !== 'danh' && state.phase !== 'ket' && state.active === 'p' && !state.over && state.selected === null && state.equipPick == null && !(state.pendingDiscard > 0) && !state.swapMode;
 }
 function moveUnit(from, to) {
   if (!canMove(from) || from === to || to < 0 || to >= SLOTS) return false;
   const f = state.p.field, a = f[from], b = f[to];
   if (b && b.frozen) { log(`${b.name} đang bị đóng băng, không đổi chỗ được.`); return false; }
-  if (b && terrAt(to) === 'swamp' && b.skill !== 'marine') { log(`${b.name} đang lún trong đầm lầy, không đổi chỗ được.`); return false; }
   f[to] = a;
   f[from] = b;
   state.p.moved = true;
@@ -6002,8 +6009,8 @@ function forecast(boP) {
       if (!u) continue;
       if (u.frozen) { u.frozen = false; continue; }
       if (u.sick || u.hp <= 0 || (side === 'p' && u.danhRoi)) continue;
-      const atk = () => Math.max(0, u.atk + (u.skill === 'pack' ? me.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + terrAtk(i, u) + lastAtk(u, me.hp, me.max));
-      const j = chonMuc(me.field, opp.field, opp.hp, i, atk(), mayDeo(side));
+      const atk = () => Math.max(0, u.atk + (u.skill === 'pack' ? me.field.filter(x => x && x !== u && x.tribe === u.tribe).length : 0) + terrAtk(i, u, side) + lastAtk(u, me.hp, me.max));
+      const j = chonMuc(me.field, opp.field, opp.hp, i, atk(), mayDeo(side), os);
       if (j < 0) continue;
       const k = timKe(opp.traps, opp.field[j] ? ['ambush', 'net'] : ['castle', 'ambush', 'net']);
       if (k >= 0) {
@@ -6021,7 +6028,7 @@ function forecast(boP) {
       if (hasKw(u, 'Xạ')) { const o = opp.field.filter((x, q) => x && q !== j).sort((a, b) => a.hp - b.hp)[0]; if (o) hit(o, 1); opp.hp -= me.field.some(x => x && x.xaThanh) ? 3 : 2; }
       const t = opp.field[j];
       if (t) {
-        const a = Math.max(0, atk() + armBonus(u, t)), b = Math.max(0, t.atk + terrAtk(j, t) + armBonus(t, u) + lastAtk(t, opp.hp, opp.max)), before = t.hp, bar = !!t.barrier;
+        const a = Math.max(0, atk() + armBonus(u, t)), b = Math.max(0, t.atk + terrAtk(j, t, os) + armBonus(t, u) + lastAtk(t, opp.hp, opp.max)), before = t.hp, bar = !!t.barrier;
         if (t.barrier) t.barrier = false; else { t.hp -= a; if (t.hp > 0) up(t, 'survive'); }
         hit(u, b);
         if (t.hp <= 0 && u.hp > 0) up(u, 'kill');
@@ -6309,7 +6316,7 @@ function slotHtml(u, side, i, target) {
     inner = `<div class="unit ${effAtk(u, side) >= 8 ? 'khi' : ''} ${u.lvl >= 3 ? 'star3' : ''} ${bacSao(u.lvl)} ${side === 'e' ? 'enemy' : ''} ${u.sick ? 'sick' : ''} ${lunge ? 'lunge-' + side : ''} ${fx.some(f => f.text && f.kind !== 'block' && String(f.text).startsWith('-')) ? 'hurt' : ''} ${u.barrier ? 'shield' : ''} ${u.ascended ? 'ascended' : ''} ${u.upDone ? 'len' : ''}" title="${u.desc}" style="--lj:${lunge && lunge.j !== undefined ? lunge.j - i : 0}${u.ascended ? ';--c:' + QUESTS.find(q => q.unit === u.name).color : ''}">
       <div class="uname">${armHtml(u)}<span>${u.ascended ? '✦ ' + QUESTS.find(q => q.unit === u.name).title : u.name}${u.barrier ? ' 🛡' : ''}</span></div>${tag}
       <div class="uart ${u.upDone && TQ_HINH[u.name] ? 'tq-hq' : ''}" ${u.upDone && TQ_HINH[u.name] ? `style="--tq:${TQ_HINH[u.name][2]}"` : ''}>${hmCo(u, side) ? hmHtml(u) : atkArtHtml(u, side, i) || (u.img ? `<img src="${tqCua(u, side) ? tqCua(u, side)[0] : side === 'p' ? anhSan(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
-      <div class="ustats"><span class="atk ${terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
+      <div class="ustats"><span class="atk ${terrAtk(i, u, side) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u, side) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u, side) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
       ${stanceHtml(u, side, i)}
       ${u.poison ? `<div class="doc" title="Nhiễm độc: mỗi đầu lượt mất 1 máu">毒 ${+u.poison}</div>` : ''}
@@ -6332,9 +6339,7 @@ function slotHtml(u, side, i, target) {
   if (dangDanh && side === 'p') slotCls += (danhDuoc(i) ? ' san' : '') + (state.danhTu === i ? ' chon' : '');
   if (dangDanh && side === 'e' && mucHop(state.danhTu, i)) { target = true; if (!u) inner += '<div class="vaothanh">⚔ Đánh thành</div>'; else if (seHa(state.danhTu, i)) inner += '<div class="hadc" title="Đòn này sẽ hạ được">☠</div>'; }
   if (fx.some(f => f.kind === 'khac')) inner += '<div class="khac">KHẮC!</div>';
-  const terr = terrAt(i);
-  if (terr) slotCls += ' terr terr-' + terr;
-  return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}"${terr ? ` data-terr="${TERRAIN[terr].chip}" title="${TERRAIN[terr].name}: ${TERRAIN[terr].text}"` : ''}${u && side === 'p' && canMove(i) ? ' draggable="true"' : ''}>${inner}${dmgs}${sprites}${laneFxHtml(side, i)}</div>`;
+  return `<div class="slot ${target ? 'target' : ''} ${slotCls}" data-side="${side}" data-i="${i}"${u && side === 'p' && canMove(i) ? ' draggable="true"' : ''}>${inner}${dmgs}${sprites}${laneFxHtml(side, i)}</div>`;
 }
 
 const SPELL_GLYPH = { gacbut: '筆', truyendoi: '伝', chiemcau: '橋', rutvan: '断', burn3: '火', miasma: '毒', bellows: '煽', unsummon: '帰', clone: '影', burnboat: '焚', counter: '反', hold: '死', turntide: '逆', boost: '旗', fire2: '炎', snipe: '射', rally: '鼓', charge: '突', heal: '癒', mend: '癒', guard: '守', shieldall: '盾', freeze: '氷', weaken: '弱', fire: '火', strike: '斬', behead: '首', muster2: '兵', recall: '魂', sacrifice: '贄', surge: '気', face: '城', draw: '書', nagashino: '銃', ambush: '伏' };
@@ -6519,23 +6524,26 @@ function dealOpening() {
 if (window.addEventListener) window.addEventListener('resize', () => fitBoard());
 let laneKey = '', lineKey = '', flagSeen = [];
 function drawLanes() {
-  const k = Array.from({ length: SLOTS }, (_, i) => terrAt(i) || '').join();
-  if (k !== laneKey) { laneKey = k; document.getElementById('laneBg').innerHTML = k.split(',').map(t => `<i class="${t}"></i>`).join(''); }
+  const dp = terrCua('p'), de = terrCua('e'), k = `${dp || ''}|${de || ''}`;
+  if (k !== laneKey) { laneKey = k; document.getElementById('laneBg').innerHTML = Array.from({ length: SLOTS }, () => `<i class="${dp || de || ''}">${dp && de ? `<b class="${de}"></b>` : ''}</i>`).join(''); }
   const fk = state.flags.map(f => f || 'n').join() + state.gen + k;
   if (fk === lineKey) return;
   lineKey = fk;
-  document.getElementById('lineBar').innerHTML = state.flags.map((f, i) => `<div class="br" title="Cầu ${i + 1}: ${f === 'p' ? 'của bạn' : f === 'e' ? 'của địch' : 'chưa ai giữ'}"><i class="cau"></i>${terrAt(i) ? `<b class="tn">${TERRAIN[terrAt(i)].chip}</b>` : ""}<i class="co ${f || 'n'} ${f && flagSeen[i] !== f ? 'moi' : ''}"></i></div>`).join('');
+  document.getElementById('lineBar').innerHTML = state.flags.map((f, i) => `<div class="br" title="Cầu ${i + 1}: ${f === 'p' ? 'của bạn' : f === 'e' ? 'của địch' : 'chưa ai giữ'}"><i class="cau"></i><i class="co ${f || 'n'} ${f && flagSeen[i] !== f ? 'moi' : ''}"></i></div>`).join('');
   flagSeen = state.flags.slice();
 }
+const MAU_DAT = { hill: 'rgba(220,150,60,.26)', forest: 'rgba(40,150,70,.24)', plain: 'rgba(245,215,80,.2)', swamp: 'rgba(24,100,110,.32)' };
 const TERR_ART = { plain: 'img/card-plain.png', hill: 'img/card-hill.png', forest: 'img/card-forest.png', swamp: 'img/card-swamp.png' };
-// Ô địa thế: lá đang có hiệu lực nằm ở đây; trống thì chờ thẻ mới
+// Hai ô địa thế: trên của địch, dưới của mình
 function drawTerrSlot() {
-  const el = document.getElementById('diaThe'), lane = Object.keys(state.terrain)[0], t = lane !== undefined && state.terrain[lane];
   const sel = state.selected !== null && state.p.hand[state.selected], picking = !!sel && sel.spell === 'terr' && state.active === 'p';
-  el.className = (state.terrCard ? state.terrCard.side : '') + (picking ? ' sang' : '');
-  el.innerHTML = t && !picking ? `<span class="hinh" style="background-image:url('${TERR_ART[t]}')"></span><span class="hang">Cả sân</span><span class="ten">${TERRAIN[t].name}</span>`
-    : `<span class="hinh">${picking ? '↦' : '地'}</span><span class="ten">${picking ? 'Chọn 1 hàng' : 'Địa thế'}</span>`;
-  el.title = t ? `${TERRAIN[t].name}: ${TERRAIN[t].text}` : 'Ô địa thế: đánh thẻ địa thế là cả sân đổi, áp dụng cho quân hai bên. Đặt lá mới thì lá cũ rời sân.';
+  [['p', 'diaThe'], ['e', 'diaDich']].forEach(([side, id]) => {
+    const el = document.getElementById(id), t = terrCua(side); if (!el) return;
+    const k = (t || '') + picking; if (el.dataset.k === k) return; el.dataset.k = k;
+    el.className = 'odat ' + side + (t ? ' co' : '') + (picking && side === 'p' ? ' sang' : '');
+    el.innerHTML = `<span class="hinh" ${t ? `style="background-image:url('${TERR_ART[t]}')"` : ''}>${t ? '' : '地'}</span><span class="ten">${t ? TERRAIN[t].name : side === 'p' ? 'Đất của bạn' : 'Đất của địch'}</span>`;
+    el.title = t ? `${TERRAIN[t].name} ${side === 'p' ? 'của bạn' : 'của địch'}: ${TERRAIN[t].text}` : `Ô địa thế ${side === 'p' ? 'của bạn' : 'của địch'}. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương.`;
+  });
 }
 function castleHtml(side, hp, max) {
   const n = flagsOf(side);
@@ -6612,7 +6620,7 @@ function render() {
 
   const placing = state.active === 'p' && state.selected !== null && !state.over;
   document.body.classList.toggle('cothanh', state.phase === 'danh' && state.danhTu != null && !e.field[state.danhTu] && mucHop(state.danhTu, state.danhTu));
-  ['hill', 'forest', 'plain', 'swamp'].forEach(t => document.body.classList.toggle('dt-' + t, terrAt(0) === t));
+  { const a = terrCua('p'), b = terrCua('e'), st = document.body.style; st.setProperty('--mE', MAU_DAT[b || a] || 'transparent'); st.setProperty('--mP', MAU_DAT[a || b] || 'transparent'); document.body.classList.toggle('dt-co', !!(a || b)); document.body.classList.toggle('dt-doi', !!(a && b)); }
   document.getElementById('eField').innerHTML = e.field.map((u, i) => slotHtml(u, 'e', i, placing && isLaneCard(p.hand[state.selected]) && p.hand[state.selected].spell === 'terr')).join('');
   document.getElementById('coreBar').innerHTML = coreBarHtml();
   const mustDrop = state.pendingDiscard > 0 && !state.over;
@@ -6713,7 +6721,7 @@ document.getElementById('stageList').addEventListener('click', ev => {
   hideAll();
   startStage(+b.dataset.n);
 });
-document.getElementById('diaThe').addEventListener('click', () => { if (state.terrCard) showUnitInfo(state.terrCard.card); });
+[['p', 'diaThe'], ['e', 'diaDich']].forEach(([side, id]) => document.getElementById(id).addEventListener('click', () => { const t = terrCua(side), c = t && (state.terrCard[side] || CARD_POOL.find(x => x.spell === 'terr' && x.terr === t)); if (c) showUnitInfo(c); }));
 document.getElementById('logBtn').addEventListener('click', () => document.body.classList.toggle('xemlog'));
 document.getElementById('helpTip').addEventListener('click', () => { document.getElementById('luat').style.display = 'flex'; });
 document.getElementById('luat').addEventListener('click', ev => { if (ev.target.id === 'luat' || ev.target.closest('[data-dong]')) document.getElementById('luat').style.display = 'none'; });
@@ -6878,7 +6886,7 @@ const HUONG = {
     sai: 'Ra Yukimura khi thành địch còn từ 10 máu: mất phần 3 sát thương.' },
   'Kiểm soát': {
     y: 'Khóa từng tướng mạnh của địch, giữ thành thật lì. Địch cạn bài rồi mình mới đánh.',
-    xich: [['Xích gọi', [['Nanbu Toshinao', 'Mồi. Hàng thành Đồng trống'], ['Mochizuki Chiyome', 'Tướng địch mạnh nhất −2 công'], ['Akechi Mitsuhide', 'Kết. Bắt địch chém lẫn nhau']]],
+    xich: [['Xích gọi', [['Nanbu Toshinao', 'Mồi. Quân ra sau đánh được ngay'], ['Mochizuki Chiyome', 'Tướng địch mạnh nhất −2 công'], ['Akechi Mitsuhide', 'Kết. Bắt địch chém lẫn nhau']]],
       ['Xích khóa sân', [['Lính Tōhoku', 'Đóng băng tướng đối diện'], ['Băng giá', 'Cả sân địch đứng im một lượt'], ['Oda Nobunaga', '1 sát thương cho cả sân địch']]]],
     giu: 'Lính Tōhoku, Đội tường thành, Chiyome', dau: 'Dựng tường, Tōhoku đóng băng quân ra sớm.', giua: 'Để dành Chiyome cho tướng công to nhất.', ket: 'Từ lượt 7, 8: Kenshin, Masamune ra sau khi Băng giá khóa sân.',
     sai: 'Nôn nóng đánh sớm. Bộ này càng về sau càng có lợi.' },
@@ -6896,11 +6904,11 @@ const HUONG = {
     sai: 'Quên dời quân trước khi bấm Tấn công.' },
   'Công trận': {
     y: 'Đổi địa thế liên tục. Mỗi lần đổi là Yoshitaka lớn thêm.',
-    xich: [['Xích gọi', [['Thợ đắp lũy', 'Mồi. Cả sân thành Gò cao'], ['Kuki Yoshitaka', 'Địa thế đổi: +2 công, +1 máu'], ['Đắp gò', 'Đổi địa thế lần nữa, Yoshitaka lớn']]],
+    xich: [['Xích gọi', [['Thợ đắp lũy', 'Mồi. Bạn có Gò cao'], ['Kuki Yoshitaka', 'Địa thế đổi: +2 công, +1 máu'], ['Đắp gò', 'Đổi địa thế lần nữa, Yoshitaka lớn']]],
       ['Xích lên gò', [['Sơn binh', 'Ra trước'], ['Đắp gò', 'Lên gò: +3 công, rút 1 thẻ']]],
       ['Xích phá thành', [['Đội công thành', 'Đang đứng sân'], ['Đắp gò', '3 sát thương cho tướng đối diện, rút 1 thẻ']]]],
-    giu: 'Sơn binh, Thợ đắp lũy, Đắp gò', dau: 'Sơn binh lượt 1, Đắp gò lượt 2.', giua: 'Yoshitaka ra trước, các lá địa thế đánh sau.', ket: 'Tướng địch to: Kanbei biến hàng đó thành Đầm lầy.',
-    sai: 'Cả sân chỉ có 1 địa thế. Đắp gò mới là mất gò cũ dưới chân Sơn binh.' },
+    giu: 'Sơn binh, Thợ đắp lũy, Đắp gò', dau: 'Sơn binh lượt 1, Đắp gò lượt 2.', giua: 'Yoshitaka ra trước, các lá địa thế đánh sau.', ket: 'Tướng địch to: Kanbei làm nó mất 3 máu.',
+    sai: 'Bạn chỉ giữ 1 địa thế. Đặt Đầm lầy là mất Gò cao dưới chân Sơn binh.' },
   'Thiên la địa võng': {
     y: 'Giăng kế trước mặt địch. Kế sập thì Kunoichi lớn, thành địch mất máu.',
     xich: [['Xích gọi', [['Kunoichi', 'Mồi. Kế sập: +2 công, +1 máu'], ['Mật thám', 'Tìm kế úp trong cả bộ'], ['Phục binh', 'Kết. Địch ra đòn là chịu 4']]],
@@ -7249,7 +7257,7 @@ const BAI = [
     hp: 4, nl: 1, tay: [], ta: [['Date Masamune', 1]], dich: [['Honda Tadakatsu', 0, { hp: 7 }], ['Honda Tadakatsu', 1, { hp: 7 }], ['Honda Tadakatsu', 2], ['Honda Tadakatsu', 3, { hp: 7 }]] },
   { ten: 'Thẻ lệnh', de: 'Hạ thành địch ngay lượt này.', goi: 'Thẻ viền xanh dùng được ngay, không cần đặt xuống sân. Dọn kẻ đang chặn Kenshin.', biet: 'Lệnh dọn đường trước, quân đánh sau.',
     hp: 4, nl: 3, tay: ['Cố thủ', 'Dạ tập'], ta: [['Uesugi Kenshin', 2]], dich: [['Honda Tadakatsu', 0, { hp: 7 }], ['Honda Tadakatsu', 1, { hp: 7 }], ['Lính Kantō', 2], ['Honda Tadakatsu', 3, { hp: 7 }], ['Honda Tadakatsu', 4, { hp: 7 }]] },
-  { ten: 'Địa thế', de: 'Hạ thành địch ngay lượt này. Thiếu đúng vài công!', goi: 'Gò cao cho +1 công, riêng Cung được +2. Ginchiyo cầm súng nên tính là Cung.', biet: 'Địa thế phủ cả sân. Đất hợp với quân nào thì quân đó mạnh hơn hẳn.',
+  { ten: 'Địa thế', de: 'Hạ thành địch ngay lượt này. Thiếu đúng vài công!', goi: 'Gò cao cho +1 công, riêng Cung được +2. Ginchiyo cầm súng nên tính là Cung.', biet: 'Địa thế của bạn chỉ lợi quân bạn. Đất hợp với quân nào thì quân đó mạnh hơn hẳn.',
     hp: 8, nl: 1, tay: ['Đắp gò'], ta: [['Honda Tadakatsu', 1], ['Tachibana Ginchiyo', 3]], dich: [] },
   { ten: 'Giữ cầu', de: 'Thành còn 3 máu mà quân bạn chỉ có 1 công. Vẫn thắng được!', goi: 'Bạn đã cắm cờ ở 2 cầu. Đánh qua cây cầu thứ ba.', biet: 'Giữ 3 cầu thì mỗi lượt thành địch mất 2 máu.',
     hp: 3, nl: 1, tay: ['Lính Kinai'], co: [0, 1], dich: [['Đội tường thành', 3], ['Đội tường thành', 4]] },
