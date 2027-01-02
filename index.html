@@ -1624,7 +1624,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .hm.dung{animation:hm100 1.15s steps(12,jump-none) infinite}.hm.gam{background-position:0 50%;animation:hm100 1.15s steps(12,jump-none) both}.hm.do{background-position:0 100%;animation:hm63 .62s steps(8,jump-none) both}
 .hm.vo{animation:hm84 1.1s steps(12,jump-none) both}.hm.khe{background-position:0 50%;animation:hm84 1.2s steps(12,jump-none) both}.hm.ra{background-position:0 100%;animation:hm100 1.4s steps(14,jump-none) both}
 @keyframes hm100{from{background-position-x:0}to{background-position-x:100%}}@keyframes hm63{from{background-position-x:0}to{background-position-x:63.636%}}@keyframes hm84{from{background-position-x:0}to{background-position-x:84.615%}}
-.hm.than{filter:brightness(1.1) saturate(1.2) drop-shadow(0 0 5px #ff8a2a) drop-shadow(0 0 14px rgba(255,90,20,.8))}
+.hm.than{filter:drop-shadow(0 0 3px rgba(255,214,110,.75)) drop-shadow(0 0 9px rgba(255,120,30,.35))}
 .unit:has(.hm){animation:none!important}#pField:has(.hm) .slot{z-index:1}#pField:has(.hm) .slot:has(.hm){z-index:0}#pField:has(.hm) .slot:has(.hm.b){z-index:9}#pField .unit:has(.hm) .uart{overflow:visible}
 .bac{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;font-weight:900;font-size:14px;font-style:normal;line-height:1.2;color:#241018;background:#c8c2b4}.bac i{font:700 13px 'Noto Serif JP','Yu Mincho',serif;opacity:.75}.bac.tp{background:linear-gradient(100deg,#d9a8ff,#a45cff);color:#1c0630}.bac.qb{background:linear-gradient(100deg,#ffe9a0,#ffb52e 45%,#ff5a2a);color:#3a0a04;box-shadow:0 0 14px rgba(255,140,40,.75)}
 #shopOverlay .cho.sk{position:relative}#shopOverlay .cho.sk>.bac{position:absolute;left:0;top:0;z-index:2}.cho.sk.bqb{grid-column:1/-1;border-color:#ffb52e!important;background:linear-gradient(90deg,rgba(20,8,12,.94) 30%,rgba(20,8,12,.25)),var(--gt) 50% 26%/cover!important;min-height:250px;justify-content:center;align-items:flex-start!important;padding-left:30px!important;text-align:left!important;box-shadow:0 0 26px rgba(255,120,30,.45)}.cho.sk.bqb .skanh{display:none}.cho.sk.bqb b{font-size:30px;color:#ffe27a}.cho.sk.bqb .note{max-width:380px;font-size:15px}
@@ -1640,7 +1640,9 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .hmt-ng.mac{image-rendering:pixelated;height:60vh}.hmt-ng.moi{filter:brightness(1.08) drop-shadow(0 0 2px #ffcf7a) drop-shadow(0 0 16px rgba(255,120,40,.75))}.hmt-ng.than{height:74vh}
 .hmt-toi{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,transparent 20%,#000 90%)}.hmt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:5;background:linear-gradient(transparent,rgba(8,2,4,.82) 62%);opacity:0;animation:ascText .5s 3.6s both;pointer-events:none}.hmt .asc-text em{color:#fff0b8!important;text-shadow:0 0 2px #2a0604,0 3px 0 #a82418,0 0 24px #ff7a2a!important}.hmt .asc-text b,.hmt .asc-text small,.hmt .asc-text span{text-shadow:0 2px 4px #000!important}
 .hmt .asc-text{bottom:3vh!important;top:auto!important;animation:ascText .5s 3.75s both!important;z-index:6!important}
-.hm.b{background-size:1400% 400%!important}.hm.khe{background-position:0 33.333%}.hm.ra{background-position:0 66.667%}.hm.ngoam{background-position:0 100%;animation:hm100 1.6s steps(14,jump-none) both}.hm.ngoam.than{filter:none}
+.hm.b{background-size:1400% 400%!important}.hm.khe{background-position:0 33.333%}.hm.ra{background-position:0 66.667%}.hm.ngoam{background-position:0 100%;animation:hm100 1.6s steps(14,jump-none) both}
+/* dạng thăng thiên: người và hổ vẽ riêng */
+.hm.a.than{background-image:url('img/hm-a2.webp')}.hm.b.than{background-image:url('img/hm-b2.webp');background-size:1400% 300%!important}.hm.than.khe{background-position:0 50%}.hm.than.ra{background-position:0 100%}
 .th-hom{--thp:url('img/pk-th-hom.png')}
 .lv-hom{--lvp:url('img/pk-lv-hom.png')}
 .ph-hom{--php:url('img/pk-ph-hom.png')}
@@ -2444,7 +2446,7 @@ function checkUnlock() {
   });
 }
 function ascend(u, q) {
-  q = hmThien(q);
+  q = hmThien(q); if (q.bien === 1) hmSauThien(u);
   u.ascended = true;
   u.img = q.art;
   q.buff(u);
@@ -7584,7 +7586,7 @@ function skKhung(now) {
   if (SkF.ds.length || SkF.hat.length) requestAnimationFrame(skKhung); else { SkF.chay = false; SkF.el.hidden = true; }
 }
 // ===== QUỐC BẢO: Hổ Môn Quỷ Tướng. Sáu hành động nung sẵn trong hai tấm hình, hổ cao gấp 1,25 người =====
-const HM = { a: 'img/hm-a.webp', b: 'img/hm-b.webp', bien: 'img/atk-hm-bien.png', toNguoi: 'img/hm-to-nguoi.webp', toHo: 'img/hm-to-ho.webp', toThan: 'img/hm-to-than.webp', toMac: 'img/hm-to-mac.png', dai: { dung: 1150, gam: 1150, do: 620, vo: 1100, khe: 1200, ra: 1400, ngoam: 1600 }, lan: 0 }, hmLuc = new WeakMap(), hmThay = new WeakSet();
+const HM = { a: 'img/hm-a.webp', b: 'img/hm-b.webp', a2: 'img/hm-a2.webp', b2: 'img/hm-b2.webp', bien: 'img/atk-hm-bien.png', toNguoi: 'img/hm-to-nguoi.webp', toHo: 'img/hm-to-ho.webp', toThan: 'img/hm-to-than.webp', toMac: 'img/hm-to-mac.png', dai: { dung: 1150, gam: 1150, do: 620, vo: 1100, khe: 1200, ra: 1400, ngoam: 1600 }, lan: 0 }, hmLuc = new WeakMap(), hmThay = new WeakSet();
 const BAC = { qb: ['Quốc Bảo', '国宝'], tp: ['Tuyệt Phẩm', '絶品'], np: ['Nhã Phẩm', '雅品'] };
 const bacSkin = id => id === 'ieya-ho' ? 'qb' : /^(naga-ruou|tada-loc|musa-nguyet|ginc-loi|hanz-hong|yosh-hai|chiy-diep|seim-ho|mura-nguyet|hoku-long|riky-kim)$/.test(id) ? 'tp' : 'np';
 const bacHtml = id => `<span class="bac ${bacSkin(id)}">${BAC[bacSkin(id)][0]}<i>${BAC[bacSkin(id)][1]}</i></span>`;
@@ -7594,6 +7596,7 @@ function hmHtml(u) {
   return `<div class="hm ${/vo|khe|ra|ngoam/.test(hd) ? 'b' : 'a'} ${hd} ${u.ascended ? 'than' : ''}" style="animation-delay:-${Math.round(con ? t - l.t0 : t % HM.dai.dung)}ms"></div>`;
 }
 function hmDat(u, hd) { // bắt đầu một hành động, xong thì tự về dáng đứng
+  if (u.ascended && hd === 'ngoam') hd = 'ra';
   const l = hmLuc.get(u), t = performance.now();
   if (l && t - l.t0 < HM.dai[l.hd] && (hd === 'gam' || l.hd === 'ngoam' || (hd === 'do' && l.hd !== 'gam'))) return;
   hmLuc.set(u, { hd, t0: t }); const gen = state.gen;
@@ -7609,7 +7612,7 @@ function hmDat(u, hd) { // bắt đầu một hành động, xong thì tự về
 let hmLuot = -1, hmTai = false;
 function hmTheoDoi() { // gọi đầu mỗi lần vẽ sân
   if (!window.matchMedia || !skinSan || !wallet || !wallet.skin || wallet.skin['Tokugawa Ieyasu'] !== 'ieya-ho') return;
-  if (!hmTai) { hmTai = true; [HM.a, HM.b].forEach(x => { const m = new Image(); m.src = x; if (m.decode) m.decode().catch(() => {}); }); }
+  if (!hmTai) { hmTai = true; [HM.a, HM.b, HM.a2, HM.b2].forEach(x => { const m = new Image(); m.src = x; if (m.decode) m.decode().catch(() => {}); }); }
   const moi = state.turn + '/' + state.active, doi = moi !== hmLuot; hmLuot = moi;
   state.p.field.forEach((u, i) => {
     if (!hmCo(u, 'p') || document.querySelector('#ascendFx.hmt')) return;
@@ -7638,10 +7641,14 @@ function hmLen(u, text) {
   }
   return true;
 }
+function hmSauThien(u) { // cảnh thăng thiên xong thì dạng mới nhảy qua cổng xuống sân
+  hmThay.add(u); const gen = state.gen, t = performance.now();
+  const cho = setInterval(() => { if (document.querySelector('#ascendFx') || performance.now() - t < 250) return; clearInterval(cho); if (state.gen === gen && state.p.field.includes(u)) hmDat(u, 'ra'); }, 60);
+}
 // màn giới thiệu: chiếu lần lượt cả sáu hành động
 function hmChieu() {
   clearInterval(HM.hen); const o = document.querySelector('#gtSkin .hm-chieu'); if (!o) return;
-  const L = [['ngoam', 'Thăng quan: hổ ngoạm'], ['ra', 'Hổ nhập trận'], ['dung', 'Đứng thủ'], ['gam', 'Hổ gầm'], ['vo', 'Hổ vồ, người chém'], ['dung', 'Đứng thủ'], ['khe', 'Húc khiên, hổ khè lửa'], ['do', 'Giơ khiên đỡ'], ['dung', 'Đứng thủ']]; let k = 0;
+  const L = [['ngoam', 'Thăng quan: hổ ngoạm'], ['ra', 'Hổ nhập trận'], ['dung', 'Đứng thủ'], ['gam', 'Hổ gầm'], ['vo', 'Hổ vồ, người chém'], ['dung', 'Đứng thủ'], ['khe', 'Húc khiên, hổ khè lửa'], ['do', 'Giơ khiên đỡ'], ['ra than', 'Thăng thiên: Đại Ngự Sở'], ['dung than', 'Thăng thiên: đứng thủ'], ['vo than', 'Thăng thiên: hổ vồ'], ['khe than', 'Thăng thiên: khè lửa']]; let k = 0;
   const mot = () => { if (!o.isConnected) { clearInterval(HM.hen); return; } const [h, t] = L[k++ % L.length]; o.innerHTML = `<div class="hm ${/vo|khe|ra|ngoam/.test(h) ? 'b' : 'a'} ${h}"></div><em>${t}</em>`; };
   mot(); HM.hen = setInterval(mot, 1650);
 }
