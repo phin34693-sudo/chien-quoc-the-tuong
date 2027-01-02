@@ -8298,7 +8298,6 @@ function mvCanh(q) {
       const v1 = em((t - 1.85) / .5), v2 = vao((t - XE) / (NO - XE)); tay.style.opacity = t > 1.85 ? 1 : 0; tay.style.transform = `translate(-50%,-50%) translate(${-62 + 52 * v1 + 74 * v2}vw,${4 - 8 * v2}vh) rotate(${-8 + 16 * v2}deg) scale(${1.15 + .12 * v1})`;
       if (t > 1.85 && mot('tay')) { sfxSweep(60, 130, .5, 'sawtooth', .1, 0); sfxNoise(.3, .14, 300, .25); }
       if (t > XE && mot('xe')) { rung(); sfxNoise(.5, .28, 1500, 0); sfxSweep(1100, 80, .5, 'sawtooth', .1, 0); sfxSweep(110, 36, .6, 'sine', .22, .05); for (let n = 0; n < 90; n++) hatMoi(ds, { x: cx + (R() - .5) * 60, y: R() * H, vx: (R() - .5) * 560, vy: (R() - .5) * 220, loai: 'vet', to: 4, song: .6, g: 60, lop: 1 }); }
-      if (t > XE) for (let n = 0; n < 4; n++) { const u = kep((t - XE) / .28), x0 = cx + 60 - n * 46; g.strokeStyle = n % 2 ? M[1] : M[0]; g.globalAlpha = 1 - kep((t - XE - .2) / .35); g.lineWidth = 5; g.beginPath(); g.moveTo(x0 + 70, -10); g.quadraticCurveTo(x0 + 14, H * .5 * u, x0 - 50, H * 1.05 * u); g.stroke(); g.globalAlpha = 1; }
     }
     if (t >= XE) { // dạng mới bước ra, Ma Vương trỗi dậy
       const u = t - XE, e = em((t - XE - .15) / .7), gi = t > PHAO ? Math.max(0, 1 - (t - PHAO) / .5) : 0;
