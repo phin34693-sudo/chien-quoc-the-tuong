@@ -4752,7 +4752,7 @@ function chieuBam(i) {
 // ===== HIỆN LÁ VỪA DÙNG: lệnh, địa thế, trang bị của địch, kế úp nổ, chiêu của tướng =====
 const HL = { hang: [], ban: 0, het: 0 };
 function hienLa(side, c, viec, chieu) {
-  if (!window.matchMedia || !c || state.lesson != null && side === 'e') return;
+  if (!window.matchMedia || !c || chieu || c.type !== 'spell' || c.spell === 'trap' || c.spell === 'terr' || state.lesson != null && side === 'e') return; // chỉ hiện thẻ lệnh
   HL.hang.push({ side, c: { ...c }, viec, chieu, gen: state.gen }); if (HL.hang.length > 4) HL.hang.shift();
   HL.het = Math.max(performance.now(), HL.het) + (side === 'e' ? 2300 : 1700); if (!HL.ban) hienTiep();
 }
@@ -6031,7 +6031,7 @@ function takeTrap(owner, k, i) { // k: chỗ của kế, i: ô của quân dính
   state[owner].traps[k] = null;
   state[owner].grave = state[owner].grave || [];
   state[owner].grave.push({ ...c, seen: false });
-  hienLa(owner, c, 'no');
+  showBanner(`Kế úp: ${c.name}!`);
   state.fx.push({ side: owner === 'p' ? 'e' : 'p', i, kind: 'trap', trap: c.trap, label: c.name });
   log(`Kế úp ${c.name} của ${owner === 'p' ? 'bạn' : 'địch'} phát động.`, 'sys');
   const foe = owner === 'p' ? 'e' : 'p';
