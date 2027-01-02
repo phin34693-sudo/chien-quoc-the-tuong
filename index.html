@@ -1650,6 +1650,7 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .xmt-moi{height:72vh;z-index:2;filter:drop-shadow(0 0 2px #2a0608) drop-shadow(0 0 18px rgba(255,60,40,.7))}.xmt-moi.than{height:80vh;top:45%;filter:brightness(1.06) drop-shadow(0 0 2px #2a0608) drop-shadow(0 0 24px rgba(255,90,60,.9))}
 .xmt .asc-text em{text-shadow:0 0 2px #2a0604,0 3px 0 #a01410,0 0 24px #ff3a2a!important}.hm-chieu:has(.xm){background:radial-gradient(circle at 55% 62%,#fff0e4 0 26%,#a81c14 27%,#3a0a0c 80%)}
 .cho.sk.bqb[data-qb="yuki-ma"]{border-color:#ff6a52!important;box-shadow:0 0 26px rgba(255,50,30,.5)}.cho.sk.bqb[data-qb="yuki-ma"] b{color:#fff0e6}
+.unit:has(.hm.xm) :is(.uname,.bondtag){translate:0 -54px}.unit:has(.hm.xm.than) :is(.uname,.bondtag){translate:0 -74px}
 .th-hom{--thp:url('img/pk-th-hom.png')}
 .lv-hom{--lvp:url('img/pk-lv-hom.png')}
 .ph-hom{--php:url('img/pk-ph-hom.png')}
@@ -7978,7 +7979,13 @@ function xmCanh(q) {
   const LEN = 2.35, NO = 3.3; const dau = performance.now(); let cu = dau, goc = 0;
   const themHoa = (n, x, y, v, rong) => { for (let i = 0; i < n; i++) { const a = R() * 6.283, u = v * (.2 + R()); hoa.push({ x: x + (R() - .5) * (rong || 0), y: y + (R() - .5) * (rong || 0) * .5, vx: Math.cos(a) * u, vy: Math.sin(a) * u * .85, a: R() * 6, w: (R() - .5) * 12, z: 2 + R() * 4.5, m: HOA[i % 5], t: 0, s: 1.1 + R() * 1.6, l: R() > .45 }); } };
   const veHoa = (g, h) => { const dx = Math.cos(h.a) * h.z, dy = Math.sin(h.a) * h.z; g.fillStyle = h.m; g.beginPath(); g.moveTo(h.x - dx, h.y - dy); g.lineTo(h.x + dy * .5, h.y - dx * .5); g.lineTo(h.x + dx, h.y + dy); g.lineTo(h.x - dy * .5, h.y + dx * .5); g.fill(); };
-  const luoi = (g, r, a0, dai, w, M, e, y0) => { const n = Math.max(10, Math.round(r * dai * .6)); M.forEach((m, j) => { g.fillStyle = m; const k = [1, .66, .3][j]; for (let i = 0; i < n; i++) { const u = i / n, a = a0 - u * dai, b = w * k * Math.pow(Math.max(0, Math.sin(3.1415 * Math.pow(Math.min(1, u + .004), .42))), .8); if (b > .4) g.fillRect(Math.round(cx + Math.cos(a) * r - b), Math.round((y0 || cy) + Math.sin(a) * r * e - b), Math.max(1, Math.round(b * 2)), Math.max(1, Math.round(b * 2))); } }); };
+  const luoi = (g, r, a0, dai, w, M, e, y0) => { // nét cọ: nhiều sợi song song, đuôi tách dần
+    const so = Math.max(3, Math.round(w * .9)), y = y0 || cy;
+    for (let j = 0; j < so; j++) {
+      const v = (j / (so - 1) - .5) * 2, l = dai * (.5 + .5 * bam(j, 3)) * (1 - Math.abs(v) * .25), n = Math.round(r * l * .55), d0 = Math.abs(v) * .22;
+      for (let i = 0; i < n; i++) { const u = i / n; if (u > .45 && bam(j, Math.floor(i / 5) + 11) < (u - .45) * 1.3) continue; const a = a0 - d0 - u * l, rr = r + v * w * (1 - u * .6) - u * w * .6, nong = Math.abs(v) * .6 + u * .75; g.fillStyle = nong < .38 ? M[2] : nong < .95 ? M[1] : M[0]; const b = u < .6 ? 3 : 2; g.fillRect(Math.round((cx + Math.cos(a) * rr) / 2) * 2, Math.round((y + Math.sin(a) * rr * e) / 2) * 2, b, b); }
+    }
+  };
   const tien = (g, x, y, r, sg) => { for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(r * r - j * j)); g.fillStyle = '#5a1410'; g.fillRect(Math.round(x - w - 1), Math.round(y + j), w * 2 + 2, 1); if (Math.abs(j) < r - 1) { g.fillStyle = sg ? '#fffbe0' : j < -r * .3 ? '#ffe79a' : '#ffc23e'; g.fillRect(Math.round(x - w + 1), Math.round(y + j), Math.max(1, w * 2 - 2), 1); } } const k = Math.round(r * .36); g.fillStyle = '#3a0c0c'; g.fillRect(Math.round(x - k), Math.round(y - k), k * 2 + 1, k * 2 + 1); };
   if (len) voNgua(9, .1, .24); else { [0, 1, 2, 3, 4, 5].forEach(i => { sfxSweep(1500 + i * 130, 1480 + i * 130, .28, 'sine', .07, .35 + i * .2); sfxNoise(.03, .05, 4200, .35 + i * .2); }); }
   const ve = now => {
@@ -7991,7 +7998,10 @@ function xmCanh(q) {
     if (len && t < NO) {
       const p = kep((t - 1.05) / (LEN - 1.05)), x = -74 * (1 - em(p) * .55 - p * .45), nhun = p < 1 ? Math.abs(Math.sin(t * 15)) * -2.2 : 0, nh = kep((t - 1.72) / (LEN - 1.72));
       ngua.style.opacity = p > 0 ? 1 : 0; ngua.style.transform = `translate(-50%,-100%) translate(${x}vw,${nhun}vh) rotate(${p < 1 ? Math.sin(t * 15) * 2.2 : 0}deg)`;
-      ng.style.opacity = em(t / .45); ng.style.transform = `translate(-50%,-100%) translate(${-nh * 4}vw,${-Math.sin(nh * 2.5) * 46}vh) rotate(${nh * 352}deg)`; ng.style.zIndex = nh > .55 ? 1 : 3;
+      ng.style.opacity = em(t / .45) * (1 - kep((t - LEN + .12) / .16)); const nen = Math.sin(kep((t - 1.5) / .22) * 3.14) * .16; // nhún lấy đà rồi lộn một vòng
+      ng.style.transform = `translate(-50%,-100%) translate(${-nh * 3}vw,${-Math.sin(nh * 2.55) * 52}vh) rotate(${-em(nh) * 360}deg) scale(${1 + nen * .5},${1 - nen})`; ng.style.zIndex = 3;
+      if (nh > .1 && nh < 1) { const y1 = san - Math.sin(nh * 2.55) * .52 * H - H * .2; [[0, DO], [3.14, TR]].forEach(([o, M]) => luoi(g, 58, nh * 11 + o, 2.4, 8, M, .9, y1)); }
+      if (t > LEN - .12) { const k = kep((t - LEN + .12) / .2), f = kep((t - LEN - .15) / .7); moi.style.opacity = k; moi.style.filter = `brightness(${5 - 2.2 * f}) saturate(.5) drop-shadow(0 0 ${10 + 20 * f}px #ff5a48)`; moi.style.transform = `translate(-50%,-50%) scale(${1.02 + .03 * Math.sin(t * 40)})`; ngua.style.opacity = 1 - k; }
       if (p > 0 && p < 1) for (let k = 0; k < 2; k++) bui.push({ x: cx + x / 100 * W - 60 + R() * 90, y: san - R() * 6, vx: -60 - R() * 60, vy: -14 - R() * 20, r: 4 + R() * 9, t: 0, m: BUI[k] });
       if (t > 1.0 && mot('hi')) nguaHi(.05, .05);
       if (t > 1.72 && mot('nhay')) { sfxSweep(260, 880, .3, 'triangle', .1, 0); sfxNoise(.3, .08, 1200, 0); themHoa(26, cx, san, 120); }
@@ -8010,10 +8020,10 @@ function xmCanh(q) {
     if (t >= NO) {
       const u = t - NO;
       if (mot('no')) {
-        d.classList.add('no'); rg.classList.remove('r'); void rg.offsetWidth; rg.classList.add('r'); ngua.style.opacity = ng.style.opacity = 0; themHoa(230, cx, cy, 430); for (let n = 0; n < 34; n++) bui.push({ x: cx + (R() - .5) * 260, y: san + R() * 8, vx: (R() - .5) * 150, vy: -10 - R() * 24, r: 8 + R() * 16, t: 0, m: BUI[n % 3] });
+        d.classList.add('no'); rg.classList.remove('r'); void rg.offsetWidth; rg.classList.add('r'); moi.style.filter = ''; ngua.style.opacity = ng.style.opacity = 0; themHoa(230, cx, cy, 430); for (let n = 0; n < 34; n++) bui.push({ x: cx + (R() - .5) * 260, y: san + R() * 8, vx: (R() - .5) * 150, vy: -10 - R() * 24, r: 8 + R() * 16, t: 0, m: BUI[n % 3] });
         sfxNoise(.8, .24, 340, 0); sfxSweep(120, 30, .8, 'sine', .32, 0); nguaHi(.22, .07); sfxNoise(.14, .2, 2400, .02); sfxSweep(2100, 300, .25, 'sawtooth', .06, .02);
       }
-      moi.style.opacity = 1; const e = em(u / .5); moi.style.transform = `translate(-50%,-50%) scale(${1.45 - .4 * e + .008 * Math.sin(t * 4)}) rotate(${len ? 0 : -3 * (1 - e)}deg)`;
+      moi.style.opacity = 1; const e = em(u / .5); moi.style.transform = `translate(-50%,-50%) translateY(${-Math.abs(Math.sin(u * 7)) * 1.6 * (1 - kep(u / 2.4))}vh) scale(${1.4 - .35 * e + .008 * Math.sin(t * 4)}) rotate(${(len ? Math.sin(u * 7) * 1.5 : -4 * Math.cos(u * 3)) * (1 - kep(u / 2.2))}deg)`;
       for (let n = 0; n < 4; n++) { const v = u - n * .11; if (v > 0 && v < .9) { const k = em(v / .9); vongPx(n % 2 ? a : g, cx, san + 4, 310 * k, 70 * k, v < .3 ? 4 : 2, n % 2 ? '#ff6a58' : '#fff8ee'); } }
       if (u < 1.5) { const k = u / 1.5, r = 168 + 60 * em(k), w = 15 * (1 - k); luoi(a, r, 15 * 1.7 + u * 5, 2.7, w, DO, .86); luoi(a, r, 15 * 1.7 + u * 5 + 3.1416, 2.7, w, TR, .86); }
       if (!len) { goc += dt * .7; for (let i = 0; i < 6; i++) { const q0 = i / 6 * 6.283 + goc; tien(a, cx - 6 + Math.cos(q0) * 158, cy + Math.sin(q0) * 124, 12 + 3 * (1 - e)); } }
