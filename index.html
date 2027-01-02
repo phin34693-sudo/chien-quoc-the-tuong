@@ -1777,6 +1777,24 @@ body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-s
 .unit:has(.hm.xm) .chnut{translate:0 -54px}.unit:has(.hm.xm.than) .chnut{translate:0 -74px}
 .ch-the{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(200,150,255,.6);color:#e9d2ff}.ch-the b{color:#d9a8ff}
 @media(prefers-reduced-motion:reduce){#hienLa.hien,.chnut{animation:none}}
+
+.chnut.tim{background:linear-gradient(#2f8f5c,#145236);border-color:#9be7b4}
+.ds-tab{display:flex;gap:8px;margin:12px 0 12px;border-bottom:2px solid #5a4a2a}
+.ds-tab button{padding:9px 20px;border-radius:10px 10px 0 0;border:2px solid #5a4a2a;border-bottom:0;background:#14101f;color:#d8c89c;font-size:16px;font-weight:700;margin:0;box-shadow:none}
+.ds-tab button[aria-selected=true]{background:#e0b35a;border-color:#e0b35a;color:#1a1216}
+#huongBox[data-tab=bai] .ds-cach,#huongBox[data-tab=cach] .ds-bai{display:none}
+#huongBox{scrollbar-gutter:stable}
+.ds-dau{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.ds-dau p{margin:0;font-size:16px;color:#f3e6c4}
+.ds-gia{display:flex;gap:10px;align-items:flex-end}.ds-gia span{display:flex;flex-direction:column;align-items:center;font-size:12.5px;color:#cbbd97}.ds-gia em{font-style:normal;font-weight:700;color:#fff}.ds-gia i{width:22px;background:#3d86d8;border-radius:3px 3px 0 0}.ds-gia b{color:#bfe0ff}
+.ds-ten{margin:12px 0 8px;font-size:16px;color:#ffd54a;text-align:left}.ds-ten small{margin-left:8px;color:#cbbd97;font-weight:500;font-size:13.5px}
+.ds-luoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ds-la{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:0;padding:12px 10px 10px 14px;border:1px solid #6a5426;border-radius:10px;background:#14101f;color:#f3e6c4;font-weight:500;box-shadow:none;cursor:pointer}
+.ds-la:hover,.ds-la:focus-visible{border-color:#fff3c4;background:#211a30}
+.ds-la .hx-hinh{flex:0 0 88px}.ds-la .ds-so{position:absolute;right:-8px;bottom:-7px;padding:2px 8px;border-radius:12px;background:#e0b35a;color:#1a1216;font-size:15px;font-weight:800}
+.ds-chu{display:flex;flex-direction:column;gap:3px;min-width:0}.ds-chu>b{font-size:15.5px;color:#fff;line-height:1.2}.ds-chu em{font-style:normal;font-size:14px;color:#ffd9a0}.ds-chu u{text-decoration:none;align-self:flex-start;font-size:12.5px;font-weight:700;color:#e9ccff}.ds-chu u.tim{color:#9be7b4}
+.ds-chu small{font-size:13px;line-height:1.35;color:#cbbd97;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hx-hinh .terrart{background-size:cover!important;background-position:center!important}
+#huongBox{min-height:min(760px,92vh);align-content:start}
 </style>
 </head>
 <body>
@@ -1845,7 +1863,7 @@ body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-s
 <div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Đánh thành</b><p>Ô đối diện trống thì đánh thẳng được vào thành.</p></div>
 <div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
 <div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
-<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Tướng có dấu 墓 có thêm chiêu lấy bài từ mộ: về tay, lên sàn hoặc về bộ bài. Bấm nút tím trên đầu tướng để dùng, mỗi hiệp một lần.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Tướng có dấu 墓 có thêm chiêu lấy bài từ mộ: về tay, lên sàn hoặc về bộ bài. Dấu 札 là chiêu lấy thẳng một lá từ bộ bài: địa thế, kế úp, trang bị hoặc lệnh. Bấm nút trên đầu tướng để dùng, mỗi hiệp một lần, không tốn năng lượng.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
 <div id="unitInfo" class="ov"><div class="panel" id="unitInfoBox" style="max-width:360px"></div></div>
 <div id="routeOverlay" class="ov"><div class="panel"><h2>BẢN ĐỒ</h2><div class="note" id="routeNote" style="margin-top:0"></div><div class="modes" id="routeList"></div></div></div>
 <div id="rewardOverlay" class="ov"><div class="panel"><h2>PHẦN THƯỞNG</h2><div class="note" id="rewardNote" style="margin-top:0"></div><div class="pick-row" id="rewardList"></div></div></div>
@@ -1996,7 +2014,7 @@ body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-s
 <div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Đánh thành</b><p>Ô đối diện trống thì đánh thẳng được vào thành.</p></div>
 <div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
 <div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
-<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Tướng có dấu 墓 có thêm chiêu lấy bài từ mộ: về tay, lên sàn hoặc về bộ bài. Bấm nút tím trên đầu tướng để dùng, mỗi hiệp một lần.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Tướng có dấu 墓 có thêm chiêu lấy bài từ mộ: về tay, lên sàn hoặc về bộ bài. Dấu 札 là chiêu lấy thẳng một lá từ bộ bài: địa thế, kế úp, trang bị hoặc lệnh. Bấm nút trên đầu tướng để dùng, mỗi hiệp một lần, không tốn năng lượng.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
     </div>
   </div>
 </div>
@@ -4688,7 +4706,7 @@ function playCard(side, hi, slot) {
 }
 
 // ===== CHIÊU CỦA TƯỚNG: bấm để dùng, mỗi tướng một lần mỗi hiệp. Đa số là lấy bài từ mộ. =====
-// loai: tay = từ mộ về tay, san = từ mộ lên sàn, bo = xáo từ mộ về bộ bài
+// loai: tim = từ bộ bài lên tay; tay = từ mộ về tay, san = từ mộ lên sàn, bo = xáo từ mộ về bộ bài
 const CHIEU = {
   'Mōri Motonari': { ten: 'Ba mũi tên', loai: 'bo', gia: 0 },
   'Sōhei tu sĩ': { ten: 'Tụng hồn', loai: 'tay', loc: 'quan', max: 2, gia: 0 },
@@ -4712,12 +4730,23 @@ const CHIEU = {
   'Nene': { ten: 'Gọi con về', loai: 'tay', loc: 'quan', max: 3, gia: 0 },
   'Hachisuka Koroku': { ten: 'Băng sông nước', loai: 'san', loc: 'quan', max: 2, gia: 0 },
   'Ōtomo Sōrin': { ten: 'Cầu nguyện', loai: 'san', loc: 'quan', max: 2, gia: 0 },
+  'Sơn binh': { ten: 'Dò thế đất', loai: 'tim', loc: 'dat', gia: 0 },
+  'Maeda Toshiie': { ten: 'Trồng rào giữ đất', loai: 'tim', loc: 'dat', gia: 0 },
+  'Toyotomi Hideyoshi': { ten: 'Mở đường hành quân', loai: 'tim', loc: 'dat', gia: 0 },
+  'Kobayakawa Takakage': { ten: 'Chiếm điểm cao', loai: 'tim', loc: 'dat', gia: 0 },
+  'Kuki Yoshitaka': { ten: 'Xoay thế trận', loai: 'tay', loc: 'dat', max: 9, gia: 0 },
+  'Kunoichi': { ten: 'Lấy đồ nghề', loai: 'tim', loc: 'ke', gia: 0 },
+  'Honami Kōetsu': { ten: 'Mở rương báu', loai: 'tim', loc: 'do', gia: 0 },
+  'Yamanaka Shikanosuke': { ten: 'Khấn trăng lưỡi liềm', loai: 'tim', loc: 'lenh', gia: 0 },
   'Abe no Seimei': { ten: 'Thức thần', loai: 'san', loc: 'danh', max: 2, gia: 0 }
 };
 const chieuCua = u => u && !u.token ? CHIEU[u.name] || null : null;
-const CH_LOC = { quan: 'tướng', lenh: 'thẻ lệnh', moi: 'lá bất kỳ', danh: 'danh nhân' };
-const chieuChu = c => (c.loai === 'bo' ? 'xáo 2 lá đắt nhất từ mộ về bộ bài, thành hồi 1 máu' : `đưa 1 ${CH_LOC[c.loc]} giá ${c.max} trở xuống từ mộ ${c.loai === 'tay' ? 'về tay' : 'lên ô trống'}`);
-const chieuLoc = (side, c) => c.loai === 'bo' ? (state[side].grave || []).slice() : (state[side].grave || []).filter(x => x.cost <= c.max && (c.loc === 'moi' || (c.loc === 'lenh' ? x.type === 'spell' : !x.type && (c.loc !== 'danh' || x.danhNhan))));
+const CH_LOC = { quan: 'tướng', lenh: 'thẻ lệnh', moi: 'lá bất kỳ', danh: 'danh nhân', dat: 'thẻ địa thế', ke: 'kế úp', do: 'trang bị' };
+const CH_HOP = { quan: x => !x.type, lenh: x => x.type === 'spell', moi: () => true, danh: x => !x.type && x.danhNhan, dat: x => x.spell === 'terr', ke: x => x.spell === 'trap', do: x => x.type === 'equip' };
+const chKho = (side, c) => c.loai === 'tim' ? state[side].deck : (state[side].grave || (state[side].grave = []));
+const chDau = c => c.loai === 'tim' ? '札' : '墓';
+const chieuChu = c => (c.loai === 'bo' ? 'xáo 2 lá đắt nhất từ mộ về bộ bài, thành hồi 1 máu' : c.loai === 'tim' ? `lấy 1 ${CH_LOC[c.loc]} từ bộ bài lên tay` : c.max > 8 ? `đưa 1 ${CH_LOC[c.loc]} từ mộ về tay` : `đưa 1 ${CH_LOC[c.loc]} giá ${c.max} trở xuống từ mộ ${c.loai === 'tay' ? 'về tay' : 'lên ô trống'}`);
+const chieuLoc = (side, c) => chKho(side, c).filter(x => c.loai === 'bo' || x.cost <= (c.max || 99) && CH_HOP[c.loc](x));
 function chieuDuoc(side, i) { // dùng được ngay lúc này không; trả về lý do nếu chưa
   const s = state[side], u = s.field[i], c = chieuCua(u);
   if (!c || state.over || state.lesson != null || state.tap) return 'khong';
@@ -4725,8 +4754,8 @@ function chieuDuoc(side, i) { // dùng được ngay lúc này không; trả v�
   if (u.sick) return 'Tướng mới ra, hiệp sau mới dùng chiêu được';
   if (u.frozen) return 'Tướng đang bị đóng băng';
   if (s.energy < c.gia) return 'Chưa đủ năng lượng';
-  if (!chieuLoc(side, c).length) return 'Mộ chưa có lá nào hợp';
-  if (c.loai === 'tay' && s.hand.length >= MAX_HAND) return 'Tay bài đã đầy';
+  if (!chieuLoc(side, c).length) return c.loai === 'tim' ? `Bộ bài không còn ${CH_LOC[c.loc]}` : 'Mộ chưa có lá nào hợp';
+  if (c.loai !== 'bo' && c.loai !== 'san' && s.hand.length >= MAX_HAND) return 'Tay bài đã đầy';
   if (c.loai === 'san' && !s.field.includes(null)) return 'Sân không còn ô trống';
   return '';
 }
@@ -4734,13 +4763,13 @@ function chieuDung(side, i, la) { // la: lá chọn trong mộ
   if (chieuDuoc(side, i)) return false;
   const s = state[side], u = s.field[i], c = chieuCua(u), ds = chieuLoc(side, c).sort((a, b) => b.cost - a.cost), ai = side === 'p' ? 'Bạn' : 'Địch';
   const x = la && ds.includes(la) ? la : ds[0];
-  u.chieuLuot = state.turn; s.energy -= c.gia; state.gravePulse = 1; engineLit(u); SFX.cast('recall');
-  const rut = y => { s.grave.splice(s.grave.indexOf(y), 1); return { ...y }; };
+  u.chieuLuot = state.turn; s.energy -= c.gia; if (c.loai !== 'tim') state.gravePulse = 1; engineLit(u); SFX.cast('recall');
+  const kho = chKho(side, c), tu = c.loai === 'tim' ? 'từ bộ bài lên tay' : 'từ mộ về tay', rut = y => { kho.splice(kho.indexOf(y), 1); return { ...y }; };
   if (c.loai === 'bo') {
     const hai = ds.slice(0, 2).map(rut); s.deck.push(...hai); s.deck = shuffle(s.deck); healLeader(side, 1);
     hienLa(side, u, `xáo ${hai.map(y => y.name).join(', ')} về bộ bài`, c.ten); log(`${u.name} · ${c.ten}: ${ai.toLowerCase()} xáo ${hai.map(y => y.name).join(', ')} về bộ bài, thành hồi 1 máu.`);
-  } else if (c.loai === 'tay') {
-    s.hand.push(rut(x)); hienLa(side, u, `đưa ${x.name} từ mộ về tay`, c.ten); log(`${u.name} · ${c.ten}: ${ai.toLowerCase()} đưa ${x.name} từ mộ về tay.`);
+  } else if (c.loai !== 'san') {
+    s.hand.push(rut(x)); hienLa(side, u, `đưa ${x.name} ${tu}`, c.ten); log(`${u.name} · ${c.ten}: ${ai.toLowerCase()} đưa ${x.name} ${tu}.`);
   } else {
     const o = [1, -1, 2, -2, 3, -3, 4, -4].map(k => i + k).find(k => k >= 0 && k < SLOTS && !s.field[k]), y = rut(x);
     s.field[o] = { ...y, kw: [...(y.kw || [])], maxHp: y.hp, sick: !hasKw(y, 'Xung trận'), barrier: hasKw(y, 'Chắn'), gear: {} };
@@ -4758,7 +4787,7 @@ function dichChieu() { // máy dùng chiêu sau khi đã ra hết bài, mỗi l�
 function chieuNut(u, side, i) {
   const c = side === 'p' && state.active === 'p' && !state.over && state.phase !== 'danh' && chieuCua(u); if (!c) return '';
   const vi = chieuDuoc(side, i); if (vi === 'khong') return '';
-  return `<button type="button" class="chnut ${vi ? 'cho' : ''}" data-chieu="${i}" title="${c.ten}: ${chieuChu(c)}. Mỗi hiệp một lần.${vi ? ' ' + vi + '.' : ''}"><i>墓</i>${vi ? '' : `${c.ten}${c.gia ? ` <b>${c.gia}◆</b>` : ''}`}</button>`;
+  return `<button type="button" class="chnut ${c.loai === 'tim' ? 'tim' : ''} ${vi ? 'cho' : ''}" data-chieu="${i}" title="${c.ten}: ${chieuChu(c)}. Mỗi hiệp một lần.${vi ? ' ' + vi + '.' : ''}"><i>${chDau(c)}</i>${vi ? '' : `${c.ten}${c.gia ? ` <b>${c.gia}◆</b>` : ''}`}</button>`;
 }
 function chieuBam(i) {
   const u = state.p.field[i], c = chieuCua(u); if (!c || !ranh() || state.phase === 'danh') return;
@@ -4767,7 +4796,7 @@ function chieuBam(i) {
   state.selected = null; state.equipPick = null; state.moveFrom = null;
   if (c.loai === 'bo' || ten.length === 1) { chieuDung('p', i); render(); return; }
   const o = document.getElementById('chonMo'), la = ten.map(n => ds.find(x => x.name === n)), gen = state.gen;
-  o.innerHTML = `<div class="cm-hop"><small>${u.name} · ${c.ten}</small><h2>Chọn 1 lá trong mộ để đưa ${c.loai === 'tay' ? 'về tay' : 'lên sàn'}</h2><div class="cm-ds">${la.map((x, k) => `<button type="button" class="cm-la" data-k="${k}"><div class="hl-anh">${artOf(x)}<u>${x.cost}</u></div><b>${x.name}</b><small>${x.type ? (x.type === 'equip' ? 'Trang bị' : x.spell === 'trap' ? 'Kế úp' : x.spell === 'terr' ? 'Địa thế' : 'Thẻ lệnh') : `⚔ ${x.atk} &nbsp; ♥ ${x.hp}`}</small><p>${cardSides(x).skill.replace(/<div[\s\S]*/, '')}</p></button>`).join('')}</div><button type="button" class="ghost" data-thoi>Để sau</button></div>`;
+  o.innerHTML = `<div class="cm-hop"><small>${u.name} · ${c.ten}</small><h2>${c.loai === 'tim' ? 'Chọn 1 lá trong bộ bài để lấy lên tay' : `Chọn 1 lá trong mộ để đưa ${c.loai === 'tay' ? 'về tay' : 'lên sàn'}`}</h2><div class="cm-ds">${la.map((x, k) => `<button type="button" class="cm-la" data-k="${k}"><div class="hl-anh">${artOf(x)}<u>${x.cost}</u></div><b>${x.name}</b><small>${x.type ? (x.type === 'equip' ? 'Trang bị' : x.spell === 'trap' ? 'Kế úp' : x.spell === 'terr' ? 'Địa thế' : 'Thẻ lệnh') : `⚔ ${x.atk} &nbsp; ♥ ${x.hp}`}</small><p>${cardSides(x).skill.replace(/<div[\s\S]*/, '')}</p></button>`).join('')}</div><button type="button" class="ghost" data-thoi>Để sau</button></div>`;
   o.className = 'hien';
   o.onclick = ev => { const k = ev.target.closest('.cm-la'); if (!k && !ev.target.closest('[data-thoi]') && ev.target !== o) return; o.className = ''; o.innerHTML = ''; if (k && state.gen === gen && state.p.field[i] === u) chieuDung('p', i, la[+k.dataset.k]); render(); };
 }
@@ -6574,7 +6603,7 @@ function cardSides(c) {
       prog: mine && !c.ascended && !used ? [Math.min(q.count(c), q.need), q.need] : null });
   }
   const ch = chieuCua(c);
-  return { skill: (k < 0 ? d : d.slice(0, k)).trim() + (c.lvl >= 3 && STAR3[c.name] ? ' ★★★: ' + STAR3[c.name].text + '.' : '') + (ch ? `<div class="ch-the"><b>墓 ${ch.ten}</b> (bấm dùng, 1 lần mỗi hiệp): ${chieuChu(ch)}.</div>` : ''), tasks };
+  return { skill: (k < 0 ? d : d.slice(0, k)).trim() + (c.lvl >= 3 && STAR3[c.name] ? ' ★★★: ' + STAR3[c.name].text + '.' : '') + (ch ? `<div class="ch-the"><b>${chDau(ch)} ${ch.ten}</b> (bấm dùng, 1 lần mỗi hiệp): ${chieuChu(ch)}.</div>` : ''), tasks };
 }
 function tasksHtml(tasks) {
   return tasks.map(t => `<div class="task ${t.big ? 'big' : ''} ${t.done ? 'done' : ''}">
@@ -7172,6 +7201,15 @@ function xichHtml([ten, ds]) {
         `<button type="button" class="hx-the" data-xem="${n}"><span class="hx-hinh">${artOf(c)}<b class="gia">${gia[i] < c.cost ? `<s>${c.cost}</s>` : ''}${gia[i]}</b></span><span class="hx-ten">${n}</span><span class="hx-lam">${lam}</span></button>`;
     }).join('') + '</div></section>';
 }
+// ===== DANH SÁCH BÀI trong màn bộ mẫu: mọi lá, số bản, bấm để xem kĩ =====
+const DS_NHOM = [['Tướng và quân', c => !c.type], ['Địa thế', c => c.spell === 'terr'], ['Kế úp', c => c.spell === 'trap'], ['Thẻ lệnh', c => c.type === 'spell' && c.spell !== 'terr' && c.spell !== 'trap'], ['Trang bị', c => c.type === 'equip']];
+function dsBaiHtml(d) {
+  const la = Object.entries(d.cards).map(([n, k]) => ({ c: theTen(n), k })).sort((a, b) => a.c.cost - b.c.cost || a.c.name.localeCompare(b.c.name));
+  const tong = la.reduce((a, x) => a + x.k, 0), gia = [0, 0, 0, 0, 0, 0]; la.forEach(x => { gia[Math.min(5, x.c.cost)] += x.k; }); const cao = Math.max(...gia);
+  return `<div class="ds-dau"><p><b>${tong} lá</b>, ${la.length} loại. Bấm vào lá để xem đầy đủ kĩ năng.</p><div class="ds-gia">${gia.map((v, i) => v ? `<span title="${v} lá giá ${i}${i === 5 ? ' trở lên' : ''}"><em>${v}</em><i style="height:${Math.round(v / cao * 30) + 2}px"></i><b>${i}${i === 5 ? '+' : ''}◆</b></span>` : '').join('')}</div></div>` +
+    DS_NHOM.map(([ten, hop]) => { const ds = la.filter(x => hop(x.c)); return ds.length ? `<h3 class="ds-ten">${ten}<small>${ds.reduce((a, x) => a + x.k, 0)} lá</small></h3><div class="ds-luoi">${ds.map(({ c, k }) => { const ch = chieuCua(c); return `<button type="button" class="ds-la" data-xem="${c.name}"><span class="hx-hinh">${artOf(c)}<b class="gia">${c.cost}</b><b class="ds-so">×${k}</b></span><span class="ds-chu"><b>${c.name}</b>${c.type ? '' : `<em>⚔ ${c.atk} &nbsp;♥ ${c.hp}</em>`}${ch ? `<u class="${ch.loai === 'tim' ? 'tim' : ''}">${chDau(ch)} ${ch.ten}</u>` : ''}<small>${(c.desc || '').split(/ ?Thăng quan:/)[0]}</small></span></button>`; }).join('')}</div>` : ''; }).join('');
+}
+function dsDoi(nao) { const b = document.getElementById('huongBox'); b.dataset.tab = nao; b.querySelectorAll('[data-dstab]').forEach(x => x.setAttribute('aria-selected', x.dataset.dstab === nao)); b.scrollTop = 0; }
 let huongTen = null;
 function moHuong(ten, xemThoi) {
   const d = STARTER_DECKS.find(x => x.name === ten), h = HUONG[ten];
@@ -7179,10 +7217,11 @@ function moHuong(ten, xemThoi) {
   huongTen = ten;
   document.getElementById('huongBox').innerHTML = `<button class="ghost small closeX" data-dong aria-label="Đóng">✕</button>
     <div class="hg-dau"><span class="hg-anh"><img src="${anhMac(theTen(d.lead))}" alt=""></span><div><h2>${d.name}<span class="hg-kieu ${kieuCua(ten).id}"><i>${kieuCua(ten).chu}</i>${kieuCua(ten).ten}</span></h2><p>${h.y}</p>${BO_KHOA[ten] && progress < BO_KHOA[ten] ? `<p class="hg-khoa">Phần thưởng qua ải ${BO_KHOA[ten]}.${TEST_GIFT ? ' Đang mở sẵn trong bản thử nghiệm.' : ' Giờ có thể đánh thử trong Võ đường.'}</p>` : ''}</div>${xemThoi ? '' : '<div class="hg-nut"><button type="button" data-dung>' + (khoaBo(ten) ? 'Mở khi qua ải ' + khoaBo(ten) : 'Dùng bộ này') + '</button><button type="button" class="ghost" data-dong>Xem bộ khác</button></div>'}</div>
-    ${coCheHtml(ten)}<div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
+    <div class="ds-tab" role="tablist"><button type="button" role="tab" data-dstab="bai">Danh sách bài</button><button type="button" role="tab" data-dstab="cach">Cách đánh</button></div><div class="ds-bai">${dsBaiHtml(d)}</div><div class="ds-cach">${coCheHtml(ten)}<div class="hg-xich">${h.xich.map(xichHtml).join('')}</div>
     <ol class="hg-buoc"><li><b>Giữ trên tay</b>${h.giu}</li><li><b>Đầu trận</b>${h.dau}</li><li><b>Giữa trận</b>${h.giua}</li><li><b>Dứt điểm</b>${h.ket}</li></ol>
     <p class="hg-sai"><b>Dễ sai</b>${h.sai}</p>
-    <p class="hg-nho">Quân gọi xem vài lá đầu bộ rồi cho bạn chọn, nên không phải lần nào cũng trúng đủ xích. Nối từ lá thứ 3, mỗi lá trừ thêm 1 máu thành địch.</p>`;
+    <p class="hg-nho">Quân gọi xem vài lá đầu bộ rồi cho bạn chọn, nên không phải lần nào cũng trúng đủ xích. Nối từ lá thứ 3, mỗi lá trừ thêm 1 máu thành địch.</p></div>`;
+  dsDoi(xemThoi ? 'cach' : 'bai');
   document.getElementById('huong').style.display = 'flex';
   document.getElementById('huongBox').scrollTop = 0;
 }
@@ -7203,6 +7242,7 @@ function dungMau(nut) {
   tinNho('Đã đổi bộ bài', d.name);
 }
 document.getElementById('huong').addEventListener('click', ev => {
+  const tb = ev.target.closest('[data-dstab]'); if (tb) { dsDoi(tb.dataset.dstab); return; }
   const x = ev.target.closest('[data-xem]');
   if (x) { showUnitInfo(withLevel(theTen(x.dataset.xem))); return; }
   const dg = ev.target.closest('[data-dung]');
