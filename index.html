@@ -1696,6 +1696,8 @@ body:is(.fr-rong,.fr-kin,.fr-lua,.fr-trang,.fr-muc,.fr-dao,.fr-bang,.fr-loi,.fr-
 .cho.sk.bqb[data-qb="kens-rong"]{--qm:#22508e;border-color:#ffd070!important;box-shadow:0 0 26px rgba(255,200,100,.45)}.cho.sk.bqb[data-qb="kens-rong"] b{color:#fff0c8}
 .unit:has(.hm.kr) :is(.uname,.bondtag,.chnut,.stbtn){translate:0 -40px}
 #gtSkin:has(.hm-chieu) .gt-chu{bottom:15.5vh}#gtSkin:has(.hm-chieu) .gt-chu h2{margin:6px 0 4px;line-height:1.1}#gtSkin:has(.hm-chieu) .gt-chu h2 span{font-size:clamp(30px,min(4.9vw,7.6vh),88px)}#gtSkin:has(.hm-chieu) .gt-chu p{margin-bottom:12px;font-size:clamp(15px,min(1.4vw,2.35vh),23px);line-height:1.38}#gtSkin:has(.hm-chieu) .gt-mua{padding:10px 34px!important}#gtSkin:has(.hm-chieu) .hm-chieu{height:24vh;min-height:150px}
+/* thẻ trong xếp bài: chữ và nút không chui dưới khung */
+.mt .phu .sao{color:#ffd54a;font-weight:900;white-space:nowrap}.mt .phu{padding:0 9px 4px}body[class*="fr-"] .mt .phu{padding:0 13px 4px}body[class*="fr-"] .mt .cs{padding:0 11px 3px}body[class*="fr-"] .mt .sl{padding:4px 13px 13px}.mt .sl{position:relative;z-index:4;background:none}
 .th-hom{--thp:url('img/pk-th-hom.png')}
 .lv-hom{--lvp:url('img/pk-lv-hom.png')}
 .ph-hom{--php:url('img/pk-ph-hom.png')}
@@ -3619,7 +3621,7 @@ function miniTile(c, n, deckFull) {
   const sub = c.type === 'equip' ? c.slot : c.type ? { terr: 'Địa thế', trap: 'Kế úp', spell: 'Thẻ lệnh' }[k] : c.skillName;
   return `<div class="mt ${khungCua(c)} ${c.type ? k : ''} ${n ? 'trong' : ''} ${n >= COPY_MAX || deckFull ? 'max' : ''}" data-add="${c.name}" style="--bg:${COST_BG[c.cost]}" title="${c.desc}">
     <div class="hinh">${artOf(c)}<span class="gia">${c.cost}</span>${c.type ? '' : armHtml(c)}${c.type ? '' : `<div class="cs"><span class="a">⚔ ${w.atk}</span><span class="h">♥ ${w.hp}</span></div>`}</div>
-    <div class="ten">${c.name}</div><div class="phu">${sub}${!c.type && cardLevel(c.name) ? ' <span style="color:#ffd54a">' + '★'.repeat(cardLevel(c.name)) + '</span>' : ''}</div>
+    <div class="ten">${c.name}</div><div class="phu">${sub}${!c.type && cardLevel(c.name) ? ` <span class="sao">${cardLevel(c.name) > 3 ? '★' + cardLevel(c.name) : '★'.repeat(cardLevel(c.name))}</span>` : ''}</div>
     <div class="sl"><button type="button" class="bot" data-bot="${c.name}" title="Bớt 1 lá" ${n ? '' : 'hidden'}>−</button>${[1, 2, 3].map(j => `<i class="${j <= n ? 'du' : ''}"></i>`).join('')}<button type="button" class="xem" data-xem="${c.name}" title="Xem chi tiết">i</button></div></div>`;
 }
 let deckDraft = {};
