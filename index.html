@@ -1720,6 +1720,19 @@ body.dt-doi .arena::after{background:linear-gradient(var(--mE) calc(var(--gi) - 
 @keyframes quaTay{from{opacity:0;transform:translateX(-50%) scale(.7)}}@keyframes quaMui{50%{transform:translateY(7px)}}
 body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-shadow(0 0 12px rgba(255,80,50,.95));z-index:41}
 @media(prefers-reduced-motion:reduce){#quaTay.hien,#quaTay i{animation:none}}
+#hienLa{display:none}#hienLa.hien{display:flex;flex-direction:column;align-items:center;gap:5px;position:fixed;left:max(14px,1.6vw);top:50%;translate:0 -50%;z-index:58;width:clamp(210px,17vw,290px);padding:0 14px 16px;border-radius:12px;border:4px solid var(--m);background:linear-gradient(#2a2030,#120c18);box-shadow:0 0 0 3px #0a060c,0 14px 40px rgba(0,0,0,.8),0 0 34px color-mix(in srgb,var(--m) 55%,transparent);color:#fff4de;text-align:center;pointer-events:none;animation:hlVao .28s cubic-bezier(.2,1.5,.5,1)}
+#hienLa.ta{--m:#5aa8ff}#hienLa.dich{--m:#ff5a46}
+.hl-ai{align-self:stretch;margin:0 -14px;padding:7px 6px;font-weight:900;font-size:clamp(17px,1.25vw,21px);letter-spacing:.03em;color:#fff;background:var(--m);color:#14080a}
+.hl-anh{position:relative;width:128px;height:128px;margin-top:8px;display:grid;place-items:center;overflow:hidden;border:3px solid #e0b35a;border-radius:8px;background:radial-gradient(#5a4432,#1a1216)}.hl-anh img{width:128px;height:128px;image-rendering:pixelated}.hl-anh .glyph{font-size:74px}.hl-anh .terrart{position:absolute;inset:0;width:100%;height:100%}.hl-anh u{position:absolute;left:4px;top:4px;min-width:30px;font-size:20px;font-weight:900;line-height:30px;text-decoration:none;border-radius:50%;background:#1d4f9c;color:#fff}
+#hienLa b{font-size:clamp(22px,1.7vw,29px);line-height:1.15;color:#ffe08a}#hienLa small{font-size:15px;color:#d8c8b0}#hienLa p{margin:2px 0 0;font-size:clamp(16px,1.15vw,19px);line-height:1.35}
+@keyframes hlVao{from{opacity:0;transform:translateX(-60px) scale(.85)}}
+.chnut{align-self:center;order:-1;position:relative;z-index:7;display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:12px;border:2px solid #d9a8ff;background:#3a1660;color:#fff;font:800 12.5px/1.25 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:0 0 10px rgba(190,110,255,.8);animation:chNhip 1.6s ease-in-out infinite}.chnut i{font-style:normal;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#d9a8ff;color:#2a0a48;font-size:12px}.chnut b{color:#ffe08a}.chnut:hover{background:#5a2492}
+.chnut.cho{padding:2px;border-color:#7a6a8a;background:#241a2e;box-shadow:none;opacity:.75;animation:none}.chnut.cho i{background:#8a7a9a}
+@keyframes chNhip{50%{box-shadow:0 0 18px 3px rgba(210,150,255,.95)}}
+#chonMo{display:none}#chonMo.hien{display:flex;position:fixed;inset:0;z-index:70;align-items:center;justify-content:center;background:rgba(8,4,12,.78)}.cm-hop{max-width:min(1240px,94vw);max-height:92vh;overflow:auto;padding:20px 26px;border-radius:14px;border:3px solid #d9a8ff;background:#1c1226;text-align:center;color:#fff4de}.cm-hop small{font-size:17px;color:#d9a8ff;font-weight:800}.cm-hop h2{margin:4px 0 14px;font-size:clamp(22px,2vw,30px)}.cm-ds{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:14px}.cm-la{width:200px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px 14px;border-radius:12px;border:3px solid #e0b35a;background:linear-gradient(#33263c,#171020);color:#fff4de;font-family:inherit;cursor:pointer;transition:transform .12s,border-color .12s}.cm-la b{font-size:21px;line-height:1.15;color:#ffe08a}.cm-la small{font-size:17px;color:#fff;font-weight:800}.cm-la p{margin:2px 0 0;font-size:15.5px;line-height:1.35;font-weight:400}.cm-la:hover,.cm-la:focus-visible{transform:translateY(-8px);border-color:#d9a8ff}
+.unit:has(.hm.xm) .chnut{translate:0 -54px}.unit:has(.hm.xm.than) .chnut{translate:0 -74px}
+.ch-the{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(200,150,255,.6);color:#e9d2ff}.ch-the b{color:#d9a8ff}
+@media(prefers-reduced-motion:reduce){#hienLa.hien,.chnut{animation:none}}
 </style>
 </head>
 <body>
@@ -1781,14 +1794,14 @@ body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-s
 
 </div>
 
-<div id="pbang" aria-live="polite"></div><div id="quaTay" role="alert"></div><svg id="ngam" aria-hidden="true"><path class="v"></path><path class="t"></path></svg>
+<div id="pbang" aria-live="polite"></div><div id="quaTay" role="alert"></div><div id="hienLa" aria-live="polite"></div><div id="chonMo"></div><svg id="ngam" aria-hidden="true"><path class="v"></path><path class="t"></path></svg>
 <div id="huong" class="ov"><div class="panel" id="huongBox"></div></div>
 <div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><button type="button" id="luatHuong" hidden></button><div class="hc"><div><span class="hh h1"><i class="hthe"></i><u></u><i class="ho"></i></span><b>1. Ra quân</b><p>Bấm một thẻ trên tay, rồi bấm ô trống.</p></div>
 <div><span class="hh h2"><i class="hta"></i><em></em><i class="hdich"></i></span><b>2. Tấn công</b><p>Bấm quân của bạn, rồi bấm bất kỳ quân địch nào.</p></div>
 <div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Đánh thành</b><p>Ô đối diện trống thì đánh thẳng được vào thành.</p></div>
 <div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
 <div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
-<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Tướng có dấu 墓 có thêm chiêu lấy bài từ mộ: về tay, lên sàn hoặc về bộ bài. Bấm nút tím trên đầu tướng để dùng, mỗi hiệp một lần.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details></div></div>
 <div id="unitInfo" class="ov"><div class="panel" id="unitInfoBox" style="max-width:360px"></div></div>
 <div id="routeOverlay" class="ov"><div class="panel"><h2>BẢN ĐỒ</h2><div class="note" id="routeNote" style="margin-top:0"></div><div class="modes" id="routeList"></div></div></div>
 <div id="rewardOverlay" class="ov"><div class="panel"><h2>PHẦN THƯỞNG</h2><div class="note" id="rewardNote" style="margin-top:0"></div><div class="pick-row" id="rewardList"></div></div></div>
@@ -1939,7 +1952,7 @@ body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-s
 <div><span class="hh h3"><i class="hta"></i><u></u><i class="cst e"></i></span><b>3. Đánh thành</b><p>Ô đối diện trống thì đánh thẳng được vào thành.</p></div>
 <div><span class="hh h4"><i class="cst e chay"></i><s>0 máu</s></span><b>4. Thắng trận</b><p>Thành địch hết máu trước là bạn thắng.</p></div></div>
 <div class="hcn"><button type="button" data-hc="day">Học từng bước</button><button type="button" class="ghost" data-hc="wiki">Tra thẻ và từ khóa</button></div>
-<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
+<details class="hct"><summary>Biết thêm</summary><ul><li>Quân mới ra chờ 1 lượt mới đánh, trừ quân có Xung trận.</li><li>Mỗi lượt được thêm 1 năng lượng. Rút hết bài là thua.</li><li>Thẻ lệnh dùng ngay. Trang bị gắn vào tướng của bạn.</li><li>Tướng có dấu 墓 có thêm chiêu lấy bài từ mộ: về tay, lên sàn hoặc về bộ bài. Bấm nút tím trên đầu tướng để dùng, mỗi hiệp một lần.</li><li>Mỗi lượt có 3 phase: Mở đầu (ra bài, dời quân thoải mái), Tấn công, Kết thúc.</li><li>Người đi trước không được đánh ở lượt đầu.</li><li>Mỗi bên có một ô địa thế riêng. Đất của ai chỉ lợi quân người đó, Đầm lầy chỉ hại quân đối phương. Kế úp canh cả sân, địch phạm vào là sập.</li><li><i class="bc G"></i> Giáo thắng <i class="bc K"></i> Kỵ, Kỵ thắng <i class="bc C"></i> Cung, Cung thắng Giáo: +1 công.</li><li>Giữ từ 3 cây cầu: đầu lượt thành địch mất 2 máu.</li><li>Ghép đúng cặp, đúng chuỗi thì quân mạnh lên. Mỗi bộ bài có trang Cách đánh riêng.</li></ul></details>
     </div>
   </div>
 </div>
@@ -4626,13 +4639,115 @@ function playCard(side, hi, slot) {
   return true;
 }
 
+// ===== CHIÊU CỦA TƯỚNG: bấm để dùng, mỗi tướng một lần mỗi hiệp. Đa số là lấy bài từ mộ. =====
+// loai: tay = từ mộ về tay, san = từ mộ lên sàn, bo = xáo từ mộ về bộ bài
+const CHIEU = {
+  'Mōri Motonari': { ten: 'Ba mũi tên', loai: 'bo', gia: 0 },
+  'Sōhei tu sĩ': { ten: 'Tụng hồn', loai: 'tay', loc: 'quan', max: 2, gia: 1 },
+  'Sakamoto Ryōma': { ten: 'Hòa giải', loai: 'bo', gia: 0 },
+  'Fūma Kotarō': { ten: 'Gọi đồng đảng', loai: 'tay', loc: 'quan', max: 2, gia: 1 },
+  'Yamamoto Kansuke': { ten: 'Lục binh thư', loai: 'tay', loc: 'lenh', max: 3, gia: 1 },
+  'Naoe Kanetsugu': { ten: 'Chữ Ái', loai: 'san', loc: 'quan', max: 2, gia: 2 },
+  'Trinh sát Kinai': { ten: 'Gom tàn quân', loai: 'tay', loc: 'quan', max: 2, gia: 1 },
+  'Kennyo': { ten: 'Vãng sinh', loai: 'san', loc: 'quan', max: 2, gia: 1 },
+  'Hộ giá tử sĩ': { ten: 'Nối chí', loai: 'bo', gia: 0 },
+  'Nanbu Toshinao': { ten: 'Lùa bầy về', loai: 'san', loc: 'quan', max: 2, gia: 2 },
+  'Mochizuki Chiyome': { ten: 'Tin mật', loai: 'tay', loc: 'lenh', max: 3, gia: 1 },
+  'Đội cờ lệnh': { ten: 'Phất cờ gọi quân', loai: 'san', loc: 'quan', max: 2, gia: 2 },
+  'Thám báo': { ten: 'Gom dấu vết', loai: 'bo', gia: 0 },
+  'Phu gánh lương': { ten: 'Nhặt đồ rơi', loai: 'tay', loc: 'moi', max: 2, gia: 1 },
+  'Thợ đắp lũy': { ten: 'Đắp lại', loai: 'tay', loc: 'lenh', max: 2, gia: 1 },
+  'Mật thám': { ten: 'Gài lại kế', loai: 'tay', loc: 'lenh', max: 2, gia: 1 },
+  'Thị vệ trung thành': { ten: 'Thu nhặt', loai: 'bo', gia: 0 },
+  'Torii Suneemon': { ten: 'Viện binh tới', loai: 'san', loc: 'quan', max: 2, gia: 1 },
+  'Takenaka Hanbei': { ten: 'Cẩm nang cũ', loai: 'tay', loc: 'moi', max: 2, gia: 1 },
+  'Nene': { ten: 'Gọi con về', loai: 'tay', loc: 'quan', max: 3, gia: 1 },
+  'Hachisuka Koroku': { ten: 'Băng sông nước', loai: 'san', loc: 'quan', max: 2, gia: 2 },
+  'Ōtomo Sōrin': { ten: 'Cầu nguyện', loai: 'san', loc: 'quan', max: 2, gia: 2 },
+  'Abe no Seimei': { ten: 'Thức thần', loai: 'san', loc: 'danh', max: 2, gia: 2 }
+};
+const chieuCua = u => u && !u.token ? CHIEU[u.name] || null : null;
+const CH_LOC = { quan: 'tướng', lenh: 'thẻ lệnh', moi: 'lá bất kỳ', danh: 'danh nhân' };
+const chieuChu = c => (c.loai === 'bo' ? 'xáo 2 lá đắt nhất từ mộ về bộ bài, thành hồi 1 máu' : `đưa 1 ${CH_LOC[c.loc]} giá ${c.max} trở xuống từ mộ ${c.loai === 'tay' ? 'về tay' : 'lên ô trống'}`) + (c.gia ? `, tốn ${c.gia} năng lượng` : ', không tốn năng lượng');
+const chieuLoc = (side, c) => c.loai === 'bo' ? (state[side].grave || []).slice() : (state[side].grave || []).filter(x => x.cost <= c.max && (c.loc === 'moi' || (c.loc === 'lenh' ? x.type === 'spell' : !x.type && (c.loc !== 'danh' || x.danhNhan))));
+function chieuDuoc(side, i) { // dùng được ngay lúc này không; trả về lý do nếu chưa
+  const s = state[side], u = s.field[i], c = chieuCua(u);
+  if (!c || state.over || state.lesson != null || state.tap) return 'khong';
+  if (u.chieuLuot === state.turn) return 'Chiêu này đã dùng trong hiệp này';
+  if (u.sick) return 'Tướng mới ra, hiệp sau mới dùng chiêu được';
+  if (u.frozen) return 'Tướng đang bị đóng băng';
+  if (s.energy < c.gia) return 'Chưa đủ năng lượng';
+  if (!chieuLoc(side, c).length) return 'Mộ chưa có lá nào hợp';
+  if (c.loai === 'tay' && s.hand.length >= MAX_HAND) return 'Tay bài đã đầy';
+  if (c.loai === 'san' && !s.field.includes(null)) return 'Sân không còn ô trống';
+  return '';
+}
+function chieuDung(side, i, la) { // la: lá chọn trong mộ
+  if (chieuDuoc(side, i)) return false;
+  const s = state[side], u = s.field[i], c = chieuCua(u), ds = chieuLoc(side, c).sort((a, b) => b.cost - a.cost), ai = side === 'p' ? 'Bạn' : 'Địch';
+  const x = la && ds.includes(la) ? la : ds[0];
+  u.chieuLuot = state.turn; s.energy -= c.gia; state.gravePulse = 1; engineLit(u); SFX.cast('recall');
+  const rut = y => { s.grave.splice(s.grave.indexOf(y), 1); return { ...y }; };
+  if (c.loai === 'bo') {
+    const hai = ds.slice(0, 2).map(rut); s.deck.push(...hai); s.deck = shuffle(s.deck); healLeader(side, 1);
+    hienLa(side, u, `xáo ${hai.map(y => y.name).join(', ')} về bộ bài`, c.ten); log(`${u.name} · ${c.ten}: ${ai.toLowerCase()} xáo ${hai.map(y => y.name).join(', ')} về bộ bài, thành hồi 1 máu.`);
+  } else if (c.loai === 'tay') {
+    s.hand.push(rut(x)); hienLa(side, u, `đưa ${x.name} từ mộ về tay`, c.ten); log(`${u.name} · ${c.ten}: ${ai.toLowerCase()} đưa ${x.name} từ mộ về tay.`);
+  } else {
+    const o = [1, -1, 2, -2, 3, -3, 4, -4].map(k => i + k).find(k => k >= 0 && k < SLOTS && !s.field[k]), y = rut(x);
+    s.field[o] = { ...y, kw: [...(y.kw || [])], maxHp: y.hp, sick: !hasKw(y, 'Xung trận'), barrier: hasKw(y, 'Chắn'), gear: {} };
+    state.enter = { side, slot: o }; hienLa(side, u, `đưa ${x.name} từ mộ lên sàn`, c.ten); log(`${u.name} · ${c.ten}: ${x.name} từ mộ trở lại ô ${o + 1}.`);
+    terrainSweep(); blessNew(side); trapEnter(side, o);
+  }
+  cleanup(); return true;
+}
+function dichChieu() { // máy dùng chiêu sau khi đã ra hết bài, mỗi lần một tướng
+  if (aiStage() < 4) return false;
+  const e = state.e, ds = e.field.map((u, i) => i).filter(i => e.field[i] && !chieuDuoc('e', i)).filter(i => CHIEU[e.field[i].name].loai !== 'bo' || e.deck.length < 8);
+  ds.sort((a, b) => (CHIEU[e.field[b].name].loai === 'san') - (CHIEU[e.field[a].name].loai === 'san'));
+  return ds.length ? chieuDung('e', ds[0]) : false;
+}
+function chieuNut(u, side, i) {
+  const c = side === 'p' && state.active === 'p' && !state.over && state.phase !== 'danh' && chieuCua(u); if (!c) return '';
+  const vi = chieuDuoc(side, i); if (vi === 'khong') return '';
+  return `<button type="button" class="chnut ${vi ? 'cho' : ''}" data-chieu="${i}" title="${c.ten}: ${chieuChu(c)}. Mỗi hiệp một lần.${vi ? ' ' + vi + '.' : ''}"><i>墓</i>${vi ? '' : `${c.ten}${c.gia ? ` <b>${c.gia}◆</b>` : ''}`}</button>`;
+}
+function chieuBam(i) {
+  const u = state.p.field[i], c = chieuCua(u); if (!c || !ranh() || state.phase === 'danh') return;
+  const vi = chieuDuoc('p', i); if (vi) { bang(vi, 'nho'); return; }
+  const ds = chieuLoc('p', c).sort((a, b) => b.cost - a.cost), ten = [...new Set(ds.map(x => x.name))];
+  state.selected = null; state.equipPick = null; state.moveFrom = null;
+  if (c.loai === 'bo' || ten.length === 1) { chieuDung('p', i); render(); return; }
+  const o = document.getElementById('chonMo'), la = ten.map(n => ds.find(x => x.name === n)), gen = state.gen;
+  o.innerHTML = `<div class="cm-hop"><small>${u.name} · ${c.ten}</small><h2>Chọn 1 lá trong mộ để đưa ${c.loai === 'tay' ? 'về tay' : 'lên sàn'}</h2><div class="cm-ds">${la.map((x, k) => `<button type="button" class="cm-la" data-k="${k}"><div class="hl-anh">${artOf(x)}<u>${x.cost}</u></div><b>${x.name}</b><small>${x.type ? (x.type === 'equip' ? 'Trang bị' : x.spell === 'trap' ? 'Kế úp' : x.spell === 'terr' ? 'Địa thế' : 'Thẻ lệnh') : `⚔ ${x.atk} &nbsp; ♥ ${x.hp}`}</small><p>${cardSides(x).skill.replace(/<div[\s\S]*/, '')}</p></button>`).join('')}</div><button type="button" class="ghost" data-thoi>Để sau</button></div>`;
+  o.className = 'hien';
+  o.onclick = ev => { const k = ev.target.closest('.cm-la'); if (!k && !ev.target.closest('[data-thoi]') && ev.target !== o) return; o.className = ''; o.innerHTML = ''; if (k && state.gen === gen && state.p.field[i] === u) chieuDung('p', i, la[+k.dataset.k]); render(); };
+}
+// ===== HIỆN LÁ VỪA DÙNG: lệnh, địa thế, trang bị của địch, kế úp nổ, chiêu của tướng =====
+const HL = { hang: [], ban: 0, het: 0 };
+function hienLa(side, c, viec, chieu) {
+  if (!window.matchMedia || !c || state.lesson != null && side === 'e') return;
+  HL.hang.push({ side, c: { ...c }, viec, chieu, gen: state.gen }); if (HL.hang.length > 4) HL.hang.shift();
+  HL.het = Math.max(performance.now(), HL.het) + (side === 'e' ? 2300 : 1700); if (!HL.ban) hienTiep();
+}
+function hienTiep() {
+  const o = document.getElementById('hienLa'), x = HL.hang.shift();
+  if (!x || !state || x.gen !== state.gen) { HL.ban = 0; if (!x) HL.het = 0; o.className = ''; if (x) hienTiep(); return; }
+  const c = x.c, an = x.viec === 'up', loai = x.chieu ? 'Chiêu của tướng' : c.type === 'equip' ? 'Trang bị' : c.spell === 'trap' ? 'Kế úp' : c.spell === 'terr' ? 'Địa thế' : 'Thẻ lệnh';
+  const lam = x.chieu ? 'dùng chiêu' : an ? 'úp một kế' : c.type === 'equip' ? 'gắn trang bị' : c.spell === 'terr' ? 'đổi địa thế' : 'dùng lệnh';
+  o.className = ''; void o.offsetWidth;
+  o.innerHTML = `<div class="hl-ai">${x.viec === 'no' ? `KẾ CỦA ${x.side === 'p' ? 'BẠN' : 'ĐỊCH'} SẬP` : `${x.side === 'p' ? 'BẠN' : 'ĐỊCH'} ${lam.toUpperCase()}`}</div><div class="hl-anh">${an ? '<span class="glyph">？</span>' : x.chieu ? `<img src="${x.side === 'p' ? anhMac(c) : c.img}" alt="">` : artOf(c)}${an || x.chieu ? '' : `<u>${c.cost}</u>`}</div><b>${an ? 'Chưa biết là kế gì' : x.chieu || c.name}</b><small>${x.chieu ? c.name : loai}</small><p>${an ? 'Kế sẽ sập khi quân đối phương phạm vào.' : x.chieu ? x.viec[0].toUpperCase() + x.viec.slice(1) + '.' : c.desc}</p>`;
+  o.className = 'hien ' + (x.side === 'p' ? 'ta' : 'dich'); HL.ban = setTimeout(hienTiep, x.side === 'p' ? 1700 : 2300);
+}
+const choLa = n => Math.max(n, Math.min(3200, HL.het - performance.now() + 100)); // địch chờ người chơi đọc xong lá
 function castSpell(side, hi, lane) {
+  const laLenh = state[side].hand[hi];
   // chuỗi lệnh: lệnh đánh sau khi đã đánh một tướng trong lượt thì rút thêm 1 thẻ
   const s = state[side];
   const chain = (s.unitsThisTurn || 0) > 0;
   const cname = s.hand[hi] && s.hand[hi].name;
   const ok = castSpellBase(side, hi, lane);
-  if (ok) terrainSweep();
+  if (ok) { terrainSweep(); hienLa(side, laLenh, laLenh.spell === 'trap' ? (side === 'e' ? 'up' : 'dat') : ''); }
   if (ok && side === 'p') trackSpell(cname);
   if (ok && chain && s.deck.length && s.hand.length < MAX_HAND) {
     draw(side);
@@ -5595,7 +5710,7 @@ function enemyPlayOne() {
     if (isDat(c) && laneFor('e', c) < 0) return;
     if (ok && (choice < 0 || sc > bestSc)) { choice = i; bestSc = sc; }
   });
-  if (choice < 0) return dichDoi();
+  if (choice < 0) return dichChieu() || dichDoi();
   const c = e.hand[choice];
   if (c.type === 'spell') castSpell('e', choice);
   else if (c.type === 'equip') enemyEquip(choice);
@@ -5624,7 +5739,7 @@ async function enemyTurn() {
   while (!state.over) {
     if (!enemyPlayOne()) break;
     render();
-    await sleep(700);
+    await sleep(choLa(700));
     if (state.gen !== g) return;
   }
   if (state.over) { render(); return; }
@@ -5710,6 +5825,7 @@ function enemyEquip(idx) {
   noiChuoi('e', c);
   e.energy -= c.cost;
   applyEquip(target, c);
+  hienLa('e', c, '');
   log(`Địch gắn ${c.name} cho ${target.name}.`);
 }
 
@@ -5889,7 +6005,7 @@ function takeTrap(owner, k, i) { // k: chỗ của kế, i: ô của quân dính
   state[owner].traps[k] = null;
   state[owner].grave = state[owner].grave || [];
   state[owner].grave.push({ ...c, seen: false });
-  showBanner(`Kế úp: ${c.name}!`);
+  hienLa(owner, c, 'no');
   state.fx.push({ side: owner === 'p' ? 'e' : 'p', i, kind: 'trap', trap: c.trap, label: c.name });
   log(`Kế úp ${c.name} của ${owner === 'p' ? 'bạn' : 'địch'} phát động.`, 'sys');
   const foe = owner === 'p' ? 'e' : 'p';
@@ -6356,7 +6472,7 @@ function slotHtml(u, side, i, target) {
       <div class="uart ${u.upDone && TQ_HINH[u.name] ? 'tq-hq' : ''}" ${u.upDone && TQ_HINH[u.name] ? `style="--tq:${TQ_HINH[u.name][2]}"` : ''}>${hmCo(u, side) ? hmHtml(u) : atkArtHtml(u, side, i) || (u.img ? `<img src="${tqCua(u, side) ? tqCua(u, side)[0] : side === 'p' ? anhSan(u) : u.img}" alt="" style="animation-delay:-${((performance.now() / 1000 + i * .37 + (side === 'e' ? .8 : 0)) % 2.4).toFixed(2)}s">` : '')}</div>
       <div class="ustats"><span class="atk ${terrAtk(i, u, side) + lastAtk(u, state[side].hp, lordMax(side)) > 0 ? 'up' : terrAtk(i, u, side) < 0 ? 'down' : ''}">⚔ ${Math.max(0, u.atk + terrAtk(i, u, side) + lastAtk(u, state[side].hp, lordMax(side)))}</span><span class="hp">♥ ${Math.max(0, u.hp)}/${u.maxHp}</span></div>
       <div class="skill">${u.sick ? '<span class="sicktag">Chờ lượt</span>' : ''}${u.skillName}</div>
-      ${stanceHtml(u, side, i)}
+      ${stanceHtml(u, side, i)}${chieuNut(u, side, i)}
       ${u.poison ? `<div class="doc" title="Nhiễm độc: mỗi đầu lượt mất 1 máu">毒 ${+u.poison}</div>` : ''}
       <div class="gear">${Object.values(u.gear || {}).map(g => g.name).join(' · ')}</div>
       ${doomed ? '<div class="doom" title="Dự đoán: lượt tới địch sẽ hạ quân này">☠</div>' : ''}
@@ -6409,7 +6525,8 @@ function cardSides(c) {
     tasks.push({ label: 'Thăng thiên: ' + q.title, cond: q.goal[0].toUpperCase() + q.goal.slice(1), gain: q.gain, done: !!c.ascended, used, big: true,
       prog: mine && !c.ascended && !used ? [Math.min(q.count(c), q.need), q.need] : null });
   }
-  return { skill: (k < 0 ? d : d.slice(0, k)).trim() + (c.lvl >= 3 && STAR3[c.name] ? ' ★★★: ' + STAR3[c.name].text + '.' : ''), tasks };
+  const ch = chieuCua(c);
+  return { skill: (k < 0 ? d : d.slice(0, k)).trim() + (c.lvl >= 3 && STAR3[c.name] ? ' ★★★: ' + STAR3[c.name].text + '.' : '') + (ch ? `<div class="ch-the"><b>墓 ${ch.ten}</b> (bấm dùng, 1 lần mỗi hiệp): ${chieuChu(ch)}.</div>` : ''), tasks };
 }
 function tasksHtml(tasks) {
   return tasks.map(t => `<div class="task ${t.big ? 'big' : ''} ${t.done ? 'done' : ''}">
@@ -6767,6 +6884,7 @@ document.getElementById('luat').addEventListener('click', ev => { if (ev.target.
 document.getElementById('unitInfo').addEventListener('click', ev => {
   if (ev.target.id === 'unitInfo' || ev.target.closest('[data-close-info]')) closeUnitInfo();
 });
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-chieu]'); if (b) { ev.stopPropagation(); ev.preventDefault(); chieuBam(+b.dataset.chieu); } }, true);
 document.getElementById('eField').addEventListener('click', ev => {
   const el = ev.target.closest('.slot');
   if (!el) return;
