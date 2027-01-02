@@ -1714,6 +1714,12 @@ body.dt-doi .arena::after{background:linear-gradient(var(--mE) calc(var(--gi) - 
 .arena #diaThe.odat{top:calc(var(--top) + var(--rh) + var(--sh)/2 + 3px)}.arena #diaDich{top:auto;bottom:calc(100% - var(--top) - var(--rh) - var(--sh)/2 + 3px);border-color:#e0503f}
 .odat .hinh{position:absolute;inset:3px 3px 19px;border-radius:3px;background:#1c130c center 38%/cover no-repeat;image-rendering:pixelated;display:grid;place-items:center;font-size:calc(var(--dw)*.24);color:rgba(224,179,90,.35)}.odat .ten{position:absolute;left:0;right:0;bottom:2px;font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}.odat:not(.co){opacity:.72}
 .arena #keP{top:calc(var(--top) + var(--rh) + var(--sh)/2 + var(--dw)*.72)}.arena #keE{top:calc(var(--top) + var(--rh) + var(--sh)/2 - var(--dw)*.72)}
+.sn-dau{z-index:12}.lobby .sn-cu #snCai{white-space:nowrap}
+#quaTay{display:none}#quaTay.hien{display:flex;flex-direction:column;align-items:center;gap:4px;position:fixed;left:50%;bottom:clamp(250px,37vh,420px);transform:translateX(-50%);z-index:40;min-width:min(620px,92vw);padding:18px 40px 12px;border-radius:14px;border:4px solid #ffd54a;background:linear-gradient(#a81f16,#5e0e0a);box-shadow:0 0 0 4px #2a0806,0 14px 44px rgba(0,0,0,.75),0 0 60px rgba(255,60,30,.45);color:#fff6e4;text-align:center;pointer-events:none;animation:quaTay .32s cubic-bezier(.2,1.5,.4,1)}
+#quaTay small{font-size:20px;font-weight:800;color:#ffe08a}#quaTay b{font-size:clamp(34px,3.6vw,52px);line-height:1.1;letter-spacing:.04em;text-shadow:0 3px 0 #3a0806}#quaTay span{font-size:clamp(18px,1.5vw,23px);font-weight:600}#quaTay em{font-style:normal;font-weight:900;color:#ffe08a}#quaTay i{font-style:normal;font-size:26px;line-height:1;color:#ffd54a;animation:quaMui .8s ease-in-out infinite}
+@keyframes quaTay{from{opacity:0;transform:translateX(-50%) scale(.7)}}@keyframes quaMui{50%{transform:translateY(7px)}}
+body.discarding .arena{filter:brightness(.5)}body.discarding #hand{filter:drop-shadow(0 0 12px rgba(255,80,50,.95));z-index:41}
+@media(prefers-reduced-motion:reduce){#quaTay.hien,#quaTay i{animation:none}}
 </style>
 </head>
 <body>
@@ -1775,7 +1781,7 @@ body.dt-doi .arena::after{background:linear-gradient(var(--mE) calc(var(--gi) - 
 
 </div>
 
-<div id="pbang" aria-live="polite"></div><svg id="ngam" aria-hidden="true"><path class="v"></path><path class="t"></path></svg>
+<div id="pbang" aria-live="polite"></div><div id="quaTay" role="alert"></div><svg id="ngam" aria-hidden="true"><path class="v"></path><path class="t"></path></svg>
 <div id="huong" class="ov"><div class="panel" id="huongBox"></div></div>
 <div id="luat" class="ov"><div class="panel" id="luatBox"><button class="ghost small closeX" data-dong aria-label="Đóng">✕</button><h2>CÁCH CHƠI</h2><button type="button" id="luatHuong" hidden></button><div class="hc"><div><span class="hh h1"><i class="hthe"></i><u></u><i class="ho"></i></span><b>1. Ra quân</b><p>Bấm một thẻ trên tay, rồi bấm ô trống.</p></div>
 <div><span class="hh h2"><i class="hta"></i><em></em><i class="hdich"></i></span><b>2. Tấn công</b><p>Bấm quân của bạn, rồi bấm bất kỳ quân địch nào.</p></div>
@@ -3072,7 +3078,7 @@ function log(m, c = '') {
 
 const DECK_MAX = 40, DECK_MIN = 30, COPY_MAX = 3;
 let deckNho = null; // bộ vừa chọn, phòng khi trình duyệt không cho lưu
-const BO_CU = {'Cùng đường tử chiến': { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 2, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 1, 'Shimazu Yoshihiro': 2, 'Đội tường thành': 2, 'Kennyo': 2, 'Võ sĩ thề máu': 3, 'Katō Kiyomasa': 2 }, 'Gánh hát Okuni': { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Minamoto no Yoshitsune': 2, 'Xạ thủ Negoro': 2, 'Phu gánh lương': 1 }, 'Kiểm soát': { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Xạ thủ Negoro': 3, 'Date Masamune': 2, 'Kuroda Kanbei': 2 }, 'Thiên la địa võng': { 'Kunoichi': 3, 'Mật thám': 3, 'Quân sư mai phục': 3, 'Hố chông': 3, 'Phục binh': 3, 'Lưới vây': 2, 'Thám báo': 3, 'Hattori Hanzo': 3, 'Mochizuki Chiyome': 2, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Oda Nobunaga': 2 }, 'Xạ thủ Saika': { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Oda Nobunaga': 2, 'Takenaka Hanbei': 2, 'Mōri Motonari': 2, 'Thợ đắp lũy': 3, 'Đội tường thành': 2, 'Đắp gò': 2, 'Súng hỏa mai': 1, 'Hỏa thương': 1, 'Xạ thủ Negoro': 3 }}; // bài mẫu trước 1/1/2027: ai đang dùng y nguyên thì tự đổi sang bản mới
+const BO_CU = {'Thành Tokugawa': { 'Tokugawa Ieyasu': 2, 'Mōri Motonari': 1, 'Maeda Toshiie': 1, 'Đội tường thành': 3, 'Thống lĩnh Edo': 1, 'Honda Tadakatsu': 2, 'Ii Naomasa': 3, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Sōhei tu sĩ': 2, 'Không thành kế': 3, 'Lính Kantō': 3, 'Lính Chūbu': 1, 'Phục binh': 2, 'Lính Kinai': 1 }, 'Cùng đường tử chiến': { 'Yamanaka Shikanosuke': 3, 'Lính tử thủ': 3, 'Torii Suneemon': 3, 'Quân y Kōzuki': 2, 'Shimazu Toyohisa': 3, 'Gotō Matabei': 2, 'Phản công': 2, 'Lật ngược thế cờ': 1, 'Shimazu Yoshihiro': 2, 'Đội tường thành': 2, 'Kennyo': 2, 'Võ sĩ thề máu': 3, 'Katō Kiyomasa': 2 }, 'Gánh hát Okuni': { 'Izumo no Okuni': 3, 'Nene': 3, 'Hachisuka Koroku': 1, 'Date Masamune': 3, 'Akechi Mitsuhide': 2, 'Kuroda Kanbei': 3, 'Yagyū Munenori': 2, 'Lính Tōhoku': 3, 'Oda Nobunaga': 2, 'Thu quân': 1, 'Kennyo': 2, 'Minamoto no Yoshitsune': 2, 'Xạ thủ Negoro': 2, 'Phu gánh lương': 1 }, 'Kiểm soát': { 'Mochizuki Chiyome': 2, 'Thám báo': 2, 'Mōri Motonari': 2, 'Nanbu Toshinao': 2, 'Takenaka Hanbei': 2, 'Kobayakawa Takakage': 2, 'Băng giá': 2, 'Suy yếu': 2, 'Gamō Ujisato': 2, 'Katō Kiyomasa': 1, 'Oda Nobunaga': 2, 'Akechi Mitsuhide': 2, 'Xạ thủ Negoro': 3, 'Date Masamune': 2, 'Kuroda Kanbei': 2 }, 'Thiên la địa võng': { 'Kunoichi': 3, 'Mật thám': 3, 'Quân sư mai phục': 3, 'Hố chông': 3, 'Phục binh': 3, 'Lưới vây': 2, 'Thám báo': 3, 'Hattori Hanzo': 3, 'Mochizuki Chiyome': 2, 'Đội tường thành': 3, 'Honda Tadakatsu': 2, 'Oda Nobunaga': 2 }, 'Xạ thủ Saika': { 'Saika Magoichi': 3, 'Tachibana Ginchiyo': 3, 'Kobayakawa Takakage': 3, 'Mori Ranmaru': 3, 'Oda Nobunaga': 2, 'Takenaka Hanbei': 2, 'Mōri Motonari': 2, 'Thợ đắp lũy': 3, 'Đội tường thành': 2, 'Đắp gò': 2, 'Súng hỏa mai': 1, 'Hỏa thương': 1, 'Xạ thủ Negoro': 3 }}; // bài mẫu trước 1/1/2027: ai đang dùng y nguyên thì tự đổi sang bản mới
 function loadDeckMap() { if (deckNho) return { ...deckNho }; try { const m = JSON.parse(localStorage.getItem('cq_deck') || '{}') || {}, ten = Object.keys(BO_CU).find(n => Object.keys({ ...m, ...BO_CU[n] }).every(k => m[k] === BO_CU[n][k])); return ten ? { ...STARTER_DECKS.find(d => d.name === ten).cards } : m; } catch (e) { return {}; } }
 function saveDeckMap(m) { deckNho = { ...m }; try { localStorage.setItem('cq_deck', JSON.stringify(m)); } catch (e) {} }
 function deckTotal(m) { return Object.values(m).reduce((a, b) => a + b, 0); }
@@ -3081,7 +3087,7 @@ Object.assign(HINH_MOI, {'Matsuo Bashō':'img/q-basho.png','Murasaki Shikibu':'i
 CARD_POOL.forEach(c => { if (HINH_MOI[c.name]) c.img = HINH_MOI[c.name]; });
 const STARTER_DECKS = [
   { name: 'Thành Tokugawa', lead: 'Tokugawa Ieyasu', plan: 'Phòng thủ · hồi máu', cmd: 'heal6', desc: 'Phòng thủ: nhiều Chắn, hồi máu cho lãnh chúa và Hộ tống.',
-    cards: { 'Tokugawa Ieyasu': 2, 'Mōri Motonari': 1, 'Maeda Toshiie': 1, 'Đội tường thành': 3, 'Thống lĩnh Edo': 1, 'Honda Tadakatsu': 2, 'Ii Naomasa': 3, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Sōhei tu sĩ': 2, 'Không thành kế': 3, 'Lính Kantō': 3, 'Lính Chūbu': 1, 'Phục binh': 2, 'Lính Kinai': 1 } },
+    cards: { 'Tokugawa Ieyasu': 2, 'Mōri Motonari': 1, 'Maeda Toshiie': 1, 'Đội tường thành': 3, 'Thống lĩnh Edo': 1, 'Honda Tadakatsu': 2, 'Ii Naomasa': 3, 'Thị vệ trung thành': 3, 'Cố thủ': 2, 'Sōhei tu sĩ': 2, 'Không thành kế': 2, 'Lính Kantō': 3, 'Lính Chūbu': 1, 'Phục binh': 2, 'Trồng tre': 2 } },
   { name: 'Xung phong', lead: 'Hattori Hanzo', plan: 'Đánh nhanh · đánh thẳng', cmd: 'charge', desc: 'Tấn công: tướng giá rẻ, Xung trận và đánh thẳng lãnh chúa địch.',
     cards: { 'Hattori Hanzo': 3, 'Minamoto no Yoshitsune': 3, 'Fūma Kotarō': 3, 'Sakamoto Ryōma': 2, 'Shimazu Yoshihiro': 2, 'Kỵ binh xung phong': 3, 'Oda Nobunaga': 2, 'Katō Kiyomasa': 2, 'Xung phong': 2, 'Hỏa thương': 2, 'Miyamoto Musashi': 1, 'Võ sĩ tuẫn tiết': 1, 'Hố chông': 2, 'Đắp gò': 2 } },
   { name: 'Hiệu lệnh Takeda', lead: 'Takeda Shingen', plan: 'Hỗ trợ · buff đồng minh', cmd: 'draw2', desc: 'Hỗ trợ: buff đồng minh, nhiều thẻ lệnh và Trống trận.',
@@ -3809,6 +3815,23 @@ function switchTab(t) {
   const on = document.querySelector('.bd-ds .on'); if (on) on.parentNode.scrollTop = on.offsetTop - on.parentNode.offsetTop - 90;
 }
 
+// Đầu trận dễ có thẻ rẻ: trong 5 lá đầu ít nhất 3 lá giá 1-2 (ít nhất 2 là quân), nhiều nhất 1 lá giá 4 trở lên;
+// 3 lá rút kế tiếp có ít nhất 2 lá giá 1-2. Bộ không đủ thẻ rẻ thì được chừng nào hay chừng đó. Hai bên như nhau.
+function xepTay(d) {
+  const n = d.length, re = c => c.cost <= 2, quan = c => re(c) && !c.type, dem = (a, b, f) => { let k = 0; for (let i = a; i < b; i++) if (f(d[i])) k++; return k; };
+  const doi = (a, b, bo, lay, den) => { // đổi một lá trong khoảng [a, b) lấy một lá ở phần sâu hơn
+    const x = [], y = []; for (let i = a; i < b; i++) if (bo(d[i])) x.push(i); for (let i = 0; i < den; i++) if (lay(d[i])) y.push(i);
+    if (!x.length || !y.length) return false;
+    x.sort((p, q) => d[q].cost - d[p].cost); const i = x[0], j = y[Math.floor(Math.random() * y.length)]; [d[i], d[j]] = [d[j], d[i]]; return true;
+  };
+  if (n < 12) return d;
+  const t = n - 5, r = n - 8;
+  while (dem(t, n, quan) < 2 && doi(t, n, c => !quan(c), quan, t));
+  while (dem(t, n, re) < 3 && doi(t, n, c => !re(c), re, t));
+  while (dem(t, n, c => c.cost >= 4) > 1 && doi(t, n, c => c.cost >= 4, c => c.cost <= 3, t));
+  while (dem(r, t, re) < 2 && doi(r, t, c => !re(c), re, r));
+  return d;
+}
 function newGame(cfg) {
   setMusic('battle');
   const gen = state.gen + 1;
@@ -3825,6 +3848,7 @@ function newGame(cfg) {
   liveFx = [];
   laneFx = [];
   closeAscend();
+  if (cfg.lesson === undefined) { xepTay(state.p.deck); xepTay(state.e.deck); }
   for (let i = 0; i < 5; i++) { draw('p'); draw('e'); }
   log(cfg.intro, 'sys');
   if (cfg.run || cfg.tap || cfg.lesson !== undefined) { state.active = 'p'; document.getElementById('pickOverlay').style.display = 'none'; } else openPick();
@@ -6639,7 +6663,8 @@ function render() {
   document.getElementById('coreBar').innerHTML = coreBarHtml();
   const mustDrop = state.pendingDiscard > 0 && !state.over;
   document.body.classList.toggle('discarding', mustDrop);
-  document.getElementById('forecast').innerHTML = mustDrop ? `<b class="dropwarn">✋ Tay đang quá 8 lá: bấm ${state.pendingDiscard} lá bên dưới để bỏ, rồi mới ra quân được</b>` : forecastHtml(fcNow);
+  { const q = document.getElementById('quaTay'), h = mustDrop ? `<small>Tay bài ${p.hand.length}/${MAX_HAND}</small><b>QUÁ TAY BÀI</b><span>Bấm <em>${state.pendingDiscard} lá</em> bên dưới để bỏ vào mộ, rồi mới ra quân được</span><i>▼</i>` : ''; q.className = mustDrop ? 'hien' : ''; if (q.dataset.h !== h) { q.dataset.h = h; q.innerHTML = h; } }
+  document.getElementById('forecast').innerHTML = mustDrop ? '' : forecastHtml(fcNow);
   // Mẹo dời quân: hiện cho tới khi người chơi dời lần đầu.
   let movedOnce = false;
   try { movedOnce = localStorage.getItem('cq_moved') === '1'; } catch (e) {}
