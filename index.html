@@ -4669,32 +4669,32 @@ function playCard(side, hi, slot) {
 // loai: tay = từ mộ về tay, san = từ mộ lên sàn, bo = xáo từ mộ về bộ bài
 const CHIEU = {
   'Mōri Motonari': { ten: 'Ba mũi tên', loai: 'bo', gia: 0 },
-  'Sōhei tu sĩ': { ten: 'Tụng hồn', loai: 'tay', loc: 'quan', max: 2, gia: 1 },
+  'Sōhei tu sĩ': { ten: 'Tụng hồn', loai: 'tay', loc: 'quan', max: 2, gia: 0 },
   'Sakamoto Ryōma': { ten: 'Hòa giải', loai: 'bo', gia: 0 },
-  'Fūma Kotarō': { ten: 'Gọi đồng đảng', loai: 'tay', loc: 'quan', max: 2, gia: 1 },
-  'Yamamoto Kansuke': { ten: 'Lục binh thư', loai: 'tay', loc: 'lenh', max: 3, gia: 1 },
-  'Naoe Kanetsugu': { ten: 'Chữ Ái', loai: 'san', loc: 'quan', max: 2, gia: 2 },
-  'Trinh sát Kinai': { ten: 'Gom tàn quân', loai: 'tay', loc: 'quan', max: 2, gia: 1 },
-  'Kennyo': { ten: 'Vãng sinh', loai: 'san', loc: 'quan', max: 2, gia: 1 },
+  'Fūma Kotarō': { ten: 'Gọi đồng đảng', loai: 'tay', loc: 'quan', max: 2, gia: 0 },
+  'Yamamoto Kansuke': { ten: 'Lục binh thư', loai: 'tay', loc: 'lenh', max: 3, gia: 0 },
+  'Naoe Kanetsugu': { ten: 'Chữ Ái', loai: 'san', loc: 'quan', max: 2, gia: 0 },
+  'Trinh sát Kinai': { ten: 'Gom tàn quân', loai: 'tay', loc: 'quan', max: 2, gia: 0 },
+  'Kennyo': { ten: 'Vãng sinh', loai: 'san', loc: 'quan', max: 2, gia: 0 },
   'Hộ giá tử sĩ': { ten: 'Nối chí', loai: 'bo', gia: 0 },
-  'Nanbu Toshinao': { ten: 'Lùa bầy về', loai: 'san', loc: 'quan', max: 2, gia: 2 },
-  'Mochizuki Chiyome': { ten: 'Tin mật', loai: 'tay', loc: 'lenh', max: 3, gia: 1 },
-  'Đội cờ lệnh': { ten: 'Phất cờ gọi quân', loai: 'san', loc: 'quan', max: 2, gia: 2 },
+  'Nanbu Toshinao': { ten: 'Lùa bầy về', loai: 'san', loc: 'quan', max: 2, gia: 0 },
+  'Mochizuki Chiyome': { ten: 'Tin mật', loai: 'tay', loc: 'lenh', max: 3, gia: 0 },
+  'Đội cờ lệnh': { ten: 'Phất cờ gọi quân', loai: 'san', loc: 'quan', max: 2, gia: 0 },
   'Thám báo': { ten: 'Gom dấu vết', loai: 'bo', gia: 0 },
-  'Phu gánh lương': { ten: 'Nhặt đồ rơi', loai: 'tay', loc: 'moi', max: 2, gia: 1 },
-  'Thợ đắp lũy': { ten: 'Đắp lại', loai: 'tay', loc: 'lenh', max: 2, gia: 1 },
-  'Mật thám': { ten: 'Gài lại kế', loai: 'tay', loc: 'lenh', max: 2, gia: 1 },
+  'Phu gánh lương': { ten: 'Nhặt đồ rơi', loai: 'tay', loc: 'moi', max: 2, gia: 0 },
+  'Thợ đắp lũy': { ten: 'Đắp lại', loai: 'tay', loc: 'lenh', max: 2, gia: 0 },
+  'Mật thám': { ten: 'Gài lại kế', loai: 'tay', loc: 'lenh', max: 2, gia: 0 },
   'Thị vệ trung thành': { ten: 'Thu nhặt', loai: 'bo', gia: 0 },
-  'Torii Suneemon': { ten: 'Viện binh tới', loai: 'san', loc: 'quan', max: 2, gia: 1 },
-  'Takenaka Hanbei': { ten: 'Cẩm nang cũ', loai: 'tay', loc: 'moi', max: 2, gia: 1 },
-  'Nene': { ten: 'Gọi con về', loai: 'tay', loc: 'quan', max: 3, gia: 1 },
-  'Hachisuka Koroku': { ten: 'Băng sông nước', loai: 'san', loc: 'quan', max: 2, gia: 2 },
-  'Ōtomo Sōrin': { ten: 'Cầu nguyện', loai: 'san', loc: 'quan', max: 2, gia: 2 },
-  'Abe no Seimei': { ten: 'Thức thần', loai: 'san', loc: 'danh', max: 2, gia: 2 }
+  'Torii Suneemon': { ten: 'Viện binh tới', loai: 'san', loc: 'quan', max: 2, gia: 0 },
+  'Takenaka Hanbei': { ten: 'Cẩm nang cũ', loai: 'tay', loc: 'moi', max: 2, gia: 0 },
+  'Nene': { ten: 'Gọi con về', loai: 'tay', loc: 'quan', max: 3, gia: 0 },
+  'Hachisuka Koroku': { ten: 'Băng sông nước', loai: 'san', loc: 'quan', max: 2, gia: 0 },
+  'Ōtomo Sōrin': { ten: 'Cầu nguyện', loai: 'san', loc: 'quan', max: 2, gia: 0 },
+  'Abe no Seimei': { ten: 'Thức thần', loai: 'san', loc: 'danh', max: 2, gia: 0 }
 };
 const chieuCua = u => u && !u.token ? CHIEU[u.name] || null : null;
 const CH_LOC = { quan: 'tướng', lenh: 'thẻ lệnh', moi: 'lá bất kỳ', danh: 'danh nhân' };
-const chieuChu = c => (c.loai === 'bo' ? 'xáo 2 lá đắt nhất từ mộ về bộ bài, thành hồi 1 máu' : `đưa 1 ${CH_LOC[c.loc]} giá ${c.max} trở xuống từ mộ ${c.loai === 'tay' ? 'về tay' : 'lên ô trống'}`) + (c.gia ? `, tốn ${c.gia} năng lượng` : ', không tốn năng lượng');
+const chieuChu = c => (c.loai === 'bo' ? 'xáo 2 lá đắt nhất từ mộ về bộ bài, thành hồi 1 máu' : `đưa 1 ${CH_LOC[c.loc]} giá ${c.max} trở xuống từ mộ ${c.loai === 'tay' ? 'về tay' : 'lên ô trống'}`);
 const chieuLoc = (side, c) => c.loai === 'bo' ? (state[side].grave || []).slice() : (state[side].grave || []).filter(x => x.cost <= c.max && (c.loc === 'moi' || (c.loc === 'lenh' ? x.type === 'spell' : !x.type && (c.loc !== 'danh' || x.danhNhan))));
 function chieuDuoc(side, i) { // dùng được ngay lúc này không; trả về lý do nếu chưa
   const s = state[side], u = s.field[i], c = chieuCua(u);
